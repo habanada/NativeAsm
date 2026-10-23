@@ -33,6 +33,12 @@ requires
 // ── Contained units ─────────────────────────────────────────────────────────
 contains
   NativeAsm.Types            in 'Source\NativeAsm.Types.pas',
+  NativeAsm.X86.Model        in 'Source\NativeAsm.X86.Model.pas',
+  NativeAsm.X86.Selection    in 'Source\NativeAsm.X86.Selection.pas',
+  NativeAsm.X86.Addressing   in 'Source\NativeAsm.X86.Addressing.pas',
+  NativeAsm.X86.Prefixes     in 'Source\NativeAsm.X86.Prefixes.pas',
+  NativeAsm.X86.Encoding     in 'Source\NativeAsm.X86.Encoding.pas',
+  NativeAsm.X86.Legacy       in 'Source\NativeAsm.X86.Legacy.pas',
   NativeAsm.Encoder          in 'Source\NativeAsm.Encoder.pas',
   NativeAsm.InstructionDB    in 'Source\NativeAsm.InstructionDB.pas',
   NativeAsm.InstructionDB.Generated in 'Source\NativeAsm.InstructionDB.Generated.pas',
@@ -40,6 +46,7 @@ contains
   NativeAsm.Builder          in 'Source\NativeAsm.Builder.pas',
   NativeAsm.JitAlloc         in 'Source\NativeAsm.JitAlloc.pas',
   NativeAsm.ConstPool        in 'Source\NativeAsm.ConstPool.pas',
+  NativeAsm.Unwind.Win64     in 'Source\NativeAsm.Unwind.Win64.pas',
   NativeAsm.Extensions       in 'Source\NativeAsm.Extensions.pas',
   NativeAsm.Stubs            in 'Source\NativeAsm.Stubs.pas',
   NativeAsm.Debug            in 'Source\NativeAsm.Debug.pas',
@@ -47,11 +54,16 @@ contains
   NativeAsm.Simd.Types       in 'Source\NativeAsm.Simd.Types.pas',
   NativeAsm.Simd.Db          in 'Source\NativeAsm.Simd.Db.pas',
   NativeAsm.Simd.Db.Generated in 'Source\NativeAsm.Simd.Db.Generated.pas',
+  NativeAsm.Avx.Db          in 'Source\NativeAsm.Avx.Db.pas',
+  NativeAsm.Avx.Db.Generated in 'Source\NativeAsm.Avx.Db.Generated.pas',
+  NativeAsm.Bmi.Db          in 'Source\NativeAsm.Bmi.Db.pas',
+  NativeAsm.Bmi.Db.Generated in 'Source\NativeAsm.Bmi.Db.Generated.pas',
   NativeAsm.Simd.Encoder     in 'Source\NativeAsm.Simd.Encoder.pas',
   NativeAsm.Simd             in 'Source\NativeAsm.Simd.pas',
   NativeAsm.BitManip         in 'Source\NativeAsm.BitManip.pas',
   NativeAsm.CpuFeatures      in 'Source\NativeAsm.CpuFeatures.pas',
   NativeAsm.Abi.Win64        in 'Source\NativeAsm.Abi.Win64.pas',
+  NativeAsm.Functions.Win64  in 'Source\NativeAsm.Functions.Win64.pas',
   NativeAsm.Operands         in 'Source\NativeAsm.Operands.pas',
   NativeAsm.Rules            in 'Source\NativeAsm.Rules.pas';
 

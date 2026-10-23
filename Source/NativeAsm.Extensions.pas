@@ -44,7 +44,8 @@ uses
   Winapi.Windows,
   NativeAsm.Types,
   NativeAsm.Builder,
-  NativeAsm.JitAlloc;
+  NativeAsm.JitAlloc,
+  NativeAsm.Unwind.Win64;
 
 // ---------------------------------------------------------------------------
 // TExecutableCode
@@ -52,6 +53,7 @@ uses
 
 type
   EAsmError = class(Exception);
+  TWin64GrowableJitCache = class;
 
   /// <summary>
   ///   Owns an executable memory region containing generated x64 machine code.
@@ -87,7 +89,13 @@ type
     FSize         : Integer;
     FIsExecutable : Boolean;
     FOwnsMemory   : Boolean;  // True when we VirtualAlloc'd our own region
+    FAllocator     : TJitAllocator;
+    FUnwindRegistration: TWin64UnwindRegistration;
+    FGrowableUnwindInfo: Boolean;
+    FGrowableOwner: TWin64GrowableJitCache;
 
+    function GetIsExecutable: Boolean;
+    function GetHasUnwindInfo: Boolean;
     function CallInternal(const Args: array of UInt64): UInt64;
   public
     /// <summary>
@@ -97,12 +105,19 @@ type
     ///   Allocator   → supply to sub-allocate from a shared pool; nil = own alloc.
     /// </summary>
     constructor Create(const Code: TBytes; SMC: Boolean = False;
-      Allocator: TJitAllocator = nil);
+      Allocator: TJitAllocator = nil); overload;
+    constructor Create(const Code: TBytes; Batch: TJitBatch); overload;
 
     /// <summary>Build the builder and take ownership of the result.</summary>
     class function FromBuilder(Builder: TAsmBuilder;
       SMC: Boolean = False;
       Allocator: TJitAllocator = nil): TExecutableCode;
+    class function FromBuilderBatch(Builder: TAsmBuilder;
+      Batch: TJitBatch): TExecutableCode;
+    class function FromCodeWithUnwind(const Code: TBytes; Unwind: TWin64UnwindPlan;
+      SMC: Boolean = False; Allocator: TJitAllocator = nil): TExecutableCode;
+    class function FromBuilderWithUnwind(Builder: TAsmBuilder; Unwind: TWin64UnwindPlan;
+      SMC: Boolean = False; Allocator: TJitAllocator = nil): TExecutableCode;
 
     destructor Destroy; override;
 
@@ -130,7 +145,40 @@ type
     // ── Properties ────────────────────────────────────────────────────────────
     property EntryPoint   : Pointer read FMemory;
     property Size         : Integer read FSize;
-    property IsExecutable : Boolean read FIsExecutable;
+    property IsExecutable : Boolean read GetIsExecutable;
+    property HasUnwindInfo: Boolean read GetHasUnwindInfo;
+  end;
+
+  TWin64GrowableJitCache = class
+  private
+    type
+      TRegion = record
+        Base: Pointer;
+        Size: Integer;
+        Registration: TWin64GrowableUnwindRegistration;
+      end;
+  private
+    FAllocator: TJitAllocator;
+    FMaximumEntriesPerRegion: Cardinal;
+    FRegions: array of TRegion;
+    FRegionCount: Integer;
+    FExecutables: array of TExecutableCode;
+    FExecutableCount: Integer;
+    FCrit: TRTLCriticalSection;
+    FCritInitialized: Boolean;
+    function FindRegion(Base: Pointer): Integer;
+    function EnsureRegion(Base: Pointer; Size: Integer): Integer;
+    procedure AttachExecutable(Executable: TExecutableCode);
+    procedure DetachExecutable(Executable: TExecutableCode);
+    function GetRegionCount: Integer;
+    function GetRegisteredFunctionCount: Cardinal;
+  public
+    constructor Create(ChunkSize: Integer = DefaultJitChunkSize; MaximumEntriesPerRegion: Cardinal = 4096);
+    destructor Destroy; override;
+    function AddCodeWithUnwind(const Code: TBytes; Unwind: TWin64UnwindPlan; SMC: Boolean = False): TExecutableCode;
+    function AddBuilderWithUnwind(Builder: TAsmBuilder; Unwind: TWin64UnwindPlan; SMC: Boolean = False): TExecutableCode;
+    property RegionCount: Integer read GetRegionCount;
+    property RegisteredFunctionCount: Cardinal read GetRegisteredFunctionCount;
   end;
 
 // ---------------------------------------------------------------------------
@@ -201,6 +249,7 @@ type
     /// <summary>Build and wrap result in TExecutableCode.</summary>
     function CompileToExecutable(SMC: Boolean = False;
       Allocator: TJitAllocator = nil): TExecutableCode;
+    function CompileToExecutableBatch(Batch: TJitBatch): TExecutableCode;
   end;
 
 implementation
@@ -212,10 +261,11 @@ implementation
 constructor TExecutableCode.Create(const Code: TBytes; SMC: Boolean;
   Allocator: TJitAllocator);
 var
-  OldProtect  : Cardinal;
-  ProtectFlag : Cardinal;
+  OldProtect: Cardinal;
+  ProtectFlag: Cardinal;
 begin
   FIsExecutable := False;
+  FAllocator    := Allocator;
   FSize         := Length(Code);
   if FSize = 0 then Exit;
 
@@ -223,22 +273,8 @@ begin
   begin
     // ── Sub-allocate from pool ──────────────────────────────────────────────
     FOwnsMemory := False;
-    FMemory     := Allocator.Alloc(FSize);
-    Move(Code[0], FMemory^, FSize);
-
-    if SMC then
-    begin
-      // Allocator.Commit always flips to PAGE_EXECUTE_READ, which would deny
-      // writes needed for self-modifying code.  When SMC=True we must use
-      // PAGE_EXECUTE_READWRITE; call VirtualProtect directly and bypass the
-      // allocator's Commit so it does not mark the chunk as non-writable.
-      if not VirtualProtect(FMemory, FSize, PAGE_EXECUTE_READWRITE, OldProtect) then
-        RaiseLastOSError;
-      FlushInstructionCache(GetCurrentProcess, FMemory, FSize);
-    end
-    else
-      Allocator.Commit(FMemory, FSize);
-
+    FMemory := nil;
+    FMemory := Allocator.InstallCode(@Code[0], FSize, SMC);
     FIsExecutable := True;
   end
   else
@@ -259,7 +295,8 @@ begin
       if not VirtualProtect(FMemory, FSize, ProtectFlag, OldProtect) then
         RaiseLastOSError;
 
-      FlushInstructionCache(GetCurrentProcess, FMemory, FSize);
+      if not FlushInstructionCache(GetCurrentProcess, FMemory, FSize) then
+        raise EAsmError.Create('TExecutableCode.Create: FlushInstructionCache failed');
       FIsExecutable := True;
     except
       VirtualFree(FMemory, 0, MEM_RELEASE);
@@ -267,6 +304,22 @@ begin
       raise;
     end;
   end;
+end;
+
+constructor TExecutableCode.Create(const Code: TBytes; Batch: TJitBatch);
+begin
+  FIsExecutable := False;
+  FOwnsMemory := False;
+  FMemory := nil;
+  FAllocator := nil;
+  FSize := Length(Code);
+  if Batch = nil then
+    raise EAsmError.Create('TExecutableCode.Create: Batch is nil');
+  FAllocator := Batch.Allocator;
+  if FSize = 0 then
+    Exit;
+  FMemory := Batch.Alloc(FSize);
+  Move(Code[0], FMemory^, FSize);
 end;
 
 class function TExecutableCode.FromBuilder(Builder: TAsmBuilder;
@@ -277,8 +330,56 @@ begin
   Result := TExecutableCode.Create(Builder.Build, SMC, Allocator);
 end;
 
+class function TExecutableCode.FromBuilderBatch(Builder: TAsmBuilder;
+  Batch: TJitBatch): TExecutableCode;
+begin
+  if Builder = nil then
+    raise EAsmError.Create('TExecutableCode.FromBuilderBatch: Builder is nil');
+  if Batch = nil then
+    raise EAsmError.Create('TExecutableCode.FromBuilderBatch: Batch is nil');
+  Result := TExecutableCode.Create(Builder.Build, Batch);
+end;
+
+class function TExecutableCode.FromCodeWithUnwind(const Code: TBytes; Unwind: TWin64UnwindPlan;
+  SMC: Boolean; Allocator: TJitAllocator): TExecutableCode;
+var
+  Metadata, Image: TBytes;
+  Functions: TWin64RuntimeFunctionArray;
+  MetadataRva: Cardinal;
+  ImageSize: Int64;
+begin
+  if Unwind = nil then raise EAsmError.Create('TExecutableCode.FromCodeWithUnwind: Unwind is nil');
+  if Length(Code) = 0 then raise EAsmError.Create('TExecutableCode.FromCodeWithUnwind: Code is empty');
+  if Length(Code) > MaxInt - 3 then raise EAsmError.Create('TExecutableCode.FromCodeWithUnwind: code size overflow');
+  MetadataRva := Cardinal((Length(Code) + 3) and not 3);
+  Unwind.Build(Length(Code), MetadataRva, Metadata, Functions);
+  ImageSize := Int64(MetadataRva) + Length(Metadata);
+  if ImageSize > MaxInt then raise EAsmError.Create('TExecutableCode.FromCodeWithUnwind: image size overflow');
+  SetLength(Image, Integer(ImageSize));
+  if Length(Image) <> 0 then FillChar(Image[0], Length(Image), 0);
+  Move(Code[0], Image[0], Length(Code));
+  if Length(Metadata) <> 0 then Move(Metadata[0], Image[MetadataRva], Length(Metadata));
+  Result := TExecutableCode.Create(Image, SMC, Allocator);
+  try
+    Result.FSize := Length(Code);
+    Result.FUnwindRegistration := TWin64UnwindRegistration.Create(Result.FMemory, Functions);
+  except
+    Result.Free;
+    raise;
+  end;
+end;
+
+class function TExecutableCode.FromBuilderWithUnwind(Builder: TAsmBuilder; Unwind: TWin64UnwindPlan;
+  SMC: Boolean; Allocator: TJitAllocator): TExecutableCode;
+begin
+  if Builder = nil then raise EAsmError.Create('TExecutableCode.FromBuilderWithUnwind: Builder is nil');
+  Result := FromCodeWithUnwind(Builder.Build, Unwind, SMC, Allocator);
+end;
+
 destructor TExecutableCode.Destroy;
 begin
+  if FGrowableOwner <> nil then FGrowableOwner.DetachExecutable(Self);
+  FreeAndNil(FUnwindRegistration);
   if FOwnsMemory and (FMemory <> nil) then
   begin
     VirtualFree(FMemory, 0, MEM_RELEASE);
@@ -287,9 +388,23 @@ begin
   inherited;
 end;
 
+function TExecutableCode.GetIsExecutable: Boolean;
+begin
+  if FMemory = nil then
+    Exit(False);
+  if FAllocator <> nil then
+    Exit(FAllocator.IsExecutable(FMemory, FSize));
+  Result := FIsExecutable;
+end;
+
+function TExecutableCode.GetHasUnwindInfo: Boolean;
+begin
+  Result := FGrowableUnwindInfo or ((FUnwindRegistration <> nil) and FUnwindRegistration.Registered);
+end;
+
 function TExecutableCode.CallInternal(const Args: array of UInt64): UInt64;
 begin
-  if not FIsExecutable then
+  if not GetIsExecutable then
     raise EAsmError.Create('TExecutableCode.Run: code is not executable');
 
   case Length(Args) of
@@ -340,18 +455,30 @@ begin
   if (Offset < 0) or (Offset > FSize - 8) then
     raise EAsmError.CreateFmt(
       'PatchQWord: offset %d is out of range for code size %d', [Offset, FSize]);
+  Dest := Pointer(NativeUInt(FMemory) + NativeUInt(Offset));
+  if FAllocator <> nil then
+  begin
+    FAllocator.PatchCode(Dest, @Value, SizeOf(Value));
+    Exit;
+  end;
 
   // Check VirtualProtect return values — a failed flip leaves memory still
   // executable-only; the subsequent write would AV on the next line.
   if not VirtualProtect(FMemory, FSize, PAGE_READWRITE, OldProtect) then
     RaiseLastOSError;
   try
-    Dest  := Pointer(NativeUInt(FMemory) + NativeUInt(Offset));
     Dest^ := Value;
   finally
     if not VirtualProtect(FMemory, FSize, OldProtect, OldProtect) then
+    begin
+      FIsExecutable := False;
       RaiseLastOSError;
-    FlushInstructionCache(GetCurrentProcess, FMemory, FSize);
+    end;
+    if not FlushInstructionCache(GetCurrentProcess, FMemory, FSize) then
+    begin
+      FIsExecutable := False;
+      raise EAsmError.Create('PatchQWord: FlushInstructionCache failed');
+    end;
   end;
 end;
 
@@ -364,17 +491,214 @@ begin
   if (Offset < 0) or (Offset > FSize - 4) then
     raise EAsmError.CreateFmt(
       'PatchDWord: offset %d is out of range for code size %d', [Offset, FSize]);
+  Dest := Pointer(NativeUInt(FMemory) + NativeUInt(Offset));
+  if FAllocator <> nil then
+  begin
+    FAllocator.PatchCode(Dest, @Value, SizeOf(Value));
+    Exit;
+  end;
 
   if not VirtualProtect(FMemory, FSize, PAGE_READWRITE, OldProtect) then
     RaiseLastOSError;
   try
-    Dest  := Pointer(NativeUInt(FMemory) + NativeUInt(Offset));
     Dest^ := Value;
   finally
     if not VirtualProtect(FMemory, FSize, OldProtect, OldProtect) then
+    begin
+      FIsExecutable := False;
       RaiseLastOSError;
-    FlushInstructionCache(GetCurrentProcess, FMemory, FSize);
+    end;
+    if not FlushInstructionCache(GetCurrentProcess, FMemory, FSize) then
+    begin
+      FIsExecutable := False;
+      raise EAsmError.Create('PatchDWord: FlushInstructionCache failed');
+    end;
   end;
+end;
+
+constructor TWin64GrowableJitCache.Create(ChunkSize: Integer; MaximumEntriesPerRegion: Cardinal);
+begin
+  inherited Create;
+  InitializeCriticalSection(FCrit);
+  FCritInitialized := True;
+  if MaximumEntriesPerRegion = 0 then raise EAsmError.Create('TWin64GrowableJitCache: maximum entries per region must be positive');
+  FAllocator := TJitAllocator.Create(ChunkSize);
+  FMaximumEntriesPerRegion := MaximumEntriesPerRegion;
+end;
+
+destructor TWin64GrowableJitCache.Destroy;
+var
+  I: Integer;
+begin
+  if FCritInitialized then
+  begin
+    EnterCriticalSection(FCrit);
+    try
+      for I := 0 to FExecutableCount - 1 do
+        if FExecutables[I] <> nil then
+        begin
+          FExecutables[I].FGrowableOwner := nil;
+          FExecutables[I].FAllocator := nil;
+          FExecutables[I].FMemory := nil;
+          FExecutables[I].FSize := 0;
+          FExecutables[I].FIsExecutable := False;
+          FExecutables[I].FGrowableUnwindInfo := False;
+        end;
+      FExecutableCount := 0;
+      SetLength(FExecutables, 0);
+      for I := 0 to FRegionCount - 1 do FreeAndNil(FRegions[I].Registration);
+      FRegionCount := 0;
+      SetLength(FRegions, 0);
+    finally
+      LeaveCriticalSection(FCrit);
+    end;
+  end;
+  FreeAndNil(FAllocator);
+  if FCritInitialized then
+  begin
+    DeleteCriticalSection(FCrit);
+    FCritInitialized := False;
+  end;
+  inherited;
+end;
+
+function TWin64GrowableJitCache.FindRegion(Base: Pointer): Integer;
+var
+  I: Integer;
+begin
+  for I := 0 to FRegionCount - 1 do if FRegions[I].Base = Base then Exit(I);
+  Result := -1;
+end;
+
+function TWin64GrowableJitCache.EnsureRegion(Base: Pointer; Size: Integer): Integer;
+begin
+  Result := FindRegion(Base);
+  if Result >= 0 then Exit;
+  Result := FRegionCount;
+  if FRegionCount >= Length(FRegions) then SetLength(FRegions, FRegionCount + 4);
+  FRegions[Result].Base := Base;
+  FRegions[Result].Size := Size;
+  FRegions[Result].Registration := TWin64GrowableUnwindRegistration.Create(Base, NativeUInt(Size), FMaximumEntriesPerRegion);
+  Inc(FRegionCount);
+end;
+
+procedure TWin64GrowableJitCache.AttachExecutable(Executable: TExecutableCode);
+begin
+  if Executable = nil then Exit;
+  if FExecutableCount >= Length(FExecutables) then SetLength(FExecutables, FExecutableCount + 16);
+  FExecutables[FExecutableCount] := Executable;
+  Inc(FExecutableCount);
+  Executable.FGrowableOwner := Self;
+end;
+
+procedure TWin64GrowableJitCache.DetachExecutable(Executable: TExecutableCode);
+var
+  I: Integer;
+begin
+  EnterCriticalSection(FCrit);
+  try
+    for I := 0 to FExecutableCount - 1 do
+      if FExecutables[I] = Executable then
+      begin
+        Dec(FExecutableCount);
+        FExecutables[I] := FExecutables[FExecutableCount];
+        FExecutables[FExecutableCount] := nil;
+        Executable.FGrowableOwner := nil;
+        Exit;
+      end;
+  finally
+    LeaveCriticalSection(FCrit);
+  end;
+end;
+
+function TWin64GrowableJitCache.GetRegionCount: Integer;
+begin
+  EnterCriticalSection(FCrit);
+  try
+    Result := FRegionCount;
+  finally
+    LeaveCriticalSection(FCrit);
+  end;
+end;
+
+function TWin64GrowableJitCache.GetRegisteredFunctionCount: Cardinal;
+var
+  I: Integer;
+begin
+  Result := 0;
+  EnterCriticalSection(FCrit);
+  try
+    for I := 0 to FRegionCount - 1 do Inc(Result, FRegions[I].Registration.EntryCount);
+  finally
+    LeaveCriticalSection(FCrit);
+  end;
+end;
+
+function TWin64GrowableJitCache.AddCodeWithUnwind(const Code: TBytes; Unwind: TWin64UnwindPlan; SMC: Boolean): TExecutableCode;
+var
+  Metadata, Image: TBytes;
+  Functions: TWin64RuntimeFunctionArray;
+  LocalMetadataRva, MetadataRva, ImageRva: Cardinal;
+  ImageSize: Int64;
+  RegionBase: Pointer;
+  RegionSize, RegionIndex: Integer;
+  Delta: NativeUInt;
+  Batch: TJitBatch;
+begin
+  if Unwind = nil then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: Unwind is nil');
+  if Unwind.Count = 0 then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: Unwind has no functions');
+  if Cardinal(Unwind.Count) > FMaximumEntriesPerRegion then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: unwind plan exceeds per-region capacity');
+  if Length(Code) = 0 then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: Code is empty');
+  if Length(Code) > MaxInt - 3 then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: code size overflow');
+  LocalMetadataRva := Cardinal((Length(Code) + 3) and not 3);
+  Unwind.Build(Length(Code), LocalMetadataRva, Metadata, Functions);
+  ImageSize := Int64(LocalMetadataRva) + Length(Metadata);
+  if ImageSize > MaxInt then raise EAsmError.Create('TWin64GrowableJitCache.AddCodeWithUnwind: image size overflow');
+  SetLength(Image, Integer(ImageSize));
+  FillChar(Image[0], Length(Image), 0);
+  Move(Code[0], Image[0], Length(Code));
+  EnterCriticalSection(FCrit);
+  Batch := nil;
+  Result := nil;
+  try
+    try
+      if (FRegionCount <> 0) and not FRegions[FRegionCount - 1].Registration.CanAdd(Cardinal(Unwind.Count)) then FAllocator.AdvanceChunk;
+      if FExecutableCount >= Length(FExecutables) then SetLength(FExecutables, FExecutableCount + 16);
+      Batch := FAllocator.BeginBatch(SMC);
+      Result := TExecutableCode.Create(Image, Batch);
+      if not FAllocator.GetAllocationRegion(Result.FMemory, RegionBase, RegionSize) then raise EAsmError.Create('TWin64GrowableJitCache: allocation region not found');
+      Delta := NativeUInt(Result.FMemory) - NativeUInt(RegionBase);
+      if Delta > High(Cardinal) then raise EAsmError.Create('TWin64GrowableJitCache: region offset overflow');
+      ImageRva := Cardinal(Delta);
+      if LocalMetadataRva > High(Cardinal) - ImageRva then raise EAsmError.Create('TWin64GrowableJitCache: metadata RVA overflow');
+      MetadataRva := ImageRva + LocalMetadataRva;
+      Unwind.BuildAt(Length(Code), ImageRva, MetadataRva, Metadata, Functions);
+      FillChar(Image[0], Length(Image), 0);
+      Move(Code[0], Image[0], Length(Code));
+      if Length(Metadata) <> 0 then Move(Metadata[0], Image[LocalMetadataRva], Length(Metadata));
+      Move(Image[0], Result.FMemory^, Length(Image));
+      RegionIndex := EnsureRegion(RegionBase, RegionSize);
+      if not FRegions[RegionIndex].Registration.CanAdd(Cardinal(Length(Functions))) then raise EAsmError.Create('TWin64GrowableJitCache: runtime function capacity exceeded');
+      Batch.Commit;
+      FRegions[RegionIndex].Registration.AddEntries(Functions);
+      Result.FSize := Length(Code);
+      Result.FGrowableUnwindInfo := True;
+      AttachExecutable(Result);
+    except
+      Result.Free;
+      Result := nil;
+      raise;
+    end;
+  finally
+    Batch.Free;
+    LeaveCriticalSection(FCrit);
+  end;
+end;
+
+function TWin64GrowableJitCache.AddBuilderWithUnwind(Builder: TAsmBuilder; Unwind: TWin64UnwindPlan; SMC: Boolean): TExecutableCode;
+begin
+  if Builder = nil then raise EAsmError.Create('TWin64GrowableJitCache.AddBuilderWithUnwind: Builder is nil');
+  Result := AddCodeWithUnwind(Builder.Build, Unwind, SMC);
 end;
 
 // ---------------------------------------------------------------------------
@@ -500,6 +824,13 @@ function TSmartAsmBuilder.CompileToExecutable(SMC: Boolean;
   Allocator: TJitAllocator): TExecutableCode;
 begin
   Result := TExecutableCode.Create(Build, SMC, Allocator);
+end;
+
+function TSmartAsmBuilder.CompileToExecutableBatch(Batch: TJitBatch): TExecutableCode;
+begin
+  if Batch = nil then
+    raise EAsmError.Create('TSmartAsmBuilder.CompileToExecutableBatch: Batch is nil');
+  Result := TExecutableCode.Create(Build, Batch);
 end;
 
 end.

@@ -81,6 +81,12 @@
         </DelphiCompile>
         <DCCReference Include="rtl.dcp"/>
         <DCCReference Include="Source\NativeAsm.Types.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Model.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Selection.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Addressing.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Prefixes.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Encoding.pas"/>
+        <DCCReference Include="Source\NativeAsm.X86.Legacy.pas"/>
         <DCCReference Include="Source\NativeAsm.Encoder.pas"/>
         <DCCReference Include="Source\NativeAsm.InstructionDB.pas"/>
         <DCCReference Include="Source\NativeAsm.InstructionDB.Generated.pas"/>
@@ -88,6 +94,7 @@
         <DCCReference Include="Source\NativeAsm.Builder.pas"/>
         <DCCReference Include="Source\NativeAsm.JitAlloc.pas"/>
         <DCCReference Include="Source\NativeAsm.ConstPool.pas"/>
+        <DCCReference Include="Source\NativeAsm.Unwind.Win64.pas"/>
         <DCCReference Include="Source\NativeAsm.Extensions.pas"/>
         <DCCReference Include="Source\NativeAsm.Stubs.pas"/>
         <DCCReference Include="Source\NativeAsm.Debug.pas"/>
@@ -95,11 +102,16 @@
         <DCCReference Include="Source\NativeAsm.Simd.Types.pas"/>
         <DCCReference Include="Source\NativeAsm.Simd.Db.pas"/>
         <DCCReference Include="Source\NativeAsm.Simd.Db.Generated.pas"/>
+        <DCCReference Include="Source\NativeAsm.Avx.Db.pas"/>
+        <DCCReference Include="Source\NativeAsm.Avx.Db.Generated.pas"/>
+        <DCCReference Include="Source\NativeAsm.Bmi.Db.pas"/>
+        <DCCReference Include="Source\NativeAsm.Bmi.Db.Generated.pas"/>
         <DCCReference Include="Source\NativeAsm.Simd.Encoder.pas"/>
         <DCCReference Include="Source\NativeAsm.Simd.pas"/>
         <DCCReference Include="Source\NativeAsm.BitManip.pas"/>
         <DCCReference Include="Source\NativeAsm.CpuFeatures.pas"/>
         <DCCReference Include="Source\NativeAsm.Abi.Win64.pas"/>
+        <DCCReference Include="Source\NativeAsm.Functions.Win64.pas"/>
         <DCCReference Include="Source\NativeAsm.Operands.pas"/>
         <DCCReference Include="Source\NativeAsm.Rules.pas"/>
         <BuildConfiguration Include="Base">

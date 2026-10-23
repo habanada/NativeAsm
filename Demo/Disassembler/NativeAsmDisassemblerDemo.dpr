@@ -18,20 +18,35 @@ begin
   Writeln(TNativeAsmDisassembler.FormatInstruction(Info));
   if Info.FormIndex >= 0 then
   begin
+    Writeln('  Database        : ', TNativeAsmDisassembler.DatabaseName(Info.Database));
+    Writeln('  Extension       : ', Info.Extension);
     Writeln('  FormIndex       : ', Info.FormIndex);
     Writeln('  SourceSignature : ', Info.SourceSignature);
     Writeln('  SourceEncoding  : ', Info.SourceEncoding);
-    Writeln('  NativeSupport   : ', Ord(Info.NativeSupport));
-    Writeln('  Restriction     : ', Ord(Info.NativeRestriction));
-    Writeln('  Canonicalization: ', Ord(Info.NativeCanonicalization));
+    if Info.HasNativeMetadata then
+    begin
+      Writeln('  NativeSupport   : ', Ord(Info.NativeSupport));
+      Writeln('  Restriction     : ', Ord(Info.NativeRestriction));
+      Writeln('  Canonicalization: ', Ord(Info.NativeCanonicalization));
+    end;
     Writeln('  Candidates      : ', Info.CandidateCount);
     if Info.HasTarget then Writeln('  Target          : $', IntToHex(Info.TargetAddress, 16));
   end;
 end;
 
+function BytesFromHex(const Value: string): TBytes;
+var
+  S: string;
+  I: Integer;
+begin
+  S := StringReplace(Value, ' ', '', [rfReplaceAll]);
+  SetLength(Result, Length(S) div 2);
+  for I := 0 to High(Result) do Result[I] := StrToInt('$' + Copy(S, I * 2 + 1, 2));
+end;
+
 var
   B: TAsmBuilder;
-  Code, SourceOnly: TBytes;
+  Code, SourceOnly, Mixed: TBytes;
   Items: TArray<TNativeAsmDisasmInstruction>;
   I: Integer;
 begin
@@ -59,5 +74,11 @@ begin
   SourceOnly[1] := $C8;
   if TNativeAsmDisassembler.DecodeOne(SourceOnly, $0000018000001000, 0, Items[0]) then PrintDetails(Items[0]);
   Writeln;
-  Writeln('The last instruction is decoded from the InstructionDB even though NativeASM does not expose that form through the public builder API.');
+  Writeln('Mixed Core/SIMD/AVX/BMI stream');
+  Writeln('------------------------------');
+  Mixed := BytesFromHex('66 90 0F 58 CA C5 F0 58 C2 C4 E2 F0 F2 C2 F3 48 A5');
+  Items := TNativeAsmDisassembler.DecodeAll(Mixed, $0000018000002000);
+  for I := 0 to High(Items) do PrintDetails(Items[I]);
+  Writeln;
+  Writeln('The source-only BSWAP and the mixed stream are decoded from the static NativeASM databases without external disassembler dependencies.');
 end.

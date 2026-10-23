@@ -462,9 +462,11 @@ end;
 procedure TestDatabase;
 begin
   TInstructionDb.ValidateGeneratedDb;
-  CheckInt('form-count', CInstructionFormCount, 470);
-  CheckInt('mnemonic-count', CInstructionMnemonicCount, 94);
-  CheckInt('operand-count', CInstructionOperandCount, 850);
+  CheckInt('form-count', CInstructionFormCount, 619);
+  CheckInt('legacy-form-count', CInstructionLegacyFormCount, 613);
+  CheckInt('mnemonic-count', CInstructionMnemonicCount, 187);
+  CheckInt('legacy-mnemonic-count', CInstructionLegacyMnemonicCount, 184);
+  CheckInt('operand-count', CInstructionOperandCount, 1146);
   CheckTrue('source-sha256', Length(CInstructionDbSourceSha256) = 64);
 end;
 
@@ -528,6 +530,32 @@ begin
   CheckHex('shl rax,cl', TAsmBuilder.New.Shl_(RAX, CL), '48 D3 E0');
   CheckHex('shr rax,cl', TAsmBuilder.New.Shr_(RAX, CL), '48 D3 E8');
   CheckHex('sar rax,cl', TAsmBuilder.New.Sar(RAX, CL), '48 D3 F8');
+  CheckHex('shld ax,cx,cl', TAsmBuilder.New.Shld(AX, CX, CL), '66 0F A5 C8');
+  CheckHex('shld eax,ecx,cl', TAsmBuilder.New.Shld(EAX, ECX, CL), '0F A5 C8');
+  CheckHex('shld rax,rcx,cl', TAsmBuilder.New.Shld(RAX, RCX, CL), '48 0F A5 C8');
+  CheckHex('shld r8,r9,cl', TAsmBuilder.New.Shld(R8, R9, CL), '4D 0F A5 C8');
+  CheckHex('shld ax,cx,7', TAsmBuilder.New.Shld(AX, CX, 7), '66 0F A4 C8 07');
+  CheckHex('shld eax,ecx,7', TAsmBuilder.New.Shld(EAX, ECX, 7), '0F A4 C8 07');
+  CheckHex('shld rax,rcx,7', TAsmBuilder.New.Shld(RAX, RCX, 7), '48 0F A4 C8 07');
+  CheckHex('shld r8,r9,7', TAsmBuilder.New.Shld(R8, R9, 7), '4D 0F A4 C8 07');
+  CheckHex('shld [rcx],rdx,cl', TAsmBuilder.New.Shld(TMemory.Create(ridRCX), RDX, CL), '48 0F A5 11');
+  CheckHex('shld qword [r8+r9*4+16],r10,cl', TAsmBuilder.New.Shld(QWordPtrSib(ridR8, ridR9, s4, 16), R10, CL), '4F 0F A5 54 88 10');
+  CheckHex('shrd ax,cx,cl', TAsmBuilder.New.Shrd(AX, CX, CL), '66 0F AD C8');
+  CheckHex('shrd eax,ecx,cl', TAsmBuilder.New.Shrd(EAX, ECX, CL), '0F AD C8');
+  CheckHex('shrd rax,rcx,cl', TAsmBuilder.New.Shrd(RAX, RCX, CL), '48 0F AD C8');
+  CheckHex('shrd r8,r9,cl', TAsmBuilder.New.Shrd(R8, R9, CL), '4D 0F AD C8');
+  CheckHex('shrd ax,cx,7', TAsmBuilder.New.Shrd(AX, CX, 7), '66 0F AC C8 07');
+  CheckHex('shrd eax,ecx,7', TAsmBuilder.New.Shrd(EAX, ECX, 7), '0F AC C8 07');
+  CheckHex('shrd rax,rcx,7', TAsmBuilder.New.Shrd(RAX, RCX, 7), '48 0F AC C8 07');
+  CheckHex('shrd r8,r9,7', TAsmBuilder.New.Shrd(R8, R9, 7), '4D 0F AC C8 07');
+  CheckHex('shrd [rcx],rdx,7', TAsmBuilder.New.Shrd(TMemory.Create(ridRCX), RDX, 7), '48 0F AC 11 07');
+  CheckHex('shrd qword [r8+r9*4+16],r10,7', TAsmBuilder.New.Shrd(QWordPtrSib(ridR8, ridR9, s4, 16), R10, 7), '4F 0F AC 54 88 10 07');
+  CheckHex('cmpxchg rax,rcx', TAsmBuilder.New.Cmpxchg(RAX, RCX), '48 0F B1 C8');
+  CheckHex('lock cmpxchg qword [r8+8],r9', TAsmBuilder.New.Lock.Cmpxchg(QWordPtr(ridR8, 8), R9), 'F0 4D 0F B1 48 08');
+  CheckHex('xadd rax,rcx', TAsmBuilder.New.Xadd(RAX, RCX), '48 0F C1 C8');
+  CheckHex('lock xadd qword [r8+8],r9', TAsmBuilder.New.Lock.Xadd(QWordPtr(ridR8, 8), R9), 'F0 4D 0F C1 48 08');
+  CheckHex('cmpxchg8b qword [r8+16]', TAsmBuilder.New.Cmpxchg8b(QWordPtr(ridR8, 16)), '41 0F C7 48 10');
+  CheckHex('lock cmpxchg16b oword [r8+16]', TAsmBuilder.New.Lock.Cmpxchg16b(TMemory.Create(ridR8, 16, sz128)), 'F0 49 0F C7 48 10');
   CheckHex('rol rax,1', TAsmBuilder.New.Rol(RAX, 1), '48 D1 C0');
   CheckHex('ror rax,1', TAsmBuilder.New.Ror(RAX, 1), '48 D1 C8');
   CheckHex('bsf rax,rcx', TAsmBuilder.New.Bsf(RAX, RCX), '48 0F BC C1');
@@ -535,6 +563,20 @@ begin
   CheckHex('popcnt rax,rcx', TAsmBuilder.New.Popcnt(RAX, RCX), 'F3 48 0F B8 C1');
   CheckHex('bswap rax', TAsmBuilder.New.Bswap(RAX), '48 0F C8');
   CheckHex('bswap r8', TAsmBuilder.New.Bswap(R8), '49 0F C8');
+  CheckHex('bt ax,cx', TAsmBuilder.New.Bt(AX, CX), '66 0F A3 C8');
+  CheckHex('bt eax,ecx', TAsmBuilder.New.Bt(EAX, ECX), '0F A3 C8');
+  CheckHex('bt rax,rcx', TAsmBuilder.New.Bt(RAX, RCX), '48 0F A3 C8');
+  CheckHex('bt r8,r9', TAsmBuilder.New.Bt(R8, R9), '4D 0F A3 C8');
+  CheckHex('bt word [rax],7', TAsmBuilder.New.Bt(WordPtr(ridRAX), 7), '66 0F BA 20 07');
+  CheckHex('bt dword [r8+8],31', TAsmBuilder.New.Bt(DWordPtr(ridR8, 8), 31), '41 0F BA 60 08 1F');
+  CheckHex('bt qword [r8+r9*4+16],63', TAsmBuilder.New.Bt(QWordPtrSib(ridR8, ridR9, s4, 16), 63), '4B 0F BA 64 88 10 3F');
+  CheckHex('btc rax,rcx', TAsmBuilder.New.Btc(RAX, RCX), '48 0F BB C8');
+  CheckHex('btr r8,r9', TAsmBuilder.New.Btr(R8, R9), '4D 0F B3 C8');
+  CheckHex('bts rax,7', TAsmBuilder.New.Bts(RAX, 7), '48 0F BA E8 07');
+  CheckHex('btc word [rax],7', TAsmBuilder.New.Btc(WordPtr(ridRAX), 7), '66 0F BA 38 07');
+  CheckHex('btr dword [r8+8],31', TAsmBuilder.New.Btr(DWordPtr(ridR8, 8), 31), '41 0F BA 70 08 1F');
+  CheckHex('bts qword [r8+r9*4+16],63', TAsmBuilder.New.Bts(QWordPtrSib(ridR8, ridR9, s4, 16), 63), '4B 0F BA 6C 88 10 3F');
+  CheckHex('bts [rcx],rdx', TAsmBuilder.New.Bts(TMemory.Create(ridRCX), RDX), '48 0F AB 11');
   CheckHex('test rax,rcx', TAsmBuilder.New.Test(RAX, RCX), '48 85 C8');
   CheckHex('cmovz rax,rcx', TAsmBuilder.New.Cmov(cond_JE, RAX, RCX), '48 0F 44 C1');
   CheckHex('setz al', TAsmBuilder.New.Setcc(cond_JE, AL), '0F 94 C0');
@@ -565,6 +607,46 @@ begin
   CheckHex('sfence', TAsmBuilder.New.Sfence, '0F AE F8');
   CheckHex('rdtsc', TAsmBuilder.New.Rdtsc, '0F 31');
   CheckHex('rdtscp', TAsmBuilder.New.Rdtscp, '0F 01 F9');
+  CheckHex('clc', TAsmBuilder.New.Clc, 'F8');
+  CheckHex('cmc', TAsmBuilder.New.Cmc, 'F5');
+  CheckHex('stc', TAsmBuilder.New.Stc, 'F9');
+  CheckHex('cld', TAsmBuilder.New.Cld, 'FC');
+  CheckHex('std', TAsmBuilder.New.Std, 'FD');
+  CheckHex('lahf', TAsmBuilder.New.Lahf, '9F');
+  CheckHex('sahf', TAsmBuilder.New.Sahf, '9E');
+  CheckHex('pushfq', TAsmBuilder.New.Pushfq, '9C');
+  CheckHex('popfq', TAsmBuilder.New.Popfq, '9D');
+  CheckHex('leave', TAsmBuilder.New.Leave, 'C9');
+  CheckHex('cbw', TAsmBuilder.New.Cbw, '66 98');
+  CheckHex('cwde', TAsmBuilder.New.Cwde, '98');
+  CheckHex('cdqe', TAsmBuilder.New.Cdqe, '48 98');
+  CheckHex('cwd', TAsmBuilder.New.Cwd, '66 99');
+  CheckHex('cdq', TAsmBuilder.New.Cdq, '99');
+  CheckHex('cqo', TAsmBuilder.New.Cqo, '48 99');
+  CheckHex('pause', TAsmBuilder.New.Pause, 'F3 90');
+  CheckHex('cpuid', TAsmBuilder.New.Cpuid, '0F A2');
+  CheckHex('xgetbv', TAsmBuilder.New.Xgetbv, '0F 01 D0');
+  CheckHex('endbr64', TAsmBuilder.New.Endbr64, 'F3 0F 1E FA');
+  CheckHex('div al', TAsmBuilder.New.Div_(AL), 'F6 F0');
+  CheckHex('div ah', TAsmBuilder.New.Div_(AH), 'F6 F4');
+  CheckHex('div ax', TAsmBuilder.New.Div_(AX), '66 F7 F0');
+  CheckHex('div eax', TAsmBuilder.New.Div_(EAX), 'F7 F0');
+  CheckHex('div rax', TAsmBuilder.New.Div_(RAX), '48 F7 F0');
+  CheckHex('div r8b', TAsmBuilder.New.Div_(R8B), '41 F6 F0');
+  CheckHex('div r8w', TAsmBuilder.New.Div_(R8W), '66 41 F7 F0');
+  CheckHex('div r8d', TAsmBuilder.New.Div_(R8D), '41 F7 F0');
+  CheckHex('div r8', TAsmBuilder.New.Div_(R8), '49 F7 F0');
+  CheckHex('div byte [rcx]', TAsmBuilder.New.Div_(BytePtr(ridRCX)), 'F6 31');
+  CheckHex('div word [rcx]', TAsmBuilder.New.Div_(WordPtr(ridRCX)), '66 F7 31');
+  CheckHex('div dword [rcx]', TAsmBuilder.New.Div_(DWordPtr(ridRCX)), 'F7 31');
+  CheckHex('div qword [rcx]', TAsmBuilder.New.Div_(QWordPtr(ridRCX)), '48 F7 31');
+  CheckHex('idiv al', TAsmBuilder.New.Idiv(AL), 'F6 F8');
+  CheckHex('idiv ah', TAsmBuilder.New.Idiv(AH), 'F6 FC');
+  CheckHex('idiv ax', TAsmBuilder.New.Idiv(AX), '66 F7 F8');
+  CheckHex('idiv eax', TAsmBuilder.New.Idiv(EAX), 'F7 F8');
+  CheckHex('idiv rax', TAsmBuilder.New.Idiv(RAX), '48 F7 F8');
+  CheckHex('idiv r8', TAsmBuilder.New.Idiv(R8), '49 F7 F8');
+  CheckHex('idiv qword [rcx]', TAsmBuilder.New.Idiv(QWordPtr(ridRCX)), '48 F7 39');
   CheckHex('int3', TAsmBuilder.New.Int3, 'CC');
   CheckHex('ud2', TAsmBuilder.New.Ud2, '0F 0B');
   CheckHex('nop 1', TAsmBuilder.New.Nop(1), '90');
@@ -892,13 +974,15 @@ const
   RotateCounts: array[0..7] of Byte = (0, 1, 2, 7, 8, 31, 32, 63);
   Values: array[0..4] of UInt64 = (0, 1, $FF, $0123456789ABCDEF, $8000000000000001);
 var
-  ShlExe, ShrExe, SarExe, RolExe, RorExe: TExecutableCode;
+  ShlExe, ShrExe, SarExe, ShldExe, ShrdExe, RolExe, RorExe: TExecutableCode;
   I, J, C: Integer;
-  V: UInt64;
+  V, Src, Expected: UInt64;
 begin
   ShlExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RDX).Shl_(RAX, CL).Ret);
   ShrExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RDX).Shr_(RAX, CL).Ret);
   SarExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RDX).Sar(RAX, CL).Ret);
+  ShldExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RDX).Shld(RAX, R8, CL).Ret);
+  ShrdExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RDX).Shrd(RAX, R8, CL).Ret);
   try
     for I := 0 to High(Counts) do
       for J := 0 to High(Values) do
@@ -908,11 +992,20 @@ begin
         CheckRun2(Format('shl-c%d-v%d', [Integer(Counts[I]), J]), ShlExe, Counts[I], V, V shl C);
         CheckRun2(Format('shr-c%d-v%d', [Integer(Counts[I]), J]), ShrExe, Counts[I], V, V shr C);
         CheckRun2(Format('sar-c%d-v%d', [Integer(Counts[I]), J]), SarExe, Counts[I], V, ShiftSar(V, C));
+        Src := not V;
+        Expected := V;
+        if C <> 0 then Expected := (V shl C) or (Src shr (64 - C));
+        CheckRun3(Format('shld-c%d-v%d', [Integer(Counts[I]), J]), ShldExe, Counts[I], V, Src, Expected);
+        Expected := V;
+        if C <> 0 then Expected := (V shr C) or (Src shl (64 - C));
+        CheckRun3(Format('shrd-c%d-v%d', [Integer(Counts[I]), J]), ShrdExe, Counts[I], V, Src, Expected);
       end;
   finally
     ShlExe.Free;
     ShrExe.Free;
     SarExe.Free;
+    ShldExe.Free;
+    ShrdExe.Free;
   end;
 
   for I := 0 to High(RotateCounts) do
@@ -1003,20 +1096,35 @@ end;
 procedure TestBitOutcomes;
 const
   Values: array[0..8] of UInt64 = (1, 2, 3, $10, $100, $8000, $100000000, $8000000000000000, $0123456789ABCDEF);
+  BitIndexes: array[0..5] of UInt64 = (0, 1, 7, 31, 32, 63);
 var
-  BsfExe, BsrExe, BswapExe, XchgExe: TExecutableCode;
-  I: Integer;
+  BsfExe, BsrExe, BswapExe, XchgExe, BtExe, BtcExe, BtrExe, BtsExe: TExecutableCode;
+  I, J, BitPos: Integer;
+  Mask: UInt64;
 begin
   BsfExe := CompileBuilder(TAsmBuilder.New.Bsf(RAX, RCX).Ret);
   BsrExe := CompileBuilder(TAsmBuilder.New.Bsr(RAX, RCX).Ret);
   BswapExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RCX).Bswap(RAX).Ret);
   XchgExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RCX).Mov(R10, RDX).Xchg(RAX, R10).Ret);
+  BtExe := CompileBuilder(TAsmBuilder.New.Xor_(EAX, EAX).Bt(RCX, RDX).Setcc(cond_JB, AL).Ret);
+  BtcExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RCX).Btc(RAX, RDX).Ret);
+  BtrExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RCX).Btr(RAX, RDX).Ret);
+  BtsExe := CompileBuilder(TAsmBuilder.New.Mov(RAX, RCX).Bts(RAX, RDX).Ret);
   try
     for I := 0 to High(Values) do
     begin
       CheckRun1('bsf-' + IntToStr(I), BsfExe, Values[I], FirstBit(Values[I]));
       CheckRun1('bsr-' + IntToStr(I), BsrExe, Values[I], LastBit(Values[I]));
       CheckRun1('bswap-' + IntToStr(I), BswapExe, Values[I], Swap64(Values[I]));
+      for J := 0 to High(BitIndexes) do
+      begin
+        BitPos := Integer(BitIndexes[J] and 63);
+        Mask := UInt64(1) shl BitPos;
+        CheckRun2(Format('bt-%d-%d', [I, J]), BtExe, Values[I], BitIndexes[J], BoolValue((Values[I] and Mask) <> 0));
+        CheckRun2(Format('btc-%d-%d', [I, J]), BtcExe, Values[I], BitIndexes[J], Values[I] xor Mask);
+        CheckRun2(Format('btr-%d-%d', [I, J]), BtrExe, Values[I], BitIndexes[J], Values[I] and not Mask);
+        CheckRun2(Format('bts-%d-%d', [I, J]), BtsExe, Values[I], BitIndexes[J], Values[I] or Mask);
+      end;
     end;
     for I := 0 to 8 do CheckRun2('xchg-' + IntToStr(I), XchgExe, UInt64(I + 10), UInt64(I + 100), UInt64(I + 100));
   finally
@@ -1024,6 +1132,10 @@ begin
     BsrExe.Free;
     BswapExe.Free;
     XchgExe.Free;
+    BtExe.Free;
+    BtcExe.Free;
+    BtrExe.Free;
+    BtsExe.Free;
   end;
 end;
 
@@ -1315,6 +1427,71 @@ begin
   end;
 end;
 
+procedure TestJitAllocatorHardening;
+var
+  Pool: TJitAllocator;
+  Batch: TJitBatch;
+  Exe: array of TExecutableCode;
+  B: TAsmBuilder;
+  P1, P2: Pointer;
+  I: Integer;
+begin
+  Pool := TJitAllocator.Create;
+  try
+    SetLength(Exe, 17);
+    for I := 0 to 15 do
+    begin
+      B := TAsmBuilder.New.Mov(RAX, I + 1).Ret;
+      Exe[I] := TExecutableCode.FromBuilder(B, False, Pool);
+      B.Free;
+      CheckRun0('jit-page-pool-' + IntToStr(I), Exe[I], UInt64(I + 1));
+    end;
+    CheckInt('jit-page-pool-chunks-16', Pool.ChunkCount, 1);
+    B := TAsmBuilder.New.Mov(RAX, 17).Ret;
+    Exe[16] := TExecutableCode.FromBuilder(B, False, Pool);
+    B.Free;
+    CheckInt('jit-page-pool-chunks-17', Pool.ChunkCount, 2);
+    for I := 0 to High(Exe) do FreeAndNil(Exe[I]);
+  finally Pool.Free; end;
+
+  Pool := TJitAllocator.Create;
+  try
+    P1 := Pool.Alloc(16);
+    ExpectException('jit-commit-beyond-used', procedure begin Pool.Commit(Pointer(NativeUInt(P1) + 128), 4); end);
+    ExpectException('jit-commit-cross-allocation', procedure begin Pool.Commit(Pointer(NativeUInt(P1) + 8), 16); end);
+    PByte(P1)^ := $C3;
+    Pool.Commit(P1, 16);
+  finally Pool.Free; end;
+
+  Pool := TJitAllocator.Create;
+  try
+    P1 := Pool.Alloc(16); P2 := Pool.Alloc(16);
+    PByte(P1)^ := $C3; PByte(P2)^ := $C3;
+    ExpectException('jit-neighbour-page-guard', procedure begin Pool.Commit(P1, 16); end);
+    Pool.CommitAll;
+    CheckTrue('jit-commit-all', Pool.IsExecutable(P1, 1) and Pool.IsExecutable(P2, 1));
+  finally Pool.Free; end;
+
+  Pool := TJitAllocator.Create;
+  try
+    Batch := Pool.BeginBatch;
+    try
+      SetLength(Exe, 100);
+      for I := 0 to High(Exe) do
+      begin
+        B := TAsmBuilder.New.Mov(RAX, I + 1).Ret;
+        Exe[I] := TExecutableCode.FromBuilderBatch(B, Batch);
+        B.Free;
+      end;
+      CheckInt('jit-batch-one-chunk', Pool.ChunkCount, 1);
+      CheckInt('jit-batch-one-writable-page', Pool.WritablePageCount, 1);
+      Batch.Commit;
+      CheckInt('jit-batch-one-exec-page', Pool.ExecutablePageCount, 1);
+      for I := 0 to High(Exe) do begin CheckRun0('jit-batch-run-' + IntToStr(I), Exe[I], UInt64(I + 1)); FreeAndNil(Exe[I]); end;
+    finally Batch.Free; end;
+  finally Pool.Free; end;
+end;
+
 procedure TestValidation;
 var
   B: TAsmBuilder;
@@ -1334,6 +1511,12 @@ begin
   ExpectBuilderFailure('or-unsized-memory', procedure(X: TAsmBuilder) begin X.Or_(TMemory.Create(ridRCX), 1); end);
   ExpectBuilderFailure('xor-unsized-memory', procedure(X: TAsmBuilder) begin X.Xor_(TMemory.Create(ridRCX), 1); end);
   ExpectBuilderFailure('cmp-unsized-memory', procedure(X: TAsmBuilder) begin X.Cmp(TMemory.Create(ridRCX), 1); end);
+  ExpectBuilderFailure('bt-unsized-memory-imm', procedure(X: TAsmBuilder) begin X.Bt(TMemory.Create(ridRCX), 1); end);
+  ExpectBuilderFailure('btc-unsized-memory-imm', procedure(X: TAsmBuilder) begin X.Btc(TMemory.Create(ridRCX), 1); end);
+  ExpectBuilderFailure('btr-unsized-memory-imm', procedure(X: TAsmBuilder) begin X.Btr(TMemory.Create(ridRCX), 1); end);
+  ExpectBuilderFailure('bts-unsized-memory-imm', procedure(X: TAsmBuilder) begin X.Bts(TMemory.Create(ridRCX), 1); end);
+  ExpectBuilderFailure('bt-width-mismatch', procedure(X: TAsmBuilder) begin X.Bt(RAX, ECX); end);
+  ExpectBuilderFailure('bt-imm8-overflow', procedure(X: TAsmBuilder) begin X.Bt(RAX, 256); end);
   ExpectBuilderFailure('mov-width-mismatch', procedure(X: TAsmBuilder) begin X.Mov(RAX, ECX); end);
   ExpectBuilderFailure('add-width-mismatch', procedure(X: TAsmBuilder) begin X.Add(RAX, ECX); end);
   ExpectBuilderFailure('xchg-width-mismatch', procedure(X: TAsmBuilder) begin X.Xchg(RAX, ECX); end);
@@ -1349,6 +1532,14 @@ begin
   ExpectBuilderFailure('shl-count-64', procedure(X: TAsmBuilder) begin X.Shl_(RAX, 64); end);
   ExpectBuilderFailure('shr-count-64', procedure(X: TAsmBuilder) begin X.Shr_(RAX, 64); end);
   ExpectBuilderFailure('sar-count-64', procedure(X: TAsmBuilder) begin X.Sar(RAX, 64); end);
+  ExpectBuilderFailure('shld-width-mismatch', procedure(X: TAsmBuilder) begin X.Shld(RAX, ECX, 1); end);
+  ExpectBuilderFailure('shrd-width-mismatch', procedure(X: TAsmBuilder) begin X.Shrd(RAX, ECX, 1); end);
+  ExpectBuilderFailure('shld-count-register', procedure(X: TAsmBuilder) begin X.Shld(RAX, RCX, DL); end);
+  ExpectBuilderFailure('shrd-count-register', procedure(X: TAsmBuilder) begin X.Shrd(RAX, RCX, DL); end);
+  ExpectBuilderFailure('shld-negative-count', procedure(X: TAsmBuilder) begin X.Shld(RAX, RCX, -1); end);
+  ExpectBuilderFailure('shrd-negative-count', procedure(X: TAsmBuilder) begin X.Shrd(RAX, RCX, -1); end);
+  ExpectBuilderFailure('shld-count-64', procedure(X: TAsmBuilder) begin X.Shld(RAX, RCX, 64); end);
+  ExpectBuilderFailure('shrd-count-64', procedure(X: TAsmBuilder) begin X.Shrd(RAX, RCX, 64); end);
   ExpectBuilderFailure('rol-count-64', procedure(X: TAsmBuilder) begin X.Rol(RAX, 64); end);
   ExpectBuilderFailure('ror-count-64', procedure(X: TAsmBuilder) begin X.Ror(RAX, 64); end);
   ExpectBuilderFailure('call-immediate', procedure(X: TAsmBuilder) begin X.Call(TOperand(Int64(1))); end);
@@ -1418,6 +1609,7 @@ begin
   RunGroup('control-flow-outcomes', TestControlFlowOutcomes);
   RunGroup('direct-run-overloads', TestDirectRunOverloads);
   RunGroup('extensions-outcomes', TestExtensionsOutcomes);
+  RunGroup('jit-allocator-hardening', TestJitAllocatorHardening);
   RunGroup('validation', TestValidation);
   Writeln;
   Writeln(Format('RESULT total=%d passed=%d failed=%d', [GTotal, GPassed, GFailed]));

@@ -75,7 +75,9 @@ unit NativeAsm.Builder;
 
   Forward references are supported in both APIs: fixups are applied at
 
-  Build() time.  Three fixup kinds:
+  Build() time.  Four fixup kinds:
+
+    fkRelative8    – JRCXZ/LOOP family: displacement relative to next instruction
 
     fkRelative32   – JMP/CALL: displacement relative to next instruction
 
@@ -187,6 +189,8 @@ type
 
   TFixupKind = (
 
+    fkRelative8,
+
     fkRelative32,    // rel32: target - (fixup_offset + 4)
 
     fkAbsolute64,    // abs64: requires runtime base address (not auto-patched)
@@ -242,6 +246,7 @@ type
 
 
     procedure PatchLabels(var Code: TBytes);
+    function EmitRelative8Branch(const Mnemonic, LabelName: string): TAsmBuilder;
 
     function  InternalRun(const Code: TBytes; const Args: array of UInt64): UInt64;
 
@@ -292,6 +297,10 @@ type
     /// </summary>
 
     function Reset: TAsmBuilder;
+    function Lock: TAsmBuilder;
+    function Rep: TAsmBuilder;
+    function Repe: TAsmBuilder;
+    function Repne: TAsmBuilder;
 
 
 
@@ -348,6 +357,10 @@ type
     /// <summary>Emit a CALL rel32 to a named string label.</summary>
 
     function CallLabel(const LabelName: string): TAsmBuilder; overload;
+    function Jrcxz(const LabelName: string): TAsmBuilder; overload;
+    function Loop(const LabelName: string): TAsmBuilder; overload;
+    function Loope(const LabelName: string): TAsmBuilder; overload;
+    function Loopne(const LabelName: string): TAsmBuilder; overload;
 
 
 
@@ -362,6 +375,10 @@ type
     /// <summary>Emit a CALL rel32 to an integer label.</summary>
 
     function CallLabel(L: TLabel): TAsmBuilder; overload;
+    function Jrcxz(L: TLabel): TAsmBuilder; overload;
+    function Loop(L: TLabel): TAsmBuilder; overload;
+    function Loope(L: TLabel): TAsmBuilder; overload;
+    function Loopne(L: TLabel): TAsmBuilder; overload;
 
 
 
@@ -477,6 +494,35 @@ type
 
     function Xchg(A, B: TRegister): TAsmBuilder;
 
+    function Cmpxchg(Dest: TOperand; Src: TRegister): TAsmBuilder;
+
+    function Xadd(Dest: TOperand; Src: TRegister): TAsmBuilder;
+
+    function Cmpxchg8b(Mem: TMemory): TAsmBuilder;
+
+    function Cmpxchg16b(Mem: TMemory): TAsmBuilder;
+
+    function Movsb: TAsmBuilder;
+    function Movsw: TAsmBuilder;
+    function Movsd_: TAsmBuilder;
+    function Movsq: TAsmBuilder;
+    function Stosb: TAsmBuilder;
+    function Stosw: TAsmBuilder;
+    function Stosd: TAsmBuilder;
+    function Stosq: TAsmBuilder;
+    function Lodsb: TAsmBuilder;
+    function Lodsw: TAsmBuilder;
+    function Lodsd: TAsmBuilder;
+    function Lodsq: TAsmBuilder;
+    function Scasb: TAsmBuilder;
+    function Scasw: TAsmBuilder;
+    function Scasd: TAsmBuilder;
+    function Scasq: TAsmBuilder;
+    function Cmpsb: TAsmBuilder;
+    function Cmpsw: TAsmBuilder;
+    function Cmpsd_: TAsmBuilder;
+    function Cmpsq: TAsmBuilder;
+
 
 
     // ── Arithmetic ────────────────────────────────────────────────────────────
@@ -501,6 +547,10 @@ type
 
     function Mul(Src: TOperand): TAsmBuilder;
 
+    function Div_(Src: TOperand): TAsmBuilder;
+
+    function Idiv(Src: TOperand): TAsmBuilder;
+
 
 
     // ── Bit manipulation ──────────────────────────────────────────────────────
@@ -511,6 +561,10 @@ type
 
     function Sar(Dest: TOperand; Count: TOperand): TAsmBuilder;
 
+    function Shld(Dest: TOperand; Src: TRegister; Count: TOperand): TAsmBuilder;
+
+    function Shrd(Dest: TOperand; Src: TRegister; Count: TOperand): TAsmBuilder;
+
     function Rol(Dest: TRegister; Count: Byte): TAsmBuilder;
 
     function Ror(Dest: TRegister; Count: Byte): TAsmBuilder;
@@ -518,6 +572,14 @@ type
     function Bsf(Dest, Src: TRegister): TAsmBuilder;
 
     function Bsr(Dest, Src: TRegister): TAsmBuilder;
+
+    function Bt(Base, BitIndex: TOperand): TAsmBuilder;
+
+    function Btc(Base, BitIndex: TOperand): TAsmBuilder;
+
+    function Btr(Base, BitIndex: TOperand): TAsmBuilder;
+
+    function Bts(Base, BitIndex: TOperand): TAsmBuilder;
 
     /// <summary>POPCNT register/register; source DB also retains r/m forms.</summary>
 
@@ -586,6 +648,7 @@ type
     function Ret: TAsmBuilder; overload;
 
     function Ret(StackBytes: Word): TAsmBuilder; overload;
+    function Enter(FrameSize: Word; NestingLevel: Byte): TAsmBuilder;
 
 
 
@@ -615,7 +678,7 @@ type
 
     ///   Matching epilog:
 
-    ///     MOV RSP, RBP
+    ///     LEA RSP, [RBP]
 
     ///     POP RBP
 
@@ -638,6 +701,80 @@ type
     function Rdtsc: TAsmBuilder;
 
     function Rdtscp: TAsmBuilder;
+
+    function Clc: TAsmBuilder;
+
+    function Cmc: TAsmBuilder;
+
+    function Stc: TAsmBuilder;
+
+    function Cld: TAsmBuilder;
+
+    function Std: TAsmBuilder;
+
+    function Lahf: TAsmBuilder;
+
+    function Sahf: TAsmBuilder;
+
+    function Pushfq: TAsmBuilder;
+
+    function Popfq: TAsmBuilder;
+
+    function Leave: TAsmBuilder;
+
+    function Cbw: TAsmBuilder;
+
+    function Cwde: TAsmBuilder;
+
+    function Cdqe: TAsmBuilder;
+
+    function Cwd: TAsmBuilder;
+
+    function Cdq: TAsmBuilder;
+
+    function Cqo: TAsmBuilder;
+
+    function Pause: TAsmBuilder;
+
+    function Cpuid: TAsmBuilder;
+
+    function Xgetbv: TAsmBuilder;
+
+    function Endbr64: TAsmBuilder;
+
+    function Rdrand(Dest: TRegister): TAsmBuilder;
+    function Rdseed(Dest: TRegister): TAsmBuilder;
+    function Rdpid(Dest: TRegister): TAsmBuilder;
+    function Rdpmc: TAsmBuilder;
+    function Rdfsbase(Dest: TRegister): TAsmBuilder;
+    function Rdgsbase(Dest: TRegister): TAsmBuilder;
+    function Wrfsbase(Src: TRegister): TAsmBuilder;
+    function Wrgsbase(Src: TRegister): TAsmBuilder;
+    function Clflush(Mem: TMemory): TAsmBuilder;
+    function Clflushopt(Mem: TMemory): TAsmBuilder;
+    function Clwb(Mem: TMemory): TAsmBuilder;
+    function Prefetchw(Mem: TMemory): TAsmBuilder;
+    function Prefetchwt1(Mem: TMemory): TAsmBuilder;
+    function Serialize: TAsmBuilder;
+    function Rdpkru: TAsmBuilder;
+    function Wrpkru: TAsmBuilder;
+    function Int_(Vector: Byte): TAsmBuilder;
+    function Fxsave(Mem: TMemory): TAsmBuilder;
+    function Fxsave64(Mem: TMemory): TAsmBuilder;
+    function Fxrstor(Mem: TMemory): TAsmBuilder;
+    function Fxrstor64(Mem: TMemory): TAsmBuilder;
+    function Xsave(Mem: TMemory): TAsmBuilder;
+    function Xsave64(Mem: TMemory): TAsmBuilder;
+    function Xrstor(Mem: TMemory): TAsmBuilder;
+    function Xrstor64(Mem: TMemory): TAsmBuilder;
+    function Xsaveopt(Mem: TMemory): TAsmBuilder;
+    function Xsaveopt64(Mem: TMemory): TAsmBuilder;
+    function Xsavec(Mem: TMemory): TAsmBuilder;
+    function Xsavec64(Mem: TMemory): TAsmBuilder;
+    function Xsaves(Mem: TMemory): TAsmBuilder;
+    function Xsaves64(Mem: TMemory): TAsmBuilder;
+    function Xrstors(Mem: TMemory): TAsmBuilder;
+    function Xrstors64(Mem: TMemory): TAsmBuilder;
 
 
 
@@ -711,7 +848,8 @@ implementation
 
 uses
 
-  NativeAsm.StaticEncoder;
+  NativeAsm.StaticEncoder,
+  NativeAsm.InstructionDB;
 
 
 
@@ -796,6 +934,15 @@ begin
 
 
     case Fix.Kind of
+
+      fkRelative8:
+      begin
+        RelOffset := TargetPos - (Fix.Offset + 1);
+        if (RelOffset < -128) or (RelOffset > 127) then
+          raise ERangeError.CreateFmt(
+            'TAsmBuilder.Build: rel8 target "%s" is out of range (%d)', [Fix.LabelName, RelOffset]);
+        Code[Fix.Offset] := RelOffset and $FF;
+      end;
 
       fkRelative32:
 
@@ -923,6 +1070,44 @@ end;
 
 
 
+function TAsmBuilder.Lock: TAsmBuilder;
+begin
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Instruction prefix is already pending');
+  end;
+  FEncoder.SetPendingInstructionOptions(DB_AO_LOCK);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rep: TAsmBuilder;
+begin
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Instruction prefix is already pending');
+  end;
+  FEncoder.SetPendingInstructionOptions(DB_AO_REP);
+  Result := Self;
+end;
+
+function TAsmBuilder.Repe: TAsmBuilder;
+begin
+  Result := Rep;
+end;
+
+function TAsmBuilder.Repne: TAsmBuilder;
+begin
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Instruction prefix is already pending');
+  end;
+  FEncoder.SetPendingInstructionOptions(DB_AO_REPNE);
+  Result := Self;
+end;
+
 function TAsmBuilder.CodeSize: Integer;
 
 begin
@@ -1015,6 +1200,40 @@ end;
 // ---------------------------------------------------------------------------
 
 
+
+function TAsmBuilder.EmitRelative8Branch(const Mnemonic, LabelName: string): TAsmBuilder;
+var
+  Fix: TFixup;
+  PlaceholderOffset: Integer;
+begin
+  TStaticInstructionEncoder.EmitRelative8Placeholder(FEncoder, Mnemonic, PlaceholderOffset);
+  Fix.Offset := PlaceholderOffset;
+  Fix.LabelName := LabelName;
+  Fix.Kind := fkRelative8;
+  Fix.XorKey := 0;
+  FFixups.Add(Fix);
+  Result := Self;
+end;
+
+function TAsmBuilder.Jrcxz(const LabelName: string): TAsmBuilder;
+begin
+  Result := EmitRelative8Branch('jrcxz', LabelName);
+end;
+
+function TAsmBuilder.Loop(const LabelName: string): TAsmBuilder;
+begin
+  Result := EmitRelative8Branch('loop', LabelName);
+end;
+
+function TAsmBuilder.Loope(const LabelName: string): TAsmBuilder;
+begin
+  Result := EmitRelative8Branch('loope', LabelName);
+end;
+
+function TAsmBuilder.Loopne(const LabelName: string): TAsmBuilder;
+begin
+  Result := EmitRelative8Branch('loopne', LabelName);
+end;
 
 function TAsmBuilder.J(Cond: TCondition; const LabelName: string): TAsmBuilder;
 
@@ -1116,6 +1335,34 @@ begin
 
 end;
 
+function TAsmBuilder.Jrcxz(L: TLabel): TAsmBuilder;
+begin
+  if not L.IsValid then
+    raise Exception.Create('TAsmBuilder.Jrcxz: invalid label (ID=0 is the unbound sentinel; call NewLabel first)');
+  Result := Jrcxz(LabelKey(L.ID));
+end;
+
+function TAsmBuilder.Loop(L: TLabel): TAsmBuilder;
+begin
+  if not L.IsValid then
+    raise Exception.Create('TAsmBuilder.Loop: invalid label (ID=0 is the unbound sentinel; call NewLabel first)');
+  Result := Loop(LabelKey(L.ID));
+end;
+
+function TAsmBuilder.Loope(L: TLabel): TAsmBuilder;
+begin
+  if not L.IsValid then
+    raise Exception.Create('TAsmBuilder.Loope: invalid label (ID=0 is the unbound sentinel; call NewLabel first)');
+  Result := Loope(LabelKey(L.ID));
+end;
+
+function TAsmBuilder.Loopne(L: TLabel): TAsmBuilder;
+begin
+  if not L.IsValid then
+    raise Exception.Create('TAsmBuilder.Loopne: invalid label (ID=0 is the unbound sentinel; call NewLabel first)');
+  Result := Loopne(LabelKey(L.ID));
+end;
+
 
 
 function TAsmBuilder.EmitLabelOffset(const LabelName: string;
@@ -1128,6 +1375,11 @@ var
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Raw label-offset emission cannot follow a pending instruction prefix');
+  end;
   Fix.Offset    := FEncoder.CurrentOffset;
 
   Fix.LabelName := LabelName;
@@ -1162,6 +1414,11 @@ var
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('AlignTo cannot follow a pending instruction prefix');
+  end;
   if Alignment <= 1 then begin Result := Self; Exit; end;
 
   if (Alignment and (Alignment - 1)) <> 0 then
@@ -1216,6 +1473,11 @@ function TAsmBuilder.EmitByte(B: Byte): TAsmBuilder;
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('EmitByte cannot follow a pending instruction prefix');
+  end;
   FEncoder.EmitRaw(B);
 
   Result := Self;
@@ -1232,6 +1494,11 @@ var
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('EmitBytes cannot follow a pending instruction prefix');
+  end;
   for I := 0 to High(Data) do
 
     FEncoder.EmitRaw(Data[I]);
@@ -1348,6 +1615,175 @@ begin
 
   Result := Self;
 
+end;
+
+
+
+function TAsmBuilder.Cmpxchg(Dest: TOperand; Src: TRegister): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpxchg', [Dest, TOperand(Src)]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Xadd(Dest: TOperand; Src: TRegister): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'xadd', [Dest, TOperand(Src)]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cmpxchg8b(Mem: TMemory): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpxchg8b', [TOperand(Mem)]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cmpxchg16b(Mem: TMemory): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpxchg16b', [TOperand(Mem)]);
+
+  Result := Self;
+
+end;
+
+
+function TAsmBuilder.Movsb: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'movsb', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Movsw: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'movsw', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Movsd_: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'movsd', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Movsq: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'movsq', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Stosb: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'stosb', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Stosw: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'stosw', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Stosd: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'stosd', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Stosq: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'stosq', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Lodsb: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'lodsb', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Lodsw: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'lodsw', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Lodsd: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'lodsd', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Lodsq: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'lodsq', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Scasb: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'scasb', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Scasw: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'scasw', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Scasd: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'scasd', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Scasq: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'scasq', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Cmpsb: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpsb', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Cmpsw: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpsw', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Cmpsd_: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpsd', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Cmpsq: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmpsq', []);
+  Result := Self;
 end;
 
 
@@ -1476,6 +1912,30 @@ end;
 
 
 
+function TAsmBuilder.Div_(Src: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'div', [Src]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Idiv(Src: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'idiv', [Src]);
+
+  Result := Self;
+
+end;
+
+
+
 function TAsmBuilder.Shl_(Dest: TOperand; Count: TOperand): TAsmBuilder;
 
 begin
@@ -1505,6 +1965,38 @@ function TAsmBuilder.Sar(Dest: TOperand; Count: TOperand): TAsmBuilder;
 begin
 
   TStaticInstructionEncoder.Encode(FEncoder, 'sar', [Dest, Count]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Shld(Dest: TOperand; Src: TRegister; Count: TOperand): TAsmBuilder;
+
+begin
+
+  if (Count.Kind = otImm) and ((Count.Imm < 0) or (Count.Imm > 63)) then
+
+    raise EArgumentOutOfRangeException.Create('SHLD count must be in range 0..63');
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'shld', [Dest, TOperand(Src), Count]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Shrd(Dest: TOperand; Src: TRegister; Count: TOperand): TAsmBuilder;
+
+begin
+
+  if (Count.Kind = otImm) and ((Count.Imm < 0) or (Count.Imm > 63)) then
+
+    raise EArgumentOutOfRangeException.Create('SHRD count must be in range 0..63');
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'shrd', [Dest, TOperand(Src), Count]);
 
   Result := Self;
 
@@ -1561,6 +2053,54 @@ begin
   TStaticInstructionEncoder.Encode(FEncoder, 'bsr',
 
     [TOperand(Dest), TOperand(Src)]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Bt(Base, BitIndex: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'bt', [Base, BitIndex]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Btc(Base, BitIndex: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'btc', [Base, BitIndex]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Btr(Base, BitIndex: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'btr', [Base, BitIndex]);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Bts(Base, BitIndex: TOperand): TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'bts', [Base, BitIndex]);
 
   Result := Self;
 
@@ -1789,6 +2329,13 @@ begin
 end;
 
 
+function TAsmBuilder.Enter(FrameSize: Word; NestingLevel: Byte): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'enter', [TOperand(Int64(FrameSize)), TOperand(Int64(NestingLevel))]);
+  Result := Self;
+end;
+
+
 
 function TAsmBuilder.Prolog(ShadowAndLocalBytes: Integer): TAsmBuilder;
 
@@ -1824,7 +2371,7 @@ function TAsmBuilder.Epilog: TAsmBuilder;
 
 begin
 
-  Mov(TOperand(RSP), TOperand(RBP));
+  Lea(RSP, TMemory.Create(ridRBP));
 
   Pop(TOperand(RBP));
 
@@ -1902,6 +2449,444 @@ end;
 
 
 
+function TAsmBuilder.Clc: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'clc', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cmc: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cmc', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Stc: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'stc', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cld: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cld', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Std: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'std', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Lahf: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'lahf', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Sahf: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'sahf', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Pushfq: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'pushfq', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Popfq: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'popfq', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Leave: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'leave', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cbw: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cbw', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cwde: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cwde', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cdqe: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cdqe', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cwd: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cwd', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cdq: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cdq', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cqo: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cqo', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Pause: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'pause', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Cpuid: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'cpuid', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Xgetbv: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'xgetbv', []);
+
+  Result := Self;
+
+end;
+
+
+
+function TAsmBuilder.Endbr64: TAsmBuilder;
+
+begin
+
+  TStaticInstructionEncoder.Encode(FEncoder, 'endbr64', []);
+
+  Result := Self;
+
+end;
+
+function TAsmBuilder.Rdrand(Dest: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdrand', [TOperand(Dest)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdseed(Dest: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdseed', [TOperand(Dest)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdpid(Dest: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdpid', [TOperand(Dest)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdpmc: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdpmc', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdfsbase(Dest: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdfsbase', [TOperand(Dest)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdgsbase(Dest: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdgsbase', [TOperand(Dest)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Wrfsbase(Src: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'wrfsbase', [TOperand(Src)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Wrgsbase(Src: TRegister): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'wrgsbase', [TOperand(Src)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Clflush(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'clflush', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Clflushopt(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'clflushopt', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Clwb(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'clwb', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Prefetchw(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'prefetchw', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Prefetchwt1(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'prefetchwt1', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Serialize: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'serialize', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Rdpkru: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'rdpkru', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Wrpkru: TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'wrpkru', []);
+  Result := Self;
+end;
+
+function TAsmBuilder.Int_(Vector: Byte): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'int', [TOperand(Int64(Vector))]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Fxsave(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'fxsave', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Fxsave64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'fxsave64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Fxrstor(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'fxrstor', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Fxrstor64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'fxrstor64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsave(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsave', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsave64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsave64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xrstor(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xrstor', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xrstor64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xrstor64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsaveopt(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsaveopt', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsaveopt64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsaveopt64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsavec(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsavec', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsavec64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsavec64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsaves(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsaves', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xsaves64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xsaves64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xrstors(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xrstors', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+function TAsmBuilder.Xrstors64(Mem: TMemory): TAsmBuilder;
+begin
+  TStaticInstructionEncoder.Encode(FEncoder, 'xrstors64', [TOperand(Mem)]);
+  Result := Self;
+end;
+
+
+
 function TAsmBuilder.Nop(Count: Integer): TAsmBuilder;
 
 const
@@ -1938,6 +2923,11 @@ var
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('NOP cannot follow a pending instruction prefix');
+  end;
   if Count < 1 then begin Result := Self; Exit; end;
 
   I := Count;
@@ -1996,6 +2986,11 @@ var
 
 begin
 
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Build cannot complete with a pending instruction prefix');
+  end;
   Raw := FEncoder.GetCode;
 
   PatchLabels(Raw);
@@ -2056,7 +3051,8 @@ begin
 
       RaiseLastOSError;
 
-    FlushInstructionCache(GetCurrentProcess, Mem, Length(Code));
+    if not FlushInstructionCache(GetCurrentProcess, Mem, Length(Code)) then
+      raise Exception.Create('TAsmBuilder.Run: FlushInstructionCache failed');
 
 
 

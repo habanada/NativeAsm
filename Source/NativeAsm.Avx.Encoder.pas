@@ -306,13 +306,19 @@ begin
   if D.VvvvOperandIdx >= 0 then Vvvv := (not RegID(Operands[D.VvvvOperandIdx])) and $0F;
 end;
 
+function VexWBit(const D: TAvxEncodingDescriptor): Byte;
+begin
+  if D.VexW = avw1 then Result := 1 else Result := 0;
+end;
+
 procedure EmitVex(var W: TAsmByteBuffer; const D: TAvxEncodingDescriptor; const Operands: array of TAvxOperand);
 var
   R, X, B: Boolean;
-  Vvvv, P2, P3: Byte;
+  Vvvv, P2, P3, WBit: Byte;
 begin
   VexExtensions(D, Operands, R, X, B, Vvvv);
-  if (D.OpcodeMap = aom0F) and (D.VexW = 0) and not X and not B then
+  WBit := VexWBit(D);
+  if (D.OpcodeMap = aom0F) and (WBit = 0) and not X and not B then
   begin
     W.Put($C5);
     P2 := 0;
@@ -327,7 +333,7 @@ begin
   if not X then P2 := P2 or $40;
   if not B then P2 := P2 or $20;
   W.Put(P2);
-  P3 := ((D.VexW and 1) shl 7) or (Vvvv shl 3) or ((D.VexL and 1) shl 2) or (D.VexPP and 3);
+  P3 := (WBit shl 7) or (Vvvv shl 3) or ((D.VexL and 1) shl 2) or (D.VexPP and 3);
   W.Put(P3);
 end;
 

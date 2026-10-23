@@ -21,8 +21,6 @@ type
   end;
 
   TAvxCpuFeatures = class sealed
-  private
-    class function ReadXcr0: UInt64; static;
   public
     class function Query: TAvxCpuStatus; static;
     class function SupportsAvx: Boolean; static;
@@ -33,8 +31,7 @@ type
 implementation
 
 uses
-  NativeAsm.Builder,
-  NativeAsm.Extensions;
+  NativeAsm.CpuFeatures;
 
 function TAvxCpuStatus.AvxUsable: Boolean;
 begin
@@ -51,77 +48,34 @@ begin
   Result := AvxUsable and CpuFma;
 end;
 
-class function TAvxCpuFeatures.ReadXcr0: UInt64;
-var
-  B: TAsmBuilder;
-  Exe: TExecutableCode;
-begin
-  B := TAsmBuilder.New;
-  try
-    B.EmitBytes([$31, $C9, $0F, $01, $D0, $48, $C1, $E2, $20, $48, $09, $D0, $C3]);
-    Exe := TExecutableCode.FromBuilder(B);
-    try
-      Result := Exe.Run;
-    finally
-      Exe.Free;
-    end;
-  finally
-    B.Free;
-  end;
-end;
-
 class function TAvxCpuFeatures.Query: TAvxCpuStatus;
 var
-  MaxLeaf: Cardinal;
-  R: System.TCPUIDRec;
+  Status: TCpuAvxStatus;
 begin
-  Result := Default(TAvxCpuStatus);
-  R := System.GetCPUID(0);
-  MaxLeaf := R.EAX;
-  if MaxLeaf < 1 then Exit;
-
-  R := System.GetCPUID(1);
-  Result.CpuXsave := (R.ECX and $04000000) <> 0;
-  Result.OsXsave := (R.ECX and $08000000) <> 0;
-  Result.CpuAvx := (R.ECX and $10000000) <> 0;
-  Result.CpuFma := (R.ECX and $00001000) <> 0;
-
-  if Result.CpuXsave and Result.OsXsave then
-  begin
-    Result.Xcr0 := ReadXcr0;
-    Result.XmmState := (Result.Xcr0 and $2) <> 0;
-    Result.YmmState := (Result.Xcr0 and $4) <> 0;
-  end;
-
-  if MaxLeaf >= 7 then
-  begin
-    R := System.GetCPUID(7, 0);
-    Result.CpuAvx2 := (R.EBX and $00000020) <> 0;
-  end;
+  Status := TCpuFeatures.QueryAvx;
+  Result.CpuXsave := Status.CpuXsave;
+  Result.OsXsave := Status.OsXsave;
+  Result.CpuAvx := Status.CpuAvx;
+  Result.CpuAvx2 := Status.CpuAvx2;
+  Result.CpuFma := Status.CpuFma;
+  Result.Xcr0 := Status.Xcr0;
+  Result.XmmState := Status.XmmState;
+  Result.YmmState := Status.YmmState;
 end;
 
 class function TAvxCpuFeatures.SupportsAvx: Boolean;
-var
-  S: TAvxCpuStatus;
 begin
-  S := Query;
-  Result := S.AvxUsable;
+  Result := TCpuFeatures.Supports(cfAVX);
 end;
 
 class function TAvxCpuFeatures.SupportsAvx2: Boolean;
-var
-  S: TAvxCpuStatus;
 begin
-  S := Query;
-  Result := S.Avx2Usable;
+  Result := TCpuFeatures.Supports(cfAVX2);
 end;
 
 class function TAvxCpuFeatures.SupportsFma: Boolean;
-var
-  S: TAvxCpuStatus;
 begin
-  S := Query;
-  Result := S.FmaUsable;
+  Result := TCpuFeatures.Supports(cfFMA);
 end;
 
 end.

@@ -10,9 +10,13 @@ type
   TAvxEncodingForm = (aefOP, aefRM, aefMR, aefRVM, aefVM, aefMVR, aefRMV, aefM, aefRVMS);
   TAvxOpcodeMap = (aom0F, aom0F38, aom0F3A);
   TAvxDbRegClass = (arcNone, arcXmm, arcYmm, arcGp32, arcGp64);
+  TAvxVexWPolicy = Byte;
   TAvxDbMemClass = (amcNone, amc128, amc256, amc8, amc16, amc32, amc64, amcVm32x, amcVm32y, amcVm64x, amcVm64y);
 
 const
+  avw0 = 0;
+  avw1 = 1;
+  avwIgnored = 2;
   AVX_OK_REG = $01;
   AVX_OK_MEM = $02;
   AVX_OK_IMM = $04;
@@ -32,7 +36,7 @@ type
     FormTag: TAvxEncodingForm;
     VexL: Byte;
     VexPP: Byte;
-    VexW: Byte;
+    VexW: TAvxVexWPolicy;
     OpcodeMap: TAvxOpcodeMap;
     Opcode: Byte;
     ModRegOperandIdx: ShortInt;

@@ -13,16 +13,18 @@ machine learning based antivirus detections in some environments.
 
 ## What it provides
 
-- Fluent x86-64 instruction builder for Delphi.
+- Fluent x86-64 instruction builder for Delphi, now also covering string instructions, atomics (`CMPXCHG`/`XADD`/`CMPXCHG8B`/`CMPXCHG16B`), `LOCK`/`REP`/`REPE`/`REPNE` prefixes, extended shifts/bit-test ops, flag and CPU-state instructions, and `XSAVE`/`FXSAVE` family context save/restore.
 - Static instruction database with operand validation and deterministic form selection.
-- JIT allocation and execution on Win64.
-- Labels, fixups, alignment, constant pools, stubs, and Win64 ABI helpers.
+- JIT allocation and execution on Win64, including batch allocation, self-modifying-code support, and a growable code cache.
+- Labels, fixups, alignment, constant pools, stubs, and Win64 ABI helpers, plus a Win64 SEH unwind-info builder and a higher-level function-frame builder for generated functions.
 - SIMD support covering selected SSE/SSE2/SSSE3/SSE4.x, AES, SHA, PCLMULQDQ, and related instructions.
-- CPU feature detection and runtime dispatch helpers.
+- AVX, AVX2, and FMA encoder with typed per-mnemonic helpers and a generic mnemonic-based API.
+- BMI and BMI2 encoder (`ANDN`, `BEXTR`, `BZHI`, `MULX`, `PDEP`, `PEXT`, `SHLX`/`SHRX`/`SARX`, `RORX`, and the `BLS*` family).
+- CPU feature detection and runtime dispatch helpers, covering SSE/AVX/AVX2/FMA/BMI/BMI2 and other selected extensions.
 - Instruction maps and symbol/address resolution for generated code.
-- Disassembly backed by NativeASM instruction metadata.
+- Disassembly backed by NativeASM instruction metadata, covering the core, SIMD, AVX, and BMI databases.
 - Runtime software breakpoints with context capture and byte restoration.
-- Core regression tests plus higher-level Showcase libraries and benchmarks.
+- Core regression tests plus higher-level Showcase libraries and benchmarks, and dedicated AVX/AVX2/BMI audit, closure, and showcase projects.
 
 [Benchmark results](BENCHMARKS.md)
 
@@ -78,7 +80,7 @@ native x86-64 execution
 
 The runtime does not parse the AsmJit JSON database. The JSON data is development-time input for NativeASM's checked-in generated tables.
 
-The current generated core database contains 94 mnemonics, 470 concrete encoding forms, and 850 operand descriptors. The current generated SIMD database contains 275 mnemonics, 338 forms, and 719 operand descriptors. These numbers describe the current NativeASM subset, not the complete x86/x64 ISA; some source forms are intentionally retained as metadata without being exposed through the public Builder API. See [README_STATIC_DB.md](README_STATIC_DB.md) for the database model, generation process, restrictions, and regeneration tools.
+The current generated core database contains 187 mnemonics, 619 concrete encoding forms, and 1146 operand descriptors. The current generated SIMD database contains 275 mnemonics, 338 forms, and 719 operand descriptors. The current generated AVX/AVX2/FMA database contains 340 mnemonics, 644 forms, and 1814 operand descriptors. The current generated BMI/BMI2 database contains 13 mnemonics, 26 forms, and 72 operand descriptors. These numbers describe the current NativeASM subset, not the complete x86/x64 ISA; some source forms are intentionally retained as metadata without being exposed through the public Builder API. See [README_STATIC_DB.md](README_STATIC_DB.md) for the database model, generation process, restrictions, and regeneration tools.
 
 ## Runtime instrumentation
 
@@ -92,9 +94,22 @@ Relevant documentation:
 
 The JIT path uses writable memory while generating code and transitions it to executable protection for execution. Debugger-style runtime patching can temporarily change page protection when a breakpoint byte is installed or restored.
 
+## Win64 function frames and unwind info
+
+`TWin64FunctionFrame` (`NativeAsm.Functions.Win64.pas`) builds the stack layout for a generated function:
+
+- local stack slots (`AddLocal`)
+- nonvolatile GPR saves (`PreserveGpr`) and nonvolatile XMM saves (`PreserveXmm`)
+- shadow-space and stack-alignment handling for frames that call out to other functions (`CallsOtherFunctions`)
+- `FinalizeLayout` fixes slot offsets and sizes, after which `EmitProlog`/`EmitEpilog` emit the matching push/sub/pop/add sequence into a `TAsmBuilder` and record the exact code offset of each prolog operation
+
+`AddUnwindFunction` feeds that frame layout directly into `TWin64UnwindFunction`/`TWin64UnwindPlan` (`NativeAsm.Unwind.Win64.pas`), which builds a real Win64 `UNWIND_INFO` and `RUNTIME_FUNCTION` table, including chained functions and exception/unwind handlers, and can register it with the OS through `RtlAddFunctionTable` or the growable function-table APIs. `TWin64GrowableJitCache` (`NativeAsm.Extensions.pas`) ties this together for code that keeps adding functions over time, keeping growable JIT regions and their unwind registration in sync.
+
+This gives generated Win64 functions correct unwind information so Windows structured exception handling, debuggers, and stack walkers can unwind through JIT-generated code.
+
 ## SIMD and CPU extensions
 
-NativeASM includes a separate SIMD encoding layer and selected CPU-extension support. The project currently demonstrates SSE-family code, CRC32/CRC32C, AES-NI, SHA extensions, POPCNT, and PCLMULQDQ among other covered operations.
+NativeASM includes a separate SIMD encoding layer and selected CPU-extension support. The project currently demonstrates SSE-family code, CRC32/CRC32C, AES-NI, SHA extensions, POPCNT, PCLMULQDQ, AVX, AVX2, FMA, and BMI/BMI2 among other covered operations.
 
 See:
 
@@ -111,6 +126,15 @@ Examples currently include CRC, Base64, Hex, Bloom/hash utilities, Aho-Corasick,
 The Showcase exists primarily to demonstrate what can be expressed, generated, executed, and tested with NativeASM. It is not presented as a collection of audited production cryptography or as the final/optimal implementation of every demonstrated algorithm.
 
 See [Showcase/README.md](Showcase/README.md).
+
+## AVX and BMI showcases
+
+Separate top-level directories demonstrate the AVX/AVX2/FMA and BMI/BMI2 encoders with real JIT-generated workloads:
+
+- [AVXShowcase/README.md](AVXShowcase/README.md): AVX/FMA FFT, matrix transpose, Mandelbrot, Horner/FMA polynomial evaluation, float edge-case checks, and an AVX face-detection pipeline.
+- [AVX2Showcase/README.md](AVX2Showcase/README.md): a packed-integer AVX2 Conway's Game of Life kernel.
+- [AVX2Test/README.md](AVX2Test/README.md): the AVX2 closure/certification suite (database coverage, a GNU Binutils golden matrix, runtime semantics, and mixed integration tests).
+- `AVXTests/`: DUnitX tests for the AVX and BMI encoders.
 
 ## Building
 
@@ -136,7 +160,7 @@ The current development snapshot has been exercised locally with the following r
 | NativeAsmEncodingTests | 277 passed |
 | StaticDbRegression | OK |
 
-Additional demos for breakpoints, instruction maps, disassembly, SHA encodings, and the benchmark projects have also been run successfully during development.
+Additional demos for breakpoints, instruction maps, disassembly, SHA encodings, and the benchmark projects have also been run successfully during development, along with the AVX/BMI audit, AVX2 closure, and AVX/AVX2 showcase projects.
 
 These results describe the currently covered behavior. They are not a claim of complete ISA coverage or formal verification.
 
@@ -149,12 +173,16 @@ Benchmark results are hardware, compiler, build-mode, and workload dependent. Pu
 ## Repository layout
 
 ```text
-Source/       NativeASM core
-Tests/        core, feature, encoding, and regression tests
-Tools/        instruction DB generation and verification tools
-Demo/         small core demonstrations
-Benchmarks/   core and practical benchmarks
-Showcase/     higher-level examples and libraries built on NativeASM
+Source/        NativeASM core
+Tests/         core, feature, encoding, and regression tests
+AVXTests/      DUnitX tests for the AVX and BMI encoders
+AVX2Test/      AVX2 closure/certification suite
+Tools/         instruction DB generation and verification tools
+Demo/          small core demonstrations
+Benchmarks/    core and practical benchmarks
+Showcase/      higher-level examples and libraries built on NativeASM
+AVXShowcase/   AVX/FMA showcase workloads
+AVX2Showcase/  AVX2 packed-integer showcase
 ```
 
 See [STRUCTURE.md](STRUCTURE.md) for the dependency split between core and Showcase.
@@ -169,6 +197,8 @@ For the current alpha, assume the following:
 - Some implementations favor a focused, pragmatic solution over maximum generality.
 - NativeASM is not a compiler optimizer, register allocator, SSA framework, or LLVM replacement.
 - Showcase implementations are demonstrations of the framework and can be simpler or more specialized than a production library would choose to be.
+- There is no branch relaxation or code layout pass: labels and fixups use the existing rel32 model as-is, with no automatic shortening or reordering.
+- EVEX and APX have internal encoding-model support in `Source/NativeAsm.X86.*.pas`, but no EVEX/APX instruction form is wired up yet, so no EVEX/APX instruction can currently be generated through the Builder.
 
 The guiding idea is simple: keep the implementation direct where that is sufficient, and add complexity only where it solves a real problem for the framework.
 

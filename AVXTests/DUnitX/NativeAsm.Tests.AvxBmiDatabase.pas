@@ -145,7 +145,7 @@ var
 begin
   Assert.IsTrue(TAvxInstructionDb.FormCount = 644);
   Assert.IsTrue(TAvxInstructionDb.MnemonicCount = 340);
-  Assert.IsTrue(SameText(TAvxInstructionDb.SourceSha256, '0bc3fde0376e3c7db93ce1fa6da35b9d69b868db738e60dba382a2bee54d1f48'));
+  Assert.IsTrue(SameText(TAvxInstructionDb.SourceSha256, '54a4e4755880e6e2f17b815f9cdb77bb738e6acd7359762bc60d52f323fd5f35'));
   AvxCount := 0;
   Avx2Count := 0;
   FmaCount := 0;
@@ -211,7 +211,7 @@ begin
     Assert.IsTrue(D^.MnemonicIndex < TAvxInstructionDb.MnemonicCount);
     Assert.IsTrue(D^.VexL <= 1);
     Assert.IsTrue(D^.VexPP <= 3);
-    Assert.IsTrue(D^.VexW <= 1);
+    Assert.IsTrue(D^.VexW <= avwIgnored);
     Assert.IsTrue(D^.OperandCount <= 4);
     Assert.IsTrue((D^.ModRegOperandIdx >= -1) and (D^.ModRegOperandIdx < D^.OperandCount));
     Assert.IsTrue((D^.ModRegFixed >= -1) and (D^.ModRegFixed <= 7));

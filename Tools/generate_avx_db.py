@@ -60,7 +60,7 @@ class Encoding:
     length: int
     pp: int
     opmap: str
-    w: int
+    w: str
     opcode: int
     modrm: str
     imm_bytes: int
@@ -123,8 +123,9 @@ def parse_encoding(text: str, width: int) -> Encoding:
     else: raise ValueError(f'unsupported VEX length {ltok!r}')
     pp = {'NP':0,'66':1,'F3':2,'F2':3}[pptok]
     if maptok not in MAP_ENUM: raise ValueError(f'unsupported VEX map {maptok!r}')
-    if wtok in ('WIG','W0'): w = 0
-    elif wtok == 'W1': w = 1
+    if wtok == 'WIG': w = 'avwIgnored'
+    elif wtok == 'W0': w = 'avw0'
+    elif wtok == 'W1': w = 'avw1'
     else: raise ValueError(f'unsupported VEX W field {wtok!r}')
     modrm = m.group(4) or ''
     fixed = int(modrm[1]) if len(modrm) == 2 and modrm[0] == '/' and modrm[1].isdigit() else -1

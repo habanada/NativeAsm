@@ -7,7 +7,7 @@ This revision uses an AsmJit-derived `isa_x86.json` working snapshot as a **deve
 ```text
 AsmJit isa_x86.json
         |
-        | Tools/Generate-InstructionDb.ps1  (development/build time only)
+        | Tools/generate_instruction_db.py  (development/build time only)
         v
 Source/NativeAsm.InstructionDB.Generated.pas
         |
@@ -17,6 +17,8 @@ Source/NativeAsm.InstructionDB.Generated.pas
         |
         +--> Builder.pas            existing fluent API, routed to StaticEncoder
 ```
+
+The same `isa_x86.json` is also the input for `Tools/generate_simd_db.py`, `Tools/generate_avx_db.py`, and `Tools/generate_bmi_db.py`, which produce the parallel SIMD, AVX/AVX2/FMA, and BMI/BMI2 databases (`NativeAsm.Simd.Db.Generated.pas`, `NativeAsm.Avx.Db.Generated.pas`, `NativeAsm.Bmi.Db.Generated.pas`) and their own typed Builder API `.inc` files. This document describes the core database; the generation model is the same for the others.
 
 The generated unit is checked in. Shipping the runtime does **not** require `isa_x86.json`, a JSON parser, Node.js, Python, or AsmJit itself.
 
@@ -30,13 +32,13 @@ This hash identifies the exact `Tools/isa_x86.json` consumed by the current Nati
 
 Current generated subset:
 
-- 470 concrete encoding forms
-- 94 mnemonics
-- 21 forms fully exposed by the current Builder API
-- 393 forms retained with NativeAsm restrictions/canonicalization
-- 56 source-only forms retained as metadata but not selectable by the current API
+- 619 concrete encoding forms
+- 187 mnemonics
+- 107 forms fully exposed by the current Builder API
+- 447 forms retained with NativeAsm restrictions/canonicalization
+- 65 source-only forms retained as metadata but not selectable by the current API
 
-The generator accepts the selected legacy x64 GP/control-flow/fence/timing/debug subset and selected extensions (`CMOV`, `POPCNT`, `RDTSC`, `RDTSCP`, `SSE`, `SSE2`). APX-F, REX2, VEX and EVEX are outside this revision's runtime scope.
+The generator accepts the selected legacy x64 GP/control-flow/fence/timing/debug subset and selected extensions (`CMOV`, `POPCNT`, `RDTSC`, `RDTSCP`, `SSE`, `SSE2`, `RDRAND`, `RDSEED`, `RDPID`, `FSGSBASE`, `CLFLUSH`/`CLFLUSHOPT`/`CLWB`, `SERIALIZE`, `PKU`, `FXSR`, `XSAVE`/`XSAVEOPT`/`XSAVEC`/`XSAVES`). The dedicated AVX/AVX2/FMA and BMI/BMI2 databases are generated separately (see above); APX-F, REX2, and EVEX are outside this revision's runtime scope.
 
 ## Important design rules
 
@@ -56,14 +58,20 @@ The generator accepts the selected legacy x64 GP/control-flow/fence/timing/debug
 The normal instruction paths now route through `TStaticInstructionEncoder`, including:
 
 - MOV / MOVSX / MOVSXD / MOVZX / LEA / XCHG
-- ADD / ADC / SUB / SBB / INC / DEC / NEG / IMUL / MUL
-- SHL / SHR / SAR / ROL / ROR
-- BSF / BSR / POPCNT / BSWAP
+- ADD / ADC / SUB / SBB / INC / DEC / NEG / IMUL / MUL / DIV / IDIV
+- SHL / SHR / SAR / ROL / ROR / SHLD / SHRD
+- BSF / BSR / POPCNT / BSWAP / BT / BTC / BTR / BTS
 - XOR / AND / OR / NOT / CMP / TEST
 - current CMOVcc / SETcc condition subset
-- PUSH / POP / indirect CALL / RET
-- label Jcc/JMP and CALL rel32 opcode emission
-- LFENCE / MFENCE / SFENCE / RDTSC / RDTSCP / INT3 / UD2
+- PUSH / POP / indirect CALL / RET / ENTER / LEAVE
+- label Jcc/JMP and CALL rel32 opcode emission, plus JRCXZ / LOOP / LOOPE / LOOPNE
+- LFENCE / MFENCE / SFENCE / RDTSC / RDTSCP / INT3 / UD2 / PAUSE
+- CMPXCHG / XADD / CMPXCHG8B / CMPXCHG16B, with LOCK / REP / REPE / REPNE prefixes
+- the string instruction families MOVS / STOS / LODS / SCAS / CMPS
+- flag and CPU-state instructions: CLC / CMC / STC / CLD / STD / LAHF / SAHF / PUSHFQ / POPFQ / CBW / CWDE / CDQE / CWD / CDQ / CQO / CPUID / XGETBV / ENDBR64
+- RDRAND / RDSEED / RDPID / RDPMC / RDFSBASE / RDGSBASE / WRFSBASE / WRGSBASE
+- CLFLUSH / CLFLUSHOPT / CLWB / PREFETCHW / PREFETCHWT1 / SERIALIZE / RDPKRU / WRPKRU / INT
+- the FXSAVE/FXRSTOR and XSAVE/XRSTOR/XSAVEOPT/XSAVEC/XSAVES family (32/64-bit forms)
 
 Multi-byte NOP construction and higher-level frame/runtime helpers remain intentionally hand-written policy code.
 
@@ -86,22 +94,23 @@ Examples of source forms that are retained but not automatically exposed:
 From the project root:
 
 ```powershell
-.\Tools\Generate-InstructionDb.ps1
+python Tools\generate_instruction_db.py --input Tools\isa_x86.json --output Source\NativeAsm.InstructionDB.Generated.pas --report Tools\instruction_db_report.json
 ```
 
 Then verify:
 
 ```powershell
-.\Tools\Verify-Project.ps1
+python Tools\verify_instruction_db.py
+python Tools\verify_project.py
 ```
 
-The PowerShell generator keeps its input/output/report variables at the top of the script and is fail-closed for selected forms: an unknown encoding token causes generation to fail instead of guessing an encoding.
+The generator is fail-closed for selected forms: an unknown encoding token causes generation to fail instead of guessing an encoding. The Python scripts are the current generation and verification tools; an older PowerShell generator predating the current mnemonic set has been removed from `Tools/`.
 
 ## Tests
 
-`Tools/Verify-InstructionDb.ps1` verifies the generated table byte-for-byte against the included JSON and checks the mapping invariants discovered during the V2/V3 audit.
+`Tools/verify_instruction_db.py` verifies the generated table byte-for-byte against the included JSON and checks the mapping invariants discovered during the V2/V3 audit.
 
-`Tools/Verify-Project.ps1` additionally verifies the static integration and that the Builder is routed to the generated encoder.
+`Tools/verify_project.py` additionally verifies the static integration and that the Builder is routed to the generated encoder.
 
 `Tests/StaticDbRegression.dpr` is a Win64 Delphi regression executable with golden byte tests for representative encodings and negative tests for fail-closed validation. Run this with the Delphi compiler used by the NativeAsm project.
 

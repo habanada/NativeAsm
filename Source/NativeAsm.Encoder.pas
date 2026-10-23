@@ -51,6 +51,7 @@ type
     FBuffer   : TBytes;
     FSize     : Integer;   // logical size (bytes written)
     FCapacity : Integer;   // allocated length of FBuffer
+    FPendingInstructionOptions: Cardinal;
 
     procedure Grow(Required: Integer);
     procedure WriteByte(B: Byte); inline;
@@ -82,6 +83,9 @@ type
     procedure WriteInt16(V: Word);   // exposed for Builder 16-bit immediate writes
     procedure EmitInt32Raw(V: Integer);
     procedure EmitInt64Raw(V: Int64);
+    procedure SetPendingInstructionOptions(Options: Cardinal);
+    function TakePendingInstructionOptions: Cardinal;
+    function PendingInstructionOptions: Cardinal; inline;
 
     // -----------------------------------------------------------------------
     // REX prefix helpers (public so TAsmBuilder can call for special encodings)
@@ -167,6 +171,7 @@ begin
   if InitialCapacity < 16 then InitialCapacity := 16;
   FCapacity := InitialCapacity;
   FSize     := 0;
+  FPendingInstructionOptions := 0;
   SetLength(FBuffer, FCapacity);
 end;
 
@@ -232,6 +237,22 @@ begin
   WriteInt64(V);
 end;
 
+procedure TEncoderX64.SetPendingInstructionOptions(Options: Cardinal);
+begin
+  FPendingInstructionOptions := FPendingInstructionOptions or Options;
+end;
+
+function TEncoderX64.TakePendingInstructionOptions: Cardinal;
+begin
+  Result := FPendingInstructionOptions;
+  FPendingInstructionOptions := 0;
+end;
+
+function TEncoderX64.PendingInstructionOptions: Cardinal;
+begin
+  Result := FPendingInstructionOptions;
+end;
+
 function TEncoderX64.GetCode: TBytes;
 begin
   SetLength(Result, FSize);
@@ -247,6 +268,7 @@ end;
 procedure TEncoderX64.Reset;
 begin
   FSize := 0;
+  FPendingInstructionOptions := 0;
 end;
 
 // ---------------------------------------------------------------------------

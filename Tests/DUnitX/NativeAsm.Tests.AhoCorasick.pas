@@ -69,7 +69,7 @@ end;
 
 class function TAhoCorasickJitTests.NextRandom(var State: Cardinal): Cardinal;
 begin
-  State := State * 1664525 + 1013904223;
+  State := Cardinal((UInt64(State) * UInt64(1664525) + UInt64(1013904223)) and UInt64($FFFFFFFF));
   Result := State;
 end;
 

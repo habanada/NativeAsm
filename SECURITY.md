@@ -125,6 +125,9 @@ Examples include:
 - SSE4.2
 - POPCNT
 - PCLMULQDQ
+- AVX, AVX2, FMA
+- BMI, BMI2
+- RDRAND, RDSEED, XSAVE, and other selected CPU-state extensions
 
 Incorrect feature gating can result in illegal-instruction exceptions on unsupported CPUs.
 

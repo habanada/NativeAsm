@@ -8,7 +8,15 @@ uses
   System.SysUtils,
   DUnitX.TestFramework,
   DUnitX.Loggers.Console,
-  NativeAsm.Tests.AsmJit in 'DUnitX\NativeAsm.Tests.AsmJit.pas';
+  NativeAsm.Tests.AsmJit in 'DUnitX\NativeAsm.Tests.AsmJit.pas',
+  NativeAsm.Tests.Unwind in 'DUnitX\NativeAsm.Tests.Unwind.pas',
+  NativeAsm.Tests.X86Model in 'DUnitX\NativeAsm.Tests.X86Model.pas',
+  NativeAsm.Tests.X86Addressing in 'DUnitX\NativeAsm.Tests.X86Addressing.pas',
+  NativeAsm.Tests.X86Prefixes in 'DUnitX\NativeAsm.Tests.X86Prefixes.pas',
+  NativeAsm.Tests.InstructionEncoding in 'DUnitX\NativeAsm.Tests.InstructionEncoding.pas',
+  NativeAsm.Tests.X86Encoding in 'DUnitX\NativeAsm.Tests.X86Encoding.pas',
+  NativeAsm.Tests.X86Selection in 'DUnitX\NativeAsm.Tests.X86Selection.pas',
+  NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var
   Runner: ITestRunner;
