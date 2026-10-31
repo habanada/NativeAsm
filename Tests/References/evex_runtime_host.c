@@ -55,3 +55,44 @@ void *evex_reference_guard(size_t *page_size) {
 int evex_reference_guard_free(void *base, size_t page_size) {
     return munmap(base, page_size * 2);
 }
+
+#include <signal.h>
+#include <sys/wait.h>
+#include <sys/resource.h>
+#include <errno.h>
+
+static uintptr_t fault_lower, fault_upper;
+
+static void evex_expected_fault(int sig, siginfo_t *info, void *unused) {
+    uintptr_t address = (uintptr_t)info->si_addr;
+    (void)unused;
+    _exit((sig == SIGSEGV || sig == SIGBUS) && address >= fault_lower && address < fault_upper ? 100 : 101);
+}
+
+int evex_reference_expect_fault(const void *bytes, size_t count, void *context, int needs_vl, uintptr_t lower, uintptr_t upper) {
+    pid_t pid;
+    int status;
+    if (!evex_reference_gate(needs_vl)) return 1;
+    if (!bytes || !count || !context || lower >= upper) return 2;
+    pid = fork();
+    if (pid < 0) return 3;
+    if (pid == 0) {
+        struct sigaction action = {0};
+        struct rlimit limit = {0, 0};
+        fault_lower = lower;
+        fault_upper = upper;
+        setrlimit(RLIMIT_CORE, &limit);
+        action.sa_sigaction = evex_expected_fault;
+        action.sa_flags = SA_SIGINFO;
+        sigemptyset(&action.sa_mask);
+        if (sigaction(SIGSEGV, &action, 0) || sigaction(SIGBUS, &action, 0)) _exit(102);
+        status = evex_reference_run(bytes, count, context, needs_vl);
+        _exit(status == 0 ? 103 : 104);
+    }
+    while (waitpid(pid, &status, 0) < 0) {
+        if (errno != EINTR) return 4;
+    }
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 100) return 0;
+    if (WIFEXITED(status) && WEXITSTATUS(status) == 103) return 5;
+    return 6;
+}

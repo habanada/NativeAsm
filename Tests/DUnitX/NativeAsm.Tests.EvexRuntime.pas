@@ -60,6 +60,8 @@ type
       Rotation, RoundingControl, MemoryMode: Integer);
     procedure FmaCase(FormIndex, Pattern: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
       RoundingControl, MemoryMode: Integer; Rounding: TEvexRoundingMode = erNone; Disp: Integer = 0);
+    procedure PermutationCase(FormIndex, Pattern: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+      RoundingControl, MemoryMode: Integer; Disp: Integer = 0);
   public
     [Test] procedure ContextLayoutContract;
     [Test] procedure KernelWrapperGoldenBytes;
@@ -120,6 +122,12 @@ type
     [Test] procedure FmaMaskedGuardPage;
     [Test] procedure FmaZeroMaskNullBase;
     [Test] procedure FmaCompressedDisplacements;
+    [Test] procedure PermutationOracleContract;
+    [Test] procedure PermutationAllForms;
+    [Test] procedure PermutationMaskAndMxcsr;
+    [Test] procedure PermutationGuardedMemory;
+    [Test] procedure PermutationMemoryFaultContract;
+    [Test] procedure PermutationCompressedDisplacements;
   end;
 
 implementation
@@ -914,7 +922,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(867), Integer(Count));
+  Assert.AreEqual(Integer(1053), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
@@ -2090,6 +2098,259 @@ begin
       end;
     end;
 end;
+
+procedure InitializePermutationInputs(N, Pattern: Integer; out D, L, R: TEvexRuntimeVector);
+const
+  SpecialD: array[0..7] of Cardinal = (0, 1, $80000000, $7F800001, $7FC12345, $FFFFFFFF, $7F800000, $FF800000);
+  SpecialQ: array[0..7] of UInt64 = (0, 1, UInt64($8000000000000000), UInt64($7FF0000000000001),
+    UInt64($7FF8123456789ABC), UInt64($FFFFFFFFFFFFFFFF), UInt64($7FF0000000000000), UInt64($FFF0000000000000));
+  IndexPattern: array[0..7] of Byte = (0, 1, 2, 3, 7, 8, 15, 16);
+var
+  Which, I, Size: Integer;
+  Value, IndexValue, Mask: UInt64;
+  Vectors: array[0..2] of TEvexRuntimeVector;
+begin
+  Size := 4;
+  if Odd(N) then Size := 8;
+  Mask := UInt64($FFFFFFFF);
+  if Size = 8 then Mask := UInt64($FFFFFFFFFFFFFFFF);
+  for Which := 0 to 2 do
+    for I := 0 to 64 div Size - 1 do
+    begin
+      Value := UInt64($10203040) * UInt64(Which + 1) + UInt64(I) * UInt64($01010101) + UInt64(Pattern) * UInt64($10001);
+      if Pattern = 7 then
+        if Size = 4 then Value := SpecialD[(I + Which * 3) mod 8] else Value := SpecialQ[(I + Which * 3) mod 8];
+      case Pattern of
+        0: IndexValue := UInt64(I);
+        1: IndexValue := UInt64(31 - I);
+        2: IndexValue := UInt64(I + 16);
+        3: IndexValue := UInt64(2 * I + 1);
+        4: IndexValue := UInt64(I) or (Mask and not UInt64(31));
+        5: IndexValue := UInt64(IndexPattern[I mod 8]);
+        6: IndexValue := (UInt64(1) shl (Size * 8 - 1)) or UInt64(31 - I);
+      else IndexValue := UInt64(3 * I + 5);
+      end;
+      if ((N < 4) and (Which = 0)) or ((N >= 4) and (N < 12) and (Which = 1)) or
+        ((N >= 12) and (N < 14) and (Which = 2)) then Value := IndexValue;
+      if Size = 4 then Vectors[Which].DWords[I] := Cardinal(Value and Mask) else Vectors[Which].QWords[I] := Value;
+    end;
+  D := Vectors[0];
+  L := Vectors[1];
+  R := Vectors[2];
+end;
+
+function PermutationExpected(N, Width: Integer; Broadcast: Boolean; const D, L, R: TEvexRuntimeVector): TEvexRuntimeVector;
+var
+  I, Size, Count, LaneCount, Index, Offset, TableSlot: Integer;
+  Selector: UInt64;
+  Source: TEvexRuntimeVector;
+  function Lane(const V: TEvexRuntimeVector; Slot: Integer): UInt64;
+  begin
+    if Size = 4 then Result := UInt64(V.DWords[Slot]) else Result := V.QWords[Slot];
+  end;
+begin
+  Result := Default(TEvexRuntimeVector);
+  Size := 4;
+  if Odd(N) then Size := 8;
+  Count := Width div Size;
+  LaneCount := 16 div Size;
+  for I := 0 to Count - 1 do
+  begin
+    if N < 8 then
+    begin
+      if N < 4 then begin Selector := Lane(D, I); Source := L; end
+      else begin Selector := Lane(L, I); Source := D; end;
+      Index := Integer(Selector and UInt64(2 * Count - 1));
+      if Index >= Count then
+      begin
+        Source := R;
+        Dec(Index, Count);
+        if Broadcast then Index := 0;
+      end;
+    end
+    else if N < 12 then
+    begin
+      Index := Integer(Lane(L, I) and UInt64(Count - 1));
+      Source := R;
+      if Broadcast then Index := 0;
+    end
+    else if N < 14 then
+    begin
+      TableSlot := I;
+      if Broadcast then TableSlot := 0;
+      Selector := Lane(R, TableSlot);
+      if Size = 8 then Selector := Selector shr 1;
+      Index := (I div LaneCount) * LaneCount + Integer(Selector and UInt64(LaneCount - 1));
+      Source := L;
+    end
+    else
+    begin
+      Offset := 0;
+      if N in [16, 17, 20, 21] then Offset := LaneCount div 2;
+      Index := (I div LaneCount) * LaneCount + (I mod LaneCount) div 2 + Offset;
+      Source := L;
+      if Odd(I) then
+      begin
+        Source := R;
+        if Broadcast then Index := 0;
+      end;
+    end;
+    Move(Source.Bytes[Index * Size], Result.Bytes[I * Size], Size);
+  end;
+end;
+
+procedure TEvexRuntimeTests.PermutationCase(FormIndex, Pattern: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+  RoundingControl, MemoryMode: Integer; Disp: Integer);
+var
+  F: PEvexDbForm;
+  Data, Before: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  Options: TEvexOptions;
+  Window, ExpectedMemory: TBytes;
+  Guard: TGuardedRuntimeMemory;
+  N, I, Size, ReadBytes: Integer;
+  Raised: Boolean;
+  Name: string;
+begin
+  F := TEvexInstructionDb.Form(FormIndex);
+  RequireRuntime(F^.RequiresVL);
+  N := Integer(F^.MnemonicIndex) - 107;
+  Assert.IsTrue((N >= 0) and (N < 22));
+  Assert.IsTrue((Pattern >= 0) and (Pattern < 8));
+  Name := TEvexInstructionDb.MnemonicName(F^.MnemonicIndex);
+  Size := 4;
+  if Odd(N) then Size := 8;
+  Data := Default(TEvexRuntimeContext);
+  InitializePermutationInputs(N, Pattern, Data.Destination, Data.Left, Data.Right);
+  Data.Mask := Mask;
+  Data.RequestedMxcsr := $1F85 or (Cardinal(RoundingControl) shl 13);
+  Options := FormOptions(FormIndex, Zeroing, Unmasked);
+  Expected := PermutationExpected(N, VectorBytes(F^.RegisterLength), Options.Broadcast, Data.Destination, Data.Left, Data.Right);
+  for I := 0 to VectorBytes(F^.RegisterLength) div Size - 1 do
+    if not Unmasked and ((Mask and (Cardinal(1) shl I)) = 0) then
+      if Zeroing then FillChar(Expected.Bytes[I * Size], Size, 0)
+      else Move(Data.Destination.Bytes[I * Size], Expected.Bytes[I * Size], Size);
+  Guard := nil;
+  try
+    if F^.RmKind <> ermRegister then
+    begin
+      ReadBytes := TX86MemoryOperand.Create(TX86Address.BaseDisp(TX86RegisterRef.Gp(2, xrw64)), F^.RmSize).SizeBytes;
+      if MemoryMode = 0 then
+      begin
+        SetLength(Window, 32768);
+        FillChar(Window[0], Length(Window), $D3);
+        Move(Data.Right, Window[16384 + Disp], ReadBytes);
+        ExpectedMemory := Copy(Window);
+        Data.Memory := @Window[16384];
+      end
+      else
+      begin
+        Assert.AreEqual(Integer(0), Disp);
+        Guard := TGuardedRuntimeMemory.Create;
+        SetLength(ExpectedMemory, Integer(Guard.PageSize));
+        FillChar(ExpectedMemory[0], Length(ExpectedMemory), $D3);
+        if MemoryMode = 1 then
+        begin
+          Move(Data.Right, ExpectedMemory[Length(ExpectedMemory) - ReadBytes], ReadBytes);
+          Data.Memory := Guard.At(Integer(Guard.PageSize) - ReadBytes);
+        end
+        else
+        begin
+          Assert.AreEqual(Integer(2), MemoryMode);
+          Assert.AreEqual(Cardinal(0), Mask);
+          Assert.IsFalse(Unmasked);
+          Data.Memory := Pointer(NativeUInt(Guard.Base) + NativeUInt(Guard.PageSize));
+        end;
+        Move(ExpectedMemory[0], Guard.Base^, Length(ExpectedMemory));
+      end;
+    end;
+    Before := Data;
+    if MemoryMode = 2 then
+    begin
+      Raised := False;
+      try RunForm(FormIndex, Data, Options);
+      except on EAccessViolation do Raised := True; end;
+      Assert.IsTrue(Raised, Name + ' E4NF must not suppress the invalid memory access');
+    end
+    else
+    begin
+      RunForm(FormIndex, Data, Options, erNone, False, Disp);
+      CheckVector(Expected, Data.Output, Name + ' permutation result');
+      Assert.AreEqual(Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter), Name + ' read-only mask');
+      Assert.AreEqual(Cardinal(Data.RequestedMxcsr), Cardinal(Data.ResultMxcsr), Name + ' raw bits preserve MXCSR');
+      Assert.IsTrue(CompareMem(@Before.Left, @Data.Left, 256), Name + ' input context unchanged');
+    end;
+    if Guard <> nil then Assert.IsTrue(CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory)), Name + ' guard input unchanged')
+    else if Length(Window) <> 0 then Assert.IsTrue(CompareMem(@Window[0], @ExpectedMemory[0], Length(Window)), Name + ' memory input unchanged');
+  finally
+    Guard.Free;
+  end;
+end;
+
+procedure TEvexRuntimeTests.PermutationAllForms;
+var I, Pattern: Integer;
+begin
+  RequireRuntime(True);
+  for I := 867 to 1052 do
+    for Pattern := 0 to 7 do PermutationCase(I, Pattern, 0, False, True, 0, 0);
+end;
+
+procedure TEvexRuntimeTests.PermutationMaskAndMxcsr;
+var I, RC, Mode: Integer; Mask: Cardinal;
+begin
+  RequireRuntime(True);
+  for I := 867 to 1052 do
+    for RC := 0 to 3 do
+      for Mode := 0 to 3 do
+      begin
+        Mask := 0;
+        if Mode >= 2 then Mask := $A55A;
+        PermutationCase(I, 7, Mask, Odd(Mode), False, RC, 0);
+      end;
+end;
+
+procedure TEvexRuntimeTests.PermutationGuardedMemory;
+var I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 867 to 1052 do
+    if TEvexInstructionDb.Form(I)^.RmKind <> ermRegister then
+      for Mode := 0 to 1 do PermutationCase(I, 1, 1, Odd(Mode), False, 0, 1);
+end;
+
+procedure TEvexRuntimeTests.PermutationMemoryFaultContract;
+var I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 867 to 1052 do
+    if TEvexInstructionDb.Form(I)^.RmKind <> ermRegister then
+      for Mode := 0 to 1 do PermutationCase(I, 1, 0, Odd(Mode), False, 0, 2);
+end;
+
+procedure TEvexRuntimeTests.PermutationCompressedDisplacements;
+var I, J, Scale, Disp: Integer;
+begin
+  RequireRuntime(True);
+  for I := 867 to 1052 do
+    if TEvexInstructionDb.Form(I)^.RmKind <> ermRegister then
+    begin
+      Scale := TEvexInstructionDb.Form(I)^.TupleScale;
+      for J := 0 to 5 do
+      begin
+        case J of
+          0: Disp := -128 * Scale;
+          1: Disp := 127 * Scale;
+          2: Disp := -129 * Scale;
+          3: Disp := 128 * Scale;
+          4: Disp := Scale + 1;
+        else Disp := -Scale - 1;
+        end;
+        PermutationCase(I, 4, $A55A, False, False, 0, 0, Disp);
+      end;
+    end;
+end;
+
+{$I NativeAsm.Tests.EvexPermutation.Oracle.inc}
 
 {$I NativeAsm.Tests.EvexInteger.Oracle.inc}
 

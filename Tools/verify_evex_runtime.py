@@ -16,6 +16,7 @@ from pathlib import Path
 
 import generate_evex_integer_family_tests as families
 import generate_evex_fma_family_tests as fma
+import generate_evex_permutation_tests as permutation
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexRuntime.pas'
@@ -57,17 +58,17 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 867 and len(names) == 107, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 1053 and len(names) == 129, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
 def static_check(db: list[dict]) -> None:
     raw = UNIT.read_bytes()
-    text = raw.decode('utf-8-sig') + (ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInteger.Oracle.inc').read_text(encoding='utf-8-sig')
+    text = raw.decode('utf-8-sig') + (ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInteger.Oracle.inc').read_text(encoding='utf-8-sig') + (ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexPermutation.Oracle.inc').read_text(encoding='utf-8-sig')
     require(b'\n' not in raw.replace(b'\r\n', b''), 'Pascal source must use CRLF')
     declarations = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
     implementations = re.findall(r'procedure TEvexRuntimeTests\.(\w+)\s*(?:;|\()', text)
-    require(len(declarations) == 59 and len(set(declarations)) == 59, 'Expected 59 runtime fixture methods')
+    require(len(declarations) == 65 and len(set(declarations)) == 65, 'Expected 65 runtime fixture methods')
     require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
     guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
     require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
@@ -98,15 +99,15 @@ def static_check(db: list[dict]) -> None:
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
             require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 289, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 578, 'F+VL form count')
+    require(sum(not f['needs_vl'] for f in db) == 355, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 698, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
         require(b'\n' not in data.replace(b'\r\n', b''), f'{suffix} must use CRLF')
         require(data.count(b'DUnitX\\NativeAsm.Tests.EvexRuntime.pas') == 1, f'{suffix} integration count')
     ET.parse(ROOT / 'Tests/NativeAsmDUnitXTests.dproj')
-    print('Static contracts: 59 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
+    print('Static contracts: 65 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
     print('These text-level checks do not compile or execute Pascal.')
 
 
@@ -332,35 +333,59 @@ def cases(db: list[dict]) -> list[dict]:
     require(len(result) == 10483, 'Review Existing ZMM2 runtime case count')
     require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '2ec598bec8b5e8b90818ff84bad48612fa9b052cb939614d23d95f5f1d7e264a', 'Existing ZMM2 runtime metadata changed')
     require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '574dece962f18b6e9530589e944c21f037d3ccc6765f79421a03028369efb2c1', 'Existing ZMM2 runtime instructions changed')
-    for f in db[543:]:
+    for f in db[543:867]:
         for pattern in range(fma.PATTERNS):
             for rc in range(4):
                 add(f, 'fma', pattern=pattern, rc=rc, mask=0, unmasked=True, memory_mode=0)
-    for f in db[543:]:
+    for f in db[543:867]:
         for rc in range(4):
             for pattern in (0, 6):
                 for mode in range(4):
                     add(f, 'fma', pattern=pattern, rc=rc, mask=0 if mode < 2 else 0xA55A, zero=bool(mode % 2), memory_mode=0)
-    for f in db[543:]:
+    for f in db[543:867]:
         if f['SupportsEmbeddedRounding'] == 'True':
             for pattern in range(fma.PATTERNS):
                 for rc in range(4):
                     for rounding in range(1, 5):
                         add(f, 'fma', pattern=pattern, rc=rc, mode=rounding, mask=0, unmasked=True, memory_mode=0)
-    for f in db[543:]:
+    for f in db[543:867]:
         if f['RmKind'] != 'ermRegister':
             for zero in (False, True):
                 add(f, 'fma', pattern=0, mask=1, zero=zero, memory_mode=1)
-    for f in db[543:]:
+    for f in db[543:867]:
         if f['RmKind'] != 'ermRegister':
             for zero in (False, True):
                 add(f, 'fma', pattern=6, mask=0, zero=zero, memory_mode=2)
-    for f in db[543:]:
+    for f in db[543:867]:
         if f['RmKind'] != 'ermRegister':
             scale = int(f['TupleScale'])
             for disp in (-128*scale, 127*scale, -129*scale, 128*scale, scale+1, -scale-1):
                 add(f, 'fma', pattern=0, memory_mode=0, disp=disp)
     require(len(result) == 41731, 'Review Existing ZMM3 runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '8ddfbd134c5f12bbb04ba4369a608784b5ae4f6adc5103313ded361a173e9472', 'Existing ZMM3 runtime metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '569671209947b3b8a55c647b95c8b6e33fd8255ec3b99868572f454f03877ae4', 'Existing ZMM3 runtime instructions changed')
+    for f in db[867:1053]:
+        for pattern in range(permutation.PATTERNS):
+            add(f, 'permutation', pattern=pattern, mask=0, unmasked=True, memory_mode=0)
+    for f in db[867:1053]:
+        for rc in range(4):
+            for mode in range(4):
+                add(f, 'permutation', pattern=7, mask=0 if mode<2 else 0xA55A, zero=bool(mode%2), rc=rc, memory_mode=0)
+    for f in db[867:1053]:
+        if f['RmKind'] != 'ermRegister':
+            for zero in (False, True):
+                add(f, 'permutation', pattern=1, mask=1, zero=zero, memory_mode=1)
+    for f in db[867:1053]:
+        if f['RmKind'] != 'ermRegister':
+            for zero in (False, True):
+                add(f, 'permutation', pattern=1, mask=0, zero=zero, memory_mode=2)
+    for f in db[867:1053]:
+        if f['RmKind'] != 'ermRegister':
+            scale = int(f['TupleScale'])
+            for disp in (-128*scale, 127*scale, -129*scale, 128*scale, scale+1, -scale-1):
+                add(f, 'permutation', pattern=4, memory_mode=0, disp=disp)
+    require(len(result) == 47435, 'Review Existing ZMM4 runtime case count')
+
 
 
     require({c['form'] for c in result} == set(range(len(db))), 'Reference cases must cover every form')
@@ -640,6 +665,41 @@ def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
                 if memory_mode != 2:
                     ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
                     put(data, 344, 'Q', memory_base+offset)
+        elif c['kind'] == 'permutation':
+            n = int(f['MnemonicIndex']) - 107
+            size = permutation.size(f['name'])
+            fmt = 'I' if size == 4 else 'Q'
+            d,l,r = permutation.inputs(n,c['pattern'])
+            for lane in range(64//size):
+                put(data,128+lane*size,fmt,d[lane])
+                put(data,lane*size,fmt,l[lane])
+                put(data,64+lane*size,fmt,r[lane])
+            mxcsr = 0x1F85 | (c['rc'] << 13)
+            put(data,328,'I',mxcsr)
+            expected = bytearray(permutation.expected(n,f['width'],c['pattern'],f['RmKind']=='ermBroadcast'))
+            for lane in range(f['width']//size):
+                if not c['unmasked'] and not (c['mask'] & (1 << lane)):
+                    expected[lane*size:(lane+1)*size] = bytes(size) if c['zero'] else data[128+lane*size:128+(lane+1)*size]
+            if f['RmKind'] != 'ermRegister':
+                mode = c['memory_mode']
+                if mode == 0:
+                    memory_size, offset = 32768, 16384+c['disp']
+                    allocation = ctypes.create_string_buffer(memory_size)
+                    memory_base = ctypes.addressof(allocation)
+                else:
+                    require(mode in (1,2) and c['disp']==0, 'Permutation guard mode')
+                    page = ctypes.c_size_t()
+                    guard = lib.evex_reference_guard(ctypes.byref(page))
+                    require(bool(guard), 'Permutation guard allocation failed')
+                    memory_base, memory_size = guard, page.value
+                    offset = memory_size-f['size'] if mode==1 else memory_size
+                memory_expected = bytearray(b'\xd3'*memory_size)
+                if mode != 2:
+                    memory_expected[offset:offset+f['size']] = data[64:64+f['size']]
+                else:
+                    require(c['mask']==0 and not c['unmasked'], 'Permutation E4NF fault fixture')
+                ctypes.memmove(memory_base,bytes(memory_expected),memory_size)
+                put(data,344,'Q',memory_base+offset-c['disp'])
         elif c['kind'] == 'fma':
             n = (f['id'] - 543) // 9
             size = fma.element_size(f['name'])
@@ -756,6 +816,11 @@ def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
         before = bytes(data)
         context = (ctypes.c_ubyte * 352).from_buffer(data)
         code_buffer = ctypes.create_string_buffer(code, len(code))
+        if c['kind'] == 'permutation' and c['memory_mode'] == 2:
+            status = lib.evex_reference_expect_fault(code_buffer, len(code), context, int(f['needs_vl']), memory_base+memory_size, memory_base+2*memory_size)
+            require(status == 0, f'Permutation E4NF did not fault at guarded operand: status {status}, form {f["id"]}')
+            require(ctypes.string_at(memory_base,memory_size)==memory_expected, 'Permutation fault changed memory')
+            return
         status = lib.evex_reference_run(code_buffer, len(code), context, int(f['needs_vl']))
         label = f"case {index}: {c['kind']} / {instruction(f, c)}"
         require(status == 0, f'{label}: native helper status {status}')
@@ -782,6 +847,8 @@ def native_child(manifest: Path) -> int:
     lib.evex_reference_guard.restype = ctypes.c_void_p
     lib.evex_reference_guard_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
     lib.evex_reference_guard_free.restype = ctypes.c_int
+    lib.evex_reference_expect_fault.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_int, ctypes.c_size_t, ctypes.c_size_t]
+    lib.evex_reference_expect_fault.restype = ctypes.c_int
     if not lib.evex_reference_gate(0):
         print('SKIP: native reference requires AVX512F and XSAVE/OSXSAVE/XCR0 state; no EVEX executed', flush=True)
         return 77
@@ -923,6 +990,80 @@ def native_fma_controls(db: list[dict], tests: list[dict], folder: Path, library
     print('FMA negative controls: 10 defective kernels detected by results/flags, including separate mul/add, not by crashes')
 
 
+def native_permutation_controls(db: list[dict], tests: list[dict], folder: Path, library: Path) -> None:
+    setup, finish = fixture_check(folder)
+    controls = [
+        ('swapped_i2_t2_roles', 'vpermi2d', 1, True, False, 'vpermt2d'),
+        ('swapped_i2_tables', 'vpermi2q', 1, True, False, None),
+        ('lost_i2_merge_indices', 'vpermi2d', 7, False, False, None),
+        ('lost_t2_first_table', 'vpermt2d', 0, True, False, None),
+        ('wrong_permutation_width', 'vpermd', 1, True, False, 'vpermq'),
+        ('wrong_permilpd_control_bit', 'vpermilpd', 1, True, False, None),
+        ('unpack_low_high_swap', 'vunpcklps', 0, True, False, 'vunpckhps'),
+        ('lost_128bit_lane_boundary', 'vpermilps', 1, True, False, None),
+        ('lost_permutation_zeroing', 'vpermt2pd', 7, False, True, None)]
+    for name, mnemonic, pattern, unmasked, zero, replacement in controls:
+        c = next(c for c in tests if c['kind'] == 'permutation' and db[c['form']]['name'] == mnemonic
+                 and not db[c['form']]['needs_vl'] and db[c['form']]['RmKind'] == 'ermRegister'
+                 and c['pattern'] == pattern and c['unmasked'] == unmasked and c['zero'] == zero
+                 and c['mask'] == 0 and c['rc'] == 0)
+        original = instruction(db[c['form']], c)
+        if replacement:
+            defective = original.replace(mnemonic, replacement, 1)
+        elif name == 'swapped_i2_tables':
+            defective = original.replace('zmm1, zmm2', 'zmm2, zmm1', 1)
+        elif name in ('lost_i2_merge_indices', 'lost_t2_first_table'):
+            defective = 'vpxord zmm0, zmm0, zmm0\n' + original
+        elif name == 'wrong_permilpd_control_bit':
+            defective = 'vpsllq zmm2, zmm2, 1\n' + original
+        elif name == 'lost_128bit_lane_boundary':
+            defective = 'vpermps zmm0, zmm2, zmm1'
+        else:
+            defective = original.replace('{z}', '', 1)
+        require(defective != original, 'Ineffective permutation defect: ' + name)
+        blob, _ = assemble('.intel_syntax noprefix\n.text\n'+setup+'\n'+defective+'\n'+finish+'\n', name, folder)
+        manifest = folder / (name+'.json')
+        manifest.write_text(json.dumps({'library': str(library), 'forms': db, 'cases': [c], 'kernels': [blob.hex()]}))
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--native-child', str(manifest)], capture_output=True, text=True, timeout=120)
+        if result.returncode == 77:
+            print('SKIP: permutation controls require AVX512F; not counted as detected')
+            return
+        require(result.returncode == 1 and 'vector mismatch' in result.stderr, 'Permutation defect not detected by vector oracle: '+name+'\n'+result.stdout+result.stderr)
+    print('Permutation negative controls: 9 defective kernels detected by vector oracles, not by crashes')
+
+
+def native_fault_controls(folder: Path, library: Path) -> None:
+    lib = ctypes.CDLL(str(library))
+    lib.evex_reference_gate.argtypes = [ctypes.c_int]
+    lib.evex_reference_gate.restype = ctypes.c_int
+    if not lib.evex_reference_gate(0):
+        print('SKIP: guarded-fault host controls require AVX512F; not counted as detected')
+        return
+    lib.evex_reference_guard.argtypes = [ctypes.POINTER(ctypes.c_size_t)]
+    lib.evex_reference_guard.restype = ctypes.c_void_p
+    lib.evex_reference_guard_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+    lib.evex_reference_guard_free.restype = ctypes.c_int
+    lib.evex_reference_expect_fault.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_int, ctypes.c_size_t, ctypes.c_size_t]
+    lib.evex_reference_expect_fault.restype = ctypes.c_int
+    page = ctypes.c_size_t()
+    guard = lib.evex_reference_guard(ctypes.byref(page))
+    require(bool(guard), 'Fault control guard allocation failed')
+    try:
+        context = ctypes.c_size_t(guard+page.value)
+        samples = [('expected_guard_fault', 'mov rax, [rcx]\nmov rax, [rax]\nret', guard+page.value, guard+2*page.value, 0),
+                   ('no_fault_is_failure', 'ret', guard+page.value, guard+2*page.value, 5),
+                   ('wrong_fault_address', 'mov rax, [rcx]\nmov rax, [rax]\nret', guard, guard+page.value, 6),
+                   ('illegal_opcode_is_failure', 'ud2', guard+page.value, guard+2*page.value, 6)]
+        for name, body, lower, upper, expected in samples:
+            blob, _ = assemble('.intel_syntax noprefix\n.text\n'+body+'\n', name, folder)
+            code = ctypes.create_string_buffer(blob, len(blob))
+            status = lib.evex_reference_expect_fault(code, len(blob), ctypes.byref(context), 0, lower, upper)
+            require(status == expected, f'Guarded-fault host control failed: {name} status {status}')
+    finally:
+        require(lib.evex_reference_guard_free(guard,page.value)==0, 'Fault control guard release failed')
+    print('Guarded-fault host controls: expected address accepted; no fault, wrong address and illegal instruction rejected')
+
+
 def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], folder: Path) -> None:
     require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64', 'amd64'), 'Native reference runner supports Linux x86_64 only')
     library = folder / 'evex_runtime_host.so'
@@ -940,6 +1081,8 @@ def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], fo
     native_integer_controls(db, tests, folder, library)
     native_integer_family_controls(db, tests, folder, library)
     native_fma_controls(db, tests, folder, library)
+    native_permutation_controls(db, tests, folder, library)
+    native_fault_controls(folder, library)
 
 
 def main() -> int:

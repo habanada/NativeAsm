@@ -114,6 +114,24 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared integer check bodies passed'), 'Missing integer completion marker')
     print(f'FPC {"checked" if checked else "optimized"}: {len(integer_methods)} shared integer test bodies passed (assertion shim, NOT DUnitX)')
+    permutation = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexPermutation.pas'
+    text = permutation.read_text(encoding='utf-8-sig')
+    permutation_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(permutation_methods) == len(set(permutation_methods)) == 20, 'Expected 20 permutation test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexPermutationTests);', '')
+    (folder / permutation.name).write_text(text, encoding='utf-8')
+    for include in (ROOT / 'Tests/DUnitX').glob('NativeAsm.Tests.EvexPermutation.*.inc'):
+        (folder / include.name).write_bytes(include.read_bytes())
+    runner = 'program permutation_checks; uses SysUtils, NativeAsm.Tests.EvexPermutation; var T: TEvexPermutationTests; begin T := TEvexPermutationTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in permutation_methods)
+    runner += "finally T.Free; end; Writeln('All shared permutation check bodies passed'); end.\n"
+    (folder / 'permutation_checks.dpr').write_text(runner)
+    checks = folder / 'permutation_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'permutation_checks.dpr'], cwd=folder)
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared permutation check bodies passed'), 'Permutation completion marker missing')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(permutation_methods)} shared permutation test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -314,7 +332,7 @@ def main() -> int:
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(867)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(1053)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
