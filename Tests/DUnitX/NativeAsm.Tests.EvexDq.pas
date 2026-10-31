@@ -137,8 +137,8 @@ end;
 procedure TEvexDqTests.InventoryAndStableIds;
 var N, W, Kind, F, Position: Integer;
 begin
-  Assert.AreEqual(Integer(1845), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(238), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(1893), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(246), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vextracti64x4 m256, zmm, imm8', TEvexInstructionDb.SourceSignature(1409));
   for N := 0 to High(DqRvmNames) do
   begin

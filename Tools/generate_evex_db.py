@@ -55,6 +55,17 @@ BW_ENCODINGS = {
     'vpshufb': ('0F38', '00'),
 }
 
+BW_K_ENCODINGS = {
+    'vpcmpeqb': ('kvm', '0F', '74', 0),
+    'vpcmpeqw': ('kvm', '0F', '75', 0),
+    'vpcmpgtb': ('kvm', '0F', '64', 0),
+    'vpcmpgtw': ('kvm', '0F', '65', 0),
+    'vpcmpb': ('kvmi', '0F3A', '3F', 0),
+    'vpcmpub': ('kvmi', '0F3A', '3E', 0),
+    'vpcmpw': ('kvmi', '0F3A', '3F', 1),
+    'vpcmpuw': ('kvmi', '0F3A', '3E', 1),
+}
+
 
 def encoding_fields(layout: str) -> set[str]:
     fields = {'opcode', 'map', 'pp', 'w', 'layout'}
@@ -82,10 +93,10 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
     if layout in VECTOR_LAYOUTS:
         if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (0, 32, 64):
             raise ValueError(f'Invalid EVEX broadcast width for {name}')
-        if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout == 'rvm' and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
+        if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout in ('rvm', 'kvm', 'kvmi') and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
             raise ValueError(f'Unsupported non-broadcast EVEX family for {name}')
         if item.get('extension') == 'AVX512BW':
-            if not (layout == 'rvm' and (item['map'], item['opcode']) == BW_ENCODINGS.get(name) and item['pp'] == '66' and item['w'] == 0 and item['tuple'] == 'full' and item['broadcast_bits'] == 0 and not item['embedded_rounding'] and not item['sae']):
+            if not ((layout == 'rvm' and (item['map'], item['opcode']) == BW_ENCODINGS.get(name) and item['w'] == 0) or ((layout, item['map'], item['opcode'], item['w']) == BW_K_ENCODINGS.get(name))) or item['pp'] != '66' or item['tuple'] != 'full' or item['broadcast_bits'] != 0 or item['embedded_rounding'] or item['sae']:
                 raise ValueError(f'Invalid AVX512BW full-vector encoding for {name}')
         if type(item['embedded_rounding']) is not bool:
             raise ValueError(f'Invalid embedded rounding capability for {name}')

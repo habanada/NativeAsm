@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpcmpeqb_wrong_vector",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, xmm3"
+    },
+    {
+      "name": "vpcmpeqb_gpr",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, rax"
+    },
+    {
+      "name": "vpcmpeqb_mask_as_source",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, k3"
+    },
+    {
+      "name": "vpcmpeqb_broadcast",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, byte ptr [rax]{1to64}"
+    },
+    {
+      "name": "vpcmpeqb_sae",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, zmm3, {sae}"
+    },
+    {
+      "name": "vpcmpeqb_er",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpcmpeqb_bad_dest",
+      "asm": "{evex} vpcmpeqb zmm1, zmm17, zmm3"
+    },
+    {
+      "name": "vpcmpeqb_missing_source",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpeqb_wrong_mem",
+      "asm": "{evex} vpcmpeqb k1{k2}, zmm17, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpcmpeqw_wrong_vector",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, xmm3"
+    },
+    {
+      "name": "vpcmpeqw_gpr",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, rax"
+    },
+    {
+      "name": "vpcmpeqw_mask_as_source",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, k3"
+    },
+    {
+      "name": "vpcmpeqw_broadcast",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, byte ptr [rax]{1to64}"
+    },
+    {
+      "name": "vpcmpeqw_sae",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, zmm3, {sae}"
+    },
+    {
+      "name": "vpcmpeqw_er",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpcmpeqw_bad_dest",
+      "asm": "{evex} vpcmpeqw zmm1, zmm17, zmm3"
+    },
+    {
+      "name": "vpcmpeqw_missing_source",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpeqw_wrong_mem",
+      "asm": "{evex} vpcmpeqw k1{k2}, zmm17, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpcmpgtb_wrong_vector",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, xmm3"
+    },
+    {
+      "name": "vpcmpgtb_gpr",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, rax"
+    },
+    {
+      "name": "vpcmpgtb_mask_as_source",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, k3"
+    },
+    {
+      "name": "vpcmpgtb_broadcast",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, byte ptr [rax]{1to64}"
+    },
+    {
+      "name": "vpcmpgtb_sae",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, zmm3, {sae}"
+    },
+    {
+      "name": "vpcmpgtb_er",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpcmpgtb_bad_dest",
+      "asm": "{evex} vpcmpgtb zmm1, zmm17, zmm3"
+    },
+    {
+      "name": "vpcmpgtb_missing_source",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpgtb_wrong_mem",
+      "asm": "{evex} vpcmpgtb k1{k2}, zmm17, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpcmpgtw_wrong_vector",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, xmm3"
+    },
+    {
+      "name": "vpcmpgtw_gpr",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, rax"
+    },
+    {
+      "name": "vpcmpgtw_mask_as_source",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, k3"
+    },
+    {
+      "name": "vpcmpgtw_broadcast",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, byte ptr [rax]{1to64}"
+    },
+    {
+      "name": "vpcmpgtw_sae",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, zmm3, {sae}"
+    },
+    {
+      "name": "vpcmpgtw_er",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpcmpgtw_bad_dest",
+      "asm": "{evex} vpcmpgtw zmm1, zmm17, zmm3"
+    },
+    {
+      "name": "vpcmpgtw_missing_source",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpgtw_wrong_mem",
+      "asm": "{evex} vpcmpgtw k1{k2}, zmm17, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpcmpb_wrong_vector",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, xmm3, 5"
+    },
+    {
+      "name": "vpcmpb_gpr",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, rax, 5"
+    },
+    {
+      "name": "vpcmpb_mask_as_source",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, k3, 5"
+    },
+    {
+      "name": "vpcmpb_broadcast",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, byte ptr [rax]{1to64}, 5"
+    },
+    {
+      "name": "vpcmpb_sae",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, zmm3, {sae}, 5"
+    },
+    {
+      "name": "vpcmpb_er",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, zmm3, {rn-sae}, 5"
+    },
+    {
+      "name": "vpcmpb_bad_dest",
+      "asm": "{evex} vpcmpb zmm1, zmm17, zmm3, 5"
+    },
+    {
+      "name": "vpcmpb_missing_source",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpb_wrong_mem",
+      "asm": "{evex} vpcmpb k1{k2}, zmm17, xmmword ptr [rax], 5"
+    },
+    {
+      "name": "vpcmpub_wrong_vector",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, xmm3, 5"
+    },
+    {
+      "name": "vpcmpub_gpr",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, rax, 5"
+    },
+    {
+      "name": "vpcmpub_mask_as_source",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, k3, 5"
+    },
+    {
+      "name": "vpcmpub_broadcast",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, byte ptr [rax]{1to64}, 5"
+    },
+    {
+      "name": "vpcmpub_sae",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, zmm3, {sae}, 5"
+    },
+    {
+      "name": "vpcmpub_er",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, zmm3, {rn-sae}, 5"
+    },
+    {
+      "name": "vpcmpub_bad_dest",
+      "asm": "{evex} vpcmpub zmm1, zmm17, zmm3, 5"
+    },
+    {
+      "name": "vpcmpub_missing_source",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpub_wrong_mem",
+      "asm": "{evex} vpcmpub k1{k2}, zmm17, xmmword ptr [rax], 5"
+    },
+    {
+      "name": "vpcmpw_wrong_vector",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, xmm3, 5"
+    },
+    {
+      "name": "vpcmpw_gpr",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, rax, 5"
+    },
+    {
+      "name": "vpcmpw_mask_as_source",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, k3, 5"
+    },
+    {
+      "name": "vpcmpw_broadcast",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, byte ptr [rax]{1to64}, 5"
+    },
+    {
+      "name": "vpcmpw_sae",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, zmm3, {sae}, 5"
+    },
+    {
+      "name": "vpcmpw_er",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, zmm3, {rn-sae}, 5"
+    },
+    {
+      "name": "vpcmpw_bad_dest",
+      "asm": "{evex} vpcmpw zmm1, zmm17, zmm3, 5"
+    },
+    {
+      "name": "vpcmpw_missing_source",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpw_wrong_mem",
+      "asm": "{evex} vpcmpw k1{k2}, zmm17, xmmword ptr [rax], 5"
+    },
+    {
+      "name": "vpcmpuw_wrong_vector",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, xmm3, 5"
+    },
+    {
+      "name": "vpcmpuw_gpr",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, rax, 5"
+    },
+    {
+      "name": "vpcmpuw_mask_as_source",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, k3, 5"
+    },
+    {
+      "name": "vpcmpuw_broadcast",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, byte ptr [rax]{1to64}, 5"
+    },
+    {
+      "name": "vpcmpuw_sae",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, zmm3, {sae}, 5"
+    },
+    {
+      "name": "vpcmpuw_er",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, zmm3, {rn-sae}, 5"
+    },
+    {
+      "name": "vpcmpuw_bad_dest",
+      "asm": "{evex} vpcmpuw zmm1, zmm17, zmm3, 5"
+    },
+    {
+      "name": "vpcmpuw_missing_source",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17"
+    },
+    {
+      "name": "vpcmpuw_wrong_mem",
+      "asm": "{evex} vpcmpuw k1{k2}, zmm17, xmmword ptr [rax], 5"
+    }
+  ]
+}

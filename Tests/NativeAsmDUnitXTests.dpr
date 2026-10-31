@@ -31,6 +31,7 @@ uses
   NativeAsm.Tests.EvexDqConvert in 'DUnitX\NativeAsm.Tests.EvexDqConvert.pas',
   NativeAsm.Tests.EvexBw in 'DUnitX\NativeAsm.Tests.EvexBw.pas',
   NativeAsm.Tests.EvexBwPackMul in 'DUnitX\NativeAsm.Tests.EvexBwPackMul.pas',
+  NativeAsm.Tests.EvexBwCompare in 'DUnitX\NativeAsm.Tests.EvexBwCompare.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var
