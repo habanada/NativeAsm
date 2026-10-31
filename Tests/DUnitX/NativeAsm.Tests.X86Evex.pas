@@ -259,8 +259,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1515), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(189), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -746,7 +746,7 @@ begin
   ExpectPrefixError(procedure begin TX86PrefixEncoder.Evex(C, P, xerNearest); end);
   C.Mode := xemVector;
   P.RmField := TX86RegisterRef.Vec(3, xrw256);
-  ExpectPrefixError(procedure begin TX86PrefixEncoder.Evex(C, P, xerNearest); end);
+  TX86PrefixEncoder.Evex(C, P, xerNearest);
   P.RmField := TX86RegisterRef.Gp(3, xrw64);
   ExpectPrefixError(procedure begin TX86PrefixEncoder.Evex(C, P, xerNearest); end);
   P.HasRm := False;
@@ -1919,8 +1919,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1515), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(189), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2844,8 +2844,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1515), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(189), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
   Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
   Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));

@@ -222,6 +222,24 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared DQ check bodies passed'), 'DQ completion marker missing')
     print(f'FPC {"checked" if checked else "optimized"}: {len(dq_methods)} shared DQ test bodies passed (assertion shim, NOT DUnitX)')
+    dq_convert = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexDqConvert.pas'
+    text = dq_convert.read_text(encoding='utf-8-sig')
+    dq_convert_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(dq_convert_methods) == len(set(dq_convert_methods)) == 15, 'Expected 15 DQ conversion test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexDqConvertTests);', '')
+    (folder / dq_convert.name).write_text(text, encoding='utf-8')
+    for include in (ROOT / 'Tests/DUnitX').glob('NativeAsm.Tests.EvexDqConvert.*.inc'):
+        (folder / include.name).write_bytes(include.read_bytes())
+    runner = 'program dq_convert_checks; uses SysUtils, NativeAsm.Tests.EvexDqConvert; var T: TEvexDqConvertTests; begin T := TEvexDqConvertTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in dq_convert_methods)
+    runner += "finally T.Free; end; Writeln('All shared DQ conversion check bodies passed'); end.\n"
+    (folder / 'dq_convert_checks.dpr').write_text(runner)
+    checks = folder / 'dq_convert_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'dq_convert_checks.dpr'], cwd=folder)
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared DQ conversion check bodies passed'), 'DQ conversion completion marker missing')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(dq_convert_methods)} shared DQ conversion test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -242,7 +260,23 @@ def memory_widths(db: list[dict]) -> dict[str, int]:
 
 def request_for(value: str, sizes: dict[str, int]) -> str:
     name = value.replace('addr32 ', '').replace('{evex} ', '').split()[0]
-    return statement(value, sizes.get(name, 0))[0]
+    request = statement(value, sizes.get(name, 0))[0]
+    if not request.startswith('E|'):
+        return request
+    hint = 0
+    broadcast = re.search(r'\{1to(\d+)\}', value)
+    if broadcast:
+        memory = re.search(r'\b(byte|word|dword|qword) ptr [^,}]*\{1to\d+\}', value)
+        require(memory is not None, f'Cannot derive EVEX broadcast vector length: {value}')
+        element = {'byte': 8, 'word': 16, 'dword': 32, 'qword': 64}[memory.group(1)]
+        fields = request.split('|')
+        first = fields[-1].split(';', 1)[0].split(':')
+        destination = int(first[2]) if first[0] == 'V' else 0
+        total = max(destination, element * int(broadcast.group(1)))
+        require(total in (128, 256, 512), f'Invalid EVEX broadcast vector length: {value}')
+        hint = {128: 1, 256: 2, 512: 3}[total]
+    fields = request.split('|')
+    return '|'.join(fields[:-1] + [str(hint), fields[-1]])
 
 
 def comparable_request(request: str) -> str:
@@ -430,11 +464,11 @@ def main() -> int:
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(1515)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(1623)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1515,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'shared_insert_extract_test_methods_per_profile':18,'shared_dq_test_methods_per_profile':25,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1623,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'shared_insert_extract_test_methods_per_profile':18,'shared_dq_test_methods_per_profile':25,'shared_dq_convert_test_methods_per_profile':15,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[-1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)

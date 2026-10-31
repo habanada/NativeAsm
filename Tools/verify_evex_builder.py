@@ -218,6 +218,8 @@ PUBLIC_METHODS = """
     function Evex(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder; overload;
     function Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
       Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): TAsmBuilder; overload;
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+      Rounding: TEvexRoundingMode; SuppressExceptions: Boolean; VectorLengthHint: TEvexVectorLengthHint): TAsmBuilder; overload;
     function Opmask(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder;
 """
 
@@ -246,11 +248,11 @@ def static_check() -> int:
     tests = TEST.read_text(encoding='utf-8-sig')
     methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', tests)
     definitions = re.findall(r'procedure TEvexBuilderTests\.(\w+)', tests)
-    require(len(methods) == 30 and len(set(methods)) == 30, 'Expected 30 Builder test methods')
+    require(len(methods) == 31 and len(set(methods)) == 31, 'Expected 31 Builder test methods')
     require(all(definitions.count(m) == 1 for m in methods), 'Builder test declaration/definition mismatch')
     require('B.Pxor(XMM0, XMM1).Vaddps(YMM0, YMM1, YMM2).Andn(RAX, RCX, RDX)' in tests, 'Existing helper coexistence check missing')
     require('for Mode := 0 to 3 do CheckPendingPrefix(P, Mode)' in tests and 'CheckPendingPrefix(P, 5)' in tests, 'Valid/invalid pending-prefix matrix missing')
-    require('for Mode := 6 to 261 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests and "'vfmsubadd231pd'" in tests and "'vptestnmq'" in tests and "'vinsertf32x4'" in tests and "'vextracti64x4'" in tests and "'vpmullq'" in tests and "'vextracti32x8'" in tests, 'EVEX pending-prefix regression matrix missing')
+    require('for Mode := 6 to 297 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests and "'vfmsubadd231pd'" in tests and "'vptestnmq'" in tests and "'vinsertf32x4'" in tests and "'vextracti64x4'" in tests and "'vpmullq'" in tests and "'vextracti32x8'" in tests and "'vcvtqq2ps'" in tests and "'vcvttps2uqq'" in tests, 'EVEX pending-prefix regression matrix missing')
     for path in [TEST, ROOT/'Tests/Standalone/NativeAsm.EncodingProbe.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dproj']:
         data = path.read_bytes()
         require(b'\n' not in data.replace(b'\r\n',b''), f'CRLF required: {path.name}')
@@ -258,7 +260,7 @@ def static_check() -> int:
         text = (ROOT/f'Tests/NativeAsmDUnitXTests.{suffix}').read_text(encoding='utf-8-sig')
         require(text.count('DUnitX\\NativeAsm.Tests.EvexBuilder.pas') == 1, 'Builder fixture integration missing/duplicated')
     ET.parse(ROOT/'Tests/NativeAsmDUnitXTests.dproj')
-    print('Static: existing Builder preserved by hash projection; 30 tests; prefix/append, helper and project contracts OK')
+    print('Static: existing Builder preserved by hash projection; 31 tests; prefix/append, helper and project contracts OK')
     return len(methods)
 
 
@@ -290,9 +292,10 @@ def mutation_checks(compiler: Path, units: Path, folder: Path) -> list[str]:
     mutations = [
         ('evex_missing_cleanup', evex, opmask, body.replace('    FEncoder.TakePendingInstructionOptions;\n','')),
         ('opmask_missing_cleanup', opmask, end, kbody.replace('    FEncoder.TakePendingInstructionOptions;\n','')),
-        ('evex_lost_options', evex, opmask, body.replace('Encode(Mnemonic, Operands, Options, Rounding, SuppressExceptions)', 'Encode(Mnemonic, Operands, Default(TEvexOptions), Rounding, SuppressExceptions)')),
-        ('evex_lost_rounding', evex, opmask, body.replace('Options, Rounding, SuppressExceptions);', 'Options, erNone, SuppressExceptions);')),
-        ('evex_lost_sae', evex, opmask, body.replace('Options, Rounding, SuppressExceptions);', 'Options, Rounding, False);')),
+        ('evex_lost_options', evex, opmask, body.replace('Encode(Mnemonic, Operands, Options, Rounding, SuppressExceptions, VectorLengthHint)', 'Encode(Mnemonic, Operands, Default(TEvexOptions), Rounding, SuppressExceptions, VectorLengthHint)')),
+        ('evex_lost_rounding', evex, opmask, body.replace('Options, Rounding, SuppressExceptions, VectorLengthHint);', 'Options, erNone, SuppressExceptions, VectorLengthHint);')),
+        ('evex_lost_sae', evex, opmask, body.replace('Options, Rounding, SuppressExceptions, VectorLengthHint);', 'Options, Rounding, False, VectorLengthHint);')),
+        ('evex_lost_vector_length_hint', evex, opmask, body.replace('Options, Rounding, SuppressExceptions, VectorLengthHint);', 'Options, Rounding, SuppressExceptions, evlhAuto);')),
         ('evex_partial_append_on_error', evex, opmask, body.replace('  Code := TEvexInstructionEncoder.Encode', '  FEncoder.EmitRaw($90);\n  Code := TEvexInstructionEncoder.Encode')),
     ]
     flags = ['-n','-Mdelphi','-dWIN64','-B','-vew','-Cr','-Co','-gl',
@@ -306,7 +309,7 @@ def mutation_checks(compiler: Path, units: Path, folder: Path) -> list[str]:
             run([str(compiler),*flags,'-o'+str(exe),'builder_checks.dpr'],cwd=folder)
             output = subprocess.run([str(exe)],capture_output=True,text=True,timeout=120)
             require(output.returncode != 0 and 'All shared Builder test bodies passed' not in output.stdout, 'Undetected mutation: '+name)
-            require('Exception:' in output.stderr or 'EInvalidOpException:' in output.stderr, 'Mutation did not fail through an assertion/exception: '+name)
+            require('Exception:' in output.stderr or 'EInvalidOpException:' in output.stderr or 'EX86EvexError:' in output.stderr, 'Mutation did not fail through an assertion/exception: '+name)
             detected.append(name)
     finally:
         source.write_text(original)
@@ -353,14 +356,14 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(golden)]} == set(range(1515)), 'Builder EVEX coverage incomplete')
+            require({f for f,_ in actual[:len(golden)]} == set(range(1623)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
                 mutations = mutation_checks(compiler, units, exe.parent)
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'evex_forms': 1515, 'opmask_forms': 13,
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'dq_convert_methods_per_profile': 15, 'evex_forms': 1623, 'opmask_forms': 13,
                   'legacy_standalone_per_profile': {'static_db_regression': 'passed', 'encoding_passed': 277, 'encoding_failed': 0},
                   'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
                   'runtime_fixture_per_profile': {'offline_passed': 7, 'runtime_ignored': 58, 'windows_apis_executed': False}}

@@ -12,15 +12,16 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'convert': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4', 'tuple2': 'etkTuple2', 'tuple8': 'etkTuple8'}
-VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
+VECTOR_LAYOUTS = ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
 
 
 def encoding_fields(layout: str) -> set[str]:
     fields = {'opcode', 'map', 'pp', 'w', 'layout'}
     if layout in VECTOR_LAYOUTS:
         result = fields | {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'}
+        if layout == 'convert': result.add('shape')
         if layout == 'vmi': result.add('fixed_reg')
         return result
     if layout == 'move':
@@ -52,6 +53,29 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
             raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
         if layout == 'rm' and item['tuple'] != 'half':
             raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
+        if layout == 'convert':
+            shape = item['shape']
+            if shape not in ('same', 'widen', 'narrow'):
+                raise ValueError(f'Invalid EVEX conversion shape for {name}')
+            if item['tuple'] != ('half' if shape == 'widen' else 'full'):
+                raise ValueError(f'EVEX conversion tuple does not match shape for {name}')
+            allowed = {
+                ('E6', 'F3', 1, 64, 'same', True, False),
+                ('5B', 'none', 1, 64, 'narrow', True, False),
+                ('7A', 'F3', 1, 64, 'same', True, False),
+                ('7A', 'F2', 1, 64, 'narrow', True, False),
+                ('7B', '66', 1, 64, 'same', True, False),
+                ('79', '66', 1, 64, 'same', True, False),
+                ('7A', '66', 1, 64, 'same', False, True),
+                ('78', '66', 1, 64, 'same', False, True),
+                ('7B', '66', 0, 32, 'widen', True, False),
+                ('79', '66', 0, 32, 'widen', True, False),
+                ('7A', '66', 0, 32, 'widen', False, True),
+                ('78', '66', 0, 32, 'widen', False, True)
+            }
+            key = (opcode, item['pp'], item['w'], item['broadcast_bits'], shape, item['embedded_rounding'], item['sae'])
+            if item['map'] != '0F' or key not in allowed:
+                raise ValueError(f'Unsupported AVX-512DQ packed conversion encoding for {name}')
         if layout in ('rmi', 'rvmi', 'vmi') and (item['embedded_rounding'] or item['sae']):
             raise ValueError(f'Immediate EVEX layout does not support SAE/ER for {name}')
         if layout == 'kvm' and (item['embedded_rounding'] or item['sae']):
@@ -117,7 +141,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -135,6 +159,8 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
             raise ValueError('Insert/extract EVEX layouts require schema version 9')
         if instruction.get('extension') == 'AVX512DQ' and source['version'] < 10:
             raise ValueError('AVX512DQ EVEX forms require schema version 10')
+        if layout == 'convert' and source['version'] < 11:
+            raise ValueError('Packed DQ conversion forms require schema version 11')
         fields = {'mnemonic', 'extension'} | encoding_fields(layout)
         if 'variants' in instruction:
             fields.add('variants')
@@ -221,9 +247,19 @@ def generate(data: bytes) -> str:
             bits = instruction['broadcast_bits']
             memory_bits = vector_bits if instruction['tuple'] == 'full' else vector_bits // 2
             rm_register_bits = max(128, memory_bits)
+            register_bits = vector_bits
+            if layout == 'convert':
+                shape = instruction['shape']
+                if shape == 'widen':
+                    memory_bits = vector_bits // 2
+                    rm_register_bits = max(128, memory_bits)
+                elif shape == 'narrow':
+                    memory_bits = vector_bits
+                    rm_register_bits = vector_bits
+                    register_bits = max(128, vector_bits // 2)
             variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_register_bits]), ('ermMemory', f'xms{memory_bits}', memory_bits // 8, f'm{memory_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
             tuple_kind = TUPLES[instruction['tuple']]
-            register_bits, index_length, index_size = vector_bits, 'dbvlNone', 'xmsUnspecified'
+            index_length, index_size = 'dbvlNone', 'xmsUnspecified'
         elif layout == 'move':
             variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}')]
             register_bits, rm_register_bits = vector_bits, vector_bits
@@ -247,8 +283,8 @@ def generate(data: bytes) -> str:
             form_layout = 'eolMr' if store else LAYOUTS[layout]
             form_prefix = prefix.rsplit('Opcode: $', 1)[0] + 'Opcode: $' + instruction['store_opcode'] if store else prefix
             requires_vl = str(vector_bits != 512)
-            rounding = str(layout == 'rvm' and instruction.get('embedded_rounding', False) and vector_bits == 512 and kind == 'ermRegister')
-            sae = str(layout in ('rvm', 'rm', 'kvmi') and instruction.get('sae', False) and vector_bits == 512 and kind == 'ermRegister')
+            rounding = str(layout in ('rvm', 'convert') and instruction.get('embedded_rounding', False) and vector_bits == 512 and kind == 'ermRegister')
+            sae = str(layout in ('rvm', 'rm', 'convert', 'kvmi') and instruction.get('sae', False) and vector_bits == 512 and kind == 'ermRegister')
             rm_length = f'dbvl{rm_register_bits}' if rm_register_bits and not store else 'dbvlNone'
             indices[index].append(len(form_lines))
             fixed_reg = instruction.get('fixed_reg', 0)
@@ -270,7 +306,7 @@ def generate(data: bytes) -> str:
                 operands = f'{vector}, {vector}, {argument}, imm8'
             elif layout == 'extract':
                 operands = f'{argument}, {vector}, imm8'
-            elif layout in ('gather', 'rm', 'move') and not store:
+            elif layout in ('gather', 'rm', 'convert', 'move') and not store:
                 operands = f'{register}, {argument}'
             else:
                 operands = f'{argument}, {register}'

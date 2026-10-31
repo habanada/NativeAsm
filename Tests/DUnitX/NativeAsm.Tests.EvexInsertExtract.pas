@@ -126,8 +126,8 @@ end;
 procedure TEvexInsertExtractTests.InventoryAndStableIds;
 var N, W, Kind, Position, F: Integer;
 begin
-  Assert.AreEqual(Integer(1515), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(189), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(1623), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(201), Integer(TEvexInstructionDb.MnemonicCount));
   for N := 0 to High(TupleNames) do
   begin
     Assert.AreEqual(TupleNames[N], TEvexInstructionDb.MnemonicName(TupleMnemonicIds[N]));

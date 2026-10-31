@@ -400,8 +400,8 @@ begin
         if (Control.Mode <> xemVector) or (Control.VectorLength <> xel512) or not Control.BroadcastOrRounding then
           raise EX86PrefixEncodingError.Create('Embedded rounding requires vector EVEX.512 with EVEX.b');
         if Operands.HasAddress or not Operands.HasRm then raise EX86PrefixEncodingError.Create('Embedded rounding requires a register r/m operand');
-        if (Operands.RmField.Kind <> xrkVector) or (Operands.RmField.Width <> xrw512) then
-          raise EX86PrefixEncodingError.Create('Packed embedded rounding requires a ZMM r/m operand');
+        if Operands.RmField.Kind <> xrkVector then
+          raise EX86PrefixEncodingError.Create('Packed embedded rounding requires a vector r/m operand');
         LL := Byte(Ord(Rounding) - 1);
       end;
   else

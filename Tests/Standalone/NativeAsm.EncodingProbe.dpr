@@ -113,6 +113,7 @@ var
   Options: TEvexOptions;
   Rounding: TEvexRoundingMode;
   Sae: Boolean;
+  VectorLengthHint: TEvexVectorLengthHint;
   Operands: TArray<TX86Operand>;
   Bytes: TBytes;
   I, FormIndex: Integer;
@@ -125,6 +126,7 @@ begin
   Options := Default(TEvexOptions);
   Rounding := erNone;
   Sae := False;
+  VectorLengthHint := evlhAuto;
   if Family = 'E' then
   begin
     Options.MaskID := Byte(StrToInt(Take(Value, '|')));
@@ -132,6 +134,7 @@ begin
     Options.Broadcast := StrToInt(Take(Value, '|')) <> 0;
     Rounding := TEvexRoundingMode(StrToInt(Take(Value, '|')));
     Sae := StrToInt(Take(Value, '|')) <> 0;
+    VectorLengthHint := TEvexVectorLengthHint(StrToInt(Take(Value, '|')));
   end;
   Operands := nil;
   while Value <> '' do
@@ -142,11 +145,11 @@ begin
   end;
   if Family = 'E' then
   begin
-    FormIndex := TEvexInstructionEncoder.SelectForm(Mnemonic, Operands, Options, Rounding, Sae);
+    FormIndex := TEvexInstructionEncoder.SelectForm(Mnemonic, Operands, Options, Rounding, Sae, VectorLengthHint);
 {$IFDEF NATIVEASM_BUILDER_PROBE}
     Builder := TAsmBuilder.New;
     try
-      Builder.Evex(Mnemonic, Operands, Options, Rounding, Sae);
+      Builder.Evex(Mnemonic, Operands, Options, Rounding, Sae, VectorLengthHint);
       Bytes := Builder.Build;
     finally
       Builder.Free;

@@ -916,6 +916,7 @@ var
   Options: TEvexOptions;
   Operands: TArray<TX86Operand>;
   Name: string;
+  Hint: TEvexVectorLengthHint;
 begin
   Count := 0;
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
@@ -923,11 +924,18 @@ begin
     Options := FormOptions(I);
     Operands := FormOperands(I, 0, xs4);
     Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
-    Assert.AreEqual(Integer(I), Integer(TEvexInstructionEncoder.SelectForm(Name, Operands, Options)), Name);
+    case TEvexInstructionDb.Form(I)^.VectorLength of
+      dbvl128: Hint := evlh128;
+      dbvl256: Hint := evlh256;
+      dbvl512: Hint := evlh512;
+    else
+      Hint := evlhAuto;
+    end;
+    Assert.AreEqual(Integer(I), Integer(TEvexInstructionEncoder.SelectForm(Name, Operands, Options, erNone, False, Hint)), Name);
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(1515), Integer(Count));
+  Assert.AreEqual(Integer(1623), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;

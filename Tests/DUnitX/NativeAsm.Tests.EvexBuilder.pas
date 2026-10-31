@@ -30,6 +30,7 @@ type
     [Test] procedure AllRoundingModesForwarded;
     [Test] procedure StandaloneSaeForwarded;
     [Test] procedure BroadcastAndHalfTuplesForwarded;
+    [Test] procedure VectorLengthHintForwarded;
     [Test] procedure MixedWidthVsibForwarded;
     [Test] procedure OpmaskTransferDirections;
     [Test] procedure ExistingHelperChainCoexists;
@@ -90,6 +91,17 @@ begin
   end;
 end;
 
+function Hint(Length: TDbVectorLength): TEvexVectorLengthHint;
+begin
+  case Length of
+    dbvl128: Result := evlh128;
+    dbvl256: Result := evlh256;
+    dbvl512: Result := evlh512;
+  else
+    Result := evlhAuto;
+  end;
+end;
+
 procedure TEvexBuilderTests.CheckBytes(const Expected, Actual: array of Byte);
 var
   I: Integer;
@@ -114,6 +126,7 @@ const
   CompareNames: array[0..13] of string = ('vcmpps', 'vcmppd', 'vpcmpd', 'vpcmpq', 'vpcmpud', 'vpcmpuq', 'vpcmpeqd', 'vpcmpeqq', 'vpcmpgtd', 'vpcmpgtq', 'vptestmd', 'vptestmq', 'vptestnmd', 'vptestnmq');
   TupleNames: array[0..7] of string = ('vinsertf32x4', 'vinsertf64x4', 'vinserti32x4', 'vinserti64x4', 'vextractf32x4', 'vextractf64x4', 'vextracti32x4', 'vextracti64x4');
   DqNames: array[0..16] of string = ('vandps', 'vandpd', 'vandnps', 'vandnpd', 'vorps', 'vorpd', 'vxorps', 'vxorpd', 'vpmullq', 'vinsertf64x2', 'vinsertf32x8', 'vinserti64x2', 'vinserti32x8', 'vextractf64x2', 'vextractf32x8', 'vextracti64x2', 'vextracti32x8');
+  DqConvertNames: array[0..11] of string = ('vcvtqq2pd', 'vcvtqq2ps', 'vcvtuqq2pd', 'vcvtuqq2ps', 'vcvtpd2qq', 'vcvtpd2uqq', 'vcvttpd2qq', 'vcvttpd2uqq', 'vcvtps2qq', 'vcvtps2uqq', 'vcvttps2qq', 'vcvttps2uqq');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -148,6 +161,9 @@ begin
         220..227: B.Evex(TupleNames[Mode - 220], [V(0), V(1), V(2)], Default(TEvexOptions));
         228..244: B.Evex(DqNames[Mode - 228], [V(0), V(1), V(2)]);
         245..261: B.Evex(DqNames[Mode - 245], [V(0), V(1), V(2)], Default(TEvexOptions));
+        262..273: B.Evex(DqConvertNames[Mode - 262], [V(0), V(1)]);
+        274..285: B.Evex(DqConvertNames[Mode - 274], [V(0), V(1)], Default(TEvexOptions));
+        286..297: B.Evex(DqConvertNames[Mode - 286], [V(0), V(1)], Default(TEvexOptions), erNone, False, evlh512);
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -248,6 +264,22 @@ begin
     O.Broadcast := False;
     B.Evex('vcvtps2pd', [V(17), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 4064), xms256)], O);
     Golden('tuples', B, [$62, $C1, $6C, $D2, $58, $4C, $24, $7F, $62, $C1, $7C, $CA, $5A, $4C, $24, $7F]);
+  finally
+    B.Free;
+  end;
+end;
+
+procedure TEvexBuilderTests.VectorLengthHintForwarded;
+var B: TAsmBuilder; O: TEvexOptions; Ops: TArray<TX86Operand>;
+begin
+  B := TAsmBuilder.New;
+  try
+    O := Default(TEvexOptions); O.MaskID := 1; O.Broadcast := True;
+    Ops := TArray<TX86Operand>.Create(V(17, xrw128), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms64));
+    B.Evex('vcvtqq2ps', Ops, O, erNone, False, evlh128);
+    CheckBytes(TEvexInstructionEncoder.Encode('vcvtqq2ps', Ops, O, erNone, False, evlh128), B.Build);
+    B.Reset.Evex('vcvtqq2ps', Ops, O, erNone, False, evlh256);
+    CheckBytes(TEvexInstructionEncoder.Encode('vcvtqq2ps', Ops, O, erNone, False, evlh256), B.Build);
   finally
     B.Free;
   end;
@@ -486,7 +518,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 261 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 297 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;
@@ -672,7 +704,7 @@ begin
       else
         raise Exception.Create('Unsupported EVEX test layout');
       end;
-      B.Reset.Evex(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), Ops, O);
+      B.Reset.Evex(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), Ops, O, erNone, False, Hint(F^.VectorLength));
       CheckBytes(TEvexInstructionEncoder.EncodeForm(I, Ops, O), B.Build);
     end;
   finally

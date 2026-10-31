@@ -28,6 +28,7 @@ uses
   NativeAsm.Tests.EvexCompare in 'DUnitX\NativeAsm.Tests.EvexCompare.pas',
   NativeAsm.Tests.EvexInsertExtract in 'DUnitX\NativeAsm.Tests.EvexInsertExtract.pas',
   NativeAsm.Tests.EvexDq in 'DUnitX\NativeAsm.Tests.EvexDq.pas',
+  NativeAsm.Tests.EvexDqConvert in 'DUnitX\NativeAsm.Tests.EvexDqConvert.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var
