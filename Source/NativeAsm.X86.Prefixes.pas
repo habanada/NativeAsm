@@ -123,6 +123,16 @@ begin
   end;
 end;
 
+procedure ValidateVexFieldRegister(const R: TX86RegisterRef);
+begin
+  if R.Kind = xrkMask then
+  begin
+    if not R.IsValid then raise EX86PrefixEncodingError.Create('Invalid VEX mask register');
+  end
+  else
+    ValidateLegacyFieldRegister(R, False);
+end;
+
 procedure ValidateEvexFieldRegister(const R: TX86RegisterRef);
 begin
   if not R.IsValid then raise EX86PrefixEncodingError.Create('Invalid EVEX register');
@@ -332,9 +342,9 @@ var
 begin
   if not (Control.OpcodeMap in [xom1, xom2, xom3]) then raise EX86PrefixEncodingError.Create('VEX encoding requires map 1..3');
   ValidateOperandShape(Operands);
-  if Operands.HasReg then ValidateLegacyFieldRegister(Operands.RegField, False);
-  if Operands.HasRm then ValidateLegacyFieldRegister(Operands.RmField, False);
-  if Operands.HasVvvv then ValidateLegacyFieldRegister(Operands.Vvvv, False);
+  if Operands.HasReg then ValidateVexFieldRegister(Operands.RegField);
+  if Operands.HasRm then ValidateVexFieldRegister(Operands.RmField);
+  if Operands.HasVvvv then ValidateVexFieldRegister(Operands.Vvvv);
   if HasHigh8(Operands) then raise EX86PrefixEncodingError.Create('High-byte GPR cannot be used with VEX');
   if Operands.HasAddress and ((Operands.Address.BaseBit4 <> 0) or (Operands.Address.IndexBit4 <> 0)) then raise EX86PrefixEncodingError.Create('Address requires APX/EVEX encoding');
   R := 0; X := 0; B := 0; V := 0;

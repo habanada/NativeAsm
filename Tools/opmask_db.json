@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "forms": [
+    {
+      "mnemonic": "kandnw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 1,
+      "opcode": "42",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kandw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 1,
+      "opcode": "41",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kmovw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "90",
+      "operands": [
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kmovw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "90",
+      "operands": [
+        "k",
+        "m16"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kmovw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "91",
+      "operands": [
+        "m16",
+        "k"
+      ],
+      "reg": 1,
+      "rm": 0,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kmovw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "92",
+      "operands": [
+        "k",
+        "r32"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kmovw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "93",
+      "operands": [
+        "r32",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "knotw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "44",
+      "operands": [
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kortestw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 0,
+      "opcode": "98",
+      "operands": [
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": true
+    },
+    {
+      "mnemonic": "korw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 1,
+      "opcode": "45",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kunpckbw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "l": 1,
+      "opcode": "4B",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kxnorw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 1,
+      "opcode": "46",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kxorw",
+      "extension": "AVX512F",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "l": 1,
+      "opcode": "47",
+      "operands": [
+        "k",
+        "k",
+        "k"
+      ],
+      "reg": 0,
+      "rm": 2,
+      "vvvv": 1,
+      "writes_flags": false
+    }
+  ]
+}

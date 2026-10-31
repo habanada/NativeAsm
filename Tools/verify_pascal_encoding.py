@@ -1,0 +1,268 @@
+from __future__ import annotations
+
+import argparse
+import ctypes
+import hashlib
+import json
+import os
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from encoding_reference import assemble, require, run, statement, tool
+import verify_evex_db
+import verify_evex_runtime as runtime
+import verify_opmask
+import verify_opmask_runtime
+
+ROOT = Path(__file__).resolve().parents[1]
+UNITS = ['Types', 'InstructionDB', 'InstructionDB.Generated', 'X86.Model', 'X86.Addressing',
+         'X86.Prefixes', 'X86.Encoding', 'Evex.Db', 'Evex.Db.Generated', 'Evex.Encoder',
+         'Opmask.Db', 'Opmask.Db.Generated', 'Opmask.Encoder']
+
+
+def build_probe(compiler: Path, units: Path, folder: Path, checked: bool) -> tuple[Path, list[str]]:
+    folder.mkdir()
+    for name in UNITS:
+        src = ROOT / 'Source' / ('NativeAsm.' + name + '.pas')
+        text = src.read_text(encoding='utf-8-sig').replace('System.SysUtils', 'SysUtils')
+        (folder / src.name).write_text(text, encoding='utf-8')
+    source = ROOT / 'Tests/Standalone/NativeAsm.EncodingProbe.dpr'
+    (folder / source.name).write_text(source.read_text(encoding='utf-8-sig').replace('System.SysUtils', 'SysUtils'))
+    flags = ['-n', '-Mdelphi', '-dWIN64', '-B', '-vew', '-Fu' + str(units / 'rtl'), '-Fu' + str(units / 'rtl-objpas'), '-Fu' + str(folder), '-Fi' + str(folder)]
+    flags += ['-Cr', '-Co', '-gl'] if checked else ['-O2']
+    exe = folder / 'encoding_probe'
+    compiled = run([str(compiler), *flags, '-o' + str(exe), source.name], cwd=folder)
+    require('Error:' not in compiled.stdout, 'FPC compiler error')
+    tests = ROOT / 'Tests/DUnitX/NativeAsm.Tests.Opmask.pas'
+    text = tests.read_text(encoding='utf-8-sig')
+    methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TOpmaskTests);', '')
+    (folder / tests.name).write_text(text, encoding='utf-8')
+    (folder / verify_opmask.GOLDEN.name).write_bytes(verify_opmask.GOLDEN.read_bytes())
+    (folder / 'NativeAsm.ProbeAssertions.pas').write_text('''unit NativeAsm.ProbeAssertions;
+interface
+uses SysUtils;
+type Assert = class
+  class procedure AreEqual(Expected, Actual: Integer); overload; static;
+  class procedure AreEqual(const Expected, Actual: string); overload; static;
+  class procedure IsTrue(Value: Boolean; const Message: string = ''); static;
+  class procedure IsFalse(Value: Boolean; const Message: string = ''); static;
+end;
+implementation
+class procedure Assert.AreEqual(Expected, Actual: Integer);
+begin if Expected <> Actual then raise Exception.CreateFmt('Expected %d, actual %d', [Expected, Actual]); end;
+class procedure Assert.AreEqual(const Expected, Actual: string);
+begin if Expected <> Actual then raise Exception.Create('Expected ' + Expected + ', actual ' + Actual); end;
+class procedure Assert.IsTrue(Value: Boolean; const Message: string);
+begin if not Value then raise Exception.Create('Expected True: ' + Message); end;
+class procedure Assert.IsFalse(Value: Boolean; const Message: string);
+begin if Value then raise Exception.Create('Expected False: ' + Message); end;
+end.
+''')
+    runner = "program checks; uses SysUtils, NativeAsm.Tests.Opmask; var T: TOpmaskTests; begin T := TOpmaskTests.Create; try\n"
+    for name in methods:
+        runner += f"Writeln('{name}'); T.{name};\n"
+    runner += "finally T.Free; end; Writeln('All shared opmask check bodies passed'); end.\n"
+    (folder / 'checks.dpr').write_text(runner)
+    checks = folder / 'checks'
+    compiled = run([str(compiler), *flags, '-o' + str(checks), 'checks.dpr'], cwd=folder)
+    require('Error:' not in compiled.stdout, 'FPC check compile error')
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared opmask check bodies passed'), 'Missing check completion marker')
+    print(f'FPC {"range/overflow checked" if checked else "optimized -O2"}: {len(methods)} shared Opmask test bodies passed (assertion shim, NOT DUnitX)')
+    return exe, methods
+
+
+def probe(exe: Path, requests: list[str]) -> list[tuple[int, bytes]]:
+    output = run([str(exe)], input='\n'.join(requests) + '\n').stdout.splitlines()
+    require(len(output) == len(requests), 'Pascal encoder output count mismatch')
+    result = []
+    for request, line in zip(requests, output):
+        require(not line.startswith('ERROR|'), f'Pascal rejected {request}: {line}')
+        form, code = line.split('|')
+        result.append((int(form), bytes.fromhex(code)))
+    return result
+
+
+def memory_widths(db: list[dict]) -> dict[str, int]:
+    return {f['name']: f['size']*8 for f in db if f['RmKind'] == 'ermVsib'}
+
+
+def request_for(value: str, sizes: dict[str, int]) -> str:
+    name = value.replace('addr32 ', '').replace('{evex} ', '').split()[0]
+    return statement(value, sizes.get(name, 0))[0]
+
+
+def comparable_request(request: str) -> str:
+    fields = request.split('|')
+    operands = []
+    for token in fields[-1].split(';'):
+        parts = token.split(':')
+        if parts[0] == 'M' and parts[2:5] == ['32', '-1', 'N']:
+            parts[8] = str(int(parts[8]) & 0xFFFFFFFF)
+        operands.append(':'.join(parts))
+    fields[-1] = ';'.join(operands)
+    return '|'.join(fields)
+
+
+def capstone_child(manifest: Path) -> int:
+    content = json.loads(manifest.read_text())
+    lib = ctypes.CDLL(content['library'])
+    major, minor = ctypes.c_int(), ctypes.c_int()
+    lib.cs_version(ctypes.byref(major), ctypes.byref(minor))
+    require(major.value == 3, 'This explicit ABI adapter supports the supplied Capstone 3 library only')
+    class Insn(ctypes.Structure):
+        _fields_ = [('id', ctypes.c_uint), ('address', ctypes.c_uint64), ('size', ctypes.c_uint16),
+                    ('bytes', ctypes.c_ubyte*16), ('mnemonic', ctypes.c_char*32), ('op_str', ctypes.c_char*160), ('detail', ctypes.c_void_p)]
+    lib.cs_open.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_size_t)]
+    lib.cs_disasm.argtypes = [ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint64, ctypes.c_size_t, ctypes.POINTER(ctypes.POINTER(Insn))]
+    lib.cs_disasm.restype = ctypes.c_size_t
+    lib.cs_free.argtypes = [ctypes.POINTER(Insn), ctypes.c_size_t]
+    lib.cs_close.argtypes = [ctypes.POINTER(ctypes.c_size_t)]
+    handle = ctypes.c_size_t()
+    require(lib.cs_open(3, 8, ctypes.byref(handle)) == 0, 'Capstone x86-64 open failed')
+    stats = {family: {'full_match': 0, 'no_decode': 0, 'mismatch': 0, 'address_format_normalized': 0} for family in ('EVEX','Opmask')}
+    examples, mismatches = [], []
+    for case in content['cases']:
+        blob = bytes.fromhex(case['hex'])
+        output = ctypes.POINTER(Insn)()
+        count = lib.cs_disasm(handle.value, blob, len(blob), 0, 1, ctypes.byref(output))
+        status, decoded, normalized, format_normalized = 'no_decode', '', '', False
+        if count:
+            item = output[0]
+            decoded = item.mnemonic.decode() + ' ' + item.op_str.decode()
+            try:
+                prefix = 'addr32 ' if blob[0] == 0x67 else ''
+                normalized = request_for(prefix + decoded, content['memory_widths'])
+                equal = comparable_request(normalized) == comparable_request(case['request'])
+                status = 'full_match' if item.size == len(blob) and equal else 'mismatch'
+                format_normalized = status == 'full_match' and normalized != case['request']
+            except ValueError:
+                status = 'mismatch'
+            finally:
+                lib.cs_free(output, count)
+        family = 'Opmask' if case['request'].startswith('K|') else 'EVEX'
+        stats[family][status] += 1
+        stats[family]['address_format_normalized'] += int(format_normalized)
+        if status == 'mismatch':
+            mismatches.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex']})
+        if status != 'full_match' and len(examples) < 16:
+            examples.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex'], 'status': status})
+    lib.cs_close(ctypes.byref(handle))
+    print(json.dumps({'api': f'{major.value}.{minor.value}', 'sha256': hashlib.sha256(Path(content['library']).read_bytes()).hexdigest(), 'stats': stats, 'examples': examples, 'mismatches': mismatches}))
+    return 0
+
+
+def check_capstone(library: Path, asan: Path | None, cases: list[dict], sizes: dict, folder: Path) -> dict:
+    manifest = folder / 'capstone.json'
+    manifest.write_text(json.dumps({'library': str(library.resolve()), 'cases': cases, 'memory_widths': sizes}))
+    env = os.environ.copy()
+    if asan:
+        env['LD_PRELOAD'] = str(asan.resolve())
+        env['LD_LIBRARY_PATH'] = str(asan.resolve().parent) + (':' + env['LD_LIBRARY_PATH'] if env.get('LD_LIBRARY_PATH') else '')
+        env['ASAN_OPTIONS'] = 'detect_leaks=0:abort_on_error=1'
+    result = run([sys.executable, str(Path(__file__).resolve()), '--capstone-child', str(manifest)], env=env)
+    report = json.loads(result.stdout)
+    print(f'Capstone API {report["api"]}: {json.dumps(report["stats"], sort_keys=True)}')
+    for example in report['examples'][:2] + report['mismatches'][:2]:
+        print('CAPSTONE LIMITATION:', json.dumps(example))
+    if any(v['no_decode'] or v['mismatch'] for v in report['stats'].values()):
+        print('Capstone coverage INCOMPLETE: these are decoder discrepancies, not passed checks; assembler/Pascal byte checks remain separate.')
+    return report
+
+
+def evex_native(exe: Path, db: list[dict], sizes: dict, folder: Path) -> None:
+    runtime.static_check(db)
+    setup, finish = runtime.fixture_check(folder)
+    tests = runtime.cases(db)
+    independent = runtime.reference_kernels(db, tests, folder, setup, finish)
+    instructions = [runtime.instruction(db[c['form']], c) for c in tests]
+    bodies = list(dict.fromkeys(instructions))
+    generated = probe(exe, [request_for(s, sizes) for s in bodies])
+    mapping = dict(zip(bodies, generated))
+    for c, asm in zip(tests, instructions):
+        require(mapping[asm][0] == c['form'], 'Runtime form selection disagrees with explicit database form')
+    def wrapper(text: str) -> str:
+        result = []
+        for line in text.splitlines():
+            value = line.strip()
+            if value.startswith(('vmov', 'kmov')):
+                _, blob = probe(exe, [request_for(value, sizes)])[0]
+                result.append('.byte ' + ','.join(f'0x{b:02x}' for b in blob))
+            else:
+                result.append(line)
+        return '\n'.join(result)
+    prefix, suffix = wrapper(setup), wrapper(finish)
+    source = ['.intel_syntax noprefix', '.text']
+    for i, body in enumerate(bodies):
+        source.extend([f'actual_{i}:', prefix, '.byte '+','.join(f'0x{b:02x}' for b in mapping[body][1]), suffix, f'actual_{i}_end:'])
+    blob, symbols = runtime.assemble('\n'.join(source)+'\n', 'fpc_runtime', folder)
+    kernels = {body: blob[symbols[f'actual_{i}']:symbols[f'actual_{i}_end']] for i, body in enumerate(bodies)}
+    values = [kernels[body] for body in instructions]
+    require(values == independent, 'FPC encoder bytes differ in full runtime scaffolding')
+    print('Runtime targets and all VMOV/KMOV scaffolding transfers now originate from the executed FPC production encoder.')
+    runtime.native_reference(db, tests, values, folder)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description='Execute the canonical Pascal encoder with FPC and compare actual bytes with independent assemblers.')
+    parser.add_argument('--fpc', type=Path)
+    parser.add_argument('--fpc-units', type=Path)
+    parser.add_argument('--capstone', type=Path)
+    parser.add_argument('--asan', type=Path)
+    parser.add_argument('--native', action='store_true', help='Execute FPC-generated instructions in gated, isolated Linux reference hosts')
+    parser.add_argument('--report', type=Path)
+    parser.add_argument('--capstone-child', type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.capstone_child:
+        return capstone_child(args.capstone_child)
+    require(args.fpc is not None and args.fpc_units is not None, '--fpc and --fpc-units are required')
+    compiler, units = args.fpc.resolve(), args.fpc_units.resolve()
+    require(compiler.is_file() and (units/'rtl/system.ppu').is_file(), 'Invalid FPC compiler/unit paths')
+    print('FPC version:', run([str(compiler), '-iV']).stdout.strip())
+    print('Temporary copies only: System.SysUtils -> SysUtils; WIN64 satisfies the model guard, NOT a Windows build. No Windows API units compiled.')
+    db = runtime.forms()
+    sizes = memory_widths(db)
+    old_values, old_statements = verify_evex_db.golden_bytes()
+    refs = verify_opmask.references()
+    statements = old_statements + [c['asm'] for c in refs] + verify_opmask.exhaustive()
+    requests = [request_for(s, sizes) for s in statements]
+    with tempfile.TemporaryDirectory(prefix='nativeasm-pascal-') as temp:
+        folder = Path(temp)
+        reference = assemble(statements, folder)
+        require(reference[:len(old_values)] == old_values, 'EVEX Golden mismatch')
+        require(reference[len(old_values):len(old_values)+len(refs)] == [bytes.fromhex(c['hex']) for c in refs], 'Opmask Golden mismatch')
+        outputs = []
+        for checked in (True, False):
+            exe, methods = build_probe(compiler, units, folder / ('checked' if checked else 'optimized'), checked)
+            actual = probe(exe, requests)
+            for i, ((form, value), expected) in enumerate(zip(actual, reference)):
+                require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
+                if len(old_values) <= i < len(old_values)+len(refs):
+                    require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(210)), 'EVEX form coverage incomplete')
+            outputs.append(actual)
+            print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
+        require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':210,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        if args.capstone:
+            cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[1]])]
+            report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)
+            report['capstone_complete'] = not any(v['no_decode'] or v['mismatch'] for v in report['capstone']['stats'].values())
+        if args.native:
+            require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64','amd64'), 'Native checks require Linux x86_64')
+            evex_native(exe,db,sizes,folder)
+            report['opmask_runtime'] = verify_opmask_runtime.verify(exe,probe,request_for,folder)
+        if args.report:
+            args.report.write_text(json.dumps(report,indent=2)+'\n')
+    print('No DCC64, DUnitX framework run, Windows CPU-gate or Windows exception/unwind verification.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

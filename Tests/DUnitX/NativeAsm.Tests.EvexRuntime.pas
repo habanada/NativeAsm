@@ -8,6 +8,7 @@ uses
   NativeAsm.InstructionDB,
   NativeAsm.Evex.Db,
   NativeAsm.Evex.Encoder,
+  NativeAsm.Opmask.Encoder,
   NativeAsm.X86.Model;
 
 type
@@ -242,6 +243,16 @@ begin
   else Result := TEvexInstructionEncoder.Encode('vmovups', [R, M]);
 end;
 
+function EncodeMaskTransfer(Store: Boolean = False): TBytes;
+var
+  K, R: TX86Operand;
+begin
+  K := TX86Operand.RegOp(TX86RegisterRef.Mask(1));
+  R := TX86Operand.RegOp(TX86RegisterRef.Gp(0, xrw32));
+  if Store then Result := TOpmaskInstructionEncoder.Encode('kmovw', [R, K])
+  else Result := TOpmaskInstructionEncoder.Encode('kmovw', [K, R]);
+end;
+
 function BuildSetup: TBytes;
 var
   B: TAsmBuilder;
@@ -251,7 +262,7 @@ begin
     B.Stmxcsr(DWordPtr(ridRCX, 332)).Ldmxcsr(DWordPtr(ridRCX, 328));
     B.EmitBytes(EncodeVectorTransfer(0, 128)).EmitBytes(EncodeVectorTransfer(1, 0));
     B.EmitBytes(EncodeVectorTransfer(2, 64)).EmitBytes(EncodeVectorTransfer(3, 192));
-    B.Mov(EAX, DWordPtr(ridRCX, 320)).EmitBytes(CLoadMask).Mov(RDX, QWordPtr(ridRCX, 344));
+    B.Mov(EAX, DWordPtr(ridRCX, 320)).EmitBytes(EncodeMaskTransfer).Mov(RDX, QWordPtr(ridRCX, 344));
     Result := B.Build;
   finally
     B.Free;
@@ -264,7 +275,7 @@ var
 begin
   B := TAsmBuilder.New;
   try
-    B.EmitBytes(EncodeVectorTransfer(0, 256, True)).EmitBytes(CStoreMask).Mov(DWordPtr(ridRCX, 324), EAX);
+    B.EmitBytes(EncodeVectorTransfer(0, 256, True)).EmitBytes(EncodeMaskTransfer(True)).Mov(DWordPtr(ridRCX, 324), EAX);
     B.Stmxcsr(DWordPtr(ridRCX, 336)).Ldmxcsr(DWordPtr(ridRCX, 332)).Stmxcsr(DWordPtr(ridRCX, 340)).Vzeroupper.Ret;
     Result := B.Build;
   finally

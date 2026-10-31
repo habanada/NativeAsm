@@ -81,6 +81,10 @@ def static_check(db: list[dict]) -> None:
     require("TEvexInstructionEncoder.Encode('vmovups', [M, R])" in transfer and "TEvexInstructionEncoder.Encode('vmovups', [R, M])" in transfer, 'Transfers must use real VMOV encoder')
     require(setup.count('EncodeVectorTransfer(') == 4 and finish.count('EncodeVectorTransfer(') == 1, 'Production VMOV setup/finish coverage')
     require('EmitBytes(CLoadVectors)' not in setup and 'EmitBytes(CStoreVector)' not in finish, 'Raw VMOV bootstrap returned')
+    mask_transfer = text.split('function EncodeMaskTransfer', 1)[1].split('function BuildSetup', 1)[0]
+    require("TOpmaskInstructionEncoder.Encode('kmovw', [R, K])" in mask_transfer and "TOpmaskInstructionEncoder.Encode('kmovw', [K, R])" in mask_transfer, 'Transfers must use real KMOV encoder')
+    require('EncodeMaskTransfer' in setup and 'EncodeMaskTransfer(True)' in finish, 'Production KMOV setup/finish coverage')
+    require('EmitBytes(CLoadMask)' not in setup and 'EmitBytes(CStoreMask)' not in finish, 'Raw KMOV bootstrap returned')
     move = text.split('procedure TEvexRuntimeTests.MoveCase', 1)[1].split('procedure TEvexRuntimeTests.MoveGroup', 1)[0]
     require('CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory))' in move, 'Move full-page memory oracle missing')
     require('Data.RequestedMxcsr := $1F85' in move and 'Cardinal($1F85), Cardinal(Data.ResultMxcsr)' in move, 'Move MXCSR preservation missing')
