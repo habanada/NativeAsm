@@ -13,8 +13,8 @@ type
   TEvexExtension = (eeAVX512F, eeAVX512VL);
   TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast, ermVsib);
-  TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm);
-  TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf);
+  TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm, eolMr);
+  TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf, etkFullMem);
 
   TEvexDbForm = record
     MnemonicIndex: Word;

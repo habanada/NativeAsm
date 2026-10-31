@@ -54,7 +54,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 138 and len(names) == 26, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 210 and len(names) == 34, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -64,7 +64,7 @@ def static_check(db: list[dict]) -> None:
     require(b'\n' not in raw.replace(b'\r\n', b''), 'Pascal source must use CRLF')
     declarations = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
     implementations = re.findall(r'procedure TEvexRuntimeTests\.(\w+)\s*(?:;|\()', text)
-    require(len(declarations) == 27 and len(set(declarations)) == 27, 'Expected 27 runtime fixture methods')
+    require(len(declarations) == 37 and len(set(declarations)) == 37, 'Expected 37 runtime fixture methods')
     require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
     guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
     require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
@@ -75,15 +75,26 @@ def static_check(db: list[dict]) -> None:
     require('finally\n      RestoreState.Run' in body.replace('\r\n', '\n'), 'Exception-path MXCSR restoration missing')
     require('TEvexInstructionEncoder.SelectForm' in body and 'TEvexInstructionEncoder.EncodeForm' in body, 'Must test real NativeASM encoder')
     require('PAGE_NOACCESS' in text and 'CompareMem(Base, @ExpectedMemory[0], MemorySize)' in text, 'Guard/full-memory oracle missing')
-    require(sum(not f['needs_vl'] for f in db) == 46, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 92, 'F+VL form count')
+    transfer = text.split('function EncodeVectorTransfer', 1)[1].split('function BuildSetup', 1)[0]
+    setup = text.split('function BuildSetup', 1)[1].split('function BuildFinish', 1)[0]
+    finish = text.split('function BuildFinish', 1)[1].split('function BuildMxcsrAccess', 1)[0]
+    require("TEvexInstructionEncoder.Encode('vmovups', [M, R])" in transfer and "TEvexInstructionEncoder.Encode('vmovups', [R, M])" in transfer, 'Transfers must use real VMOV encoder')
+    require(setup.count('EncodeVectorTransfer(') == 4 and finish.count('EncodeVectorTransfer(') == 1, 'Production VMOV setup/finish coverage')
+    require('EmitBytes(CLoadVectors)' not in setup and 'EmitBytes(CStoreVector)' not in finish, 'Raw VMOV bootstrap returned')
+    move = text.split('procedure TEvexRuntimeTests.MoveCase', 1)[1].split('procedure TEvexRuntimeTests.MoveGroup', 1)[0]
+    require('CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory))' in move, 'Move full-page memory oracle missing')
+    require('Data.RequestedMxcsr := $1F85' in move and 'Cardinal($1F85), Cardinal(Data.ResultMxcsr)' in move, 'Move MXCSR preservation missing')
+    require('Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter)' in move and 'if not Zeroing then Move(Data.Destination.Bytes' in move, 'Move mask/merge oracle missing')
+    require('mod NativeUInt(Width)' in move and 'NativeInt(Offset) - NativeInt(Disp)' in move, 'Move effective-address alignment contract missing')
+    require(sum(not f['needs_vl'] for f in db) == 70, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 140, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
         require(b'\n' not in data.replace(b'\r\n', b''), f'{suffix} must use CRLF')
         require(data.count(b'DUnitX\\NativeAsm.Tests.EvexRuntime.pas') == 1, f'{suffix} integration count')
     ET.parse(ROOT / 'Tests/NativeAsmDUnitXTests.dproj')
-    print('Static contracts: 27 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
+    print('Static contracts: 37 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
     print('These text-level checks do not compile or execute Pascal.')
 
 
@@ -139,7 +150,7 @@ def cases(db: list[dict]) -> list[dict]:
         result.append({'form': f['id'], 'kind': kind, 'mask': 0xA55A, 'zero': False,
                        'unmasked': False, 'guarded': False, 'null': False, 'disp': 0,
                        'mode': 0, 'rc': 0, 'sae': False, **options})
-    vector = [f for f in db if f['Layout'] in ('eolRvm', 'eolRm')]
+    vector = [f for f in db if f['Layout'] in ('eolRvm', 'eolRm') and f['TupleKind'] != 'etkFullMem']
     vsib = [f for f in db if f['RmKind'] == 'ermVsib']
     for f in vector:
         for zero in (False, True):
@@ -159,7 +170,7 @@ def cases(db: list[dict]) -> list[dict]:
             add(f, 'vsib', guarded=True)
             add(f, 'vsib', mask=0, null=True)
     for f in db:
-        if not f['needs_vl'] and f['RmKind'] != 'ermRegister':
+        if not f['needs_vl'] and f['RmKind'] != 'ermRegister' and f['TupleKind'] != 'etkFullMem':
             n = int(f['TupleScale'])
             for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
                 add(f, 'vsib' if f['RmKind'] == 'ermVsib' else 'vector', disp=disp)
@@ -176,7 +187,39 @@ def cases(db: list[dict]) -> list[dict]:
         if f['name'] in ('vminps', 'vminpd', 'vmaxps', 'vmaxpd'):
             add(f, 'signedzero', unmasked=True, mask=0)
     require(len(result) == 740, 'Review runtime case count')
-    require({c['form'] for c in result} == set(range(138)), 'Reference cases must cover every form')
+    require({c['form'] for c in result} == set(range(138)), 'Existing runtime reference cases must retain all 138 non-move forms')
+    old_cases = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
+    require(hashlib.sha256(old_cases).hexdigest() == '970336e36e23ebe33e3b5d83ed0708eb95f51ab34dcc79ee675e3d86667db10c', 'Existing non-move runtime case metadata changed')
+    old_instructions = '\n'.join(instruction(db[c['form']], c) for c in result).encode()
+    require(hashlib.sha256(old_instructions).hexdigest() == '5638d1ce1f82013740455d586518de5441c37aae73a671a86abeae4499300683', 'Existing non-move runtime reference instructions changed')
+    moves = [f for f in db if f['TupleKind'] == 'etkFullMem']
+    memory = [f for f in moves if f['RmKind'] == 'ermMemory']
+    for f in moves:
+        add(f, 'move')
+        add(f, 'move', mask=0)
+        add(f, 'move', mask=0, unmasked=True)
+        add(f, 'move', mask=0xFFFF)
+        if f['Layout'] != 'eolMr':
+            add(f, 'move', zero=True)
+            add(f, 'move', mask=0, zero=True)
+    for f in memory:
+        add(f, 'move', mask=0xFFFF, memory_mode=1)
+        add(f, 'move', memory_mode=1)
+    for f in memory:
+        if f['name'] in ('vmovups', 'vmovupd', 'vmovdqu32', 'vmovdqu64'):
+            add(f, 'move', mask=1, memory_mode=2)
+            if f['Layout'] != 'eolMr':
+                add(f, 'move', mask=1, zero=True, memory_mode=2)
+    for f in memory:
+        add(f, 'move', mask=0, memory_mode=3)
+        if f['Layout'] != 'eolMr':
+            add(f, 'move', mask=0, zero=True, memory_mode=3)
+    for f in memory:
+        n = int(f['TupleScale'])
+        for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
+            add(f, 'move', disp=disp)
+    require(len(result) == 1616, 'Review extended runtime case count')
+    require({c['form'] for c in result} == set(range(len(db))), 'Reference cases must cover every form')
     return result
 
 
@@ -197,7 +240,7 @@ def instruction(f: dict, c: dict) -> str:
     dst = reg('RegisterLength', 0)
     if f['Layout'] == 'eolRvm':
         operands = f"{dst}{mask}, {reg('VectorLength', 1)}, {rm}"
-    elif f['Layout'] == 'eolScatter':
+    elif f['Layout'] in ('eolScatter', 'eolMr'):
         operands = f'{rm}{mask}, {dst}'
     else:
         operands = f'{dst}{mask}, {rm}'
@@ -205,7 +248,8 @@ def instruction(f: dict, c: dict) -> str:
         operands += ', {' + ('rn-sae', 'rd-sae', 'ru-sae', 'rz-sae')[c['mode'] - 1] + '}'
     elif c['sae']:
         operands += ', {sae}'
-    return f"{f['name']} {operands}"
+    prefix = '{evex} ' if f['TupleKind'] == 'etkFullMem' and c['unmasked'] else ''
+    return f"{prefix}{f['name']} {operands}"
 
 
 def reference_kernels(db: list[dict], tests: list[dict], folder: Path, setup: str, finish: str) -> list[bytes]:
@@ -215,7 +259,7 @@ def reference_kernels(db: list[dict], tests: list[dict], folder: Path, setup: st
         source.extend([f'kernel_{i}:', setup, body, finish, f'kernel_{i}_end:'])
     blob, symbols = assemble('\n'.join(source) + '\n', 'kernels', folder)
     mapping = {body: blob[symbols[f'kernel_{i}']:symbols[f'kernel_{i}_end']] for i, body in enumerate(bodies)}
-    print(f'Reference matrix: {len(tests)} cases, {len(bodies)} unique kernels, {len(blob)} bytes, all 138 forms')
+    print(f'Reference matrix: {len(tests)} cases, {len(bodies)} unique kernels, {len(blob)} bytes, all {len(db)} forms')
     print(f'Reference kernel SHA-256: {hashlib.sha256(blob).hexdigest()}')
     return [mapping[instruction(db[c['form']], c)] for c in tests]
 
@@ -343,6 +387,45 @@ def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
                     memory_base = ctypes.addressof(allocation) + 16384
                 ctypes.memmove(memory_base + c['disp'], bytes(data[64:64+f['size']]), f['size'])
                 put(data, 344, 'Q', memory_base)
+        elif c['kind'] == 'move':
+            mxcsr = 0x1F85
+            put(data, 328, 'I', mxcsr)
+            data[64:128] = bytes((i*29+17) & 255 for i in range(64))
+            data[128:192] = bytes((i*7+3) & 255 for i in range(64))
+            put(data, 64, 'I', 0x7F800001)
+            put(data, 72, 'Q', 0x7FF0000000000001)
+            put(data, 128, 'I', 0x80000000)
+            store = f['Layout'] == 'eolMr'
+            size = 8 if f['W'] == 'dbw1' else 4
+            unaligned = f['name'] in ('vmovups', 'vmovupd', 'vmovdqu32', 'vmovdqu64')
+            memory_mode = c.get('memory_mode', 0)
+            expected = bytearray(data[128:192] if store else bytes(64))
+            offset = 0
+            if f['RmKind'] == 'ermMemory':
+                page = ctypes.c_size_t()
+                guard = lib.evex_reference_guard(ctypes.byref(page))
+                require(bool(guard), 'Move guard allocation failed')
+                memory_base, memory_size = guard, page.value
+                memory_expected = bytearray(b'\xd3' * memory_size)
+                offset = 512 + int(unaligned) if memory_mode == 0 else memory_size-f['width'] if memory_mode == 1 else memory_size-size if memory_mode == 2 else 0
+                if memory_mode != 3:
+                    require(unaligned or (memory_base+offset) % f['width'] == 0, 'Aligned move address')
+                    put(data, 344, 'Q', memory_base+offset-c['disp'])
+                    if not store:
+                        count = min(f['width'], memory_size-offset)
+                        memory_expected[offset:offset+count] = data[64:64+count]
+                ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
+            for i in range(f['width']//size):
+                active = c['unmasked'] or bool(c['mask'] & (1 << i))
+                start, end = i*size, (i+1)*size
+                if store and active:
+                    require(memory_mode != 3 and offset+end <= memory_size, 'Move store active lane outside memory')
+                    memory_expected[offset+start:offset+end] = data[128+start:128+end]
+                elif not store and active:
+                    require(f['RmKind'] == 'ermRegister' or (memory_mode != 3 and offset+end <= memory_size), 'Move load active lane outside memory')
+                    expected[start:end] = data[64+start:64+end]
+                elif not store and not c['zero']:
+                    expected[start:end] = data[128+start:128+end]
         elif c['kind'] == 'vsib':
             data[128:192] = bytes((i*7+3) & 255 for i in range(64))
             size = f['size']
@@ -447,7 +530,7 @@ def main() -> int:
     db = forms()
     static_check(db)
     tests = cases(db)
-    print(f'Runtime case specification: {len(tests)} cases, 138 forms; DUnitX execution still required')
+    print(f'Runtime case specification: {len(tests)} cases, {len(db)} forms; DUnitX execution still required')
     if args.assemblers or args.native_reference:
         with tempfile.TemporaryDirectory(prefix='nativeasm_evex_runtime_') as temp:
             folder = Path(temp)

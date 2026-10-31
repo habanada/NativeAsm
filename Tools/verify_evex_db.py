@@ -19,6 +19,7 @@ TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.X86Evex.pas'
 REFERENCE = ROOT / 'Tests' / 'References' / 'evex_reference.s'
 INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_vsib_invalid.json'
 SAE_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_sae_invalid.json'
+MOVE_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_move_invalid.json'
 
 
 def require(condition: bool, message: str) -> None:
@@ -52,7 +53,7 @@ def verify_generator(data: bytes) -> int:
     sigs = signatures(generated)
     instructions, groups = gen.parse_source(data)
     by_name = {item['mnemonic']: item for item in instructions}
-    expected_count = sum(3 if by_name[group['mnemonic']]['layout'] in ('rvm', 'rm') else 1 for group in groups)
+    expected_count = sum(3 if by_name[group['mnemonic']]['layout'] in ('rvm', 'rm', 'move') else 1 for group in groups)
     require(len(records) == expected_count == len(sigs), 'Generated form count mismatch')
     legacy_records = [record.split('; Layout:', 1)[0] + ')' for record in records[:36]]
     require(hashlib.sha256('\n'.join(legacy_records).encode()).hexdigest() == 'ca4b02bf0be8baf32154d3a6551badcb7150ed52b80cd44b24394b443d7c7b5c', 'Existing RVM form metadata changed')
@@ -60,6 +61,8 @@ def verify_generator(data: bytes) -> int:
     existing_form_records = [record.split('; RmRegisterLength:', 1)[0] + ')' for record in records[:84]]
     require(hashlib.sha256('\n'.join(existing_form_records).encode()).hexdigest() == 'e0479c5205b6f83e9e1c2b46f085b63555cbeda917a8ab9ee07e99828fba1d43', 'Existing RVM and VSIB form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:84]).encode()).hexdigest() == '30cd5e5b46c0f43f60aa9ff8df04229521aad0e62009ef28ad9b5fca9698cf41', 'Existing RVM and VSIB signatures or form IDs changed')
+    require(hashlib.sha256('\n'.join(records[:138]).encode()).hexdigest() == 'f64d9d9f1d4598545ecb98ea5169479d0bb5af7a2aa4f3da4e852d8923d8df9b', 'Existing non-move form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:138]).encode()).hexdigest() == '9048614eeb4f95376edfa1c3fa8832d652facc525dd3f6c770e944e4ef1cc1a1', 'Existing non-move signatures or form IDs changed')
     names = [item['mnemonic'] for item in instructions]
     require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing RVM mnemonic IDs changed')
     old_signatures = []
@@ -79,7 +82,7 @@ def verify_generator(data: bytes) -> int:
     for group in groups:
         instruction = by_name[group['mnemonic']]
         bits, layout = group['vector_bits'], instruction['layout']
-        kinds = range(3) if layout in ('rvm', 'rm') else range(1)
+        kinds = range(3) if layout in ('rvm', 'rm', 'move') else range(1)
         for kind in kinds:
             record = records[cursor]
             fields = dict(re.findall(r'(\w+): (\w+)', record))
@@ -95,6 +98,16 @@ def verify_generator(data: bytes) -> int:
                 rounding = instruction['embedded_rounding'] and kind == 0 and bits == 512
                 require(fields['RegisterLength'] == f'dbvl{bits}' and fields['VsibIndexLength'] == 'dbvlNone', 'RVM vector metadata mismatch')
                 require(fields['VsibIndexSize'] == 'xmsUnspecified', 'RVM form has a VSIB index size')
+            elif layout == 'move':
+                scale, rounding = (0 if kind == 0 else bits // 8), False
+                require(fields['TupleKind'] == 'etkFullMem', 'Move must use FullMem tuple')
+                require(fields['RmKind'] == ('ermRegister' if kind == 0 else 'ermMemory'), 'Move operand kind')
+                require(fields['RmSize'] == ('xmsUnspecified' if kind == 0 else f'xms{bits}'), 'Move memory size')
+                require(fields['RegisterLength'] == f'dbvl{bits}', 'Move register width')
+                require(fields['RmRegisterLength'] == ('dbvlNone' if kind == 2 else f'dbvl{bits}'), 'Move source register width')
+                require(fields['VsibIndexLength'] == 'dbvlNone' and fields['VsibIndexSize'] == 'xmsUnspecified', 'Move must not use VSIB')
+                opcode = re.search(r'Opcode: \$(\w+)', record).group(1)
+                require(opcode == instruction['store_opcode' if kind == 2 else 'opcode'], 'Move opcode direction')
             else:
                 require(fields['RmRegisterLength'] == 'dbvlNone' and fields['TupleKind'] == 'etkTuple1Scalar', 'VSIB tuple metadata mismatch')
                 scale, rounding = instruction['element_bits'] // 8, False
@@ -112,7 +125,7 @@ def verify_generator(data: bytes) -> int:
             require(fields['TupleScale'] == str(scale), 'Tuple scale mismatch')
             require(fields['RequiresVL'] == str(bits != 512), 'AVX512VL metadata mismatch')
             require(fields['SupportsEmbeddedRounding'] == str(rounding), 'Embedded rounding metadata mismatch')
-            require(fields['Layout'] == gen.LAYOUTS[layout], 'Operand layout mismatch')
+            require(fields['Layout'] == ('eolMr' if layout == 'move' and kind == 2 else gen.LAYOUTS[layout]), 'Operand layout mismatch')
             cursor += 1
     for group_count, form_count in [(4, 12), (12, 36)]:
         base = copy.deepcopy(source)
@@ -189,6 +202,22 @@ def verify_generator(data: bytes) -> int:
     item = copy.deepcopy(source)
     item['version'] = 3
     bad_inputs.append(json.dumps(item).encode())
+    for index, changes in [
+        (26, [('layout', 'rm'), ('layout', 'mr'), ('tuple', 'full'), ('tuple', []), ('map', '0F38'), ('pp', 'F3'), ('pp', '66'), ('w', 1), ('element_bits', True), ('element_bits', 64), ('element_bits', 16), ('store_opcode', '11'), ('store_opcode', 'GG'), ('store_opcode', []), ('store_opcode', 41), ('opcode', '6F'), ('broadcast_bits', 32), ('sae', False), ('embedded_rounding', False)]),
+        (27, [('pp', 'none'), ('store_opcode', '7F')]),
+        (30, [('pp', 'none'), ('pp', 'F2'), ('store_opcode', '6F'), ('tuple', 'half')]),
+        (32, [('element_bits', 64), ('w', 1), ('store_opcode', '29')])]:
+        for key, value in changes:
+            item = copy.deepcopy(source)
+            item['instructions'][index][key] = value
+            bad_inputs.append(json.dumps(item).encode())
+    for key in source['instructions'][26]:
+        item = copy.deepcopy(source)
+        del item['instructions'][26][key]
+        bad_inputs.append(json.dumps(item).encode())
+    item = copy.deepcopy(source)
+    item['version'] = 4
+    bad_inputs.append(json.dumps(item).encode())
     for i, invalid in enumerate(bad_inputs):
         try:
             gen.generate(invalid)
@@ -216,7 +245,9 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
     require(hashlib.sha256('\n'.join(statements[:72]).encode()).hexdigest() == '53fad338ca43968977999477f92b8e84d7f32c6dbbca5cf6016f12e44b66f4c1', 'Existing RVM assembler references changed')
     require(hashlib.sha256(b''.join(values[:254])).hexdigest() == 'e7f0444bb4f4c422b90e46bdd42b1778b4fdad6ec2ad75b289e09458e375c96a', 'Existing RVM and VSIB reference bytes changed')
     require(hashlib.sha256('\n'.join(statements[:254]).encode()).hexdigest() == '41b3b16f8d42bfda9057833a9b33ae017990b50f09ab5b4c5209af5d536fb684', 'Existing RVM and VSIB assembler references changed')
-    coverage, vsib_coverage = set(), set()
+    require(hashlib.sha256(b''.join(values[:478])).hexdigest() == '55b00f6f4c08e83cfdc0648875a1be1d79ba4585b13a1bc7d4af3753665ca3ff', 'Existing non-move reference bytes changed')
+    require(hashlib.sha256('\n'.join(statements[:478]).encode()).hexdigest() == '0354cac51b950c2d6185903c4371b40ade7bdb68fb4229291ddd889a7f9be6ae', 'Existing non-move reference instructions changed')
+    coverage, vsib_coverage, move_coverage = set(), set(), set()
     source = json.loads(gen.SOURCE.read_bytes())
     by_name = {item['mnemonic']: item for item in source['instructions']}
     for statement in statements:
@@ -228,6 +259,10 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
         if instruction['layout'] in ('rvm', 'rm'):
             kind = 'bcst' if '{1to' in statement else 'mem' if ' ptr ' in statement else 'reg'
             coverage.add((name, vectors[0], kind))
+        elif instruction['layout'] == 'move':
+            operands = statement[match.end():]
+            kind = 'reg' if '[' not in operands else 'store' if operands.index('[') < re.search(r'\b(?:xmm|ymm|zmm)\d+', operands).start() else 'load'
+            move_coverage.add((name, vectors[0], kind))
         else:
             require(len(vectors) == 2 and '[' in statement, 'VSIB reference needs data and vector index')
             data, index = vectors if instruction['layout'] == 'gather' else list(reversed(vectors))
@@ -244,8 +279,10 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
             index = half if pair == (64, 32) else full
             expected_vsib.add((instruction['mnemonic'], data, index))
     require(len(expected_vsib) == 48 and expected_vsib <= vsib_coverage, 'Golden references do not cover all 48 VSIB form classes')
+    expected_moves = {(name, vector, kind) for name, instruction in by_name.items() if instruction['layout'] == 'move' for vector in ['xmm', 'ymm', 'zmm'] for kind in ['reg', 'load', 'store']}
+    require(len(expected_moves) == 72 and expected_moves <= move_coverage, 'Golden references do not cover all 72 move forms')
     require(values[252].hex() == '62c27d499394e67b000000' and values[253].hex() == '62d2fd49a0acf67b000000', 'LLVM published VSIB vectors changed')
-    print(f'Golden manifest OK: {len(values)} sequences / {sum(map(len, values))} bytes / all {len(expected) + len(expected_vsib)} form classes')
+    print(f'Golden manifest OK: {len(values)} sequences / {sum(map(len, values))} bytes / all {len(expected) + len(expected_vsib) + len(expected_moves)} form classes')
     return values, statements
 
 
@@ -299,6 +336,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         require(outputs[0] == outputs[1], 'GNU and Clang output differs')
         verify_invalid_assembly(tools, work, INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, SAE_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, MOVE_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

@@ -51,6 +51,8 @@ type
     procedure VsibCase(FormIndex: Integer; Mask: Cardinal; Guarded, NullBase: Boolean; Disp: Integer = 0);
     procedure VsibGroup(RequiresVL: Boolean; Layout: TEvexOperandLayout; Guarded: Boolean = False; NullBase: Boolean = False);
     procedure RoundingCases(IsDouble: Boolean);
+    procedure MoveCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean; MemoryMode: Integer = 0; Disp: Integer = 0);
+    procedure MoveGroup(RequiresVL: Boolean; Kind: TEvexRmKind; Store: Boolean);
   public
     [Test] procedure ContextLayoutContract;
     [Test] procedure KernelWrapperGoldenBytes;
@@ -79,6 +81,16 @@ type
     [Test] procedure GatherZeroMaskNullBase;
     [Test] procedure ScatterZeroMaskNullBase;
     [Test] procedure CompressedDisplacementSemantics;
+    [Test] procedure FoundationMoveRegisterSemantics;
+    [Test] procedure FoundationMoveLoadSemantics;
+    [Test] procedure FoundationMoveStoreSemantics;
+    [Test] procedure VlMoveRegisterSemantics;
+    [Test] procedure VlMoveLoadSemantics;
+    [Test] procedure VlMoveStoreSemantics;
+    [Test] procedure MoveGuardedMemoryFootprints;
+    [Test] procedure MoveMaskedGuardPage;
+    [Test] procedure MoveZeroMaskNullBase;
+    [Test] procedure MoveCompressedDisplacements;
   end;
 
 implementation
@@ -206,7 +218,7 @@ begin
   case F^.Layout of
     eolRvm: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), VectorOperand(1, F^.VectorLength), Rm);
     eolRm, eolGather: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), Rm);
-    eolScatter: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(0, F^.RegisterLength));
+    eolScatter, eolMr: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(0, F^.RegisterLength));
   else
     raise EArgumentOutOfRangeException.Create('Runtime operand layout');
   end;
@@ -220,6 +232,16 @@ begin
   Result.Broadcast := TEvexInstructionDb.Form(FormIndex)^.RmKind = ermBroadcast;
 end;
 
+function EncodeVectorTransfer(RegisterID, Offset: Integer; Store: Boolean = False): TBytes;
+var
+  R, M: TX86Operand;
+begin
+  R := VectorOperand(RegisterID, dbvl512);
+  M := TX86Operand.MemOp(TX86MemoryOperand.Create(TX86Address.BaseDisp(TX86RegisterRef.Gp(1, xrw64), Offset), xms512));
+  if Store then Result := TEvexInstructionEncoder.Encode('vmovups', [M, R])
+  else Result := TEvexInstructionEncoder.Encode('vmovups', [R, M]);
+end;
+
 function BuildSetup: TBytes;
 var
   B: TAsmBuilder;
@@ -227,7 +249,9 @@ begin
   B := TAsmBuilder.New;
   try
     B.Stmxcsr(DWordPtr(ridRCX, 332)).Ldmxcsr(DWordPtr(ridRCX, 328));
-    B.EmitBytes(CLoadVectors).Mov(EAX, DWordPtr(ridRCX, 320)).EmitBytes(CLoadMask).Mov(RDX, QWordPtr(ridRCX, 344));
+    B.EmitBytes(EncodeVectorTransfer(0, 128)).EmitBytes(EncodeVectorTransfer(1, 0));
+    B.EmitBytes(EncodeVectorTransfer(2, 64)).EmitBytes(EncodeVectorTransfer(3, 192));
+    B.Mov(EAX, DWordPtr(ridRCX, 320)).EmitBytes(CLoadMask).Mov(RDX, QWordPtr(ridRCX, 344));
     Result := B.Build;
   finally
     B.Free;
@@ -240,7 +264,7 @@ var
 begin
   B := TAsmBuilder.New;
   try
-    B.EmitBytes(CStoreVector).EmitBytes(CStoreMask).Mov(DWordPtr(ridRCX, 324), EAX);
+    B.EmitBytes(EncodeVectorTransfer(0, 256, True)).EmitBytes(CStoreMask).Mov(DWordPtr(ridRCX, 324), EAX);
     B.Stmxcsr(DWordPtr(ridRCX, 336)).Ldmxcsr(DWordPtr(ridRCX, 332)).Stmxcsr(DWordPtr(ridRCX, 340)).Vzeroupper.Ret;
     Result := B.Build;
   finally
@@ -520,7 +544,7 @@ begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
-    if (F^.RequiresVL <> RequiresVL) or not (F^.Layout in [eolRvm, eolRm]) or (F^.RmKind <> Kind) then Continue;
+    if (F^.TupleKind = etkFullMem) or (F^.RequiresVL <> RequiresVL) or not (F^.Layout in [eolRvm, eolRm]) or (F^.RmKind <> Kind) then Continue;
     VectorCase(I, $A55A, False, False, Guarded);
     VectorCase(I, $A55A, True, False, Guarded);
     Inc(Count);
@@ -653,7 +677,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(138), Integer(Count));
+  Assert.AreEqual(Integer(210), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
@@ -715,7 +739,7 @@ begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
-    if F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
+    if (F^.TupleKind = etkFullMem) or F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
     VectorCase(I, 0, False, False, False);
     VectorCase(I, 0, True, False, False);
   end;
@@ -730,7 +754,7 @@ begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
-    if F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
+    if (F^.TupleKind = etkFullMem) or F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
     VectorCase(I, 0, False, True, False);
   end;
 end;
@@ -972,7 +996,7 @@ begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
-    if F^.RequiresVL or (F^.RmKind = ermRegister) then Continue;
+    if (F^.TupleKind = etkFullMem) or F^.RequiresVL or (F^.RmKind = ermRegister) then Continue;
     Scale := F^.TupleScale;
     for J := 0 to 5 do
     begin
@@ -987,6 +1011,229 @@ begin
       end;
       if F^.RmKind = ermVsib then VsibCase(I, $A55A, False, False, Disp)
       else VectorCase(I, $A55A, False, False, False, Disp);
+    end;
+  end;
+end;
+
+procedure TEvexRuntimeTests.MoveCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean; MemoryMode, Disp: Integer);
+var
+  F: PEvexDbForm;
+  Data: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  ExpectedMemory: TBytes;
+  Guard: TGuardedRuntimeMemory;
+  Name: string;
+  Options: TEvexOptions;
+  I, J, Size, Width, Offset: Integer;
+  Store, Unaligned, Active: Boolean;
+begin
+  F := TEvexInstructionDb.Form(FormIndex);
+  RequireRuntime(F^.RequiresVL);
+  Assert.AreEqual(Integer(Ord(etkFullMem)), Integer(Ord(F^.TupleKind)));
+  Name := TEvexInstructionDb.MnemonicName(F^.MnemonicIndex);
+  Store := F^.Layout = eolMr;
+  Unaligned := (Name = 'vmovups') or (Name = 'vmovupd') or (Name = 'vmovdqu32') or (Name = 'vmovdqu64');
+  Width := VectorBytes(F^.RegisterLength);
+  if F^.W = dbw1 then Size := 8 else Size := 4;
+  Data := Default(TEvexRuntimeContext);
+  Data.Mask := Mask;
+  Data.RequestedMxcsr := $1F85;
+  for I := 0 to 63 do
+  begin
+    Data.Right.Bytes[I] := Byte((I * 29 + 17) and $FF);
+    Data.Destination.Bytes[I] := Byte((I * 7 + 3) and $FF);
+  end;
+  Data.Right.DWords[0] := $7F800001;
+  Data.Right.QWords[1] := UInt64($7FF0000000000001);
+  Data.Destination.DWords[0] := $80000000;
+  Options := FormOptions(FormIndex, Zeroing, Unmasked);
+  Expected := Default(TEvexRuntimeVector);
+  if Store then Expected := Data.Destination;
+  Guard := nil;
+  Offset := 0;
+  try
+    if F^.RmKind = ermMemory then
+    begin
+      Guard := TGuardedRuntimeMemory.Create;
+      SetLength(ExpectedMemory, Guard.PageSize);
+      FillChar(ExpectedMemory[0], Length(ExpectedMemory), $D3);
+      case MemoryMode of
+        0: begin Offset := 512; if Unaligned then Inc(Offset); end;
+        1: Offset := Integer(Guard.PageSize) - Width;
+        2:
+          begin
+            Assert.IsTrue(Unaligned, 'Partial guard requires an unaligned form');
+            Assert.AreEqual(Cardinal(1), Cardinal(Mask));
+            Offset := Integer(Guard.PageSize) - Size;
+          end;
+        3:
+          begin
+            Assert.AreEqual(Cardinal(0), Cardinal(Mask));
+            Assert.IsFalse(Unmasked);
+            Assert.AreEqual(Integer(0), Integer(Disp));
+          end;
+      else
+        raise EArgumentOutOfRangeException.Create('Move memory mode');
+      end;
+      if MemoryMode <> 3 then
+      begin
+        if not Unaligned then Assert.AreEqual(NativeUInt(0), (NativeUInt(Guard.Base) + NativeUInt(Offset)) mod NativeUInt(Width), 'Aligned move address');
+        Data.Memory := Pointer(NativeInt(Guard.Base) + NativeInt(Offset) - NativeInt(Disp));
+        if not Store then
+          for I := 0 to Width - 1 do
+            if Offset + I < Length(ExpectedMemory) then ExpectedMemory[Offset + I] := Data.Right.Bytes[I];
+      end;
+      Move(ExpectedMemory[0], Guard.Base^, Length(ExpectedMemory));
+    end;
+    for I := 0 to Width div Size - 1 do
+    begin
+      Active := Unmasked or ((Mask and (Cardinal(1) shl I)) <> 0);
+      if Store then
+      begin
+        if Active then
+        begin
+          Assert.IsTrue((MemoryMode <> 3) and (Offset + (I + 1) * Size <= Length(ExpectedMemory)), 'Active store lane must be writable');
+          for J := 0 to Size - 1 do ExpectedMemory[Offset + I * Size + J] := Data.Destination.Bytes[I * Size + J];
+        end;
+      end
+      else if Active then
+      begin
+        if F^.RmKind = ermMemory then Assert.IsTrue((MemoryMode <> 3) and (Offset + (I + 1) * Size <= Length(ExpectedMemory)), 'Active load lane must be readable');
+        Move(Data.Right.Bytes[I * Size], Expected.Bytes[I * Size], Size);
+      end
+      else if not Zeroing then Move(Data.Destination.Bytes[I * Size], Expected.Bytes[I * Size], Size);
+    end;
+    RunForm(FormIndex, Data, Options, erNone, False, Disp);
+    CheckVector(Expected, Data.Output, Name);
+    Assert.AreEqual(Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter), Name + ' read-only mask');
+    Assert.AreEqual(Cardinal($1F85), Cardinal(Data.ResultMxcsr), Name + ' raw-bit move leaves MXCSR unchanged');
+    if Guard <> nil then Assert.IsTrue(CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory)), Name + ' full memory image');
+  finally
+    Guard.Free;
+  end;
+end;
+
+procedure TEvexRuntimeTests.MoveGroup(RequiresVL: Boolean; Kind: TEvexRmKind; Store: Boolean);
+var
+  I, Count: Integer;
+  F: PEvexDbForm;
+begin
+  RequireRuntime(RequiresVL);
+  Count := 0;
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if (F^.RequiresVL <> RequiresVL) or (F^.RmKind <> Kind) or ((F^.Layout = eolMr) <> Store) then Continue;
+    MoveCase(I, $A55A, False, False);
+    MoveCase(I, 0, False, False);
+    MoveCase(I, 0, False, True);
+    MoveCase(I, $FFFF, False, False);
+    if not Store then
+    begin
+      MoveCase(I, $A55A, True, False);
+      MoveCase(I, 0, True, False);
+    end;
+    Inc(Count);
+  end;
+  if RequiresVL then Assert.AreEqual(Integer(16), Integer(Count)) else Assert.AreEqual(Integer(8), Integer(Count));
+end;
+
+procedure TEvexRuntimeTests.FoundationMoveRegisterSemantics;
+begin
+  MoveGroup(False, ermRegister, False);
+end;
+
+procedure TEvexRuntimeTests.FoundationMoveLoadSemantics;
+begin
+  MoveGroup(False, ermMemory, False);
+end;
+
+procedure TEvexRuntimeTests.FoundationMoveStoreSemantics;
+begin
+  MoveGroup(False, ermMemory, True);
+end;
+
+procedure TEvexRuntimeTests.VlMoveRegisterSemantics;
+begin
+  MoveGroup(True, ermRegister, False);
+end;
+
+procedure TEvexRuntimeTests.VlMoveLoadSemantics;
+begin
+  MoveGroup(True, ermMemory, False);
+end;
+
+procedure TEvexRuntimeTests.VlMoveStoreSemantics;
+begin
+  MoveGroup(True, ermMemory, True);
+end;
+
+procedure TEvexRuntimeTests.MoveGuardedMemoryFootprints;
+var
+  I: Integer;
+begin
+  RequireRuntime(True);
+  for I := 138 to 209 do
+  begin
+    if TEvexInstructionDb.Form(I)^.RmKind <> ermMemory then Continue;
+    MoveCase(I, $FFFF, False, False, 1);
+    MoveCase(I, $A55A, False, False, 1);
+  end;
+end;
+
+procedure TEvexRuntimeTests.MoveMaskedGuardPage;
+var
+  I: Integer;
+  F: PEvexDbForm;
+begin
+  RequireRuntime(True);
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if (F^.RmKind <> ermMemory) or not (F^.MnemonicIndex in [28, 29, 32, 33]) then Continue;
+    MoveCase(I, 1, False, False, 2);
+    if F^.Layout <> eolMr then MoveCase(I, 1, True, False, 2);
+  end;
+end;
+
+procedure TEvexRuntimeTests.MoveZeroMaskNullBase;
+var
+  I: Integer;
+  F: PEvexDbForm;
+begin
+  RequireRuntime(True);
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if F^.RmKind <> ermMemory then Continue;
+    MoveCase(I, 0, False, False, 3);
+    if F^.Layout <> eolMr then MoveCase(I, 0, True, False, 3);
+  end;
+end;
+
+procedure TEvexRuntimeTests.MoveCompressedDisplacements;
+var
+  I, J, N, Disp: Integer;
+  F: PEvexDbForm;
+begin
+  RequireRuntime(True);
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if F^.RmKind <> ermMemory then Continue;
+    N := F^.TupleScale;
+    for J := 0 to 5 do
+    begin
+      case J of
+        0: Disp := -128 * N;
+        1: Disp := 127 * N;
+        2: Disp := -129 * N;
+        3: Disp := 128 * N;
+        4: Disp := N + 1;
+      else
+        Disp := -N - 1;
+      end;
+      MoveCase(I, $A55A, False, False, 0, Disp);
     end;
   end;
 end;

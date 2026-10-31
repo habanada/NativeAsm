@@ -12,7 +12,7 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf'}
 
 
@@ -20,7 +20,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] != 4:
+    if type(source['version']) is not int or source['version'] != 5:
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -33,7 +33,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
         if not isinstance(layout, str) or layout not in LAYOUTS:
             raise ValueError('Unsupported EVEX operand layout')
         fields = {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'layout'}
-        fields |= {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'} if layout in ('rvm', 'rm') else {'element_bits', 'index_bits'}
+        fields |= {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'} if layout in ('rvm', 'rm') else {'store_opcode', 'element_bits', 'tuple'} if layout == 'move' else {'element_bits', 'index_bits'}
         if set(instruction) != fields:
             raise ValueError('Unexpected EVEX instruction fields')
         name = instruction['mnemonic']
@@ -58,6 +58,14 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
                 raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
             if layout == 'rm' and (instruction['broadcast_bits'] != 32 or instruction['embedded_rounding'] or instruction['w'] != 0 or instruction['map'] != '0F'):
                 raise ValueError(f'Unsupported EVEX half-vector conversion for {name}')
+        elif layout == 'move':
+            if instruction['tuple'] != 'fullmem' or instruction['map'] != '0F':
+                raise ValueError(f'Unsupported EVEX move tuple/map for {name}')
+            if type(instruction['element_bits']) is not int or instruction['element_bits'] != 32 << instruction['w']:
+                raise ValueError(f'EVEX move element width does not match W for {name}')
+            store = instruction['store_opcode']
+            if not isinstance(store, str) or len(store) != 2 or any(c not in '0123456789ABCDEF' for c in store):
+                raise ValueError(f'Invalid EVEX store opcode for {name}')
         else:
             for key in ['element_bits', 'index_bits']:
                 if type(instruction[key]) is not int or instruction[key] not in (32, 64):
@@ -74,6 +82,12 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
             base = 0x90 if layout == 'gather' else 0xA0
             if op not in range(base, base + 4) or (op & 1) != int(instruction['index_bits'] == 64):
                 raise ValueError(f'EVEX gather/scatter opcode does not match layout/index width for {name}')
+        if layout == 'move':
+            pair = (opcode, instruction['store_opcode'])
+            floating = pair in [('10', '11'), ('28', '29')] and (instruction['pp'], instruction['w']) in [('none', 0), ('66', 1)]
+            integer = pair == ('6F', '7F') and instruction['pp'] in ('66', 'F3')
+            if not (floating or integer):
+                raise ValueError(f'Unsupported EVEX move opcode/prefix combination for {name}')
         if layout == 'rm':
             allowed = {('5A', 'none', True), ('E6', 'F3', False)}
             if (opcode, instruction['pp'], instruction['sae']) not in allowed:
@@ -124,6 +138,10 @@ def generate(data: bytes) -> str:
             variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_register_bits]), ('ermMemory', f'xms{memory_bits}', memory_bits // 8, f'm{memory_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
             tuple_kind = TUPLES[instruction['tuple']]
             register_bits, index_length, index_size = vector_bits, 'dbvlNone', 'xmsUnspecified'
+        elif layout == 'move':
+            variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}')]
+            register_bits, rm_register_bits = vector_bits, vector_bits
+            index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', 'etkFullMem'
         else:
             bits, index_bits = instruction['element_bits'], instruction['index_bits']
             lane_bits = max(bits, index_bits)
@@ -133,15 +151,18 @@ def generate(data: bytes) -> str:
             argument = f'vm{index_bits}{VECTOR_NAMES[index_vector_bits][0]}'
             variants = [('ermVsib', f'xms{bits}', bits // 8, argument)]
             rm_register_bits, tuple_kind = None, 'etkTuple1Scalar'
-        for kind, size, scale, argument in variants:
+        for variant_index, (kind, size, scale, argument) in enumerate(variants):
+            store = layout == 'move' and variant_index == 2
+            form_layout = 'eolMr' if store else LAYOUTS[layout]
+            form_prefix = prefix.rsplit('Opcode: $', 1)[0] + 'Opcode: $' + instruction['store_opcode'] if store else prefix
             requires_vl = str(vector_bits != 512)
             rounding = str(layout == 'rvm' and instruction['embedded_rounding'] and vector_bits == 512 and kind == 'ermRegister')
             sae = str(layout in ('rvm', 'rm') and instruction['sae'] and vector_bits == 512 and kind == 'ermRegister')
-            rm_length = f'dbvl{rm_register_bits}' if rm_register_bits else 'dbvlNone'
+            rm_length = f'dbvl{rm_register_bits}' if rm_register_bits and not store else 'dbvlNone'
             indices[index].append(len(form_lines))
-            form_lines.append(f"    ({prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {LAYOUTS[layout]}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size}; RmRegisterLength: {rm_length}; SupportsSae: {sae}; TupleKind: {tuple_kind})")
+            form_lines.append(f"    ({form_prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {form_layout}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size}; RmRegisterLength: {rm_length}; SupportsSae: {sae}; TupleKind: {tuple_kind})")
             register = VECTOR_NAMES[register_bits]
-            operands = f'{vector}, {vector}, {argument}' if layout == 'rvm' else f'{register}, {argument}' if layout in ('gather', 'rm') else f'{argument}, {register}'
+            operands = f'{vector}, {vector}, {argument}' if layout == 'rvm' else f'{register}, {argument}' if layout in ('gather', 'rm', 'move') and not store else f'{argument}, {register}'
             signature_lines.append(f"    '{name} {operands}'")
     starts, flat_indices = [], []
     for values in indices:

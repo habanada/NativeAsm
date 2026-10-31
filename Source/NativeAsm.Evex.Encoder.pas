@@ -87,17 +87,29 @@ end;
 function FormMatches(const Form: TEvexDbForm; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): Boolean;
 var
   O: TX86Operand;
-  RmIndex: Integer;
+  RmIndex, RegIndex, OperandCount: Integer;
 begin
   if Form.Layout in [eolGather, eolScatter] then Exit(VsibFormMatches(Form, Operands, Options, Rounding, SuppressExceptions));
   Result := False;
+  RegIndex := 0;
+  OperandCount := 2;
   case Form.Layout of
-    eolRvm: RmIndex := 2;
+    eolRvm:
+      begin
+        RmIndex := 2;
+        OperandCount := 3;
+      end;
     eolRm: RmIndex := 1;
+    eolMr:
+      begin
+        RmIndex := 0;
+        RegIndex := 1;
+        if Options.Zeroing or (Form.RmKind <> ermMemory) then Exit;
+      end;
   else
     Exit;
   end;
-  if Length(Operands) <> RmIndex + 1 then Exit;
+  if Length(Operands) <> OperandCount then Exit;
   if (Options.MaskID > 7) or (Options.Zeroing and (Options.MaskID = 0)) then Exit;
   if SuppressExceptions then
     if not Form.SupportsSae or (Form.RmKind <> ermRegister) or (Form.VectorLength <> dbvl512) or (Rounding <> erNone) then Exit;
@@ -108,7 +120,7 @@ begin
   else
     Exit;
   end;
-  if not ValidVector(Operands[0], Form.RegisterLength) then Exit;
+  if not ValidVector(Operands[RegIndex], Form.RegisterLength) then Exit;
   if (Form.Layout = eolRvm) and not ValidVector(Operands[1], Form.VectorLength) then Exit;
   O := Operands[RmIndex];
   case Form.RmKind of
@@ -160,9 +172,10 @@ begin
   if Options.Broadcast then Flags := Flags or DB_EF_EVEX_B;
   if SuppressExceptions then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_SAE;
   if Rounding <> erNone then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_RC or (Cardinal(Ord(Rounding) - 1) shl DB_EF_EVEX_RC_SHIFT);
-  if F^.Layout = eolRm then
+  if F^.Layout in [eolRm, eolMr] then
   begin
-    D.ModRmOperandIdx := 1;
+    if F^.Layout = eolMr then D.ModRegOperandIdx := 1;
+    D.ModRmOperandIdx := 1 - D.ModRegOperandIdx;
     D.OperandCount := 3;
     E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 2, F^.TupleScale, Flags);
     Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));

@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "instructions": [
     {"mnemonic": "vaddpd", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64, "embedded_rounding": true, "layout": "rvm", "tuple": "full", "sae": false},
     {"mnemonic": "vaddps", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32, "embedded_rounding": true, "layout": "rvm", "tuple": "full", "sae": false},
@@ -26,7 +26,15 @@
     {"mnemonic": "vmaxps", "extension": "AVX512F", "opcode": "5F", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32, "embedded_rounding": false, "layout": "rvm", "tuple": "full", "sae": true},
     {"mnemonic": "vmaxpd", "extension": "AVX512F", "opcode": "5F", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64, "embedded_rounding": false, "layout": "rvm", "tuple": "full", "sae": true},
     {"mnemonic": "vcvtps2pd", "extension": "AVX512F", "opcode": "5A", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32, "embedded_rounding": false, "layout": "rm", "tuple": "half", "sae": true},
-    {"mnemonic": "vcvtdq2pd", "extension": "AVX512F", "opcode": "E6", "map": "0F", "pp": "F3", "w": 0, "broadcast_bits": 32, "embedded_rounding": false, "layout": "rm", "tuple": "half", "sae": false}
+    {"mnemonic": "vcvtdq2pd", "extension": "AVX512F", "opcode": "E6", "map": "0F", "pp": "F3", "w": 0, "broadcast_bits": 32, "embedded_rounding": false, "layout": "rm", "tuple": "half", "sae": false},
+    {"mnemonic": "vmovaps", "extension": "AVX512F", "opcode": "28", "store_opcode": "29", "map": "0F", "pp": "none", "w": 0, "layout": "move", "tuple": "fullmem", "element_bits": 32},
+    {"mnemonic": "vmovapd", "extension": "AVX512F", "opcode": "28", "store_opcode": "29", "map": "0F", "pp": "66", "w": 1, "layout": "move", "tuple": "fullmem", "element_bits": 64},
+    {"mnemonic": "vmovups", "extension": "AVX512F", "opcode": "10", "store_opcode": "11", "map": "0F", "pp": "none", "w": 0, "layout": "move", "tuple": "fullmem", "element_bits": 32},
+    {"mnemonic": "vmovupd", "extension": "AVX512F", "opcode": "10", "store_opcode": "11", "map": "0F", "pp": "66", "w": 1, "layout": "move", "tuple": "fullmem", "element_bits": 64},
+    {"mnemonic": "vmovdqa32", "extension": "AVX512F", "opcode": "6F", "store_opcode": "7F", "map": "0F", "pp": "66", "w": 0, "layout": "move", "tuple": "fullmem", "element_bits": 32},
+    {"mnemonic": "vmovdqa64", "extension": "AVX512F", "opcode": "6F", "store_opcode": "7F", "map": "0F", "pp": "66", "w": 1, "layout": "move", "tuple": "fullmem", "element_bits": 64},
+    {"mnemonic": "vmovdqu32", "extension": "AVX512F", "opcode": "6F", "store_opcode": "7F", "map": "0F", "pp": "F3", "w": 0, "layout": "move", "tuple": "fullmem", "element_bits": 32},
+    {"mnemonic": "vmovdqu64", "extension": "AVX512F", "opcode": "6F", "store_opcode": "7F", "map": "0F", "pp": "F3", "w": 1, "layout": "move", "tuple": "fullmem", "element_bits": 64}
   ],
   "form_groups": [
     {"mnemonic": "vaddpd", "vector_bits": 512},
@@ -106,6 +114,30 @@
     {"mnemonic": "vcvtps2pd", "vector_bits": 512},
     {"mnemonic": "vcvtdq2pd", "vector_bits": 128},
     {"mnemonic": "vcvtdq2pd", "vector_bits": 256},
-    {"mnemonic": "vcvtdq2pd", "vector_bits": 512}
+    {"mnemonic": "vcvtdq2pd", "vector_bits": 512},
+    {"mnemonic": "vmovaps", "vector_bits": 128},
+    {"mnemonic": "vmovaps", "vector_bits": 256},
+    {"mnemonic": "vmovaps", "vector_bits": 512},
+    {"mnemonic": "vmovapd", "vector_bits": 128},
+    {"mnemonic": "vmovapd", "vector_bits": 256},
+    {"mnemonic": "vmovapd", "vector_bits": 512},
+    {"mnemonic": "vmovups", "vector_bits": 128},
+    {"mnemonic": "vmovups", "vector_bits": 256},
+    {"mnemonic": "vmovups", "vector_bits": 512},
+    {"mnemonic": "vmovupd", "vector_bits": 128},
+    {"mnemonic": "vmovupd", "vector_bits": 256},
+    {"mnemonic": "vmovupd", "vector_bits": 512},
+    {"mnemonic": "vmovdqa32", "vector_bits": 128},
+    {"mnemonic": "vmovdqa32", "vector_bits": 256},
+    {"mnemonic": "vmovdqa32", "vector_bits": 512},
+    {"mnemonic": "vmovdqa64", "vector_bits": 128},
+    {"mnemonic": "vmovdqa64", "vector_bits": 256},
+    {"mnemonic": "vmovdqa64", "vector_bits": 512},
+    {"mnemonic": "vmovdqu32", "vector_bits": 128},
+    {"mnemonic": "vmovdqu32", "vector_bits": 256},
+    {"mnemonic": "vmovdqu32", "vector_bits": 512},
+    {"mnemonic": "vmovdqu64", "vector_bits": 128},
+    {"mnemonic": "vmovdqu64", "vector_bits": 256},
+    {"mnemonic": "vmovdqu64", "vector_bits": 512}
   ]
 }

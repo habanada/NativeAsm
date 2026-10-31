@@ -956,3 +956,591 @@ evex_476:
   vcvtps2pd zmm17{k3}, ymmword ptr [rax-2147483648]
 evex_477:
   vcvtdq2pd zmm17{k3}, ymmword ptr [rax+2147483647]
+evex_478:
+  vmovaps xmm17{k7}{z}, xmm31
+evex_479:
+  vmovaps xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_480:
+  vmovaps xmmword ptr [r13+64]{k7}, xmm31
+evex_481:
+  vmovaps ymm17{k7}{z}, ymm31
+evex_482:
+  vmovaps ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_483:
+  vmovaps ymmword ptr [r13+64]{k7}, ymm31
+evex_484:
+  vmovaps zmm17{k7}{z}, zmm31
+evex_485:
+  vmovaps zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_486:
+  vmovaps zmmword ptr [r13+64]{k7}, zmm31
+evex_487:
+  vmovapd xmm17{k7}{z}, xmm31
+evex_488:
+  vmovapd xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_489:
+  vmovapd xmmword ptr [r13+64]{k7}, xmm31
+evex_490:
+  vmovapd ymm17{k7}{z}, ymm31
+evex_491:
+  vmovapd ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_492:
+  vmovapd ymmword ptr [r13+64]{k7}, ymm31
+evex_493:
+  vmovapd zmm17{k7}{z}, zmm31
+evex_494:
+  vmovapd zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_495:
+  vmovapd zmmword ptr [r13+64]{k7}, zmm31
+evex_496:
+  vmovups xmm17{k7}{z}, xmm31
+evex_497:
+  vmovups xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_498:
+  vmovups xmmword ptr [r13+64]{k7}, xmm31
+evex_499:
+  vmovups ymm17{k7}{z}, ymm31
+evex_500:
+  vmovups ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_501:
+  vmovups ymmword ptr [r13+64]{k7}, ymm31
+evex_502:
+  vmovups zmm17{k7}{z}, zmm31
+evex_503:
+  vmovups zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_504:
+  vmovups zmmword ptr [r13+64]{k7}, zmm31
+evex_505:
+  vmovupd xmm17{k7}{z}, xmm31
+evex_506:
+  vmovupd xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_507:
+  vmovupd xmmword ptr [r13+64]{k7}, xmm31
+evex_508:
+  vmovupd ymm17{k7}{z}, ymm31
+evex_509:
+  vmovupd ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_510:
+  vmovupd ymmword ptr [r13+64]{k7}, ymm31
+evex_511:
+  vmovupd zmm17{k7}{z}, zmm31
+evex_512:
+  vmovupd zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_513:
+  vmovupd zmmword ptr [r13+64]{k7}, zmm31
+evex_514:
+  vmovdqa32 xmm17{k7}{z}, xmm31
+evex_515:
+  vmovdqa32 xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_516:
+  vmovdqa32 xmmword ptr [r13+64]{k7}, xmm31
+evex_517:
+  vmovdqa32 ymm17{k7}{z}, ymm31
+evex_518:
+  vmovdqa32 ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_519:
+  vmovdqa32 ymmword ptr [r13+64]{k7}, ymm31
+evex_520:
+  vmovdqa32 zmm17{k7}{z}, zmm31
+evex_521:
+  vmovdqa32 zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_522:
+  vmovdqa32 zmmword ptr [r13+64]{k7}, zmm31
+evex_523:
+  vmovdqa64 xmm17{k7}{z}, xmm31
+evex_524:
+  vmovdqa64 xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_525:
+  vmovdqa64 xmmword ptr [r13+64]{k7}, xmm31
+evex_526:
+  vmovdqa64 ymm17{k7}{z}, ymm31
+evex_527:
+  vmovdqa64 ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_528:
+  vmovdqa64 ymmword ptr [r13+64]{k7}, ymm31
+evex_529:
+  vmovdqa64 zmm17{k7}{z}, zmm31
+evex_530:
+  vmovdqa64 zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_531:
+  vmovdqa64 zmmword ptr [r13+64]{k7}, zmm31
+evex_532:
+  vmovdqu32 xmm17{k7}{z}, xmm31
+evex_533:
+  vmovdqu32 xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_534:
+  vmovdqu32 xmmword ptr [r13+64]{k7}, xmm31
+evex_535:
+  vmovdqu32 ymm17{k7}{z}, ymm31
+evex_536:
+  vmovdqu32 ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_537:
+  vmovdqu32 ymmword ptr [r13+64]{k7}, ymm31
+evex_538:
+  vmovdqu32 zmm17{k7}{z}, zmm31
+evex_539:
+  vmovdqu32 zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_540:
+  vmovdqu32 zmmword ptr [r13+64]{k7}, zmm31
+evex_541:
+  vmovdqu64 xmm17{k7}{z}, xmm31
+evex_542:
+  vmovdqu64 xmm17{k7}{z}, xmmword ptr [r13+64]
+evex_543:
+  vmovdqu64 xmmword ptr [r13+64]{k7}, xmm31
+evex_544:
+  vmovdqu64 ymm17{k7}{z}, ymm31
+evex_545:
+  vmovdqu64 ymm17{k7}{z}, ymmword ptr [r13+64]
+evex_546:
+  vmovdqu64 ymmword ptr [r13+64]{k7}, ymm31
+evex_547:
+  vmovdqu64 zmm17{k7}{z}, zmm31
+evex_548:
+  vmovdqu64 zmm17{k7}{z}, zmmword ptr [r13+64]
+evex_549:
+  vmovdqu64 zmmword ptr [r13+64]{k7}, zmm31
+evex_550:
+  {evex} vmovaps xmm0, xmm1
+evex_551:
+  {evex} vmovaps xmm0, xmmword ptr [r13+64]
+evex_552:
+  {evex} vmovaps xmmword ptr [r13+64], xmm1
+evex_553:
+  {evex} vmovaps ymm0, ymm1
+evex_554:
+  {evex} vmovaps ymm0, ymmword ptr [r13+64]
+evex_555:
+  {evex} vmovaps ymmword ptr [r13+64], ymm1
+evex_556:
+  {evex} vmovaps zmm0, zmm1
+evex_557:
+  {evex} vmovaps zmm0, zmmword ptr [r13+64]
+evex_558:
+  {evex} vmovaps zmmword ptr [r13+64], zmm1
+evex_559:
+  {evex} vmovapd xmm0, xmm1
+evex_560:
+  {evex} vmovapd xmm0, xmmword ptr [r13+64]
+evex_561:
+  {evex} vmovapd xmmword ptr [r13+64], xmm1
+evex_562:
+  {evex} vmovapd ymm0, ymm1
+evex_563:
+  {evex} vmovapd ymm0, ymmword ptr [r13+64]
+evex_564:
+  {evex} vmovapd ymmword ptr [r13+64], ymm1
+evex_565:
+  {evex} vmovapd zmm0, zmm1
+evex_566:
+  {evex} vmovapd zmm0, zmmword ptr [r13+64]
+evex_567:
+  {evex} vmovapd zmmword ptr [r13+64], zmm1
+evex_568:
+  {evex} vmovups xmm0, xmm1
+evex_569:
+  {evex} vmovups xmm0, xmmword ptr [r13+64]
+evex_570:
+  {evex} vmovups xmmword ptr [r13+64], xmm1
+evex_571:
+  {evex} vmovups ymm0, ymm1
+evex_572:
+  {evex} vmovups ymm0, ymmword ptr [r13+64]
+evex_573:
+  {evex} vmovups ymmword ptr [r13+64], ymm1
+evex_574:
+  {evex} vmovups zmm0, zmm1
+evex_575:
+  {evex} vmovups zmm0, zmmword ptr [r13+64]
+evex_576:
+  {evex} vmovups zmmword ptr [r13+64], zmm1
+evex_577:
+  {evex} vmovupd xmm0, xmm1
+evex_578:
+  {evex} vmovupd xmm0, xmmword ptr [r13+64]
+evex_579:
+  {evex} vmovupd xmmword ptr [r13+64], xmm1
+evex_580:
+  {evex} vmovupd ymm0, ymm1
+evex_581:
+  {evex} vmovupd ymm0, ymmword ptr [r13+64]
+evex_582:
+  {evex} vmovupd ymmword ptr [r13+64], ymm1
+evex_583:
+  {evex} vmovupd zmm0, zmm1
+evex_584:
+  {evex} vmovupd zmm0, zmmword ptr [r13+64]
+evex_585:
+  {evex} vmovupd zmmword ptr [r13+64], zmm1
+evex_586:
+  {evex} vmovdqa32 xmm0, xmm1
+evex_587:
+  {evex} vmovdqa32 xmm0, xmmword ptr [r13+64]
+evex_588:
+  {evex} vmovdqa32 xmmword ptr [r13+64], xmm1
+evex_589:
+  {evex} vmovdqa32 ymm0, ymm1
+evex_590:
+  {evex} vmovdqa32 ymm0, ymmword ptr [r13+64]
+evex_591:
+  {evex} vmovdqa32 ymmword ptr [r13+64], ymm1
+evex_592:
+  {evex} vmovdqa32 zmm0, zmm1
+evex_593:
+  {evex} vmovdqa32 zmm0, zmmword ptr [r13+64]
+evex_594:
+  {evex} vmovdqa32 zmmword ptr [r13+64], zmm1
+evex_595:
+  {evex} vmovdqa64 xmm0, xmm1
+evex_596:
+  {evex} vmovdqa64 xmm0, xmmword ptr [r13+64]
+evex_597:
+  {evex} vmovdqa64 xmmword ptr [r13+64], xmm1
+evex_598:
+  {evex} vmovdqa64 ymm0, ymm1
+evex_599:
+  {evex} vmovdqa64 ymm0, ymmword ptr [r13+64]
+evex_600:
+  {evex} vmovdqa64 ymmword ptr [r13+64], ymm1
+evex_601:
+  {evex} vmovdqa64 zmm0, zmm1
+evex_602:
+  {evex} vmovdqa64 zmm0, zmmword ptr [r13+64]
+evex_603:
+  {evex} vmovdqa64 zmmword ptr [r13+64], zmm1
+evex_604:
+  {evex} vmovdqu32 xmm0, xmm1
+evex_605:
+  {evex} vmovdqu32 xmm0, xmmword ptr [r13+64]
+evex_606:
+  {evex} vmovdqu32 xmmword ptr [r13+64], xmm1
+evex_607:
+  {evex} vmovdqu32 ymm0, ymm1
+evex_608:
+  {evex} vmovdqu32 ymm0, ymmword ptr [r13+64]
+evex_609:
+  {evex} vmovdqu32 ymmword ptr [r13+64], ymm1
+evex_610:
+  {evex} vmovdqu32 zmm0, zmm1
+evex_611:
+  {evex} vmovdqu32 zmm0, zmmword ptr [r13+64]
+evex_612:
+  {evex} vmovdqu32 zmmword ptr [r13+64], zmm1
+evex_613:
+  {evex} vmovdqu64 xmm0, xmm1
+evex_614:
+  {evex} vmovdqu64 xmm0, xmmword ptr [r13+64]
+evex_615:
+  {evex} vmovdqu64 xmmword ptr [r13+64], xmm1
+evex_616:
+  {evex} vmovdqu64 ymm0, ymm1
+evex_617:
+  {evex} vmovdqu64 ymm0, ymmword ptr [r13+64]
+evex_618:
+  {evex} vmovdqu64 ymmword ptr [r13+64], ymm1
+evex_619:
+  {evex} vmovdqu64 zmm0, zmm1
+evex_620:
+  {evex} vmovdqu64 zmm0, zmmword ptr [r13+64]
+evex_621:
+  {evex} vmovdqu64 zmmword ptr [r13+64], zmm1
+evex_622:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8-2048]
+evex_623:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8+2032]
+evex_624:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8-2064]
+evex_625:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8+2048]
+evex_626:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8+17]
+evex_627:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8-17]
+evex_628:
+  vmovdqu32 xmm17{k7}, xmmword ptr [r13+r12*8+0]
+evex_629:
+  vmovdqu32 xmmword ptr [r13+r12*8-2048]{k7}, xmm31
+evex_630:
+  vmovdqu32 xmmword ptr [r13+r12*8+2032]{k7}, xmm31
+evex_631:
+  vmovdqu32 xmmword ptr [r13+r12*8-2064]{k7}, xmm31
+evex_632:
+  vmovdqu32 xmmword ptr [r13+r12*8+2048]{k7}, xmm31
+evex_633:
+  vmovdqu32 xmmword ptr [r13+r12*8+17]{k7}, xmm31
+evex_634:
+  vmovdqu32 xmmword ptr [r13+r12*8-17]{k7}, xmm31
+evex_635:
+  vmovdqu32 xmmword ptr [r13+r12*8+0]{k7}, xmm31
+evex_636:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8-4096]
+evex_637:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8+4064]
+evex_638:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8-4128]
+evex_639:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8+4096]
+evex_640:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8+33]
+evex_641:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8-33]
+evex_642:
+  vmovdqu32 ymm17{k7}, ymmword ptr [r13+r12*8+0]
+evex_643:
+  vmovdqu32 ymmword ptr [r13+r12*8-4096]{k7}, ymm31
+evex_644:
+  vmovdqu32 ymmword ptr [r13+r12*8+4064]{k7}, ymm31
+evex_645:
+  vmovdqu32 ymmword ptr [r13+r12*8-4128]{k7}, ymm31
+evex_646:
+  vmovdqu32 ymmword ptr [r13+r12*8+4096]{k7}, ymm31
+evex_647:
+  vmovdqu32 ymmword ptr [r13+r12*8+33]{k7}, ymm31
+evex_648:
+  vmovdqu32 ymmword ptr [r13+r12*8-33]{k7}, ymm31
+evex_649:
+  vmovdqu32 ymmword ptr [r13+r12*8+0]{k7}, ymm31
+evex_650:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8-8192]
+evex_651:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8+8128]
+evex_652:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8-8256]
+evex_653:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8+8192]
+evex_654:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8+65]
+evex_655:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8-65]
+evex_656:
+  vmovdqu32 zmm17{k7}, zmmword ptr [r13+r12*8+0]
+evex_657:
+  vmovdqu32 zmmword ptr [r13+r12*8-8192]{k7}, zmm31
+evex_658:
+  vmovdqu32 zmmword ptr [r13+r12*8+8128]{k7}, zmm31
+evex_659:
+  vmovdqu32 zmmword ptr [r13+r12*8-8256]{k7}, zmm31
+evex_660:
+  vmovdqu32 zmmword ptr [r13+r12*8+8192]{k7}, zmm31
+evex_661:
+  vmovdqu32 zmmword ptr [r13+r12*8+65]{k7}, zmm31
+evex_662:
+  vmovdqu32 zmmword ptr [r13+r12*8-65]{k7}, zmm31
+evex_663:
+  vmovdqu32 zmmword ptr [r13+r12*8+0]{k7}, zmm31
+evex_664:
+  vmovdqu64 zmm0{k3}, zmm31
+evex_665:
+  vmovups zmmword ptr [r13+64]{k2}, zmm0
+evex_666:
+  vmovdqu64 zmm1{k3}, zmm30
+evex_667:
+  vmovups zmmword ptr [r13+64]{k2}, zmm1
+evex_668:
+  vmovdqu64 zmm2{k3}, zmm29
+evex_669:
+  vmovups zmmword ptr [r13+64]{k2}, zmm2
+evex_670:
+  vmovdqu64 zmm3{k3}, zmm28
+evex_671:
+  vmovups zmmword ptr [r13+64]{k2}, zmm3
+evex_672:
+  vmovdqu64 zmm4{k3}, zmm27
+evex_673:
+  vmovups zmmword ptr [r13+64]{k2}, zmm4
+evex_674:
+  vmovdqu64 zmm5{k3}, zmm26
+evex_675:
+  vmovups zmmword ptr [r13+64]{k2}, zmm5
+evex_676:
+  vmovdqu64 zmm6{k3}, zmm25
+evex_677:
+  vmovups zmmword ptr [r13+64]{k2}, zmm6
+evex_678:
+  vmovdqu64 zmm7{k3}, zmm24
+evex_679:
+  vmovups zmmword ptr [r13+64]{k2}, zmm7
+evex_680:
+  vmovdqu64 zmm8{k3}, zmm23
+evex_681:
+  vmovups zmmword ptr [r13+64]{k2}, zmm8
+evex_682:
+  vmovdqu64 zmm9{k3}, zmm22
+evex_683:
+  vmovups zmmword ptr [r13+64]{k2}, zmm9
+evex_684:
+  vmovdqu64 zmm10{k3}, zmm21
+evex_685:
+  vmovups zmmword ptr [r13+64]{k2}, zmm10
+evex_686:
+  vmovdqu64 zmm11{k3}, zmm20
+evex_687:
+  vmovups zmmword ptr [r13+64]{k2}, zmm11
+evex_688:
+  vmovdqu64 zmm12{k3}, zmm19
+evex_689:
+  vmovups zmmword ptr [r13+64]{k2}, zmm12
+evex_690:
+  vmovdqu64 zmm13{k3}, zmm18
+evex_691:
+  vmovups zmmword ptr [r13+64]{k2}, zmm13
+evex_692:
+  vmovdqu64 zmm14{k3}, zmm17
+evex_693:
+  vmovups zmmword ptr [r13+64]{k2}, zmm14
+evex_694:
+  vmovdqu64 zmm15{k3}, zmm16
+evex_695:
+  vmovups zmmword ptr [r13+64]{k2}, zmm15
+evex_696:
+  vmovdqu64 zmm16{k3}, zmm15
+evex_697:
+  vmovups zmmword ptr [r13+64]{k2}, zmm16
+evex_698:
+  vmovdqu64 zmm17{k3}, zmm14
+evex_699:
+  vmovups zmmword ptr [r13+64]{k2}, zmm17
+evex_700:
+  vmovdqu64 zmm18{k3}, zmm13
+evex_701:
+  vmovups zmmword ptr [r13+64]{k2}, zmm18
+evex_702:
+  vmovdqu64 zmm19{k3}, zmm12
+evex_703:
+  vmovups zmmword ptr [r13+64]{k2}, zmm19
+evex_704:
+  vmovdqu64 zmm20{k3}, zmm11
+evex_705:
+  vmovups zmmword ptr [r13+64]{k2}, zmm20
+evex_706:
+  vmovdqu64 zmm21{k3}, zmm10
+evex_707:
+  vmovups zmmword ptr [r13+64]{k2}, zmm21
+evex_708:
+  vmovdqu64 zmm22{k3}, zmm9
+evex_709:
+  vmovups zmmword ptr [r13+64]{k2}, zmm22
+evex_710:
+  vmovdqu64 zmm23{k3}, zmm8
+evex_711:
+  vmovups zmmword ptr [r13+64]{k2}, zmm23
+evex_712:
+  vmovdqu64 zmm24{k3}, zmm7
+evex_713:
+  vmovups zmmword ptr [r13+64]{k2}, zmm24
+evex_714:
+  vmovdqu64 zmm25{k3}, zmm6
+evex_715:
+  vmovups zmmword ptr [r13+64]{k2}, zmm25
+evex_716:
+  vmovdqu64 zmm26{k3}, zmm5
+evex_717:
+  vmovups zmmword ptr [r13+64]{k2}, zmm26
+evex_718:
+  vmovdqu64 zmm27{k3}, zmm4
+evex_719:
+  vmovups zmmword ptr [r13+64]{k2}, zmm27
+evex_720:
+  vmovdqu64 zmm28{k3}, zmm3
+evex_721:
+  vmovups zmmword ptr [r13+64]{k2}, zmm28
+evex_722:
+  vmovdqu64 zmm29{k3}, zmm2
+evex_723:
+  vmovups zmmword ptr [r13+64]{k2}, zmm29
+evex_724:
+  vmovdqu64 zmm30{k3}, zmm1
+evex_725:
+  vmovups zmmword ptr [r13+64]{k2}, zmm30
+evex_726:
+  vmovdqu64 zmm31{k3}, zmm0
+evex_727:
+  vmovups zmmword ptr [r13+64]{k2}, zmm31
+evex_728:
+  {evex} vmovdqa32 ymm17, ymm31
+evex_729:
+  {evex} vmovdqa32 ymm17, ymmword ptr [r13+64]
+evex_730:
+  {evex} vmovdqa32 ymmword ptr [r13+64], ymm31
+evex_731:
+  vmovdqa32 ymm17{k1}, ymm31
+evex_732:
+  vmovdqa32 ymm17{k1}, ymmword ptr [r13+64]
+evex_733:
+  vmovdqa32 ymmword ptr [r13+64]{k1}, ymm31
+evex_734:
+  vmovdqa32 ymm17{k2}, ymm31
+evex_735:
+  vmovdqa32 ymm17{k2}, ymmword ptr [r13+64]
+evex_736:
+  vmovdqa32 ymmword ptr [r13+64]{k2}, ymm31
+evex_737:
+  vmovdqa32 ymm17{k3}, ymm31
+evex_738:
+  vmovdqa32 ymm17{k3}, ymmword ptr [r13+64]
+evex_739:
+  vmovdqa32 ymmword ptr [r13+64]{k3}, ymm31
+evex_740:
+  vmovdqa32 ymm17{k4}, ymm31
+evex_741:
+  vmovdqa32 ymm17{k4}, ymmword ptr [r13+64]
+evex_742:
+  vmovdqa32 ymmword ptr [r13+64]{k4}, ymm31
+evex_743:
+  vmovdqa32 ymm17{k5}, ymm31
+evex_744:
+  vmovdqa32 ymm17{k5}, ymmword ptr [r13+64]
+evex_745:
+  vmovdqa32 ymmword ptr [r13+64]{k5}, ymm31
+evex_746:
+  vmovdqa32 ymm17{k6}, ymm31
+evex_747:
+  vmovdqa32 ymm17{k6}, ymmword ptr [r13+64]
+evex_748:
+  vmovdqa32 ymmword ptr [r13+64]{k6}, ymm31
+evex_749:
+  vmovdqa32 ymm17{k7}, ymm31
+evex_750:
+  vmovdqa32 ymm17{k7}, ymmword ptr [r13+64]
+evex_751:
+  vmovdqa32 ymmword ptr [r13+64]{k7}, ymm31
+evex_752:
+  vmovupd zmm17{k7}, zmmword ptr [rip+64]
+evex_753:
+  vmovupd zmmword ptr [rip+64]{k7}, zmm31
+evex_754:
+  vmovupd zmm17{k7}, zmmword ptr [0x12345678]
+evex_755:
+  {evex} vmovupd zmmword ptr [0x12345678], zmm31
+evex_756:
+  vmovupd zmm17{k7}, zmmword ptr [r13]
+evex_757:
+  vmovupd zmmword ptr [r13]{k7}, zmm31
+evex_758:
+  vmovupd zmm17{k7}, zmmword ptr [rsp]
+evex_759:
+  vmovupd zmmword ptr [rsp]{k7}, zmm31
+evex_760:
+  vmovupd zmm17{k7}, zmmword ptr [r12*4+64]
+evex_761:
+  vmovupd zmmword ptr [r12*4+64]{k7}, zmm31
+evex_762:
+  vmovupd zmm17{k7}, zmmword ptr [r12d+r13d*4+64]
+evex_763:
+  vmovupd zmmword ptr [r12d+r13d*4+64]{k7}, zmm31
+evex_764:
+  vmovupd zmm17{k7}, zmmword ptr [r13d]
+evex_765:
+  vmovupd zmmword ptr [r13d]{k7}, zmm31
+evex_766:
+  vmovupd zmm17{k7}, zmmword ptr [r15+r12*2-64]
+evex_767:
+  vmovupd zmmword ptr [r15+r12*2-64]{k7}, zmm31
+evex_768:
+  vmovdqu64 zmm17{k7}, zmmword ptr [rax-2147483648]
+evex_769:
+  vmovdqu64 zmmword ptr [rax-2147483648]{k7}, zmm31
+evex_770:
+  vmovdqu64 zmm17{k7}, zmmword ptr [rax+2147483647]
+evex_771:
+  vmovdqu64 zmmword ptr [rax+2147483647]{k7}, zmm31

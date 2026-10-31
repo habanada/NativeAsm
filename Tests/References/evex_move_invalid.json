@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vmovaps_store_zero",
+      "asm": "vmovaps zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovaps_broadcast",
+      "asm": "vmovaps zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovaps_sae",
+      "asm": "vmovaps zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovaps_er",
+      "asm": "vmovaps zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovaps_width",
+      "asm": "vmovaps xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovaps_memwidth",
+      "asm": "vmovaps zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovapd_store_zero",
+      "asm": "vmovapd zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovapd_broadcast",
+      "asm": "vmovapd zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovapd_sae",
+      "asm": "vmovapd zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovapd_er",
+      "asm": "vmovapd zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovapd_width",
+      "asm": "vmovapd xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovapd_memwidth",
+      "asm": "vmovapd zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovups_store_zero",
+      "asm": "vmovups zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovups_broadcast",
+      "asm": "vmovups zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovups_sae",
+      "asm": "vmovups zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovups_er",
+      "asm": "vmovups zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovups_width",
+      "asm": "vmovups xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovups_memwidth",
+      "asm": "vmovups zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovupd_store_zero",
+      "asm": "vmovupd zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovupd_broadcast",
+      "asm": "vmovupd zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovupd_sae",
+      "asm": "vmovupd zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovupd_er",
+      "asm": "vmovupd zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovupd_width",
+      "asm": "vmovupd xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovupd_memwidth",
+      "asm": "vmovupd zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqa32_store_zero",
+      "asm": "vmovdqa32 zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovdqa32_broadcast",
+      "asm": "vmovdqa32 zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovdqa32_sae",
+      "asm": "vmovdqa32 zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovdqa32_er",
+      "asm": "vmovdqa32 zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovdqa32_width",
+      "asm": "vmovdqa32 xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqa32_memwidth",
+      "asm": "vmovdqa32 zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqa64_store_zero",
+      "asm": "vmovdqa64 zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovdqa64_broadcast",
+      "asm": "vmovdqa64 zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovdqa64_sae",
+      "asm": "vmovdqa64 zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovdqa64_er",
+      "asm": "vmovdqa64 zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovdqa64_width",
+      "asm": "vmovdqa64 xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqa64_memwidth",
+      "asm": "vmovdqa64 zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqu32_store_zero",
+      "asm": "vmovdqu32 zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovdqu32_broadcast",
+      "asm": "vmovdqu32 zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovdqu32_sae",
+      "asm": "vmovdqu32 zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovdqu32_er",
+      "asm": "vmovdqu32 zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovdqu32_width",
+      "asm": "vmovdqu32 xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqu32_memwidth",
+      "asm": "vmovdqu32 zmmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqu64_store_zero",
+      "asm": "vmovdqu64 zmmword ptr [rax]{k1}{z}, zmm2"
+    },
+    {
+      "name": "vmovdqu64_broadcast",
+      "asm": "vmovdqu64 zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vmovdqu64_sae",
+      "asm": "vmovdqu64 zmm1{k1}, zmm2, {sae}"
+    },
+    {
+      "name": "vmovdqu64_er",
+      "asm": "vmovdqu64 zmm1{k1}, zmm2, {rn-sae}"
+    },
+    {
+      "name": "vmovdqu64_width",
+      "asm": "vmovdqu64 xmm1{k1}, ymm2"
+    },
+    {
+      "name": "vmovdqu64_memwidth",
+      "asm": "vmovdqu64 zmmword ptr [rax]{k1}, ymm2"
+    }
+  ]
+}

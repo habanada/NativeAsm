@@ -132,6 +132,25 @@ type
     [Test] procedure CpuGateHostMatchesCentralModel;
     [Test] procedure CpuGateSnapshotsAreIndependent;
     [Test] procedure CpuGateLeavesOfflineEncodingAvailable;
+    [Test] procedure MoveMaskedFormBytes;
+    [Test] procedure MoveUnmaskedFormBytes;
+    [Test] procedure MoveFullMemBoundaryBytes;
+    [Test] procedure MoveAllRegisterBits;
+    [Test] procedure MoveAllMaskBytes;
+    [Test] procedure MoveAddressVariants;
+    [Test] procedure MoveDisp32Limits;
+    [Test] procedure MoveStableMetadata;
+    [Test] procedure MoveDefaultOptionsAndReservedBits;
+    [Test] procedure RejectsMoveStoreZeroing;
+    [Test] procedure RejectsMoveBroadcast;
+    [Test] procedure RejectsMoveSaeAndRounding;
+    [Test] procedure RejectsMoveMaskOptions;
+    [Test] procedure RejectsMoveWidthCombinations;
+    [Test] procedure RejectsMoveMemorySizes;
+    [Test] procedure RejectsMoveOperandShapes;
+    [Test] procedure RejectsMoveInvalidRegisters;
+    [Test] procedure RejectsMoveVsibAndApxAddresses;
+    [Test] procedure RejectsMoveCrossForms;
   end;
 
 implementation
@@ -240,8 +259,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(138), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(26), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(210), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(34), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -440,6 +459,11 @@ begin
       if F^.RmKind = ermRegister then O[1] := VectorOperand(17, F^.RmRegisterLength)
       else O[1] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 64), F^.RmSize);
       Opt := Options(7, True, F^.RmKind = ermBroadcast);
+    end
+    else if F^.Layout = eolMr then
+    begin
+      O := FormOperands(I);
+      Opt := Options(7, False, False);
     end
     else
     begin
@@ -1875,6 +1899,8 @@ var
 begin
   F := TEvexInstructionDb.Form(FormIndex);
   if F^.Layout in [eolGather, eolScatter] then Exit(VsibOperands(FormIndex));
+  if F^.Layout = eolMr then
+    Exit(TArray<TX86Operand>.Create(Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), F^.RmSize), VectorOperand(17, F^.RegisterLength)));
   if F^.Layout = eolRvm then RmIndex := 2 else RmIndex := 1;
   SetLength(Result, RmIndex + 1);
   Result[0] := VectorOperand(17, F^.RegisterLength);
@@ -1893,8 +1919,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(138), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(26), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(210), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(34), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2473,6 +2499,629 @@ begin
     Bytes := TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast));
     Assert.IsTrue(Length(Bytes) > 0, IntToStr(I));
   end;
+end;
+
+procedure TEvexEncodingTests.MoveMaskedFormBytes;
+begin
+  CheckBytes([$62, $81, $7C, $8F, $28, $CF], TEvexInstructionEncoder.Encode('vmovaps', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $8F, $28, $4D, $04], TEvexInstructionEncoder.Encode('vmovaps', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $0F, $29, $7D, $04], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7C, $AF, $28, $CF], TEvexInstructionEncoder.Encode('vmovaps', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $AF, $28, $4D, $02], TEvexInstructionEncoder.Encode('vmovaps', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $2F, $29, $7D, $02], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7C, $CF, $28, $CF], TEvexInstructionEncoder.Encode('vmovaps', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $CF, $28, $4D, $01], TEvexInstructionEncoder.Encode('vmovaps', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $4F, $29, $7D, $01], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $8F, $28, $CF], TEvexInstructionEncoder.Encode('vmovapd', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $8F, $28, $4D, $04], TEvexInstructionEncoder.Encode('vmovapd', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $0F, $29, $7D, $04], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $AF, $28, $CF], TEvexInstructionEncoder.Encode('vmovapd', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $AF, $28, $4D, $02], TEvexInstructionEncoder.Encode('vmovapd', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $2F, $29, $7D, $02], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $CF, $28, $CF], TEvexInstructionEncoder.Encode('vmovapd', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $CF, $28, $4D, $01], TEvexInstructionEncoder.Encode('vmovapd', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $4F, $29, $7D, $01], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7C, $8F, $10, $CF], TEvexInstructionEncoder.Encode('vmovups', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $8F, $10, $4D, $04], TEvexInstructionEncoder.Encode('vmovups', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $0F, $11, $7D, $04], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7C, $AF, $10, $CF], TEvexInstructionEncoder.Encode('vmovups', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $AF, $10, $4D, $02], TEvexInstructionEncoder.Encode('vmovups', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $2F, $11, $7D, $02], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7C, $CF, $10, $CF], TEvexInstructionEncoder.Encode('vmovups', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7C, $CF, $10, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7C, $4F, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $8F, $10, $CF], TEvexInstructionEncoder.Encode('vmovupd', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $8F, $10, $4D, $04], TEvexInstructionEncoder.Encode('vmovupd', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $0F, $11, $7D, $04], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $AF, $10, $CF], TEvexInstructionEncoder.Encode('vmovupd', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $AF, $10, $4D, $02], TEvexInstructionEncoder.Encode('vmovupd', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $2F, $11, $7D, $02], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $CF, $10, $CF], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $CF, $10, $4D, $01], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $4F, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7D, $8F, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7D, $8F, $6F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqa32', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7D, $0F, $7F, $7D, $04], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7D, $AF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7D, $AF, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7D, $2F, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7D, $CF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7D, $CF, $6F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqa32', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7D, $4F, $7F, $7D, $01], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $8F, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa64', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $8F, $6F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqa64', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $0F, $7F, $7D, $04], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $AF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa64', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $AF, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa64', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $2F, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $CF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa64', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FD, $CF, $6F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqa64', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FD, $4F, $7F, $7D, $01], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $8F, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7E, $8F, $6F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7E, $0F, $7F, $7D, $04], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $AF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7E, $AF, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7E, $2F, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $CF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $7E, $CF, $6F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $7E, $4F, $7F, $7D, $01], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FE, $8F, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu64', [Xmm(17), Xmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FE, $8F, $6F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqu64', [Xmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FE, $0F, $7F, $7D, $04], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FE, $AF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu64', [Ymm(17), Ymm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FE, $AF, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqu64', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FE, $2F, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FE, $CF, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(17), Zmm(31)], Options(7, True, False)));
+  CheckBytes([$62, $C1, $FE, $CF, $6F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(7, True, False)));
+  CheckBytes([$62, $41, $FE, $4F, $7F, $7D, $01], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(7, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveUnmaskedFormBytes;
+begin
+  CheckBytes([$62, $F1, $7C, $08, $28, $C1], TEvexInstructionEncoder.Encode('vmovaps', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $08, $28, $45, $04], TEvexInstructionEncoder.Encode('vmovaps', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $08, $29, $4D, $04], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7C, $28, $28, $C1], TEvexInstructionEncoder.Encode('vmovaps', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $28, $28, $45, $02], TEvexInstructionEncoder.Encode('vmovaps', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $28, $29, $4D, $02], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7C, $48, $28, $C1], TEvexInstructionEncoder.Encode('vmovaps', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $48, $28, $45, $01], TEvexInstructionEncoder.Encode('vmovaps', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $48, $29, $4D, $01], TEvexInstructionEncoder.Encode('vmovaps', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $08, $28, $C1], TEvexInstructionEncoder.Encode('vmovapd', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $28, $45, $04], TEvexInstructionEncoder.Encode('vmovapd', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $29, $4D, $04], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $28, $28, $C1], TEvexInstructionEncoder.Encode('vmovapd', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $28, $45, $02], TEvexInstructionEncoder.Encode('vmovapd', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $29, $4D, $02], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $48, $28, $C1], TEvexInstructionEncoder.Encode('vmovapd', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $28, $45, $01], TEvexInstructionEncoder.Encode('vmovapd', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $29, $4D, $01], TEvexInstructionEncoder.Encode('vmovapd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7C, $08, $10, $C1], TEvexInstructionEncoder.Encode('vmovups', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $08, $10, $45, $04], TEvexInstructionEncoder.Encode('vmovups', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $08, $11, $4D, $04], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7C, $28, $10, $C1], TEvexInstructionEncoder.Encode('vmovups', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $28, $10, $45, $02], TEvexInstructionEncoder.Encode('vmovups', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $28, $11, $4D, $02], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7C, $48, $10, $C1], TEvexInstructionEncoder.Encode('vmovups', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $48, $10, $45, $01], TEvexInstructionEncoder.Encode('vmovups', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7C, $48, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $08, $10, $C1], TEvexInstructionEncoder.Encode('vmovupd', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $10, $45, $04], TEvexInstructionEncoder.Encode('vmovupd', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $11, $4D, $04], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $28, $10, $C1], TEvexInstructionEncoder.Encode('vmovupd', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $10, $45, $02], TEvexInstructionEncoder.Encode('vmovupd', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $11, $4D, $02], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $48, $10, $C1], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $10, $45, $01], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7D, $08, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa32', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $08, $6F, $45, $04], TEvexInstructionEncoder.Encode('vmovdqa32', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $08, $7F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7D, $28, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $28, $6F, $45, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $28, $7F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7D, $48, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa32', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $48, $6F, $45, $01], TEvexInstructionEncoder.Encode('vmovdqa32', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7D, $48, $7F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $08, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa64', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $6F, $45, $04], TEvexInstructionEncoder.Encode('vmovdqa64', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $08, $7F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $28, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa64', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $6F, $45, $02], TEvexInstructionEncoder.Encode('vmovdqa64', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $28, $7F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FD, $48, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqa64', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $6F, $45, $01], TEvexInstructionEncoder.Encode('vmovdqa64', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FD, $48, $7F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqa64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7E, $08, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $08, $6F, $45, $04], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $08, $7F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7E, $28, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $28, $6F, $45, $02], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $28, $7F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $7E, $48, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $48, $6F, $45, $01], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $7E, $48, $7F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FE, $08, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu64', [Xmm(0), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $08, $6F, $45, $04], TEvexInstructionEncoder.Encode('vmovdqu64', [Xmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $08, $7F, $4D, $04], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms128), Xmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FE, $28, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu64', [Ymm(0), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $28, $6F, $45, $02], TEvexInstructionEncoder.Encode('vmovdqu64', [Ymm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $28, $7F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(1)], Options(0, False, False)));
+  CheckBytes([$62, $F1, $FE, $48, $6F, $C1], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(0), Zmm(1)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $48, $6F, $45, $01], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(0), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512)], Options(0, False, False)));
+  CheckBytes([$62, $D1, $FE, $48, $7F, $4D, $01], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(0, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveFullMemBoundaryBytes;
+begin
+  CheckBytes([$62, $81, $7E, $0F, $6F, $4C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -2048), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $4C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 2032), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $8C, $E5, $F0, $F7, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -2064), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $8C, $E5, $00, $08, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 2048), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $8C, $E5, $11, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 17), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $8C, $E5, $EF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -17), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $0F, $6F, $4C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Xmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms128)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $7C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -2048), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $7C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 2032), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $BC, $E5, $F0, $F7, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -2064), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $BC, $E5, $00, $08, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 2048), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $BC, $E5, $11, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 17), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $BC, $E5, $EF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -17), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $0F, $7F, $7C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms128), Xmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $4C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -4096), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $4C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 4064), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $8C, $E5, $E0, $EF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -4128), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $8C, $E5, $00, $10, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 4096), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $8C, $E5, $21, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 33), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $8C, $E5, $DF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -33), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $2F, $6F, $4C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Ymm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $7C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -4096), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $7C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 4064), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $BC, $E5, $E0, $EF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -4128), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $BC, $E5, $00, $10, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 4096), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $BC, $E5, $21, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 33), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $BC, $E5, $DF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -33), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $2F, $7F, $7C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms256), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $4C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -8192), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $4C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 8128), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $8C, $E5, $C0, $DF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -8256), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $8C, $E5, $00, $20, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 8192), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $8C, $E5, $41, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 65), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $8C, $E5, $BF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -65), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $81, $7E, $4F, $6F, $4C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $7C, $E5, $80], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -8192), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $7C, $E5, $7F], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 8128), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $BC, $E5, $C0, $DF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -8256), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $BC, $E5, $00, $20, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 8192), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $BC, $E5, $41, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 65), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $BC, $E5, $BF, $FF, $FF, $FF], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, -65), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $01, $7E, $4F, $7F, $7C, $E5, $00], TEvexInstructionEncoder.Encode('vmovdqu32', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(13, xrw64), TX86RegisterRef.Gp(12, xrw64), xs8, 0), xms512), Zmm(31)], Options(7, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveAllRegisterBits;
+begin
+  CheckBytes([$62, $91, $FE, $4B, $6F, $C7], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(0), Zmm(31)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $45, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(0)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $CE], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(1), Zmm(30)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(1)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $D5], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(2), Zmm(29)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $55, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(2)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $DC], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(3), Zmm(28)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $5D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(3)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $E3], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(4), Zmm(27)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $65, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(4)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $EA], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(5), Zmm(26)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $6D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(5)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $F1], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(6), Zmm(25)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $75, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(6)], Options(2, False, False)));
+  CheckBytes([$62, $91, $FE, $4B, $6F, $F8], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(7), Zmm(24)], Options(3, False, False)));
+  CheckBytes([$62, $D1, $7C, $4A, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(7)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $C7], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(8), Zmm(23)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $45, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(8)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $CE], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(9), Zmm(22)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(9)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $D5], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(10), Zmm(21)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $55, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(10)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $DC], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(11), Zmm(20)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $5D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(11)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $E3], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(12), Zmm(19)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $65, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(12)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $EA], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(13), Zmm(18)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $6D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(13)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $F1], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(14), Zmm(17)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $75, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(14)], Options(2, False, False)));
+  CheckBytes([$62, $31, $FE, $4B, $6F, $F8], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(15), Zmm(16)], Options(3, False, False)));
+  CheckBytes([$62, $51, $7C, $4A, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(15)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $C7], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(16), Zmm(15)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $45, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(16)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $CE], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(17), Zmm(14)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(17)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $D5], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(18), Zmm(13)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $55, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(18)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $DC], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(19), Zmm(12)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $5D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(19)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $E3], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(20), Zmm(11)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $65, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(20)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $EA], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(21), Zmm(10)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $6D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(21)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $F1], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(22), Zmm(9)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $75, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(22)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $FE, $4B, $6F, $F8], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(23), Zmm(8)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7C, $4A, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(23)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $C7], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(24), Zmm(7)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $45, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(24)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $CE], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(25), Zmm(6)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $4D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(25)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $D5], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(26), Zmm(5)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $55, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(26)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $DC], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(27), Zmm(4)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $5D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(27)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $E3], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(28), Zmm(3)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $65, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(28)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $EA], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(29), Zmm(2)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $6D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(29)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $F1], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(30), Zmm(1)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $75, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(30)], Options(2, False, False)));
+  CheckBytes([$62, $61, $FE, $4B, $6F, $F8], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(31), Zmm(0)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7C, $4A, $11, $7D, $01], TEvexInstructionEncoder.Encode('vmovups', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms512), Zmm(31)], Options(2, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveAllMaskBytes;
+begin
+  CheckBytes([$62, $81, $7D, $28, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(0, False, False)));
+  CheckBytes([$62, $C1, $7D, $28, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(0, False, False)));
+  CheckBytes([$62, $41, $7D, $28, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(0, False, False)));
+  CheckBytes([$62, $81, $7D, $29, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(1, False, False)));
+  CheckBytes([$62, $C1, $7D, $29, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(1, False, False)));
+  CheckBytes([$62, $41, $7D, $29, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(1, False, False)));
+  CheckBytes([$62, $81, $7D, $2A, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(2, False, False)));
+  CheckBytes([$62, $C1, $7D, $2A, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(2, False, False)));
+  CheckBytes([$62, $41, $7D, $2A, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(2, False, False)));
+  CheckBytes([$62, $81, $7D, $2B, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(3, False, False)));
+  CheckBytes([$62, $C1, $7D, $2B, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(3, False, False)));
+  CheckBytes([$62, $41, $7D, $2B, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(3, False, False)));
+  CheckBytes([$62, $81, $7D, $2C, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(4, False, False)));
+  CheckBytes([$62, $C1, $7D, $2C, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(4, False, False)));
+  CheckBytes([$62, $41, $7D, $2C, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(4, False, False)));
+  CheckBytes([$62, $81, $7D, $2D, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(5, False, False)));
+  CheckBytes([$62, $C1, $7D, $2D, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(5, False, False)));
+  CheckBytes([$62, $41, $7D, $2D, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(5, False, False)));
+  CheckBytes([$62, $81, $7D, $2E, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(6, False, False)));
+  CheckBytes([$62, $C1, $7D, $2E, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(6, False, False)));
+  CheckBytes([$62, $41, $7D, $2E, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(6, False, False)));
+  CheckBytes([$62, $81, $7D, $2F, $6F, $CF], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Ymm(31)], Options(7, False, False)));
+  CheckBytes([$62, $C1, $7D, $2F, $6F, $4D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Ymm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256)], Options(7, False, False)));
+  CheckBytes([$62, $41, $7D, $2F, $7F, $7D, $02], TEvexInstructionEncoder.Encode('vmovdqa32', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), xms256), Ymm(31)], Options(7, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveAddressVariants;
+begin
+  CheckBytes([$62, $E1, $FD, $4F, $10, $0D, $40, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.Rip(64), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $61, $FD, $4F, $11, $3D, $40, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.Rip(64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $E1, $FD, $4F, $10, $0C, $25, $78, $56, $34, $12], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.Absolute($12345678), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $61, $FD, $48, $11, $3C, $25, $78, $56, $34, $12], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.Absolute($12345678), xms512), Zmm(31)], Options(0, False, False)));
+  CheckBytes([$62, $C1, $FD, $4F, $10, $4D, $00], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 0), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $41, $FD, $4F, $11, $7D, $00], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 0), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $E1, $FD, $4F, $10, $0C, $24], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(4, xrw64), 0), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $61, $FD, $4F, $11, $3C, $24], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(4, xrw64), 0), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $A1, $FD, $4F, $10, $0C, $A5, $40, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.IndexOnly(TX86RegisterRef.Gp(12, xrw64), xs4, 64), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $21, $FD, $4F, $11, $3C, $A5, $40, $00, $00, $00], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.IndexOnly(TX86RegisterRef.Gp(12, xrw64), xs4, 64), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$67, $62, $81, $FD, $4F, $10, $4C, $AC, $01], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(12, xrw32), TX86RegisterRef.Gp(13, xrw32), xs4, 64, xas32), xms512)], Options(7, False, False)));
+  CheckBytes([$67, $62, $01, $FD, $4F, $11, $7C, $AC, $01], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(12, xrw32), TX86RegisterRef.Gp(13, xrw32), xs4, 64, xas32), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$67, $62, $C1, $FD, $4F, $10, $4D, $00], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw32), 0, xas32), xms512)], Options(7, False, False)));
+  CheckBytes([$67, $62, $41, $FD, $4F, $11, $7D, $00], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw32), 0, xas32), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $81, $FD, $4F, $10, $4C, $67, $FF], TEvexInstructionEncoder.Encode('vmovupd', [Zmm(17), Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(15, xrw64), TX86RegisterRef.Gp(12, xrw64), xs2, -64), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $01, $FD, $4F, $11, $7C, $67, $FF], TEvexInstructionEncoder.Encode('vmovupd', [Memory(TX86Address.BaseIndex(TX86RegisterRef.Gp(15, xrw64), TX86RegisterRef.Gp(12, xrw64), xs2, -64), xms512), Zmm(31)], Options(7, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveDisp32Limits;
+begin
+  CheckBytes([$62, $E1, $FE, $4F, $6F, $88, $00, $00, $00, $80], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), -2147483648), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $61, $FE, $4F, $7F, $B8, $00, $00, $00, $80], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), -2147483648), xms512), Zmm(31)], Options(7, False, False)));
+  CheckBytes([$62, $E1, $FE, $4F, $6F, $88, $FF, $FF, $FF, $7F], TEvexInstructionEncoder.Encode('vmovdqu64', [Zmm(17), Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 2147483647), xms512)], Options(7, False, False)));
+  CheckBytes([$62, $61, $FE, $4F, $7F, $B8, $FF, $FF, $FF, $7F], TEvexInstructionEncoder.Encode('vmovdqu64', [Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 2147483647), xms512), Zmm(31)], Options(7, False, False)));
+end;
+
+procedure TEvexEncodingTests.MoveStableMetadata;
+const
+  Names: array[0..7] of string = ('vmovaps', 'vmovapd', 'vmovups', 'vmovupd', 'vmovdqa32', 'vmovdqa64', 'vmovdqu32', 'vmovdqu64');
+  LoadOpcodes: array[0..7] of Byte = ($28, $28, $10, $10, $6F, $6F, $6F, $6F);
+  StoreOpcodes: array[0..7] of Byte = ($29, $29, $11, $11, $7F, $7F, $7F, $7F);
+  Prefixes: array[0..7] of TMandatoryPrefix = (mpNone, mp66, mpNone, mp66, mp66, mp66, mpF3, mpF3);
+  Lengths: array[0..2] of TDbVectorLength = (dbvl128, dbvl256, dbvl512);
+  Sizes: array[0..2] of TX86MemorySize = (xms128, xms256, xms512);
+var
+  N, V, K, I: Integer;
+  F: PEvexDbForm;
+begin
+  Assert.AreEqual(Integer(210), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(34), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
+  Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
+  Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));
+  Assert.AreEqual(Integer(3), Integer(Ord(etkFullMem)));
+  for N := 0 to High(Names) do
+  begin
+    Assert.AreEqual(Integer(26 + N), TEvexInstructionDb.MnemonicIndexOf(UpperCase(Names[N])));
+    Assert.AreEqual(Integer(9), TEvexInstructionDb.MnemonicFormCount(26 + N));
+    for V := 0 to 2 do
+      for K := 0 to 2 do
+      begin
+        I := 138 + N * 9 + V * 3 + K;
+        F := TEvexInstructionDb.Form(I);
+        Assert.AreEqual(Integer(I), TEvexInstructionDb.MnemonicFormIndex(26 + N, V * 3 + K));
+        Assert.AreEqual(Integer(26 + N), Integer(F^.MnemonicIndex));
+        Assert.AreEqual(Integer(Ord(dbom1)), Integer(Ord(F^.OpcodeMap)));
+        Assert.AreEqual(Integer(Ord(Prefixes[N])), Integer(Ord(F^.MandatoryPrefix)));
+        Assert.AreEqual(Integer(Ord(Lengths[V])), Integer(Ord(F^.VectorLength)));
+        Assert.AreEqual(Integer(Ord(Lengths[V])), Integer(Ord(F^.RegisterLength)));
+        Assert.AreEqual(Integer(Ord(etkFullMem)), Integer(Ord(F^.TupleKind)));
+        Assert.AreEqual(Integer(Ord(dbvlNone)), Integer(Ord(F^.VsibIndexLength)));
+        Assert.AreEqual(Integer(Ord(xmsUnspecified)), Integer(Ord(F^.VsibIndexSize)));
+        Assert.AreEqual(Boolean(V <> 2), Boolean(F^.RequiresVL));
+        Assert.AreEqual(Boolean(Odd(N)), Boolean(F^.W = dbw1));
+        Assert.IsFalse(F^.SupportsSae);
+        Assert.IsFalse(F^.SupportsEmbeddedRounding);
+        if K = 2 then
+        begin
+          Assert.AreEqual(Byte(StoreOpcodes[N]), Byte(F^.Opcode));
+          Assert.AreEqual(Integer(Ord(eolMr)), Integer(Ord(F^.Layout)));
+          Assert.AreEqual(Integer(Ord(dbvlNone)), Integer(Ord(F^.RmRegisterLength)));
+        end
+        else
+        begin
+          Assert.AreEqual(Byte(LoadOpcodes[N]), Byte(F^.Opcode));
+          Assert.AreEqual(Integer(Ord(eolRm)), Integer(Ord(F^.Layout)));
+          Assert.AreEqual(Integer(Ord(Lengths[V])), Integer(Ord(F^.RmRegisterLength)));
+        end;
+        if K = 0 then
+        begin
+          Assert.AreEqual(Integer(Ord(ermRegister)), Integer(Ord(F^.RmKind)));
+          Assert.AreEqual(Integer(Ord(xmsUnspecified)), Integer(Ord(F^.RmSize)));
+          Assert.AreEqual(Byte(0), Byte(F^.TupleScale));
+        end
+        else
+        begin
+          Assert.AreEqual(Integer(Ord(ermMemory)), Integer(Ord(F^.RmKind)));
+          Assert.AreEqual(Integer(Ord(Sizes[V])), Integer(Ord(F^.RmSize)));
+          Assert.AreEqual(Byte(16 shl V), Byte(F^.TupleScale));
+        end;
+      end;
+  end;
+  Assert.AreEqual('vmovaps xmm, xmm', TEvexInstructionDb.SourceSignature(138));
+  Assert.AreEqual('vmovaps m128, xmm', TEvexInstructionDb.SourceSignature(140));
+  Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
+end;
+
+procedure TEvexEncodingTests.MoveDefaultOptionsAndReservedBits;
+var
+  I: Integer;
+  O: TArray<TX86Operand>;
+  Name: string;
+  A: TBytes;
+begin
+  for I := 138 to 209 do
+  begin
+    O := FormOperands(I);
+    Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
+    A := TEvexInstructionEncoder.Encode(Name, O);
+    CheckBytes(A, TEvexInstructionEncoder.Encode(Name, O, Default(TEvexOptions), erNone, False));
+    CheckBytes(A, TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)));
+    Assert.AreEqual(Integer(I), TEvexInstructionEncoder.SelectForm(Name, O, Default(TEvexOptions)));
+    Assert.AreEqual(Byte($62), Byte(A[0]));
+    Assert.AreEqual(Byte($78), Byte(A[2] and $78));
+    Assert.AreEqual(Byte($08), Byte(A[3] and $9F));
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveStoreZeroing;
+var
+  I, K: Integer;
+  O: TArray<TX86Operand>;
+  Opt: TEvexOptions;
+  Name: string;
+begin
+  for I := 138 to 209 do
+  begin
+    if TEvexInstructionDb.Form(I)^.Layout <> eolMr then Continue;
+    O := FormOperands(I);
+    Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
+    for K := 0 to 7 do
+    begin
+      Opt := Options(Byte(K), True, False);
+      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(Name, O, Opt));
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Opt); end);
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode(Name, O, Opt); end);
+    end;
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveBroadcast;
+var
+  I: Integer;
+  O: TArray<TX86Operand>;
+begin
+  for I := 138 to 209 do
+  begin
+    O := FormOperands(I);
+    Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex), O, Options(1, False, True)));
+    ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, True)); end);
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveSaeAndRounding;
+var
+  I: Integer;
+  R: TEvexRoundingMode;
+  O: TArray<TX86Operand>;
+  Name: string;
+begin
+  for I := 138 to 209 do
+  begin
+    O := FormOperands(I);
+    Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
+    Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(Name, O, Options(1, False, False), erNone, True));
+    ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, False), erNone, True); end);
+    for R := erNearest to erTruncate do
+    begin
+      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(Name, O, Options(1, False, False), R));
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, False), R); end);
+    end;
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveMaskOptions;
+var
+  I, J: Integer;
+  O: TArray<TX86Operand>;
+  Opt: TEvexOptions;
+begin
+  for I := 138 to 209 do
+    for J := 0 to 2 do
+    begin
+      O := FormOperands(I);
+      case J of
+        0: Opt := Options(8, False, False);
+        1: Opt := Options(255, False, False);
+      else
+        Opt := Options(0, True, False);
+      end;
+      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex), O, Opt));
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Opt); end);
+    end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveWidthCombinations;
+const
+  Widths: array[0..2] of TX86RegisterWidth = (xrw128, xrw256, xrw512);
+var
+  I, J, K: Integer;
+  O: TArray<TX86Operand>;
+begin
+  for I := 138 to 209 do
+    for J := 0 to 1 do
+      for K := 0 to High(Widths) do
+      begin
+        O := FormOperands(I);
+        if (O[J].Kind <> xokRegister) or (O[J].Reg.Width = Widths[K]) then Continue;
+        O[J].Reg.Width := Widths[K];
+        Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex), O, Default(TEvexOptions)));
+        ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)); end);
+      end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveMemorySizes;
+const
+  Sizes: array[0..7] of TX86MemorySize = (xmsUnspecified, xms8, xms16, xms32, xms64, xms128, xms256, xms512);
+var
+  I, J, M: Integer;
+  O: TArray<TX86Operand>;
+  F: PEvexDbForm;
+begin
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if F^.RmKind = ermRegister then Continue;
+    if F^.Layout = eolMr then M := 0 else M := 1;
+    for J := 0 to High(Sizes) do
+    begin
+      if Sizes[J] = F^.RmSize then Continue;
+      O := FormOperands(I);
+      O[M].Mem.Size := Sizes[J];
+      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Default(TEvexOptions)));
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)); end);
+    end;
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveOperandShapes;
+var
+  I, J: Integer;
+  O: TArray<TX86Operand>;
+begin
+  for I := 138 to 209 do
+    for J := 0 to 5 do
+    begin
+      O := FormOperands(I);
+      case J of
+        0: SetLength(O, 0);
+        1: SetLength(O, 1);
+        2: begin SetLength(O, 3); O[2] := Xmm(1); end;
+        3: O[0] := TX86Operand.ImmOp(1);
+        4: O[1] := TX86Operand.ImmOp(1);
+        5:
+          begin
+            O[0] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64)), xms512);
+            O[1] := O[0];
+          end;
+      end;
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)); end);
+    end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveInvalidRegisters;
+var
+  I, J, K: Integer;
+  O: TArray<TX86Operand>;
+begin
+  for I := 138 to 209 do
+    for J := 0 to 1 do
+      for K := 0 to 2 do
+      begin
+        O := FormOperands(I);
+        if O[J].Kind <> xokRegister then Continue;
+        case K of
+          0: O[J].Reg.ID := 32;
+          1: O[J] := TX86Operand.RegOp(TX86RegisterRef.Gp(1, xrw64));
+          2: O[J] := TX86Operand.RegOp(TX86RegisterRef.Mask(1));
+        end;
+        ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)); end);
+      end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveVsibAndApxAddresses;
+var
+  I, J, M: Integer;
+  O: TArray<TX86Operand>;
+  F: PEvexDbForm;
+begin
+  for I := 138 to 209 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if F^.RmKind = ermRegister then Continue;
+    if F^.Layout = eolMr then M := 0 else M := 1;
+    for J := 0 to 3 do
+    begin
+      O := FormOperands(I);
+      case J of
+        0: O[M].Mem.Address := TX86Address.BaseDisp(TX86RegisterRef.Gp(16, xrw64));
+        1: O[M].Mem.Address := TX86Address.BaseIndex(TX86RegisterRef.Gp(0, xrw64), TX86RegisterRef.Gp(16, xrw64));
+        2: O[M].Mem.Address := TX86Address.BaseIndex(TX86RegisterRef.Gp(0, xrw64), TX86RegisterRef.Vec(1, xrw512));
+        3: O[M].Mem.Address.RipRelative := True;
+      end;
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Default(TEvexOptions)); end);
+    end;
+  end;
+end;
+
+procedure TEvexEncodingTests.RejectsMoveCrossForms;
+var
+  N, V, K, I, J: Integer;
+  O: TArray<TX86Operand>;
+begin
+  for N := 0 to 7 do
+    for V := 0 to 2 do
+      for K := 0 to 2 do
+      begin
+        I := 138 + N * 9 + V * 3 + K;
+        O := FormOperands(I);
+        for J := 138 + N * 9 to 146 + N * 9 do
+        begin
+          if I = J then Continue;
+          ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(J, O, Default(TEvexOptions)); end);
+        end;
+      end;
 end;
 
 initialization
