@@ -94,6 +94,32 @@ def decoder_checks(library: Path, folder: Path) -> dict:
             'rejected_truncated_or_empty': 2, 'vsib_annotation_mismatch_preserved': 1}
 
 
+def address_checks(library: Path, folder: Path) -> dict:
+    statements = ['vpandd zmm17{k7}, zmm18, zmmword ptr [-2147483648]',
+                  'vpandd zmm17{k7}, zmm18, zmmword ptr [2147483647]',
+                  'addr32 vpandd zmm17{k7}, zmm18, zmmword ptr [4294967295]']
+    blobs = assemble(statements, folder, 'address_cases')
+    cases = [dict(asm=s, request=pascal.request_for(s, {}), hex=b.hex()) for s,b in zip(statements,blobs)]
+    wrong = [statements[0].replace('-2147483648', '-2147483647'),
+             statements[0].replace('-2147483648', '2147483648'),
+             statements[0].replace('[-2147483648]', '[rax-2147483648]'),
+             statements[0].replace('zmmword', 'ymmword'), 'addr32 ' + statements[0]]
+    for expectation in wrong:
+        request = pascal.request_for(expectation, {})
+        require(pascal.comparable_request(request) != pascal.comparable_request(cases[0]['request']), 'Address normalization lost a semantic distinction')
+        cases.append(dict(asm=expectation, request=request, hex=blobs[0].hex()))
+    for expression in ('rax-2147483648', 'rip-2147483648', 'r12*4-2147483648'):
+        first = pascal.request_for(statements[0].replace('-2147483648', expression), {})
+        second = pascal.request_for(statements[0].replace('-2147483648', expression.replace('-2147483648', '+18446744071562067968')), {})
+        require(pascal.comparable_request(first) != pascal.comparable_request(second), 'Only absolute addresses may normalize')
+    manifest = folder / 'address_cases.json'
+    manifest.write_text(json.dumps({'library': str(library), 'cases': cases, 'memory_widths': {}}))
+    result = run([sys.executable, str(Path(pascal.__file__).resolve()), '--capstone-child', str(manifest)])
+    stats = json.loads(result.stdout)['stats']['EVEX']
+    require(stats == {'full_match': 3, 'no_decode': 0, 'mismatch': 5, 'address_format_normalized': 2}, 'Address normalization decoder controls')
+    return {'positive_addresses': 3, 'format_normalized': 2, 'detected_address_mutations': 5, 'relative_addresses_preserved': 3}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description='Validate the supplied Capstone Alpha11 ABI and decoder adapter without changing production sources.')
     parser.add_argument('--capstone', required=True, type=Path)
@@ -106,7 +132,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix='nativeasm-capstone-abi-') as temp:
         folder = Path(temp)
         report = {'layout': header_layout(include, folder), 'rejected_unverified_abis': guard_checks(),
-                  'decoder': decoder_checks(library, folder), 'library_sha256': pascal.CAPSTONE6_ALPHA11_SHA256}
+                  'decoder': decoder_checks(library, folder), 'addresses': address_checks(library, folder), 'library_sha256': pascal.CAPSTONE6_ALPHA11_SHA256}
     if args.report:
         args.report.write_text(json.dumps(report, indent=2)+'\n')
     print(json.dumps(report, indent=2))

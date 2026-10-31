@@ -106,6 +106,11 @@ type
     [Test] procedure IntegerMxcsrPreservation;
     [Test] procedure IntegerMaskedGuardPage;
     [Test] procedure IntegerZeroMaskNullBase;
+    [Test] procedure IntegerFamilyScalarOracleContract;
+    [Test] procedure IntegerFamilyAllForms;
+    [Test] procedure IntegerFamilyMxcsrPreservation;
+    [Test] procedure IntegerFamilyMaskedGuardPage;
+    [Test] procedure IntegerFamilyZeroMaskNullBase;
   end;
 
 implementation
@@ -368,8 +373,126 @@ begin
   end;
 end;
 
+function IsIntegerFamily(const Name: string): Boolean;
+const
+  Names: array[0..26] of string = ('vpandd', 'vpandq', 'vpandnd', 'vpandnq', 'vpord', 'vporq', 'vpminsd', 'vpminsq', 'vpminud', 'vpminuq', 'vpmaxsd', 'vpmaxsq', 'vpmaxud', 'vpmaxuq', 'vpsllvd', 'vpsllvq', 'vpsrlvd', 'vpsrlvq', 'vpsravd', 'vpsravq', 'vprolvd', 'vprolvq', 'vprorvd', 'vprorvq', 'vpmulld', 'vpmuldq', 'vpmuludq');
+var
+  I: Integer;
+begin
+  for I := 0 to High(Names) do if Name = Names[I] then Exit(True);
+  Result := False;
+end;
+
+procedure InitializeIntegerFamilyOperands(out Left, Right: TEvexRuntimeVector; Size, Rotation: Integer);
+const
+  LeftD: array[0..15] of Cardinal = ($00000000, $FFFFFFFF, $80000000, $7FFFFFFF, $AAAAAAAA, $55555555, $01234567, $FEDCBA98, $00010000, $FFFF0000, $80000001, $7FFFFFFE, $00000001, $FFFFFFFE, $80000000, $FFFFFFFF);
+  RightD: array[0..15] of Cardinal = ($00000000, $00000001, $0000001F, $00000020, $00000021, $0000003F, $00000040, $00000041, $0000007F, $00000080, $FFFFFFFF, $80000000, $7FFFFFFF, $FFFF0001, $55555555, $AAAAAAAA);
+  LeftQ: array[0..15] of UInt64 = (UInt64($0000000000000000), UInt64($FFFFFFFFFFFFFFFF), UInt64($8000000000000000), UInt64($7FFFFFFFFFFFFFFF), UInt64($AAAAAAAAAAAAAAAA), UInt64($5555555555555555), UInt64($0123456789ABCDEF), UInt64($FEDCBA9876543210), UInt64($00000000FFFFFFFF), UInt64($FFFFFFFF00000000), UInt64($1234567880000000), UInt64($9ABCDEF07FFFFFFF), UInt64($0000000000000001), UInt64($FFFFFFFFFFFFFFFE), UInt64($8000000080000001), UInt64($FFFFFFFFFFFFFFFF));
+  RightQ: array[0..15] of UInt64 = (UInt64($0000000000000000), UInt64($0000000000000001), UInt64($000000000000003F), UInt64($0000000000000040), UInt64($0000000000000041), UInt64($000000000000001F), UInt64($0000000000000020), UInt64($0000000000000021), UInt64($000000000000007F), UInt64($0000000000000080), UInt64($0000000100000000), UInt64($8000000000000000), UInt64($7FFFFFFFFFFFFFFF), UInt64($FFFFFFFF80000000), UInt64($0000000080000001), UInt64($12345678FFFFFFFF));
+var
+  I, J: Integer;
+begin
+  Left := Default(TEvexRuntimeVector);
+  Right := Default(TEvexRuntimeVector);
+  for I := 0 to 64 div Size - 1 do
+  begin
+    J := (I + Rotation) mod 16;
+    if Size = 4 then
+    begin
+      Left.DWords[I] := LeftD[J];
+      Right.DWords[I] := RightD[J];
+    end
+    else
+    begin
+      Left.QWords[I] := LeftQ[J];
+      Right.QWords[I] := RightQ[J];
+    end;
+  end;
+end;
+
+procedure IntegerFamilyElementExpected(const Name: string; var Output: TEvexRuntimeVector;
+  const Left, Right: TEvexRuntimeVector; LeftOffset, RightOffset, Size: Integer);
+var
+  A, B, Value, BitMask, SignBit, X, Y: UInt64;
+  SignedA, SignedB, Product: Int64;
+  Bits, Count: Integer;
+begin
+  if Size = 4 then
+  begin
+    A := Left.DWords[LeftOffset div 4];
+    B := Right.DWords[RightOffset div 4];
+    BitMask := $FFFFFFFF;
+  end
+  else
+  begin
+    A := Left.QWords[LeftOffset div 8];
+    B := Right.QWords[RightOffset div 8];
+    BitMask := High(UInt64);
+  end;
+  Bits := Size * 8;
+  SignBit := UInt64(1) shl (Bits - 1);
+  if Pos('vpandn', Name) = 1 then Value := (not A) and B
+  else if Pos('vpand', Name) = 1 then Value := A and B
+  else if Pos('vpor', Name) = 1 then Value := A or B
+  else if (Pos('vpmin', Name) = 1) or (Pos('vpmax', Name) = 1) then
+  begin
+    X := A;
+    Y := B;
+    if Name[6] = 's' then
+    begin
+      X := X xor SignBit;
+      Y := Y xor SignBit;
+    end;
+    Value := B;
+    if ((Pos('vpmin', Name) = 1) and (X < Y)) or ((Pos('vpmax', Name) = 1) and (X > Y)) then Value := A;
+  end
+  else if (Pos('vpsllv', Name) = 1) or (Pos('vpsrlv', Name) = 1) then
+  begin
+    Value := 0;
+    if B < UInt64(Bits) then
+      if Pos('vpsllv', Name) = 1 then Value := A shl Integer(B) else Value := A shr Integer(B);
+  end
+  else if Pos('vpsrav', Name) = 1 then
+  begin
+    if B >= UInt64(Bits) then
+    begin
+      Value := 0;
+      if (A and SignBit) <> 0 then Value := BitMask;
+    end
+    else
+    begin
+      Count := Integer(B);
+      Value := A shr Count;
+      if (Count <> 0) and ((A and SignBit) <> 0) then Value := Value or (BitMask shl (Bits - Count));
+    end;
+  end
+  else if (Pos('vprolv', Name) = 1) or (Pos('vprorv', Name) = 1) then
+  begin
+    Count := Integer(B and UInt64(Bits - 1));
+    Value := A;
+    if Count <> 0 then
+      if Pos('vprolv', Name) = 1 then Value := (A shl Count) or (A shr (Bits - Count))
+      else Value := (A shr Count) or (A shl (Bits - Count));
+  end
+  else if (Name = 'vpmulld') or (Name = 'vpmuludq') then Value := (A and $FFFFFFFF) * (B and $FFFFFFFF)
+  else if Name = 'vpmuldq' then
+  begin
+    SignedA := Int64(A and $FFFFFFFF);
+    SignedB := Int64(B and $FFFFFFFF);
+    if (SignedA and $80000000) <> 0 then Dec(SignedA, Int64($100000000));
+    if (SignedB and $80000000) <> 0 then Dec(SignedB, Int64($100000000));
+    Product := SignedA * SignedB;
+    Move(Product, Value, SizeOf(Value));
+  end
+  else raise EArgumentException.Create('No integer family oracle for ' + Name);
+  if Size = 4 then Output.DWords[LeftOffset div 4] := Cardinal(Value and BitMask)
+  else Output.QWords[LeftOffset div 8] := Value;
+end;
+
 function ElementBytes(const Name: string): Integer;
 begin
+  if IsIntegerFamily(Name) then
+    if Name[Length(Name)] = 'd' then Exit(4) else Exit(8);
   if (Name = 'vaddps') or (Name = 'vminps') or (Name = 'vmaxps') or (Name = 'vpxord') or
     (Name = 'vmulps') or (Name = 'vsubps') or (Name = 'vdivps') or (Name = 'vpaddd') or (Name = 'vpsubd') then Exit(4);
   if (Name = 'vaddpd') or (Name = 'vminpd') or (Name = 'vmaxpd') or (Name = 'vpxorq') or
@@ -385,7 +508,8 @@ begin
   Data.RequestedMxcsr := $1F80;
   FillChar(Data.Destination, SizeOf(Data.Destination), $A5);
   FillChar(Data.Output, SizeOf(Data.Output), $CC);
-  if IsIntegerArithmetic(Name) then InitializeIntegerOperands(Data.Left, Data.Right, ElementBytes(Name), 0)
+  if IsIntegerFamily(Name) then InitializeIntegerFamilyOperands(Data.Left, Data.Right, ElementBytes(Name), 0)
+  else if IsIntegerArithmetic(Name) then InitializeIntegerOperands(Data.Left, Data.Right, ElementBytes(Name), 0)
   else if (Name = 'vcvtps2pd') or (Name = 'vcvtdq2pd') then
   begin
     for I := 0 to 15 do
@@ -449,7 +573,8 @@ begin
     end;
     J := I;
     if Options.Broadcast then J := 0;
-    if IsIntegerArithmetic(Name) then IntegerElementExpected(Result, Data.Left, Data.Right, I * Size, J * Size, Size, (Name = 'vpsubd') or (Name = 'vpsubq'))
+    if IsIntegerFamily(Name) then IntegerFamilyElementExpected(Name, Result, Data.Left, Data.Right, I * Size, J * Size, Size)
+    else if IsIntegerArithmetic(Name) then IntegerElementExpected(Result, Data.Left, Data.Right, I * Size, J * Size, Size, (Name = 'vpsubd') or (Name = 'vpsubq'))
     else if Name = 'vaddps' then Result.Singles[I] := Data.Left.Singles[I] + Data.Right.Singles[J]
     else if Name = 'vaddpd' then Result.Doubles[I] := Data.Left.Doubles[I] + Data.Right.Doubles[J]
     else if Name = 'vmulps' then Result.Singles[I] := Data.Left.Singles[I] * Data.Right.Singles[J]
@@ -650,7 +775,7 @@ begin
     VectorCase(I, $A55A, True, False, Guarded);
     Inc(Count);
   end;
-  if RequiresVL then Assert.AreEqual(Integer(40), Integer(Count)) else Assert.AreEqual(Integer(20), Integer(Count));
+  if RequiresVL then Assert.AreEqual(Integer(94), Integer(Count)) else Assert.AreEqual(Integer(47), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.VsibCase(FormIndex: Integer; Mask: Cardinal; Guarded, NullBase: Boolean; Disp: Integer);
@@ -778,7 +903,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(300), Integer(Count));
+  Assert.AreEqual(Integer(543), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
@@ -1607,10 +1732,11 @@ begin
   F := TEvexInstructionDb.Form(FormIndex);
   RequireRuntime(F^.RequiresVL);
   Name := TEvexInstructionDb.MnemonicName(F^.MnemonicIndex);
-  Assert.IsTrue(IsIntegerArithmetic(Name));
+  Assert.IsTrue(IsIntegerArithmetic(Name) or IsIntegerFamily(Name));
   Size := ElementBytes(Name);
   InitializeVectorCase(Name, Data);
-  InitializeIntegerOperands(Data.Left, Data.Right, Size, Rotation);
+  if IsIntegerFamily(Name) then InitializeIntegerFamilyOperands(Data.Left, Data.Right, Size, Rotation)
+  else InitializeIntegerOperands(Data.Left, Data.Right, Size, Rotation);
   Data.Mask := Mask;
   Data.RequestedMxcsr := $1F85 or (Cardinal(RoundingControl) shl 13);
   Options := FormOptions(FormIndex, Zeroing, Unmasked);
@@ -1705,6 +1831,54 @@ begin
     if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
       for Mode := 0 to 1 do IntegerCase(I, 0, Mode = 1, False, 0, 0, 2);
 end;
+
+procedure TEvexRuntimeTests.IntegerFamilyAllForms;
+var
+  I, Rotation: Integer;
+begin
+  RequireRuntime(True);
+  for I := 300 to 542 do
+    for Rotation := 0 to 15 do IntegerCase(I, $FFFF, False, True, Rotation, 0, 0);
+end;
+
+procedure TEvexRuntimeTests.IntegerFamilyMxcsrPreservation;
+var
+  I, RC, Mode: Integer;
+  Mask: Cardinal;
+begin
+  RequireRuntime(True);
+  for I := 300 to 542 do
+    if TEvexInstructionDb.Form(I)^.RmKind = ermRegister then
+      for RC := 0 to 3 do
+        for Mode := 0 to 4 do
+        begin
+          Mask := $A55A;
+          if Mode in [1, 2] then Mask := 0;
+          IntegerCase(I, Mask, Mode in [2, 4], Mode = 0, 0, RC, 0);
+        end;
+end;
+
+procedure TEvexRuntimeTests.IntegerFamilyMaskedGuardPage;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 300 to 542 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do IntegerCase(I, 1, Mode = 1, False, 0, 0, 1);
+end;
+
+procedure TEvexRuntimeTests.IntegerFamilyZeroMaskNullBase;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 300 to 542 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do IntegerCase(I, 0, Mode = 1, False, 0, 0, 2);
+end;
+
+{$I NativeAsm.Tests.EvexInteger.Oracle.inc}
 
 initialization
   TDUnitX.RegisterTestFixture(TEvexRuntimeTests);

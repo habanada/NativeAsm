@@ -42,12 +42,18 @@ type
     [Test] procedure BroadcastTupleBoundaries;
     [Test] procedure AddressBytes;
     [Test] procedure AliasBytes;
+    [Test] procedure FamilyAllForms;
+    [Test] procedure FamilyRegisterBanks;
+    [Test] procedure FamilyMasks;
+    [Test] procedure FamilyTupleBoundaries;
+    [Test] procedure FamilyAddresses;
+    [Test] procedure FamilyAliases;
   end;
 
 implementation
 
 const
-  Names: array[0..3] of string = ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq');
+{$I NativeAsm.Tests.EvexInteger.Data.inc}
   Widths: array[0..2] of TX86RegisterWidth = (xrw128, xrw256, xrw512);
   Lengths: array[0..2] of TDbVectorLength = (dbvl128, dbvl256, dbvl512);
   Sizes: array[0..2] of TX86MemorySize = (xms128, xms256, xms512);
@@ -80,7 +86,7 @@ begin
   begin
     Size := Sizes[W];
     if Kind = 2 then
-      if Odd(N) then Size := xms64 else Size := xms32;
+      if (ElementBits[N] = 64) then Size := xms64 else Size := xms32;
     Rm := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), Size);
   end;
   Result := TArray<TX86Operand>.Create(V(17, Widths[W]), V(18, Widths[W]), Rm);
@@ -124,8 +130,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(300), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(44), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(543), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(71), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
@@ -143,8 +149,6 @@ begin
 end;
 
 procedure TEvexIntegerTests.FeatureTupleAndRoundingMetadata;
-const
-  Opcodes: array[0..3] of Byte = ($FE, $D4, $FA, $FB);
 var
   N, W, Kind, Index, Scale: Integer;
   F: PEvexDbForm;
@@ -156,7 +160,7 @@ begin
         Index := 264 + N * 9 + W * 3 + Kind;
         F := TEvexInstructionDb.Form(Index);
         Assert.AreEqual(Byte(Opcodes[N]), Byte(F^.Opcode));
-        Assert.IsTrue(F^.OpcodeMap = dbom1);
+        Assert.IsTrue(F^.OpcodeMap = OpcodeMaps[N]);
         Assert.IsTrue(F^.Layout = eolRvm);
         Assert.IsTrue(F^.TupleKind = etkFull);
         Assert.IsTrue(F^.VectorLength = Lengths[W]);
@@ -170,7 +174,7 @@ begin
         Assert.IsTrue(F^.RequiresVL = (W < 2));
         if W = 2 then Assert.IsTrue(TEvexInstructionDb.RequiredExtensions(Index) = [eeAVX512F])
         else Assert.IsTrue(TEvexInstructionDb.RequiredExtensions(Index) = [eeAVX512F, eeAVX512VL]);
-        if Odd(N) then
+        if (ElementBits[N] = 64) then
         begin
           Assert.IsTrue(F^.W = dbw1);
           Assert.IsTrue(F^.MandatoryPrefix = mp66);
@@ -187,7 +191,7 @@ begin
           Scale := 16 shl W;
           Assert.IsTrue(F^.RmSize = Sizes[W]);
         end
-        else if Odd(N) then
+        else if (ElementBits[N] = 64) then
         begin
           Scale := 8;
           Assert.IsTrue(F^.RmSize = xms64);
@@ -409,6 +413,12 @@ begin
   Reject('unknown', [V(0), V(1), V(2)], O);
   Reject('vpaddb', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
   Reject('vpsubw', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vpmullq', [V(0), V(1), V(2)], O);
+  Reject('vpmullw', [V(0), V(1), V(2)], O);
+  Reject('vpminsb', [V(0), V(1), V(2)], O);
+  Reject('vpsllvw', [V(0), V(1), V(2)], O);
+  Reject('vprold', [V(0), V(1), V(2)], O);
+  Reject('vpternlogd', [V(0), V(1), V(2)], O);
 end;
 
 procedure TEvexIntegerTests.RegisterBytes;
@@ -706,6 +716,8 @@ begin
   CheckBytes([$62, $A1, $FD, $49, $FB, $C9], Encode(297, 'vpsubq', [V(17, xrw512), V(0, xrw512), V(17, xrw512)], O(1, False, False), erNone));
   CheckBytes([$62, $81, $85, $41, $FB, $CF], Encode(297, 'vpsubq', [V(17, xrw512), V(31, xrw512), V(31, xrw512)], O(1, False, False), erNone));
 end;
+
+{$I NativeAsm.Tests.EvexInteger.Families.inc}
 
 initialization
   TDUnitX.RegisterTestFixture(TEvexIntegerTests);

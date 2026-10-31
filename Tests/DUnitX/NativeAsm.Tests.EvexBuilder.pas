@@ -108,7 +108,7 @@ end;
 
 procedure TEvexBuilderTests.CheckPendingPrefix(Prefix, Mode: Integer);
 const
-  IntegerNames: array[0..3] of string = ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq');
+  IntegerNames: array[0..30] of string = ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq', 'vpandd', 'vpandq', 'vpandnd', 'vpandnq', 'vpord', 'vporq', 'vpminsd', 'vpminsq', 'vpminud', 'vpminuq', 'vpmaxsd', 'vpmaxsq', 'vpmaxud', 'vpmaxuq', 'vpsllvd', 'vpsllvq', 'vpsrlvd', 'vpsrlvq', 'vpsravd', 'vpsravq', 'vprolvd', 'vprolvq', 'vprorvd', 'vprorvq', 'vpmulld', 'vpmuldq', 'vpmuludq');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -131,8 +131,8 @@ begin
         3: B.Evex('invalid', [], Default(TEvexOptions));
         4: B.Opmask('kmovw', [K(1), G(0)]);
         5: B.Opmask('invalid', []);
-        6..9: B.Evex(IntegerNames[Mode - 6], [V(0), V(1), V(2)]);
-        10..13: B.Evex(IntegerNames[Mode - 10], [V(0), V(1), V(2)], Default(TEvexOptions));
+        6..36: B.Evex(IntegerNames[Mode - 6], [V(0), V(1), V(2)]);
+        37..67: B.Evex(IntegerNames[Mode - 37], [V(0), V(1), V(2)], Default(TEvexOptions));
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -471,7 +471,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 13 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 67 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;
