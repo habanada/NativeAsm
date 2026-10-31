@@ -132,8 +132,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1386), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(164), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1410), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(172), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do

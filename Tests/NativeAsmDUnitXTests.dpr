@@ -26,6 +26,7 @@ uses
   NativeAsm.Tests.EvexImmediate in 'DUnitX\NativeAsm.Tests.EvexImmediate.pas',
   NativeAsm.Tests.EvexFixedImmediate in 'DUnitX\NativeAsm.Tests.EvexFixedImmediate.pas',
   NativeAsm.Tests.EvexCompare in 'DUnitX\NativeAsm.Tests.EvexCompare.pas',
+  NativeAsm.Tests.EvexInsertExtract in 'DUnitX\NativeAsm.Tests.EvexInsertExtract.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

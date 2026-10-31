@@ -186,6 +186,24 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared compare check bodies passed'), 'Compare completion marker missing')
     print(f'FPC {"checked" if checked else "optimized"}: {len(compare_methods)} shared compare test bodies passed (assertion shim, NOT DUnitX)')
+    tuples = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInsertExtract.pas'
+    text = tuples.read_text(encoding='utf-8-sig')
+    tuple_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(tuple_methods) == len(set(tuple_methods)) == 18, 'Expected 18 insert/extract test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexInsertExtractTests);', '')
+    (folder / tuples.name).write_text(text, encoding='utf-8')
+    for include in (ROOT / 'Tests/DUnitX').glob('NativeAsm.Tests.EvexInsertExtract.*.inc'):
+        (folder / include.name).write_bytes(include.read_bytes())
+    runner = 'program insert_extract_checks; uses SysUtils, NativeAsm.Tests.EvexInsertExtract; var T: TEvexInsertExtractTests; begin T := TEvexInsertExtractTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in tuple_methods)
+    runner += "finally T.Free; end; Writeln('All shared insert/extract check bodies passed'); end.\n"
+    (folder / 'insert_extract_checks.dpr').write_text(runner)
+    checks = folder / 'insert_extract_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'insert_extract_checks.dpr'], cwd=folder)
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared insert/extract check bodies passed'), 'Insert/extract completion marker missing')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(tuple_methods)} shared insert/extract test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -394,11 +412,11 @@ def main() -> int:
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(1386)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(1410)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1386,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1410,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'shared_insert_extract_test_methods_per_profile':18,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[-1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)

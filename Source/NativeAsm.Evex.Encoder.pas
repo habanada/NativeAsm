@@ -95,6 +95,20 @@ var
   RmIndex, RegIndex, OperandCount: Integer;
 begin
   if Form.Layout in [eolGather, eolScatter] then Exit(VsibFormMatches(Form, Operands, Options, Rounding, SuppressExceptions));
+  if Form.Layout = eolMri then
+  begin
+    Result := False;
+    if Length(Operands) <> 3 then Exit;
+    if (Options.MaskID > 7) or Options.Broadcast or (Options.Zeroing and (Options.MaskID = 0)) or (Rounding <> erNone) or SuppressExceptions then Exit;
+    if not ValidVector(Operands[1], Form.RegisterLength) or not ValidRaw8(Operands[2]) then Exit;
+    O := Operands[0];
+    case Form.RmKind of
+      ermRegister: Result := ValidVector(O, Form.RmRegisterLength);
+      ermMemory:
+        Result := not Options.Zeroing and (O.Kind = xokMemory) and O.Mem.IsValid and ValidAddress(O.Mem.Address) and (O.Mem.Size = Form.RmSize);
+    end;
+    Exit;
+  end;
   if Form.Layout in [eolKvm, eolKvmi] then
   begin
     Result := False;
@@ -214,6 +228,17 @@ begin
   if Options.Broadcast then Flags := Flags or DB_EF_EVEX_B;
   if SuppressExceptions then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_SAE;
   if Rounding <> erNone then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_RC or (Cardinal(Ord(Rounding) - 1) shl DB_EF_EVEX_RC_SHIFT);
+  if F^.Layout = eolMri then
+  begin
+    D.ModRegOperandIdx := 1;
+    D.ModRmOperandIdx := 0;
+    D.ImmediateOperandIdx := 2;
+    D.ImmKind := ikRaw8;
+    D.ImmediateBytes := 1;
+    D.OperandCount := 4;
+    E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 3, F^.TupleScale, Flags);
+    Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], Operands[2], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
+  end;
   if F^.Layout in [eolKvm, eolKvmi] then
   begin
     D.ModRmOperandIdx := 2;

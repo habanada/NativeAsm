@@ -112,6 +112,7 @@ const
   FmaNames: array[0..35] of string = ('vfmadd132ps', 'vfmadd132pd', 'vfmadd213ps', 'vfmadd213pd', 'vfmadd231ps', 'vfmadd231pd', 'vfmsub132ps', 'vfmsub132pd', 'vfmsub213ps', 'vfmsub213pd', 'vfmsub231ps', 'vfmsub231pd', 'vfnmadd132ps', 'vfnmadd132pd', 'vfnmadd213ps', 'vfnmadd213pd', 'vfnmadd231ps', 'vfnmadd231pd', 'vfnmsub132ps', 'vfnmsub132pd', 'vfnmsub213ps', 'vfnmsub213pd', 'vfnmsub231ps', 'vfnmsub231pd', 'vfmaddsub132ps', 'vfmaddsub132pd', 'vfmaddsub213ps', 'vfmaddsub213pd', 'vfmaddsub231ps', 'vfmaddsub231pd', 'vfmsubadd132ps', 'vfmsubadd132pd', 'vfmsubadd213ps', 'vfmsubadd213pd', 'vfmsubadd231ps', 'vfmsubadd231pd');
   IntegerNames: array[0..30] of string = ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq', 'vpandd', 'vpandq', 'vpandnd', 'vpandnq', 'vpord', 'vporq', 'vpminsd', 'vpminsq', 'vpminud', 'vpminuq', 'vpmaxsd', 'vpmaxsq', 'vpmaxud', 'vpmaxuq', 'vpsllvd', 'vpsllvq', 'vpsrlvd', 'vpsrlvq', 'vpsravd', 'vpsravq', 'vprolvd', 'vprolvq', 'vprorvd', 'vprorvq', 'vpmulld', 'vpmuldq', 'vpmuludq');
   CompareNames: array[0..13] of string = ('vcmpps', 'vcmppd', 'vpcmpd', 'vpcmpq', 'vpcmpud', 'vpcmpuq', 'vpcmpeqd', 'vpcmpeqq', 'vpcmpgtd', 'vpcmpgtq', 'vptestmd', 'vptestmq', 'vptestnmd', 'vptestnmq');
+  TupleNames: array[0..7] of string = ('vinsertf32x4', 'vinsertf64x4', 'vinserti32x4', 'vinserti64x4', 'vextractf32x4', 'vextractf64x4', 'vextracti32x4', 'vextracti64x4');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -142,6 +143,8 @@ begin
         162..183: B.Evex(PermutationNames[Mode - 162], [V(0), V(1), V(2)], Default(TEvexOptions));
         184..197: B.Evex(CompareNames[Mode - 184], [K(0), V(1), V(2)]);
         198..211: B.Evex(CompareNames[Mode - 198], [K(0), V(1), V(2)], Default(TEvexOptions));
+        212..219: B.Evex(TupleNames[Mode - 212], [V(0), V(1), V(2)]);
+        220..227: B.Evex(TupleNames[Mode - 220], [V(0), V(1), V(2)], Default(TEvexOptions));
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -480,7 +483,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 211 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 227 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;
@@ -658,6 +661,7 @@ begin
         eolRvm: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), V(1, Width(F^.VectorLength)), Rm);
         eolRmi, eolVmi: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm, TX86Operand.ImmOp(27));
         eolRvmi: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), V(1, Width(F^.VectorLength)), Rm, TX86Operand.ImmOp(27));
+        eolMri: Ops := TArray<TX86Operand>.Create(Rm, V(1, Width(F^.RegisterLength)), TX86Operand.ImmOp(27));
         eolKvm: Ops := TArray<TX86Operand>.Create(K(0), V(1, Width(F^.VectorLength)), Rm);
         eolKvmi: Ops := TArray<TX86Operand>.Create(K(0), V(1, Width(F^.VectorLength)), Rm, TX86Operand.ImmOp(27));
         eolRm, eolGather: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm);

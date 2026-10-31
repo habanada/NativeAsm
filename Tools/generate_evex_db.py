@@ -12,8 +12,8 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi'}
-TUPLES = {'full': 'etkFull', 'half': 'etkHalf'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri'}
+TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4'}
 VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
 
 
@@ -25,6 +25,8 @@ def encoding_fields(layout: str) -> set[str]:
         return result
     if layout == 'move':
         return fields | {'store_opcode', 'element_bits', 'tuple'}
+    if layout in ('insert', 'extract'):
+        return fields | {'rm_bits', 'tuple'}
     return fields | {'element_bits', 'index_bits'}
 
 
@@ -71,6 +73,16 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
             if item['map'] != '0F' or opcode not in ('5D', '5F') or (item['pp'], item['w'], item['broadcast_bits']) not in [('none', 0, 32), ('66', 1, 64)]:
                 raise ValueError(f'Unsupported EVEX packed SAE opcode/control combination for {name}')
         return
+    if layout in ('insert', 'extract'):
+        if item['tuple'] != 'tuple4' or item['map'] != '0F3A' or item['pp'] != '66':
+            raise ValueError(f'Unsupported EVEX insert/extract tuple encoding for {name}')
+        if type(item['rm_bits']) is not int or item['rm_bits'] not in (128, 256) or item['rm_bits'] != (128 << item['w']):
+            raise ValueError(f'Invalid EVEX insert/extract tuple width for {name}')
+        opcode_value = int(opcode, 16)
+        expected = ({0x18, 0x38} if item['w'] == 0 else {0x1A, 0x3A}) if layout == 'insert' else ({0x19, 0x39} if item['w'] == 0 else {0x1B, 0x3B})
+        if opcode_value not in expected:
+            raise ValueError(f'Unsupported EVEX insert/extract opcode for {name}')
+        return
     if layout == 'move':
         if item['tuple'] != 'fullmem' or item['map'] != '0F':
             raise ValueError(f'Unsupported EVEX move tuple/map for {name}')
@@ -102,7 +114,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -116,6 +128,8 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
             raise ValueError('Unsupported EVEX operand layout')
         if layout in ('kvm', 'kvmi') and source['version'] < 8:
             raise ValueError('K-destination EVEX layouts require schema version 8')
+        if layout in ('insert', 'extract') and source['version'] < 9:
+            raise ValueError('Insert/extract EVEX layouts require schema version 9')
         fields = {'mnemonic', 'extension'} | encoding_fields(layout)
         if 'variants' in instruction:
             fields.add('variants')
@@ -209,6 +223,11 @@ def generate(data: bytes) -> str:
             variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}')]
             register_bits, rm_register_bits = vector_bits, vector_bits
             index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', 'etkFullMem'
+        elif layout in ('insert', 'extract'):
+            rm_bits = instruction['rm_bits']
+            variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_bits]), ('ermMemory', f'xms{rm_bits}', rm_bits // 8, f'm{rm_bits}')]
+            register_bits, rm_register_bits = vector_bits, rm_bits
+            index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', 'etkTuple4'
         else:
             bits, index_bits = instruction['element_bits'], instruction['index_bits']
             lane_bits = max(bits, index_bits)
@@ -223,8 +242,8 @@ def generate(data: bytes) -> str:
             form_layout = 'eolMr' if store else LAYOUTS[layout]
             form_prefix = prefix.rsplit('Opcode: $', 1)[0] + 'Opcode: $' + instruction['store_opcode'] if store else prefix
             requires_vl = str(vector_bits != 512)
-            rounding = str(layout == 'rvm' and instruction['embedded_rounding'] and vector_bits == 512 and kind == 'ermRegister')
-            sae = str(layout in ('rvm', 'rm', 'kvmi') and instruction['sae'] and vector_bits == 512 and kind == 'ermRegister')
+            rounding = str(layout == 'rvm' and instruction.get('embedded_rounding', False) and vector_bits == 512 and kind == 'ermRegister')
+            sae = str(layout in ('rvm', 'rm', 'kvmi') and instruction.get('sae', False) and vector_bits == 512 and kind == 'ermRegister')
             rm_length = f'dbvl{rm_register_bits}' if rm_register_bits and not store else 'dbvlNone'
             indices[index].append(len(form_lines))
             fixed_reg = instruction.get('fixed_reg', 0)
@@ -242,6 +261,10 @@ def generate(data: bytes) -> str:
                 operands = f'k, {vector}, {argument}'
             elif layout == 'kvmi':
                 operands = f'k, {vector}, {argument}, imm8'
+            elif layout == 'insert':
+                operands = f'{vector}, {vector}, {argument}, imm8'
+            elif layout == 'extract':
+                operands = f'{argument}, {vector}, imm8'
             elif layout in ('gather', 'rm', 'move') and not store:
                 operands = f'{register}, {argument}'
             else:
