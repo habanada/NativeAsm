@@ -20,6 +20,7 @@ import generate_evex_immediate_tests as immediate
 import generate_evex_fixed_immediate_tests as fixed_immediate
 import generate_evex_compare_tests as compare
 import generate_evex_insert_extract_tests as insert_extract
+import generate_evex_dq_tests as dq
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.X86Evex.pas'
@@ -52,6 +53,9 @@ COMPARE_INVALID_REFERENCE = ROOT / 'Tests/References/evex_compare_invalid.json'
 INSERT_EXTRACT_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInsertExtract.Golden.inc'
 INSERT_EXTRACT_REFERENCE = ROOT / 'Tests/References/evex_insert_extract_reference.s'
 INSERT_EXTRACT_INVALID_REFERENCE = ROOT / 'Tests/References/evex_insert_extract_invalid.json'
+DQ_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexDq.Golden.inc'
+DQ_REFERENCE = ROOT / 'Tests/References/evex_dq_reference.s'
+DQ_INVALID_REFERENCE = ROOT / 'Tests/References/evex_dq_invalid.json'
 
 
 def require(condition: bool, message: str) -> None:
@@ -119,6 +123,9 @@ def verify_generator(data: bytes) -> int:
     require(tuple(names[140:150]) == tuple(s[0] for s in fixed_immediate.SPECS), 'Fixed-ModRM immediate shift and rotate mnemonic IDs changed')
     require(tuple(names[150:164]) == tuple(s[0] for s in compare.SPECS), 'K-destination compare and test mnemonic IDs changed')
     require(tuple(names[164:172]) == tuple(s[0] for s in insert_extract.SPECS), 'Tuple4 insert and extract mnemonic IDs changed')
+    require(hashlib.sha256('\n'.join(stable_records[:1410]).encode()).hexdigest() == '27bb9f9e45756d01aa7f10e85830251241f3a5e39dbd39f7e686e2ad4284edc7', 'Tuple4 insert and extract form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:1410]).encode()).hexdigest() == '343271fe73197dfda68d5eec584cc9af43ff01d54fdbd4ae309556f9685a08ff', 'Tuple4 insert and extract signatures/IDs changed')
+    require(tuple(names[172:189]) == tuple(s[0] for s in dq.RVM_SPECS + dq.TUPLE_SPECS), 'AVX-512DQ mnemonic IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:543]).encode()).hexdigest() == '11f36f0dc16653a2bdaab6334beb17b94a8aa766ece2c05df38fa50fb8755819', 'Integer family form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:543]).encode()).hexdigest() == 'fca3744b27de35bba96cae75e3b39151e9e8d0f4099c0e60f2228805fdccd00b', 'Integer family signatures/IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:867]).encode()).hexdigest() == '31f2a5d247576885c8ce6cb6584cc6c2c5d88c76fb7cc0eb7e2c26ea708e275c', 'Packed FMA form metadata changed')
@@ -131,7 +138,7 @@ def verify_generator(data: bytes) -> int:
     require(hashlib.sha256('\n'.join(sigs[:1260]).encode()).hexdigest() == '2491eb4b89659865e4fac7768ab3ffc1a18cb17dd7215b98f7ca0b2381f7b25e', 'Fixed-ModRM immediate shift and rotate signatures/IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:1386]).encode()).hexdigest() == '72d5c9bc28c26ebd3c5ba029802305bd1713e9ac4604f221a637a5697113610b', 'K-destination compare and test form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:1386]).encode()).hexdigest() == 'b51c5de30fcbe82d246dc7ba558e300f7ab91b67e65f4bf64f252b4e6d63d89d', 'K-destination compare and test signatures/IDs changed')
-    require(len(records) == 1410, 'Expected 1410 reviewed EVEX forms')
+    require(len(records) == 1515, 'Expected 1515 reviewed EVEX forms')
     require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing ZMM mnemonic IDs changed')
     old_signatures = []
     for name, bits in [('vaddpd', 64), ('vaddps', 32), ('vpxord', 32), ('vpxorq', 64)]:
@@ -179,7 +186,7 @@ def verify_generator(data: bytes) -> int:
             elif layout in ('insert', 'extract'):
                 rm_bits = instruction['rm_bits']
                 scale, rounding = (0 if kind == 0 else rm_bits // 8), False
-                require(fields['TupleKind'] == 'etkTuple4', 'Insert/extract must use Tuple4')
+                require(fields['TupleKind'] == gen.TUPLES[instruction['tuple']], 'Insert/extract tuple kind mismatch')
                 require(fields['RmKind'] == ('ermRegister' if kind == 0 else 'ermMemory'), 'Insert/extract operand kind')
                 require(fields['RmSize'] == ('xmsUnspecified' if kind == 0 else f'xms{rm_bits}'), 'Insert/extract memory size')
                 require(fields['RegisterLength'] == f'dbvl{bits}', 'Insert/extract vector width')
@@ -197,6 +204,7 @@ def verify_generator(data: bytes) -> int:
                 require(fields['VsibIndexSize'] == f"xms{instruction['index_bits']}", 'VSIB index element size mismatch')
                 require(fields['RmSize'] == f"xms{instruction['element_bits']}" and fields['RmKind'] == 'ermVsib', 'VSIB memory metadata mismatch')
             sae = layout in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvmi') and instruction['sae'] and kind == 0 and bits == 512
+            require(fields['Extension'] == gen.EXTENSIONS[instruction.get('extension', by_name[group['mnemonic']]['extension'])], 'Extension metadata mismatch')
             require(fields['SupportsSae'] == str(sae), 'Standalone SAE metadata mismatch')
             require(fields['VectorLength'] == f'dbvl{bits}', 'Vector length mismatch')
             require(fields['TupleScale'] == str(scale), 'Tuple scale mismatch')
@@ -298,7 +306,7 @@ def verify_generator(data: bytes) -> int:
     item['version'] = 4
     bad_inputs.append(json.dumps(item).encode())
     for index in range(44, 129):
-        for key, value in [('extension', 'AVX512DQ'), ('tuple', 'quarter'), ('w', 2), ('broadcast_bits', 16), ('sae', 1), ('embedded_rounding', 1)]:
+        for key, value in [('tuple', 'quarter'), ('w', 2), ('broadcast_bits', 16), ('sae', 1), ('embedded_rounding', 1)]:
             item = copy.deepcopy(source)
             item['instructions'][index][key] = value
             bad_inputs.append(json.dumps(item).encode())
@@ -316,7 +324,7 @@ def verify_generator(data: bytes) -> int:
     item['version'] = 7
     bad_inputs.append(json.dumps(item).encode())
     for index in (164, 168):
-        for key, value in [('layout', 'rvm'), ('rm_bits', 64), ('rm_bits', 512), ('rm_bits', True), ('tuple', 'full'), ('tuple', []), ('map', '0F38'), ('pp', 'none'), ('w', 2), ('w', True), ('extension', 'AVX512DQ')]:
+        for key, value in [('layout', 'rvm'), ('rm_bits', 64), ('rm_bits', 512), ('rm_bits', True), ('tuple', 'full'), ('tuple', []), ('map', '0F38'), ('pp', 'none'), ('w', 2), ('w', True), ('extension', 'UNKNOWN_DQ')]:
             item = copy.deepcopy(source)
             item['instructions'][index][key] = value
             bad_inputs.append(json.dumps(item).encode())
@@ -331,6 +339,13 @@ def verify_generator(data: bytes) -> int:
     item = copy.deepcopy(source)
     item['version'] = 8
     bad_inputs.append(json.dumps(item).encode())
+    item = copy.deepcopy(source)
+    item['version'] = 9
+    bad_inputs.append(json.dumps(item).encode())
+    for index, key, value in ((181, 'tuple', 'tuple4'), (182, 'tuple', 'tuple4'), (185, 'tuple', 'tuple4'), (186, 'tuple', 'tuple4')):
+        item = copy.deepcopy(source)
+        item['instructions'][index][key] = value
+        bad_inputs.append(json.dumps(item).encode())
     for i, invalid in enumerate(bad_inputs):
         try:
             gen.generate(invalid)
@@ -342,14 +357,14 @@ def verify_generator(data: bytes) -> int:
 
 
 def golden_bytes() -> tuple[list[bytes], list[str]]:
-    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig') + PERM_TESTS.read_text(encoding='utf-8-sig') + IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + FIXED_IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + COMPARE_TESTS.read_text(encoding='utf-8-sig') + INSERT_EXTRACT_TESTS.read_text(encoding='utf-8-sig')
+    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig') + PERM_TESTS.read_text(encoding='utf-8-sig') + IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + FIXED_IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + COMPARE_TESTS.read_text(encoding='utf-8-sig') + INSERT_EXTRACT_TESTS.read_text(encoding='utf-8-sig') + DQ_TESTS.read_text(encoding='utf-8-sig')
     arrays = re.findall(r'CheckBytes\(\[([^\]]+)\]', text)
     values = []
     for array in arrays:
         tokens = [value.strip() for value in array.split(',')]
         require(all(re.fullmatch(r'\$[0-9A-F]{2}', token) for token in tokens), 'Malformed Golden byte literal')
         values.append(bytes(int(token[1:], 16) for token in tokens))
-    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii')
+    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii') + DQ_REFERENCE.read_text(encoding='ascii')
     rows = re.findall(r'^evex_(\d+):\n  ([^\n]+)$', reference, re.M)
     require(len(values) == len(rows) and bool(rows), 'Assembler and DUnitX Golden counts differ')
     require([int(index) for index, _ in rows] == list(range(len(rows))), 'Assembler case labels are not consecutive')
@@ -412,7 +427,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
     expected_moves = {(name, vector, kind) for name, instruction in by_name.items() if instruction['layout'] == 'move' for vector in ['xmm', 'ymm', 'zmm'] for kind in ['reg', 'load', 'store']}
     require(len(expected_moves) == 72 and expected_moves <= move_coverage, 'Golden references do not cover all 72 move forms')
     expected_tuples = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if by_name[g['mnemonic']]['layout'] in ('insert', 'extract') for kind in ('reg', 'mem')}
-    require(len(expected_tuples) == 24 and expected_tuples <= tuple_coverage, 'Golden references do not cover all 24 insert/extract tuple forms')
+    require(len(expected_tuples) == 48 and expected_tuples <= tuple_coverage, 'Golden references do not cover all 48 insert/extract tuple forms')
     require(values[252].hex() == '62c27d499394e67b000000' and values[253].hex() == '62d2fd49a0acf67b000000', 'LLVM published VSIB vectors changed')
     print(f'Golden manifest OK: {len(values)} sequences / {sum(map(len, values))} bytes / all {len(expected) + len(expected_immediate) + len(expected_vsib) + len(expected_moves) + len(expected_tuples)} form classes')
     return values, statements
@@ -457,7 +472,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         work = Path(directory)
         outputs = []
         combined = work / 'combined.s'
-        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
+        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii') + DQ_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
         for name in ['as', 'clang']:
             obj, binary = work / (name + '.o'), work / (name + '.bin')
             command = [tools[name], '--64', '--fatal-warnings', str(combined), '-o', str(obj)] if name == 'as' else [tools[name], '-c', '-target', 'x86_64-unknown-linux-gnu', '-Wa,--fatal-warnings', str(combined), '-o', str(obj)]
@@ -503,6 +518,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         verify_invalid_assembly(tools, work, FIXED_IMMEDIATE_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, COMPARE_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, INSERT_EXTRACT_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, DQ_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

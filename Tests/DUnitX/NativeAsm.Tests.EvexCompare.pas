@@ -118,8 +118,8 @@ end;
 procedure TEvexCompareTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(1410), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(172), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(1515), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(189), Integer(TEvexInstructionDb.MnemonicCount));
   for N := 0 to High(CompareNames) do
   begin
     Assert.AreEqual(CompareNames[N], TEvexInstructionDb.MnemonicName(CompareMnemonicIds[N]));

@@ -10,10 +10,10 @@ SOURCE = ROOT / 'Tools' / 'evex_db.json'
 OUTPUT = ROOT / 'Source' / 'NativeAsm.Evex.Db.Generated.pas'
 MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
-EXTENSIONS = {'AVX512F': 'eeAVX512F'}
+EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
 LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri'}
-TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4'}
+TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4', 'tuple2': 'etkTuple2', 'tuple8': 'etkTuple8'}
 VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
 
 
@@ -74,12 +74,15 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
                 raise ValueError(f'Unsupported EVEX packed SAE opcode/control combination for {name}')
         return
     if layout in ('insert', 'extract'):
-        if item['tuple'] != 'tuple4' or item['map'] != '0F3A' or item['pp'] != '66':
+        if item['tuple'] not in ('tuple2', 'tuple4', 'tuple8') or item['map'] != '0F3A' or item['pp'] != '66':
             raise ValueError(f'Unsupported EVEX insert/extract tuple encoding for {name}')
-        if type(item['rm_bits']) is not int or item['rm_bits'] not in (128, 256) or item['rm_bits'] != (128 << item['w']):
+        if type(item['rm_bits']) is not int or item['rm_bits'] not in (128, 256):
             raise ValueError(f'Invalid EVEX insert/extract tuple width for {name}')
+        expected_tuple = {128: 'tuple2' if item['w'] else 'tuple4', 256: 'tuple4' if item['w'] else 'tuple8'}[item['rm_bits']]
+        if item['tuple'] != expected_tuple:
+            raise ValueError(f'EVEX insert/extract tuple kind does not match element/tuple width for {name}')
         opcode_value = int(opcode, 16)
-        expected = ({0x18, 0x38} if item['w'] == 0 else {0x1A, 0x3A}) if layout == 'insert' else ({0x19, 0x39} if item['w'] == 0 else {0x1B, 0x3B})
+        expected = ({128: {0x18, 0x38}, 256: {0x1A, 0x3A}} if layout == 'insert' else {128: {0x19, 0x39}, 256: {0x1B, 0x3B}})[item['rm_bits']]
         if opcode_value not in expected:
             raise ValueError(f'Unsupported EVEX insert/extract opcode for {name}')
         return
@@ -114,7 +117,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -130,6 +133,8 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
             raise ValueError('K-destination EVEX layouts require schema version 8')
         if layout in ('insert', 'extract') and source['version'] < 9:
             raise ValueError('Insert/extract EVEX layouts require schema version 9')
+        if instruction.get('extension') == 'AVX512DQ' and source['version'] < 10:
+            raise ValueError('AVX512DQ EVEX forms require schema version 10')
         fields = {'mnemonic', 'extension'} | encoding_fields(layout)
         if 'variants' in instruction:
             fields.add('variants')
@@ -227,7 +232,7 @@ def generate(data: bytes) -> str:
             rm_bits = instruction['rm_bits']
             variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_bits]), ('ermMemory', f'xms{rm_bits}', rm_bits // 8, f'm{rm_bits}')]
             register_bits, rm_register_bits = vector_bits, rm_bits
-            index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', 'etkTuple4'
+            index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', TUPLES[instruction['tuple']]
         else:
             bits, index_bits = instruction['element_bits'], instruction['index_bits']
             lane_bits = max(bits, index_bits)

@@ -927,7 +927,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(1410), Integer(Count));
+  Assert.AreEqual(Integer(1515), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;

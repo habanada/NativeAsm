@@ -130,8 +130,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1410), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(172), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1515), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(189), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
@@ -413,7 +413,7 @@ begin
   Reject('unknown', [V(0), V(1), V(2)], O);
   Reject('vpaddb', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
   Reject('vpsubw', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
-  Reject('vpmullq', [V(0), V(1), V(2)], O);
+  Reject('vpmulhw', [V(0), V(1), V(2)], O);
   Reject('vpmullw', [V(0), V(1), V(2)], O);
   Reject('vpminsb', [V(0), V(1), V(2)], O);
   Reject('vpsllvw', [V(0), V(1), V(2)], O);

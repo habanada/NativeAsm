@@ -1,5 +1,5 @@
 {
-  "version": 9,
+  "version": 10,
   "instructions": [
     {
       "mnemonic": "vaddpd",
@@ -2260,6 +2260,211 @@
       "layout": "extract",
       "rm_bits": 256,
       "tuple": "tuple4"
+    },
+    {
+      "mnemonic": "vandps",
+      "extension": "AVX512DQ",
+      "opcode": "54",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "layout": "rvm",
+      "broadcast_bits": 32,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vandpd",
+      "extension": "AVX512DQ",
+      "opcode": "54",
+      "map": "0F",
+      "pp": "66",
+      "w": 1,
+      "layout": "rvm",
+      "broadcast_bits": 64,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vandnps",
+      "extension": "AVX512DQ",
+      "opcode": "55",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "layout": "rvm",
+      "broadcast_bits": 32,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vandnpd",
+      "extension": "AVX512DQ",
+      "opcode": "55",
+      "map": "0F",
+      "pp": "66",
+      "w": 1,
+      "layout": "rvm",
+      "broadcast_bits": 64,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vorps",
+      "extension": "AVX512DQ",
+      "opcode": "56",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "layout": "rvm",
+      "broadcast_bits": 32,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vorpd",
+      "extension": "AVX512DQ",
+      "opcode": "56",
+      "map": "0F",
+      "pp": "66",
+      "w": 1,
+      "layout": "rvm",
+      "broadcast_bits": 64,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vxorps",
+      "extension": "AVX512DQ",
+      "opcode": "57",
+      "map": "0F",
+      "pp": "none",
+      "w": 0,
+      "layout": "rvm",
+      "broadcast_bits": 32,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vxorpd",
+      "extension": "AVX512DQ",
+      "opcode": "57",
+      "map": "0F",
+      "pp": "66",
+      "w": 1,
+      "layout": "rvm",
+      "broadcast_bits": 64,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmullq",
+      "extension": "AVX512DQ",
+      "opcode": "40",
+      "map": "0F38",
+      "pp": "66",
+      "w": 1,
+      "layout": "rvm",
+      "broadcast_bits": 64,
+      "embedded_rounding": false,
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vinsertf64x2",
+      "extension": "AVX512DQ",
+      "opcode": "18",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "layout": "insert",
+      "rm_bits": 128,
+      "tuple": "tuple2"
+    },
+    {
+      "mnemonic": "vinsertf32x8",
+      "extension": "AVX512DQ",
+      "opcode": "1A",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "layout": "insert",
+      "rm_bits": 256,
+      "tuple": "tuple8"
+    },
+    {
+      "mnemonic": "vinserti64x2",
+      "extension": "AVX512DQ",
+      "opcode": "38",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "layout": "insert",
+      "rm_bits": 128,
+      "tuple": "tuple2"
+    },
+    {
+      "mnemonic": "vinserti32x8",
+      "extension": "AVX512DQ",
+      "opcode": "3A",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "layout": "insert",
+      "rm_bits": 256,
+      "tuple": "tuple8"
+    },
+    {
+      "mnemonic": "vextractf64x2",
+      "extension": "AVX512DQ",
+      "opcode": "19",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "layout": "extract",
+      "rm_bits": 128,
+      "tuple": "tuple2"
+    },
+    {
+      "mnemonic": "vextractf32x8",
+      "extension": "AVX512DQ",
+      "opcode": "1B",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "layout": "extract",
+      "rm_bits": 256,
+      "tuple": "tuple8"
+    },
+    {
+      "mnemonic": "vextracti64x2",
+      "extension": "AVX512DQ",
+      "opcode": "39",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "layout": "extract",
+      "rm_bits": 128,
+      "tuple": "tuple2"
+    },
+    {
+      "mnemonic": "vextracti32x8",
+      "extension": "AVX512DQ",
+      "opcode": "3B",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "layout": "extract",
+      "rm_bits": 256,
+      "tuple": "tuple8"
     }
   ],
   "form_groups": [
@@ -4295,6 +4500,162 @@
     },
     {
       "mnemonic": "vextracti64x4",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vandps",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vandps",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vandps",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vandpd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vandpd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vandpd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vandnps",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vandnps",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vandnps",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vandnpd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vandnpd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vandnpd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vorps",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vorps",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vorps",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vorpd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vorpd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vorpd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vxorps",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vxorps",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vxorps",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vxorpd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vxorpd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vxorpd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmullq",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmullq",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmullq",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vinsertf64x2",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vinsertf64x2",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vinsertf32x8",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vinserti64x2",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vinserti64x2",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vinserti32x8",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vextractf64x2",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vextractf64x2",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vextractf32x8",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vextracti64x2",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vextracti64x2",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vextracti32x8",
       "vector_bits": 512
     }
   ]

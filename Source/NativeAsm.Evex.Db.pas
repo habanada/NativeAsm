@@ -10,11 +10,11 @@ uses
   NativeAsm.X86.Model;
 
 type
-  TEvexExtension = (eeAVX512F, eeAVX512VL);
+  TEvexExtension = (eeAVX512F, eeAVX512VL, eeAVX512DQ);
   TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast, ermVsib);
   TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm, eolMr, eolRmi, eolRvmi, eolVmi, eolKvm, eolKvmi, eolMri);
-  TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf, etkFullMem, etkTuple4);
+  TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf, etkFullMem, etkTuple4, etkTuple2, etkTuple8);
 
   TEvexDbForm = record
     MnemonicIndex: Word;
