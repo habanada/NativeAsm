@@ -94,8 +94,8 @@ end;
 procedure TEvexBwTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(1755), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(223), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(1845), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(238), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vcvttps2uqq zmm, m32bcst', TEvexInstructionDb.SourceSignature(1622));
   for N := 0 to High(BwNames) do
   begin

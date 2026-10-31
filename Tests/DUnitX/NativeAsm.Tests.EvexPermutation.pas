@@ -122,8 +122,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1755), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(223), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1845), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(238), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
@@ -412,8 +412,8 @@ begin
   Reject('vpermi2w', [V(0), V(1), V(2)], O);
   Reject('vpermt2b', [V(0), V(1), V(2)], O);
   Reject('vpermt2w', [V(0), V(1), V(2)], O);
-  Reject('vpunpcklbw', [V(0), V(1), V(2)], O);
-  Reject('vpunpcklwd', [V(0), V(1), V(2)], O);
+  Reject('vpshufhw', [V(0), V(1), V(2)], O);
+  Reject('vpshuflw', [V(0), V(1), V(2)], O);
 end;
 
 procedure TEvexPermutationTests.RejectUnsupportedWidthsAndImmediateForms;

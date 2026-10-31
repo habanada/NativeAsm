@@ -16,7 +16,7 @@ OPS = ('vpaddb','vpaddw','vpsubb','vpsubw','vpaddsb','vpaddsw','vpaddusb','vpadd
 def spec():
     db = json.loads((ROOT/'Tools/evex_db.json').read_bytes())
     names = [i['mnemonic'] for i in db['instructions']]
-    require(tuple(names[201:]) == OPS, 'BW mnemonic indices changed')
+    require(tuple(names[201:223]) == OPS, 'BW mnemonic indices changed')
     return tuple((name,201+n,FIRST+n*6) for n,name in enumerate(OPS))
 
 

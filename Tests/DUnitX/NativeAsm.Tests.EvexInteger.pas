@@ -130,8 +130,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1755), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(223), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1845), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(238), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
@@ -411,11 +411,11 @@ procedure TEvexIntegerTests.RejectUnknownAndScalarNames;
 begin
   Reject('', [V(0), V(1), V(2)], O);
   Reject('unknown', [V(0), V(1), V(2)], O);
-  Reject('vpmaddubsw', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vpsrlvw', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
   Reject('vpsadbw', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
-  Reject('vpmulhw', [V(0), V(1), V(2)], O);
-  Reject('vpmullw', [V(0), V(1), V(2)], O);
-  Reject('vpmulhrsw', [V(0), V(1), V(2)], O);
+  Reject('vpsravw', [V(0), V(1), V(2)], O);
+  Reject('vpsllw', [V(0), V(1), V(2)], O);
+  Reject('vpsrlw', [V(0), V(1), V(2)], O);
   Reject('vpsllvw', [V(0), V(1), V(2)], O);
   Reject('vprold', [V(0), V(1), V(2)], O);
   Reject('vpternlogd', [V(0), V(1), V(2)], O);

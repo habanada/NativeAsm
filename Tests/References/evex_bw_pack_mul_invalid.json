@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpmullw_wrong_vector",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmullw_gpr_source",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmullw_mask_source",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmullw_broadcast",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmullw_sae",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmullw_er",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmullw_extra_operand",
+      "asm": "{evex} vpmullw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmullw_invalid_mask",
+      "asm": "{evex} vpmullw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpmulhw_wrong_vector",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmulhw_gpr_source",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmulhw_mask_source",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmulhw_broadcast",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmulhw_sae",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmulhw_er",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmulhw_extra_operand",
+      "asm": "{evex} vpmulhw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmulhw_invalid_mask",
+      "asm": "{evex} vpmulhw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpmulhuw_wrong_vector",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmulhuw_gpr_source",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmulhuw_mask_source",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmulhuw_broadcast",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmulhuw_sae",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmulhuw_er",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmulhuw_extra_operand",
+      "asm": "{evex} vpmulhuw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmulhuw_invalid_mask",
+      "asm": "{evex} vpmulhuw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpmulhrsw_wrong_vector",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmulhrsw_gpr_source",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmulhrsw_mask_source",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmulhrsw_broadcast",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmulhrsw_sae",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmulhrsw_er",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmulhrsw_extra_operand",
+      "asm": "{evex} vpmulhrsw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmulhrsw_invalid_mask",
+      "asm": "{evex} vpmulhrsw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpmaddwd_wrong_vector",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmaddwd_gpr_source",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmaddwd_mask_source",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmaddwd_broadcast",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmaddwd_sae",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmaddwd_er",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmaddwd_extra_operand",
+      "asm": "{evex} vpmaddwd zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmaddwd_invalid_mask",
+      "asm": "{evex} vpmaddwd zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpmaddubsw_wrong_vector",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpmaddubsw_gpr_source",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpmaddubsw_mask_source",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpmaddubsw_broadcast",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpmaddubsw_sae",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpmaddubsw_er",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpmaddubsw_extra_operand",
+      "asm": "{evex} vpmaddubsw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpmaddubsw_invalid_mask",
+      "asm": "{evex} vpmaddubsw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpacksswb_wrong_vector",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpacksswb_gpr_source",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpacksswb_mask_source",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpacksswb_broadcast",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpacksswb_sae",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpacksswb_er",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpacksswb_extra_operand",
+      "asm": "{evex} vpacksswb zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpacksswb_invalid_mask",
+      "asm": "{evex} vpacksswb zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpackuswb_wrong_vector",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpackuswb_gpr_source",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpackuswb_mask_source",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpackuswb_broadcast",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpackuswb_sae",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpackuswb_er",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpackuswb_extra_operand",
+      "asm": "{evex} vpackuswb zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpackuswb_invalid_mask",
+      "asm": "{evex} vpackuswb zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpackssdw_wrong_vector",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpackssdw_gpr_source",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpackssdw_mask_source",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpackssdw_broadcast",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpackssdw_sae",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpackssdw_er",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpackssdw_extra_operand",
+      "asm": "{evex} vpackssdw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpackssdw_invalid_mask",
+      "asm": "{evex} vpackssdw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpackusdw_wrong_vector",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpackusdw_gpr_source",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpackusdw_mask_source",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpackusdw_broadcast",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpackusdw_sae",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpackusdw_er",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpackusdw_extra_operand",
+      "asm": "{evex} vpackusdw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpackusdw_invalid_mask",
+      "asm": "{evex} vpackusdw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpunpcklbw_wrong_vector",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpunpcklbw_gpr_source",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpunpcklbw_mask_source",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpunpcklbw_broadcast",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpunpcklbw_sae",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpunpcklbw_er",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpunpcklbw_extra_operand",
+      "asm": "{evex} vpunpcklbw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpunpcklbw_invalid_mask",
+      "asm": "{evex} vpunpcklbw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpunpcklwd_wrong_vector",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpunpcklwd_gpr_source",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpunpcklwd_mask_source",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpunpcklwd_broadcast",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpunpcklwd_sae",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpunpcklwd_er",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpunpcklwd_extra_operand",
+      "asm": "{evex} vpunpcklwd zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpunpcklwd_invalid_mask",
+      "asm": "{evex} vpunpcklwd zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpunpckhbw_wrong_vector",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpunpckhbw_gpr_source",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpunpckhbw_mask_source",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpunpckhbw_broadcast",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpunpckhbw_sae",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpunpckhbw_er",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpunpckhbw_extra_operand",
+      "asm": "{evex} vpunpckhbw zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpunpckhbw_invalid_mask",
+      "asm": "{evex} vpunpckhbw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpunpckhwd_wrong_vector",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpunpckhwd_gpr_source",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpunpckhwd_mask_source",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpunpckhwd_broadcast",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpunpckhwd_sae",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpunpckhwd_er",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpunpckhwd_extra_operand",
+      "asm": "{evex} vpunpckhwd zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpunpckhwd_invalid_mask",
+      "asm": "{evex} vpunpckhwd zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshufb_wrong_vector",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, xmm3"
+    },
+    {
+      "name": "vpshufb_gpr_source",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, rax"
+    },
+    {
+      "name": "vpshufb_mask_source",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, k2"
+    },
+    {
+      "name": "vpshufb_broadcast",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshufb_sae",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpshufb_er",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "vpshufb_extra_operand",
+      "asm": "{evex} vpshufb zmm1{k1}, zmm2, zmm3, zmm4"
+    },
+    {
+      "name": "vpshufb_invalid_mask",
+      "asm": "{evex} vpshufb zmm1{k8}, zmm2, zmm3"
+    }
+  ]
+}

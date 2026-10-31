@@ -2919,6 +2919,201 @@
       "layout": "rvm",
       "tuple": "full",
       "sae": false
+    },
+    {
+      "mnemonic": "vpmullw",
+      "extension": "AVX512BW",
+      "opcode": "D5",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmulhw",
+      "extension": "AVX512BW",
+      "opcode": "E5",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmulhuw",
+      "extension": "AVX512BW",
+      "opcode": "E4",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmulhrsw",
+      "extension": "AVX512BW",
+      "opcode": "0B",
+      "map": "0F38",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmaddwd",
+      "extension": "AVX512BW",
+      "opcode": "F5",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpmaddubsw",
+      "extension": "AVX512BW",
+      "opcode": "04",
+      "map": "0F38",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpacksswb",
+      "extension": "AVX512BW",
+      "opcode": "63",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpackuswb",
+      "extension": "AVX512BW",
+      "opcode": "67",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpackssdw",
+      "extension": "AVX512BW",
+      "opcode": "6B",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpackusdw",
+      "extension": "AVX512BW",
+      "opcode": "2B",
+      "map": "0F38",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpunpcklbw",
+      "extension": "AVX512BW",
+      "opcode": "60",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpunpcklwd",
+      "extension": "AVX512BW",
+      "opcode": "61",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpunpckhbw",
+      "extension": "AVX512BW",
+      "opcode": "68",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpunpckhwd",
+      "extension": "AVX512BW",
+      "opcode": "69",
+      "map": "0F",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
+    },
+    {
+      "mnemonic": "vpshufb",
+      "extension": "AVX512BW",
+      "opcode": "00",
+      "map": "0F38",
+      "pp": "66",
+      "w": 0,
+      "broadcast_bits": 0,
+      "embedded_rounding": false,
+      "layout": "rvm",
+      "tuple": "full",
+      "sae": false
     }
   ],
   "form_groups": [
@@ -5518,6 +5713,186 @@
     },
     {
       "mnemonic": "vpmaxuw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmullw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmullw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmullw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmulhw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmulhw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmulhw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmulhuw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmulhuw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmulhuw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmulhrsw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmulhrsw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmulhrsw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmaddwd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmaddwd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmaddwd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpmaddubsw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpmaddubsw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpmaddubsw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpacksswb",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpacksswb",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpacksswb",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpackuswb",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpackuswb",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpackuswb",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpackssdw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpackssdw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpackssdw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpackusdw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpackusdw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpackusdw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpunpcklbw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpunpcklbw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpunpcklbw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpunpcklwd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpunpcklwd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpunpcklwd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpunpckhbw",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpunpckhbw",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpunpckhbw",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpunpckhwd",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpunpckhwd",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpunpckhwd",
+      "vector_bits": 512
+    },
+    {
+      "mnemonic": "vpshufb",
+      "vector_bits": 128
+    },
+    {
+      "mnemonic": "vpshufb",
+      "vector_bits": 256
+    },
+    {
+      "mnemonic": "vpshufb",
       "vector_bits": 512
     }
   ]

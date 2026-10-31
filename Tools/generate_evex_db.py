@@ -38,6 +38,21 @@ BW_ENCODINGS = {
     'vpmaxsw': ('0F', 'EE'),
     'vpmaxub': ('0F', 'DE'),
     'vpmaxuw': ('0F38', '3E'),
+    'vpmullw': ('0F', 'D5'),
+    'vpmulhw': ('0F', 'E5'),
+    'vpmulhuw': ('0F', 'E4'),
+    'vpmulhrsw': ('0F38', '0B'),
+    'vpmaddwd': ('0F', 'F5'),
+    'vpmaddubsw': ('0F38', '04'),
+    'vpacksswb': ('0F', '63'),
+    'vpackuswb': ('0F', '67'),
+    'vpackssdw': ('0F', '6B'),
+    'vpackusdw': ('0F38', '2B'),
+    'vpunpcklbw': ('0F', '60'),
+    'vpunpcklwd': ('0F', '61'),
+    'vpunpckhbw': ('0F', '68'),
+    'vpunpckhwd': ('0F', '69'),
+    'vpshufb': ('0F38', '00'),
 }
 
 
