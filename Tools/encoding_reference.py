@@ -44,6 +44,8 @@ def reg(value: str) -> tuple[str, int, int]:
 def operand(value: str, address_bits: int = 0, default_memory_bits: int = 0) -> str:
     value = value.strip()
     if '[' not in value:
+        if re.fullmatch(r'-?(?:0x[0-9a-fA-F]+|\d+)', value):
+            return f'I:{int(value, 0) if value.lower().startswith(("0x", "-0x")) else int(value)}'
         kind, idx, width = reg(value)
         return f'{kind}:{idx}:{width}'
     match = re.fullmatch(r'(?:(\w+) ptr )?\[([^]]+)\]', value)
@@ -97,6 +99,8 @@ def statement(value: str, default_memory_bits: int = 0) -> tuple[str, str, list[
 
 def pascal_operand(token: str) -> str:
     parts = token.split(':')
+    if parts[0] == 'I':
+        return f'TX86Operand.ImmOp({parts[1]})'
     if parts[0] != 'M':
         kind, idx, width = parts
         if kind == 'K':

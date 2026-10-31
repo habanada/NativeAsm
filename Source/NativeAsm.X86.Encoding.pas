@@ -54,6 +54,41 @@ begin
   end;
 end;
 
+function ImmKindMatches(Kind: TImmKind; Value: Int64): Boolean;
+begin
+  case Kind of
+    ikRaw8: Result := (Value >= -128) and (Value <= 255);
+    ikSigned8: Result := (Value >= -128) and (Value <= 127);
+    ikUnsigned8: Result := (Value >= 0) and (Value <= 255);
+    ikRaw16: Result := (Value >= -32768) and (Value <= 65535);
+    ikUnsigned16: Result := (Value >= 0) and (Value <= 65535);
+    ikRaw32: Result := (Value >= Low(Integer)) and (Value <= Int64($FFFFFFFF));
+    ikSigned32: Result := (Value >= Low(Integer)) and (Value <= High(Integer));
+    ikUnsigned32: Result := (Value >= 0) and (Value <= Int64($FFFFFFFF));
+    ikRaw64: Result := True;
+  else
+    Result := False;
+  end;
+end;
+
+procedure EmitImmediate(var Bytes: TBytes; const Operands: array of TX86Operand; OperandIndex: Integer; Kind: TImmKind; ByteCount: Integer; const Name: string);
+var
+  O: TX86Operand;
+  U: UInt64;
+  I: Integer;
+begin
+  if ByteCount = 0 then Exit;
+  if not (ByteCount in [1, 2, 4, 8]) then raise EX86EncodingError.CreateFmt('%s has invalid width %d', [Name, ByteCount]);
+  if (OperandIndex < 0) or (OperandIndex > High(Operands)) then raise EX86EncodingError.CreateFmt('%s operand index %d is out of range', [Name, OperandIndex]);
+  O := Operands[OperandIndex];
+  if not O.IsValid then raise EX86EncodingError.CreateFmt('%s operand is invalid', [Name]);
+  if O.Kind <> xokImmediate then raise EX86EncodingError.CreateFmt('%s operand must be an immediate', [Name]);
+  if not ImmKindMatches(Kind, O.Imm) then raise EX86EncodingError.CreateFmt('%s value is out of range', [Name]);
+  U := 0;
+  Move(O.Imm, U, SizeOf(U));
+  for I := 0 to ByteCount - 1 do AppendByte(Bytes, Byte(U shr (I * 8)));
+end;
+
 procedure AppendPrefix(var Bytes: TBytes; const Prefix: TX86PrefixEncoding);
 var
   I: Integer;
@@ -345,7 +380,6 @@ begin
   for I := 0 to High(Operands) do if not Operands[I].IsValid then raise EX86EncodingError.CreateFmt('Operand %d is invalid', [I]);
   Encoding.Validate(Length(Operands));
   if Descriptor.HasFixup then raise EX86EncodingError.Create('Fixups are not supported by the canonical form encoder yet');
-  if (Descriptor.ImmediateBytes <> 0) or (Descriptor.ImmediateBytes2 <> 0) then raise EX86EncodingError.Create('Immediate operands are not supported by the canonical form encoder yet');
   BuildModRMPlan(Descriptor, Encoding, Operands, Plan, PrefixOperands);
   Opcode := Descriptor.Opcode;
   AddOpcodeRegister(Descriptor, Operands, PrefixOperands, Opcode);
@@ -381,6 +415,8 @@ begin
   if Encoding.EffectivePrefix = dbpLegacyRex then EmitLegacyOpcodeMap(Result, Encoding.OpcodeMap);
   AppendByte(Result, Opcode);
   EmitModRM(Result, Plan);
+  EmitImmediate(Result, Operands, Descriptor.ImmediateOperandIdx, Descriptor.ImmKind, Descriptor.ImmediateBytes, 'Immediate');
+  EmitImmediate(Result, Operands, Descriptor.ImmediateOperandIdx2, Descriptor.ImmKind2, Descriptor.ImmediateBytes2, 'Second immediate');
 end;
 
 end.

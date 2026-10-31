@@ -1,0 +1,10 @@
+  ImmediateNames: array[0..14] of string = ('valignd', 'valignq', 'vpshufd', 'vpternlogd', 'vpternlogq', 'vshuff32x4', 'vshuff64x2', 'vshufi32x4', 'vshufi64x2', 'vshufps', 'vshufpd', 'vpermq', 'vpermpd', 'vpermilps', 'vpermilpd');
+  ImmediateLayouts: array[0..14] of TEvexOperandLayout = (eolRvmi, eolRvmi, eolRmi, eolRvmi, eolRvmi, eolRvmi, eolRvmi, eolRvmi, eolRvmi, eolRvmi, eolRvmi, eolRmi, eolRmi, eolRmi, eolRmi);
+  ImmediateMnemonicIds: array[0..14] of Integer = (129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 116, 118, 119, 120);
+  ImmediateFirstForms: array[0..14] of Integer = (1053, 1062, 1071, 1080, 1089, 1098, 1104, 1110, 1116, 1122, 1131, 1140, 1146, 1152, 1161);
+  ImmediateMinWidths: array[0..14] of Integer = (0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0);
+  ImmediateFormOffsets: array[0..14] of Integer = (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 6, 6, 9, 9);
+  ImmediateElementBits: array[0..14] of Integer = (32, 64, 32, 32, 64, 32, 64, 32, 64, 32, 64, 64, 64, 32, 64);
+  ImmediateWidths: array[0..2] of TX86RegisterWidth = (xrw128, xrw256, xrw512);
+  ImmediateLengths: array[0..2] of TDbVectorLength = (dbvl128, dbvl256, dbvl512);
+  ImmediateSizes: array[0..2] of TX86MemorySize = (xms128, xms256, xms512);

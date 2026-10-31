@@ -12,15 +12,86 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf'}
+VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi')
+
+
+def encoding_fields(layout: str) -> set[str]:
+    fields = {'opcode', 'map', 'pp', 'w', 'layout'}
+    if layout in VECTOR_LAYOUTS:
+        return fields | {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'}
+    if layout == 'move':
+        return fields | {'store_opcode', 'element_bits', 'tuple'}
+    return fields | {'element_bits', 'index_bits'}
+
+
+def validate_encoding(item: dict, name: str, layout: str) -> None:
+    for key, allowed in [('map', MAPS), ('pp', PREFIXES)]:
+        if not isinstance(item[key], str) or item[key] not in allowed:
+            raise ValueError(f'Unsupported EVEX {key} for {name}')
+    if type(item['w']) is not int or item['w'] not in (0, 1):
+        raise ValueError(f'Invalid EVEX.W for {name}')
+    opcode = item['opcode']
+    if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
+        raise ValueError(f'Invalid EVEX opcode for {name}')
+    if layout in VECTOR_LAYOUTS:
+        if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (32, 64):
+            raise ValueError(f'Invalid EVEX broadcast width for {name}')
+        if type(item['embedded_rounding']) is not bool:
+            raise ValueError(f'Invalid embedded rounding capability for {name}')
+        if type(item['sae']) is not bool or (item['sae'] and item['embedded_rounding']):
+            raise ValueError(f'Invalid standalone SAE capability for {name}')
+        if not isinstance(item['tuple'], str) or item['tuple'] not in TUPLES:
+            raise ValueError(f'Invalid EVEX tuple kind for {name}')
+        if layout in ('rvm', 'rmi', 'rvmi') and item['tuple'] != 'full':
+            raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
+        if layout == 'rm' and item['tuple'] != 'half':
+            raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
+        if layout in ('rmi', 'rvmi') and (item['embedded_rounding'] or item['sae']):
+            raise ValueError(f'Immediate EVEX layout does not support SAE/ER for {name}')
+        if layout == 'rm' and (item['broadcast_bits'] != 32 or item['embedded_rounding'] or item['w'] != 0 or item['map'] != '0F'):
+            raise ValueError(f'Unsupported EVEX half-vector conversion for {name}')
+        if layout == 'rm':
+            allowed = {('5A', 'none', True), ('E6', 'F3', False)}
+            if (opcode, item['pp'], item['sae']) not in allowed:
+                raise ValueError(f'Unsupported EVEX half-vector opcode/control combination for {name}')
+        if layout == 'rvm' and item['sae']:
+            if item['map'] != '0F' or opcode not in ('5D', '5F') or (item['pp'], item['w'], item['broadcast_bits']) not in [('none', 0, 32), ('66', 1, 64)]:
+                raise ValueError(f'Unsupported EVEX packed SAE opcode/control combination for {name}')
+        return
+    if layout == 'move':
+        if item['tuple'] != 'fullmem' or item['map'] != '0F':
+            raise ValueError(f'Unsupported EVEX move tuple/map for {name}')
+        if type(item['element_bits']) is not int or item['element_bits'] != 32 << item['w']:
+            raise ValueError(f'EVEX move element width does not match W for {name}')
+        store = item['store_opcode']
+        if not isinstance(store, str) or len(store) != 2 or any(c not in '0123456789ABCDEF' for c in store):
+            raise ValueError(f'Invalid EVEX store opcode for {name}')
+        pair = (opcode, store)
+        floating = pair in [('10', '11'), ('28', '29')] and (item['pp'], item['w']) in [('none', 0), ('66', 1)]
+        integer = pair == ('6F', '7F') and item['pp'] in ('66', 'F3')
+        if not (floating or integer):
+            raise ValueError(f'Unsupported EVEX move opcode/prefix combination for {name}')
+        return
+    for key in ['element_bits', 'index_bits']:
+        if type(item[key]) is not int or item[key] not in (32, 64):
+            raise ValueError(f'Invalid EVEX VSIB {key} for {name}')
+    if item['map'] != '0F38' or item['pp'] != '66':
+        raise ValueError(f'Invalid EVEX gather/scatter prefix for {name}')
+    if item['w'] != int(item['element_bits'] == 64):
+        raise ValueError(f'EVEX gather/scatter W does not match element width for {name}')
+    op = int(opcode, 16)
+    base = 0x90 if layout == 'gather' else 0xA0
+    if op not in range(base, base + 4) or (op & 1) != int(item['index_bits'] == 64):
+        raise ValueError(f'EVEX gather/scatter opcode does not match layout/index width for {name}')
 
 
 def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] != 5:
+    if type(source['version']) is not int or source['version'] not in (5, 6):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -32,88 +103,73 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
         layout = instruction.get('layout')
         if not isinstance(layout, str) or layout not in LAYOUTS:
             raise ValueError('Unsupported EVEX operand layout')
-        fields = {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'layout'}
-        fields |= {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'} if layout in ('rvm', 'rm') else {'store_opcode', 'element_bits', 'tuple'} if layout == 'move' else {'element_bits', 'index_bits'}
+        fields = {'mnemonic', 'extension'} | encoding_fields(layout)
+        if 'variants' in instruction:
+            fields.add('variants')
         if set(instruction) != fields:
             raise ValueError('Unexpected EVEX instruction fields')
         name = instruction['mnemonic']
         if not isinstance(name, str) or not name.isascii() or not name.islower() or not name.isalnum() or not name[0].isalpha() or name in seen:
             raise ValueError(f'Invalid or duplicate EVEX mnemonic: {name!r}')
         seen.add(name)
-        for key, allowed in [('extension', EXTENSIONS), ('map', MAPS), ('pp', PREFIXES)]:
-            if not isinstance(instruction[key], str) or instruction[key] not in allowed:
-                raise ValueError(f'Unsupported EVEX {key} for {name}')
-        if type(instruction['w']) is not int or instruction['w'] not in (0, 1):
-            raise ValueError(f'Invalid EVEX.W for {name}')
-        if layout in ('rvm', 'rm'):
-            if type(instruction['broadcast_bits']) is not int or instruction['broadcast_bits'] not in (32, 64):
-                raise ValueError(f'Invalid EVEX broadcast width for {name}')
-            if type(instruction['embedded_rounding']) is not bool:
-                raise ValueError(f'Invalid embedded rounding capability for {name}')
-            if type(instruction['sae']) is not bool or (instruction['sae'] and instruction['embedded_rounding']):
-                raise ValueError(f'Invalid standalone SAE capability for {name}')
-            if not isinstance(instruction['tuple'], str) or instruction['tuple'] not in TUPLES:
-                raise ValueError(f'Invalid EVEX tuple kind for {name}')
-            if (layout == 'rvm') != (instruction['tuple'] == 'full'):
-                raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
-            if layout == 'rm' and (instruction['broadcast_bits'] != 32 or instruction['embedded_rounding'] or instruction['w'] != 0 or instruction['map'] != '0F'):
-                raise ValueError(f'Unsupported EVEX half-vector conversion for {name}')
-        elif layout == 'move':
-            if instruction['tuple'] != 'fullmem' or instruction['map'] != '0F':
-                raise ValueError(f'Unsupported EVEX move tuple/map for {name}')
-            if type(instruction['element_bits']) is not int or instruction['element_bits'] != 32 << instruction['w']:
-                raise ValueError(f'EVEX move element width does not match W for {name}')
-            store = instruction['store_opcode']
-            if not isinstance(store, str) or len(store) != 2 or any(c not in '0123456789ABCDEF' for c in store):
-                raise ValueError(f'Invalid EVEX store opcode for {name}')
-        else:
-            for key in ['element_bits', 'index_bits']:
-                if type(instruction[key]) is not int or instruction[key] not in (32, 64):
-                    raise ValueError(f'Invalid EVEX VSIB {key} for {name}')
-            if instruction['map'] != '0F38' or instruction['pp'] != '66':
-                raise ValueError(f'Invalid EVEX gather/scatter prefix for {name}')
-            if instruction['w'] != int(instruction['element_bits'] == 64):
-                raise ValueError(f'EVEX gather/scatter W does not match element width for {name}')
-        opcode = instruction['opcode']
-        if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
-            raise ValueError(f'Invalid EVEX opcode for {name}')
-        if layout in ('gather', 'scatter'):
-            op = int(opcode, 16)
-            base = 0x90 if layout == 'gather' else 0xA0
-            if op not in range(base, base + 4) or (op & 1) != int(instruction['index_bits'] == 64):
-                raise ValueError(f'EVEX gather/scatter opcode does not match layout/index width for {name}')
-        if layout == 'move':
-            pair = (opcode, instruction['store_opcode'])
-            floating = pair in [('10', '11'), ('28', '29')] and (instruction['pp'], instruction['w']) in [('none', 0), ('66', 1)]
-            integer = pair == ('6F', '7F') and instruction['pp'] in ('66', 'F3')
-            if not (floating or integer):
-                raise ValueError(f'Unsupported EVEX move opcode/prefix combination for {name}')
-        if layout == 'rm':
-            allowed = {('5A', 'none', True), ('E6', 'F3', False)}
-            if (opcode, instruction['pp'], instruction['sae']) not in allowed:
-                raise ValueError(f'Unsupported EVEX half-vector opcode/control combination for {name}')
-        if layout == 'rvm' and instruction['sae']:
-            if instruction['map'] != '0F' or opcode not in ('5D', '5F') or (instruction['pp'], instruction['w'], instruction['broadcast_bits']) not in [('none', 0, 32), ('66', 1, 64)]:
-                raise ValueError(f'Unsupported EVEX packed SAE opcode/control combination for {name}')
+        if not isinstance(instruction['extension'], str) or instruction['extension'] not in EXTENSIONS:
+            raise ValueError(f'Unsupported EVEX extension for {name}')
+        validate_encoding(instruction, name, layout)
+        variants = instruction.get('variants', [])
+        if not isinstance(variants, list) or not variants:
+            if 'variants' in instruction:
+                raise ValueError(f'Invalid EVEX variants for {name}')
+            continue
+        seen_variants = set()
+        for variant in variants:
+            if not isinstance(variant, dict):
+                raise ValueError(f'Invalid EVEX variant for {name}')
+            variant_layout = variant.get('layout')
+            if variant_layout not in ('rmi', 'rvmi') or set(variant) != encoding_fields(variant_layout) | {'vector_bits'}:
+                raise ValueError(f'Unsupported EVEX variant fields for {name}')
+            bits = variant['vector_bits']
+            if not isinstance(bits, list) or not bits or any(type(v) is not int or v not in VECTOR_NAMES for v in bits) or len(set(bits)) != len(bits):
+                raise ValueError(f'Invalid EVEX variant widths for {name}')
+            key = (variant_layout, tuple(bits))
+            if key in seen_variants:
+                raise ValueError(f'Duplicate EVEX variant for {name}')
+            seen_variants.add(key)
+            validate_encoding(variant, name, variant_layout)
     if len(instructions) > 255:
         raise ValueError('EVEX mnemonic index range exceeded')
     groups = source['form_groups']
-    if not isinstance(groups, list) or not groups or len(groups) * 3 > 65535:
+    if not isinstance(groups, list) or not groups:
         raise ValueError('Invalid EVEX form group count')
     seen_groups = set()
+    variant_groups = set()
     for group in groups:
-        if not isinstance(group, dict) or set(group) != {'mnemonic', 'vector_bits'}:
+        if not isinstance(group, dict) or set(group) not in ({'mnemonic', 'vector_bits'}, {'mnemonic', 'vector_bits', 'variant'}):
             raise ValueError('Unexpected EVEX form group fields')
         name, bits = group['mnemonic'], group['vector_bits']
         if not isinstance(name, str) or name not in seen:
             raise ValueError('EVEX form group references an unknown mnemonic')
         if type(bits) is not int or bits not in VECTOR_NAMES:
             raise ValueError(f'Unsupported EVEX vector width for {name}')
-        if (name, bits) in seen_groups:
+        variant = group.get('variant', -1)
+        if type(variant) is not int or variant < -1:
+            raise ValueError(f'Invalid EVEX form variant for {name}')
+        instruction = instructions[next(i for i, item in enumerate(instructions) if item['mnemonic'] == name)]
+        if variant >= 0:
+            variants = instruction.get('variants', [])
+            if variant >= len(variants) or bits not in variants[variant]['vector_bits']:
+                raise ValueError(f'Unknown EVEX form variant for {name}/{bits}')
+            variant_groups.add((name, variant, bits))
+        key = (name, variant, bits)
+        if key in seen_groups:
             raise ValueError(f'Duplicate EVEX form group for {name}/{bits}')
-        seen_groups.add((name, bits))
-    if {name for name, _ in seen_groups} != seen:
-        raise ValueError('EVEX instruction has no form group')
+        seen_groups.add(key)
+    if {name for name, variant, _ in seen_groups if variant < 0} != seen:
+        raise ValueError('EVEX instruction has no base form group')
+    expected_variant_groups = {(item['mnemonic'], index, bits) for item in instructions for index, variant in enumerate(item.get('variants', [])) for bits in variant['vector_bits']}
+    if variant_groups != expected_variant_groups:
+        raise ValueError('EVEX variant form groups are incomplete')
+    if len(groups) * 3 > 65535:
+        raise ValueError('Invalid EVEX form group count')
     return instructions, groups
 
 
@@ -123,15 +179,13 @@ def generate(data: bytes) -> str:
     form_lines = []
     signature_lines = []
     indices = [[] for _ in instructions]
-    for group in groups:
-        index = names[group['mnemonic']]
-        instruction = instructions[index]
-        vector_bits = group['vector_bits']
+
+    def append_group(index: int, instruction: dict, vector_bits: int) -> None:
         vector = VECTOR_NAMES[vector_bits]
-        prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instruction['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl{vector_bits}; Opcode: ${instruction['opcode']}"
-        name = instruction['mnemonic']
+        prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instructions[index]['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl{vector_bits}; Opcode: ${instruction['opcode']}"
+        name = instructions[index]['mnemonic']
         layout = instruction['layout']
-        if layout in ('rvm', 'rm'):
+        if layout in VECTOR_LAYOUTS:
             bits = instruction['broadcast_bits']
             memory_bits = vector_bits if instruction['tuple'] == 'full' else vector_bits // 2
             rm_register_bits = max(128, memory_bits)
@@ -162,8 +216,26 @@ def generate(data: bytes) -> str:
             indices[index].append(len(form_lines))
             form_lines.append(f"    ({form_prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {form_layout}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size}; RmRegisterLength: {rm_length}; SupportsSae: {sae}; TupleKind: {tuple_kind})")
             register = VECTOR_NAMES[register_bits]
-            operands = f'{vector}, {vector}, {argument}' if layout == 'rvm' else f'{register}, {argument}' if layout in ('gather', 'rm', 'move') and not store else f'{argument}, {register}'
+            if layout == 'rvm':
+                operands = f'{vector}, {vector}, {argument}'
+            elif layout == 'rvmi':
+                operands = f'{vector}, {vector}, {argument}, imm8'
+            elif layout == 'rmi':
+                operands = f'{register}, {argument}, imm8'
+            elif layout in ('gather', 'rm', 'move') and not store:
+                operands = f'{register}, {argument}'
+            else:
+                operands = f'{argument}, {register}'
             signature_lines.append(f"    '{name} {operands}'")
+
+    for group in groups:
+        index = names[group['mnemonic']]
+        instruction = instructions[index]
+        if 'variant' in group:
+            instruction = {k: v for k, v in instruction['variants'][group['variant']].items() if k != 'vector_bits'}
+        append_group(index, instruction, group['vector_bits'])
+    if any(len(values) > 255 for values in indices):
+        raise ValueError('EVEX mnemonic form count exceeded')
     starts, flat_indices = [], []
     for values in indices:
         starts.append(len(flat_indices))

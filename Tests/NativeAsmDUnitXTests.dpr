@@ -23,6 +23,7 @@ uses
   NativeAsm.Tests.EvexArithmetic in 'DUnitX\NativeAsm.Tests.EvexArithmetic.pas',
   NativeAsm.Tests.EvexInteger in 'DUnitX\NativeAsm.Tests.EvexInteger.pas',
   NativeAsm.Tests.EvexPermutation in 'DUnitX\NativeAsm.Tests.EvexPermutation.pas',
+  NativeAsm.Tests.EvexImmediate in 'DUnitX\NativeAsm.Tests.EvexImmediate.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

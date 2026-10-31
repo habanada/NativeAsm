@@ -122,14 +122,17 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1053), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(129), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1170), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(140), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(107 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
-    Assert.AreEqual(Integer((3 - MinWidths[N]) * 3), TEvexInstructionDb.MnemonicFormCount(107 + N));
+    if N in [9, 11, 12, 13] then
+      Assert.AreEqual(Integer((3 - MinWidths[N]) * 6), TEvexInstructionDb.MnemonicFormCount(107 + N))
+    else
+      Assert.AreEqual(Integer((3 - MinWidths[N]) * 3), TEvexInstructionDb.MnemonicFormCount(107 + N));
     for W := MinWidths[N] to 2 do
       for Kind := 0 to 2 do
       begin
@@ -249,7 +252,7 @@ begin
           else Bad := Default(TX86Operand);
           end;
           Ops[Slot] := Bad;
-          Reject(Names[N], Ops, O);
+          if not ((N in [9, 11, 12, 13]) and (Slot = 2) and (Kind = 3)) then Reject(Names[N], Ops, O);
         end;
 end;
 
@@ -420,7 +423,7 @@ begin
   begin
     if MinWidths[N] = 1 then
       for Kind := 0 to 2 do Reject(Names[N], OperandsFor(N, 0, Kind), O(1, False, Kind = 2));
-    Reject(Names[N], [V(0), V(1), TX86Operand.ImmOp(1)], O);
+    if not (N in [9, 11, 12, 13]) then Reject(Names[N], [V(0), V(1), TX86Operand.ImmOp(1)], O);
   end;
 end;
 

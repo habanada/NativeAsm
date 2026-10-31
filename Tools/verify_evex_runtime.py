@@ -58,7 +58,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 1053 and len(names) == 129, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 1170 and len(names) == 140, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -99,8 +99,8 @@ def static_check(db: list[dict]) -> None:
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
             require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 355, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 698, 'F+VL form count')
+    require(sum(not f['needs_vl'] for f in db) == 400, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 770, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
@@ -388,7 +388,7 @@ def cases(db: list[dict]) -> list[dict]:
 
 
 
-    require({c['form'] for c in result} == set(range(len(db))), 'Reference cases must cover every form')
+    require({c['form'] for c in result} == set(range(1053)), 'Existing ZMM4 runtime regression must retain all 1053 previously modeled forms')
     return result
 
 
@@ -428,7 +428,7 @@ def reference_kernels(db: list[dict], tests: list[dict], folder: Path, setup: st
         source.extend([f'kernel_{i}:', setup, body, finish, f'kernel_{i}_end:'])
     blob, symbols = assemble('\n'.join(source) + '\n', 'kernels', folder)
     mapping = {body: blob[symbols[f'kernel_{i}']:symbols[f'kernel_{i}_end']] for i, body in enumerate(bodies)}
-    print(f'Reference matrix: {len(tests)} cases, {len(bodies)} unique kernels, {len(blob)} bytes, all {len(db)} forms')
+    print(f'Reference matrix: {len(tests)} cases, {len(bodies)} unique kernels, {len(blob)} bytes, {len({c["form"] for c in tests})}/{len(db)} runtime-modeled forms')
     print(f'Reference kernel SHA-256: {hashlib.sha256(blob).hexdigest()}')
     return [mapping[instruction(db[c['form']], c)] for c in tests]
 

@@ -132,6 +132,24 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared permutation check bodies passed'), 'Permutation completion marker missing')
     print(f'FPC {"checked" if checked else "optimized"}: {len(permutation_methods)} shared permutation test bodies passed (assertion shim, NOT DUnitX)')
+    immediate = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexImmediate.pas'
+    text = immediate.read_text(encoding='utf-8-sig')
+    immediate_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(immediate_methods) == len(set(immediate_methods)) == 19, 'Expected 19 immediate test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexImmediateTests);', '')
+    (folder / immediate.name).write_text(text, encoding='utf-8')
+    for include in (ROOT / 'Tests/DUnitX').glob('NativeAsm.Tests.EvexImmediate.*.inc'):
+        (folder / include.name).write_bytes(include.read_bytes())
+    runner = 'program immediate_checks; uses SysUtils, NativeAsm.Tests.EvexImmediate; var T: TEvexImmediateTests; begin T := TEvexImmediateTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in immediate_methods)
+    runner += "finally T.Free; end; Writeln('All shared immediate check bodies passed'); end.\n"
+    (folder / 'immediate_checks.dpr').write_text(runner)
+    checks = folder / 'immediate_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'immediate_checks.dpr'], cwd=folder)
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared immediate check bodies passed'), 'Immediate completion marker missing')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(immediate_methods)} shared immediate test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -303,6 +321,7 @@ def main() -> int:
     parser.add_argument('--capstone', type=Path)
     parser.add_argument('--asan', type=Path)
     parser.add_argument('--native', action='store_true', help='Execute FPC-generated instructions in gated, isolated Linux reference hosts')
+    parser.add_argument('--profile', choices=('both', 'checked', 'optimized'), default='both')
     parser.add_argument('--report', type=Path)
     parser.add_argument('--capstone-child', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -325,20 +344,21 @@ def main() -> int:
         require(reference[:len(old_values)] == old_values, 'EVEX Golden mismatch')
         require(reference[len(old_values):len(old_values)+len(refs)] == [bytes.fromhex(c['hex']) for c in refs], 'Opmask Golden mismatch')
         outputs = []
-        for checked in (True, False):
+        profiles = (True, False) if args.profile == 'both' else (True,) if args.profile == 'checked' else (False,)
+        for checked in profiles:
             exe, methods = build_probe(compiler, units, folder / ('checked' if checked else 'optimized'), checked)
             actual = probe(exe, requests)
             for i, ((form, value), expected) in enumerate(zip(actual, reference)):
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(1053)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(1170)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
-        require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':867,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        if len(outputs) == 2: require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1170,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
-            cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[1]])]
+            cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[-1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)
             report['capstone_complete'] = not any(v['no_decode'] or v['mismatch'] for v in report['capstone']['stats'].values())
         if args.native:

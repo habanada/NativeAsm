@@ -47,9 +47,10 @@ def descriptors() -> list[dict]:
 def reviewed() -> list[dict]:
     instructions, groups = generate_evex_db.parse_source(generate_evex_db.SOURCE.read_bytes())
     selected = instructions[FIRST_MNEMONIC:FIRST_MNEMONIC+len(NAMES)]
-    require(selected == descriptors(), 'Unreviewed permutation descriptor or mnemonic ID')
+    compared = [{key: value for key, value in item.items() if key != 'variants'} for item in selected]
+    require(compared == descriptors(), 'Unreviewed permutation descriptor or mnemonic ID')
     for spec in SPECS:
-        require([g['vector_bits'] for g in groups if g['mnemonic'] == spec[0]] == [b for b in (128,256,512) if b >= spec[5]], 'Permutation width inventory differs')
+        require([g['vector_bits'] for g in groups if g['mnemonic'] == spec[0] and 'variant' not in g] == [b for b in (128,256,512) if b >= spec[5]], 'Permutation width inventory differs')
     return selected
 
 

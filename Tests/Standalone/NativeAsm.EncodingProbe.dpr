@@ -64,6 +64,7 @@ var
   A: TX86Address;
 begin
   Kind := Take(Value, ':');
+  if Kind = 'I' then Exit(TX86Operand.ImmOp(StrToInt64(Take(Value, ':'))));
   if Kind <> 'M' then
   begin
     ID := StrToInt(Take(Value, ':'));
