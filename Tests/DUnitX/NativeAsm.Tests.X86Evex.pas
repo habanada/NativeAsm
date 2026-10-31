@@ -7,6 +7,8 @@ uses
   DUnitX.TestFramework,
   NativeAsm.InstructionDB,
   NativeAsm.Evex.Db,
+  NativeAsm.CpuFeatures,
+  NativeAsm.Evex.Cpu,
   NativeAsm.Evex.Encoder,
   NativeAsm.X86.Model,
   NativeAsm.X86.Prefixes;
@@ -29,6 +31,7 @@ type
     function VectorOperand(ID: Integer; VectorLength: TDbVectorLength): TX86Operand;
     function VsibOperands(FormIndex: Integer): TArray<TX86Operand>;
     function FormOperands(FormIndex: Integer): TArray<TX86Operand>;
+    function CompleteCpuStatus: TCpuAvx512Status;
   public
     [Test] procedure IndependentDatabaseAndLegacyCount;
     [Test] procedure ExtendedRegisterBytes;
@@ -121,6 +124,14 @@ type
     [Test] procedure SaePrefixCanonicalLength;
     [Test] procedure SaeApiDefaultsUnchanged;
     [Test] procedure RejectsHalfVectorCrossForm;
+    [Test] procedure CpuGateExtensionRequirements;
+    [Test] procedure CpuGateAllFormRequirements;
+    [Test] procedure CpuGateUsesEncodedVsibWidth;
+    [Test] procedure CpuGateRejectsMissingStateForAllForms;
+    [Test] procedure CpuGateRejectsInvalidFormIndices;
+    [Test] procedure CpuGateHostMatchesCentralModel;
+    [Test] procedure CpuGateSnapshotsAreIndependent;
+    [Test] procedure CpuGateLeavesOfflineEncodingAvailable;
   end;
 
 implementation
@@ -2278,6 +2289,190 @@ begin
   ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(135, O, Options(1, False, False), erNone, True); end);
   O := FormOperands(121);
   ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(122, O, Options(1, False, True)); end);
+end;
+
+function TEvexEncodingTests.CompleteCpuStatus: TCpuAvx512Status;
+begin
+  Result := Default(TCpuAvx512Status);
+  Result.Avx.CpuXsave := True;
+  Result.Avx.OsXsave := True;
+  Result.Avx.CpuAvx := True;
+  Result.Avx.Xcr0 := $E7;
+  Result.Avx.XmmState := True;
+  Result.Avx.YmmState := True;
+  Result.CpuAvx512F := True;
+  Result.CpuAvx512VL := True;
+  Result.XStateApiAvailable := True;
+  Result.EnabledXStateFeatures := $E7;
+end;
+
+procedure TEvexEncodingTests.CpuGateExtensionRequirements;
+var
+  S: TCpuAvx512Status;
+begin
+  S := CompleteCpuStatus;
+  Assert.IsFalse(TEvexCpuFeatures.Supports([], S));
+  Assert.IsFalse(TEvexCpuFeatures.Supports([]));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F], S));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512VL], S));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F, eeAVX512VL], S));
+  S.CpuAvx512VL := False;
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F], S));
+  Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512VL], S));
+  Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512F, eeAVX512VL], S));
+  S.CpuAvx512F := False;
+  S.CpuAvx512VL := True;
+  Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512F], S));
+  Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512VL], S));
+end;
+
+procedure TEvexEncodingTests.CpuGateAllFormRequirements;
+var
+  S: TCpuAvx512Status;
+  I: Integer;
+  F: PEvexDbForm;
+begin
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    S := CompleteCpuStatus;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
+    S.CpuAvx512VL := False;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.VectorLength = dbvl512), IntToStr(I));
+    S.CpuAvx512F := False;
+    S.CpuAvx512VL := True;
+    Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
+  end;
+end;
+
+procedure TEvexEncodingTests.CpuGateUsesEncodedVsibWidth;
+var
+  S: TCpuAvx512Status;
+  I, Count: Integer;
+  F: PEvexDbForm;
+begin
+  S := CompleteCpuStatus;
+  S.CpuAvx512VL := False;
+  Count := 0;
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    F := TEvexInstructionDb.Form(I);
+    if (F^.RmKind = ermVsib) and (F^.VectorLength = dbvl512) and (F^.RegisterLength = dbvl256) then
+    begin
+      Inc(Count);
+      Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
+    end;
+  end;
+  Assert.AreEqual(Integer(4), Integer(Count));
+end;
+
+procedure TEvexEncodingTests.CpuGateRejectsMissingStateForAllForms;
+const
+  Bits: array[0..4] of Integer = (1, 2, 5, 6, 7);
+var
+  S: TCpuAvx512Status;
+  I, J: Integer;
+begin
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    S := Default(TCpuAvx512Status);
+    Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S));
+    S := CompleteCpuStatus;
+    S.XStateApiAvailable := False;
+    Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S));
+    for J := Low(Bits) to High(Bits) do
+    begin
+      S := CompleteCpuStatus;
+      S.Avx.Xcr0 := S.Avx.Xcr0 and not (UInt64(1) shl Bits[J]);
+      Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S), Format('form=%d XCR0 bit=%d', [I, Bits[J]]));
+      S := CompleteCpuStatus;
+      S.EnabledXStateFeatures := S.EnabledXStateFeatures and not (UInt64(1) shl Bits[J]);
+      Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S), Format('form=%d Windows bit=%d', [I, Bits[J]]));
+    end;
+  end;
+end;
+
+procedure TEvexEncodingTests.CpuGateRejectsInvalidFormIndices;
+var
+  S: TCpuAvx512Status;
+  I, Index: Integer;
+  Raised: Boolean;
+begin
+  S := Default(TCpuAvx512Status);
+  for I := 0 to 2 do
+  begin
+    case I of
+      0: Index := -1;
+      1: Index := TEvexInstructionDb.FormCount;
+    else
+      Index := High(Integer);
+    end;
+    Raised := False;
+    try
+      TEvexCpuFeatures.SupportsForm(Index, S);
+    except
+      on EArgumentOutOfRangeException do Raised := True;
+    end;
+    Assert.IsTrue(Raised, IntToStr(Index));
+    Raised := False;
+    try
+      TEvexCpuFeatures.SupportsForm(Index);
+    except
+      on EArgumentOutOfRangeException do Raised := True;
+    end;
+    Assert.IsTrue(Raised, IntToStr(Index));
+  end;
+end;
+
+procedure TEvexEncodingTests.CpuGateHostMatchesCentralModel;
+var
+  S: TCpuAvx512Status;
+  I: Integer;
+  Expected: Boolean;
+begin
+  S := TCpuFeatures.QueryAvx512;
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F]) = TCpuFeatures.Supports(cfAVX512F));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512VL]) = TCpuFeatures.Supports(cfAVX512VL));
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    Expected := S.Avx512FUsable;
+    if TEvexInstructionDb.Form(I)^.RequiresVL then Expected := Expected and S.Avx512VLUsable;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I) = Expected, IntToStr(I));
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = Expected, IntToStr(I));
+  end;
+end;
+
+procedure TEvexEncodingTests.CpuGateSnapshotsAreIndependent;
+var
+  Available, Unavailable: TCpuAvx512Status;
+  I: Integer;
+begin
+  Available := CompleteCpuStatus;
+  Unavailable := Available;
+  Unavailable.EnabledXStateFeatures := $7;
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, Available));
+    Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, Unavailable));
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, Available));
+  end;
+end;
+
+procedure TEvexEncodingTests.CpuGateLeavesOfflineEncodingAvailable;
+var
+  S: TCpuAvx512Status;
+  I: Integer;
+  O: TArray<TX86Operand>;
+  Bytes: TBytes;
+begin
+  S := Default(TCpuAvx512Status);
+  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  begin
+    Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S));
+    O := FormOperands(I);
+    Bytes := TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast));
+    Assert.IsTrue(Length(Bytes) > 0, IntToStr(I));
+  end;
 end;
 
 initialization
