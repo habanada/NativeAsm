@@ -11,48 +11,86 @@ OUTPUT = ROOT / 'Source' / 'NativeAsm.Evex.Db.Generated.pas'
 MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
+VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
 
 
-def parse_source(data: bytes) -> list[dict]:
+def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
-    if set(source) != {'version', 'instructions'} or source['version'] != 1:
+    if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
+    if type(source['version']) is not int or source['version'] != 2:
+        raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
         raise ValueError('EVEX database must contain instructions')
     seen = set()
     for instruction in instructions:
-        if set(instruction) != {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'broadcast_bits'}:
+        fields = {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'broadcast_bits', 'embedded_rounding'}
+        if not isinstance(instruction, dict) or set(instruction) != fields:
             raise ValueError('Unexpected EVEX instruction fields')
         name = instruction['mnemonic']
-        if not isinstance(name, str) or not name.isascii() or not name.islower() or not name.isalnum() or name in seen:
+        if not isinstance(name, str) or not name.isascii() or not name.islower() or not name.isalnum() or not name[0].isalpha() or name in seen:
             raise ValueError(f'Invalid or duplicate EVEX mnemonic: {name!r}')
         seen.add(name)
-        if instruction['extension'] not in EXTENSIONS or instruction['map'] not in MAPS or instruction['pp'] not in PREFIXES:
-            raise ValueError(f'Unsupported EVEX encoding field for {name}')
-        if instruction['w'] not in (0, 1) or type(instruction['w']) is not int:
+        for key, allowed in [('extension', EXTENSIONS), ('map', MAPS), ('pp', PREFIXES)]:
+            if not isinstance(instruction[key], str) or instruction[key] not in allowed:
+                raise ValueError(f'Unsupported EVEX {key} for {name}')
+        if type(instruction['w']) is not int or instruction['w'] not in (0, 1):
             raise ValueError(f'Invalid EVEX.W for {name}')
-        if instruction['broadcast_bits'] not in (32, 64) or type(instruction['broadcast_bits']) is not int:
+        if type(instruction['broadcast_bits']) is not int or instruction['broadcast_bits'] not in (32, 64):
             raise ValueError(f'Invalid EVEX broadcast width for {name}')
+        if type(instruction['embedded_rounding']) is not bool:
+            raise ValueError(f'Invalid embedded rounding capability for {name}')
         opcode = instruction['opcode']
         if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
             raise ValueError(f'Invalid EVEX opcode for {name}')
     if len(instructions) > 255:
         raise ValueError('EVEX mnemonic index range exceeded')
-    return instructions
+    groups = source['form_groups']
+    if not isinstance(groups, list) or not groups or len(groups) * 3 > 65535:
+        raise ValueError('Invalid EVEX form group count')
+    seen_groups = set()
+    for group in groups:
+        if not isinstance(group, dict) or set(group) != {'mnemonic', 'vector_bits'}:
+            raise ValueError('Unexpected EVEX form group fields')
+        name, bits = group['mnemonic'], group['vector_bits']
+        if not isinstance(name, str) or name not in seen:
+            raise ValueError('EVEX form group references an unknown mnemonic')
+        if type(bits) is not int or bits not in VECTOR_NAMES:
+            raise ValueError(f'Unsupported EVEX vector width for {name}')
+        if (name, bits) in seen_groups:
+            raise ValueError(f'Duplicate EVEX form group for {name}/{bits}')
+        seen_groups.add((name, bits))
+    if {name for name, _ in seen_groups} != seen:
+        raise ValueError('EVEX instruction has no form group')
+    return instructions, groups
 
 
 def generate(data: bytes) -> str:
-    instructions = parse_source(data)
+    instructions, groups = parse_source(data)
+    names = {item['mnemonic']: index for index, item in enumerate(instructions)}
     form_lines = []
     signature_lines = []
-    for index, instruction in enumerate(instructions):
-        prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instruction['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl512; Opcode: ${instruction['opcode']}"
+    indices = [[] for _ in instructions]
+    for group in groups:
+        index = names[group['mnemonic']]
+        instruction = instructions[index]
+        vector_bits = group['vector_bits']
+        vector = VECTOR_NAMES[vector_bits]
+        prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instruction['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl{vector_bits}; Opcode: ${instruction['opcode']}"
         name = instruction['mnemonic']
         bits = instruction['broadcast_bits']
-        for kind, size, scale, argument in [('ermRegister', 'xmsUnspecified', 0, 'zmm'), ('ermMemory', 'xms512', 64, 'm512'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]:
-            form_lines.append(f"    ({prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale})")
-            signature_lines.append(f"    '{name} zmm, zmm, {argument}'")
+        variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
+        for kind, size, scale, argument in variants:
+            requires_vl = str(vector_bits != 512)
+            rounding = str(instruction['embedded_rounding'] and vector_bits == 512 and kind == 'ermRegister')
+            indices[index].append(len(form_lines))
+            form_lines.append(f"    ({prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding})")
+            signature_lines.append(f"    '{name} {vector}, {vector}, {argument}'")
+    starts, flat_indices = [], []
+    for values in indices:
+        starts.append(len(flat_indices))
+        flat_indices.extend(values)
     source_sha = hashlib.sha256(data).hexdigest()
     result = [
         'unit NativeAsm.Evex.Db.Generated;',
@@ -78,10 +116,13 @@ def generate(data: bytes) -> str:
         '    ' + ', '.join(str(i) for i in sorted(range(len(instructions)), key=lambda i: instructions[i]['mnemonic'])),
         '  );',
         f'  CEvexMnemonicFormStart: array[0..{len(instructions) - 1}] of Word = (',
-        '    ' + ', '.join(str(i * 3) for i in range(len(instructions))),
+        '    ' + ', '.join(str(i) for i in starts),
         '  );',
         f'  CEvexMnemonicFormCount: array[0..{len(instructions) - 1}] of Byte = (',
-        '    ' + ', '.join('3' for _ in instructions),
+        '    ' + ', '.join(str(len(values)) for values in indices),
+        '  );',
+        f'  CEvexMnemonicFormIndices: array[0..{len(flat_indices) - 1}] of Word = (',
+        '    ' + ', '.join(str(i) for i in flat_indices),
         '  );',
         f'  CEvexForms: array[0..{len(form_lines) - 1}] of TEvexDbForm = (',
         ',\r\n'.join(form_lines),

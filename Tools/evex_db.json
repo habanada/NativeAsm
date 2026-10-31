@@ -1,9 +1,23 @@
 {
-  "version": 1,
+  "version": 2,
   "instructions": [
-    {"mnemonic": "vaddpd", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64},
-    {"mnemonic": "vaddps", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32},
-    {"mnemonic": "vpxord", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 32},
-    {"mnemonic": "vpxorq", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64}
+    {"mnemonic": "vaddpd", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64, "embedded_rounding": true},
+    {"mnemonic": "vaddps", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32, "embedded_rounding": true},
+    {"mnemonic": "vpxord", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 32, "embedded_rounding": false},
+    {"mnemonic": "vpxorq", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64, "embedded_rounding": false}
+  ],
+  "form_groups": [
+    {"mnemonic": "vaddpd", "vector_bits": 512},
+    {"mnemonic": "vaddps", "vector_bits": 512},
+    {"mnemonic": "vpxord", "vector_bits": 512},
+    {"mnemonic": "vpxorq", "vector_bits": 512},
+    {"mnemonic": "vaddpd", "vector_bits": 128},
+    {"mnemonic": "vaddpd", "vector_bits": 256},
+    {"mnemonic": "vaddps", "vector_bits": 128},
+    {"mnemonic": "vaddps", "vector_bits": 256},
+    {"mnemonic": "vpxord", "vector_bits": 128},
+    {"mnemonic": "vpxord", "vector_bits": 256},
+    {"mnemonic": "vpxorq", "vector_bits": 128},
+    {"mnemonic": "vpxorq", "vector_bits": 256}
   ]
 }

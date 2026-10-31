@@ -241,6 +241,19 @@ begin
   end;
 end;
 
+function ResolveEvexRounding(const Encoding: TDbEncodingInfo): TX86EvexRounding;
+begin
+  if not Encoding.HasFlag(DB_EF_EVEX_RC) then Exit(xerNone);
+  case (Encoding.Flags and DB_EF_EVEX_RC_MASK) shr DB_EF_EVEX_RC_SHIFT of
+    0: Result := xerNearest;
+    1: Result := xerDown;
+    2: Result := xerUp;
+    3: Result := xerTruncate;
+  else
+    raise EX86EncodingError.Create('Invalid embedded rounding control');
+  end;
+end;
+
 function ResolveVexL(Value: TDbVectorLength): Boolean;
 begin
   Result := Value = dbvl256;
@@ -358,7 +371,7 @@ begin
           EvexControl := TX86EvexControl.ApxVex(MapToX86(Encoding.OpcodeMap), PrefixToX86(Encoding.MandatoryPrefix), W, ResolveVexL(Encoding.VectorLength), Encoding.HasFlag(DB_EF_EVEX_NF))
         else
           EvexControl := TX86EvexControl.Vector(MapToX86(Encoding.OpcodeMap), PrefixToX86(Encoding.MandatoryPrefix), W, ResolveEvexLength(Encoding.VectorLength), Encoding.HasFlag(DB_EF_EVEX_ZERO), Encoding.HasFlag(DB_EF_EVEX_B), MaskID(Encoding, Operands));
-        Prefix := TX86PrefixEncoder.Evex(EvexControl, PrefixOperands);
+        Prefix := TX86PrefixEncoder.Evex(EvexControl, PrefixOperands, ResolveEvexRounding(Encoding));
       end;
   end;
   Result := nil;

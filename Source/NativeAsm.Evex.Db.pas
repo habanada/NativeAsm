@@ -10,7 +10,8 @@ uses
   NativeAsm.X86.Model;
 
 type
-  TEvexExtension = (eeAVX512F);
+  TEvexExtension = (eeAVX512F, eeAVX512VL);
+  TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast);
 
   TEvexDbForm = record
@@ -24,6 +25,8 @@ type
     RmKind: TEvexRmKind;
     RmSize: TX86MemorySize;
     TupleScale: Byte;
+    RequiresVL: Boolean;
+    SupportsEmbeddedRounding: Boolean;
   end;
   PEvexDbForm = ^TEvexDbForm;
 
@@ -38,6 +41,7 @@ type
     class function MnemonicFormIndex(Index, Position: Integer): Integer; static;
     class function SourceSignature(FormIndex: Integer): string; static;
     class function Form(FormIndex: Integer): PEvexDbForm; static;
+    class function RequiredExtensions(FormIndex: Integer): TEvexExtensions; static;
   end;
 
 implementation
@@ -93,7 +97,7 @@ class function TEvexInstructionDb.MnemonicFormIndex(Index, Position: Integer): I
 begin
   if (Index < 0) or (Index >= CEvexMnemonicCount) then raise EArgumentOutOfRangeException.Create('EVEX mnemonic index');
   if (Position < 0) or (Position >= CEvexMnemonicFormCount[Index]) then raise EArgumentOutOfRangeException.Create('EVEX form position');
-  Result := CEvexMnemonicFormStart[Index] + Position;
+  Result := CEvexMnemonicFormIndices[CEvexMnemonicFormStart[Index] + Position];
 end;
 
 class function TEvexInstructionDb.SourceSignature(FormIndex: Integer): string;
@@ -106,6 +110,15 @@ class function TEvexInstructionDb.Form(FormIndex: Integer): PEvexDbForm;
 begin
   if (FormIndex < 0) or (FormIndex >= CEvexFormCount) then raise EArgumentOutOfRangeException.Create('EVEX form index');
   Result := @CEvexForms[FormIndex];
+end;
+
+class function TEvexInstructionDb.RequiredExtensions(FormIndex: Integer): TEvexExtensions;
+var
+  F: PEvexDbForm;
+begin
+  F := Form(FormIndex);
+  Result := [F^.Extension];
+  if F^.RequiresVL then Include(Result, eeAVX512VL);
 end;
 
 end.
