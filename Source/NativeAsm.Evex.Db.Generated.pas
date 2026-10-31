@@ -11,66 +11,130 @@ uses
   NativeAsm.X86.Model;
 
 const
-  CEvexDbSourceSha256 = '7fd5194226b6c611694829dbb137a15c96acadfec11d829202fbcf62c66ae4e3';
-  CEvexMnemonicCount = 4;
-  CEvexFormCount = 36;
-  CEvexMnemonicNames: array[0..3] of string = (
+  CEvexDbSourceSha256 = '201c232e5d017f4ff7b5a612d84756cdb622a0c22072ae016d3b40196977b7cb';
+  CEvexMnemonicCount = 20;
+  CEvexFormCount = 84;
+  CEvexMnemonicNames: array[0..19] of string = (
     'vaddpd',
     'vaddps',
     'vpxord',
-    'vpxorq'
+    'vpxorq',
+    'vgatherdps',
+    'vgatherdpd',
+    'vgatherqps',
+    'vgatherqpd',
+    'vpgatherdd',
+    'vpgatherdq',
+    'vpgatherqd',
+    'vpgatherqq',
+    'vscatterdps',
+    'vscatterdpd',
+    'vscatterqps',
+    'vscatterqpd',
+    'vpscatterdd',
+    'vpscatterdq',
+    'vpscatterqd',
+    'vpscatterqq'
   );
-  CEvexMnemonicLookupOrder: array[0..3] of Word = (
-    0, 1, 2, 3
+  CEvexMnemonicLookupOrder: array[0..19] of Word = (
+    0, 1, 5, 4, 7, 6, 8, 9, 10, 11, 16, 17, 18, 19, 2, 3, 13, 12, 15, 14
   );
-  CEvexMnemonicFormStart: array[0..3] of Word = (
-    0, 9, 18, 27
+  CEvexMnemonicFormStart: array[0..19] of Word = (
+    0, 9, 18, 27, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81
   );
-  CEvexMnemonicFormCount: array[0..3] of Byte = (
-    9, 9, 9, 9
+  CEvexMnemonicFormCount: array[0..19] of Byte = (
+    9, 9, 9, 9, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3
   );
-  CEvexMnemonicFormIndices: array[0..35] of Word = (
-    0, 1, 2, 12, 13, 14, 15, 16, 17, 3, 4, 5, 18, 19, 20, 21, 22, 23, 6, 7, 8, 24, 25, 26, 27, 28, 29, 9, 10, 11, 30, 31, 32, 33, 34, 35
+  CEvexMnemonicFormIndices: array[0..83] of Word = (
+    0, 1, 2, 12, 13, 14, 15, 16, 17, 3, 4, 5, 18, 19, 20, 21, 22, 23, 6, 7, 8, 24, 25, 26, 27, 28, 29, 9, 10, 11, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83
   );
-  CEvexForms: array[0..35] of TEvexDbForm = (
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: True),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: True),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False),
-    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False)
+  CEvexForms: array[0..83] of TEvexDbForm = (
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: True; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: True; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl512; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermMemory; RmSize: xms512; TupleScale: 64; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl512; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $58; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl128; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VectorLength: dbvl256; Opcode: $58; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermMemory; RmSize: xms128; TupleScale: 16; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl128; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermRegister; RmSize: xmsUnspecified; TupleScale: 0; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermMemory; RmSize: xms256; TupleScale: 32; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 3; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $EF; RmKind: ermBroadcast; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolRvm; RegisterLength: dbvl256; VsibIndexLength: dbvlNone; VsibIndexSize: xmsUnspecified),
+    (MnemonicIndex: 4; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $92; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 4; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $92; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 4; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $92; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms32),
+    (MnemonicIndex: 5; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $92; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 5; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $92; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 5; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $92; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 6; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $93; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 6; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $93; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 6; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $93; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 7; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $93; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 7; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $93; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 7; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $93; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 8; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $90; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 8; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $90; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 8; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $90; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms32),
+    (MnemonicIndex: 9; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $90; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 9; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $90; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 9; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $90; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 10; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $91; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 10; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $91; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 10; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $91; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 11; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $91; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 11; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $91; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 11; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $91; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolGather; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 12; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $A2; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 12; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $A2; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 12; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $A2; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms32),
+    (MnemonicIndex: 13; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $A2; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 13; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $A2; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 13; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $A2; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 14; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $A3; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 14; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $A3; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 14; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $A3; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 15; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $A3; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 15; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $A3; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 15; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $A3; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 16; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $A0; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 16; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $A0; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 16; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $A0; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms32),
+    (MnemonicIndex: 17; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $A0; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 17; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $A0; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl128; VsibIndexSize: xms32),
+    (MnemonicIndex: 17; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $A0; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl256; VsibIndexSize: xms32),
+    (MnemonicIndex: 18; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl128; Opcode: $A1; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 18; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl256; Opcode: $A1; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 18; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw0; VectorLength: dbvl512; Opcode: $A1; RmKind: ermVsib; RmSize: xms32; TupleScale: 4; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl512; VsibIndexSize: xms64),
+    (MnemonicIndex: 19; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl128; Opcode: $A1; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl128; VsibIndexLength: dbvl128; VsibIndexSize: xms64),
+    (MnemonicIndex: 19; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl256; Opcode: $A1; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: True; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl256; VsibIndexLength: dbvl256; VsibIndexSize: xms64),
+    (MnemonicIndex: 19; Extension: eeAVX512F; OpcodeMap: dbom2; MandatoryPrefix: mp66; W: dbw1; VectorLength: dbvl512; Opcode: $A1; RmKind: ermVsib; RmSize: xms64; TupleScale: 8; RequiresVL: False; SupportsEmbeddedRounding: False; Layout: eolScatter; RegisterLength: dbvl512; VsibIndexLength: dbvl512; VsibIndexSize: xms64)
   );
-  CEvexFormSignatures: array[0..35] of string = (
+  CEvexFormSignatures: array[0..83] of string = (
     'vaddpd zmm, zmm, zmm',
     'vaddpd zmm, zmm, m512',
     'vaddpd zmm, zmm, m64bcst',
@@ -106,7 +170,55 @@ const
     'vpxorq xmm, xmm, m64bcst',
     'vpxorq ymm, ymm, ymm',
     'vpxorq ymm, ymm, m256',
-    'vpxorq ymm, ymm, m64bcst'
+    'vpxorq ymm, ymm, m64bcst',
+    'vgatherdps xmm, vm32x',
+    'vgatherdps ymm, vm32y',
+    'vgatherdps zmm, vm32z',
+    'vgatherdpd xmm, vm32x',
+    'vgatherdpd ymm, vm32x',
+    'vgatherdpd zmm, vm32y',
+    'vgatherqps xmm, vm64x',
+    'vgatherqps xmm, vm64y',
+    'vgatherqps ymm, vm64z',
+    'vgatherqpd xmm, vm64x',
+    'vgatherqpd ymm, vm64y',
+    'vgatherqpd zmm, vm64z',
+    'vpgatherdd xmm, vm32x',
+    'vpgatherdd ymm, vm32y',
+    'vpgatherdd zmm, vm32z',
+    'vpgatherdq xmm, vm32x',
+    'vpgatherdq ymm, vm32x',
+    'vpgatherdq zmm, vm32y',
+    'vpgatherqd xmm, vm64x',
+    'vpgatherqd xmm, vm64y',
+    'vpgatherqd ymm, vm64z',
+    'vpgatherqq xmm, vm64x',
+    'vpgatherqq ymm, vm64y',
+    'vpgatherqq zmm, vm64z',
+    'vscatterdps vm32x, xmm',
+    'vscatterdps vm32y, ymm',
+    'vscatterdps vm32z, zmm',
+    'vscatterdpd vm32x, xmm',
+    'vscatterdpd vm32x, ymm',
+    'vscatterdpd vm32y, zmm',
+    'vscatterqps vm64x, xmm',
+    'vscatterqps vm64y, xmm',
+    'vscatterqps vm64z, ymm',
+    'vscatterqpd vm64x, xmm',
+    'vscatterqpd vm64y, ymm',
+    'vscatterqpd vm64z, zmm',
+    'vpscatterdd vm32x, xmm',
+    'vpscatterdd vm32y, ymm',
+    'vpscatterdd vm32z, zmm',
+    'vpscatterdq vm32x, xmm',
+    'vpscatterdq vm32x, ymm',
+    'vpscatterdq vm32y, zmm',
+    'vpscatterqd vm64x, xmm',
+    'vpscatterqd vm64y, xmm',
+    'vpscatterqd vm64z, ymm',
+    'vpscatterqq vm64x, xmm',
+    'vpscatterqq vm64y, ymm',
+    'vpscatterqq vm64z, zmm'
   );
 
 implementation

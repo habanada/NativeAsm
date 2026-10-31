@@ -12,21 +12,28 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter'}
 
 
 def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] != 2:
+    if type(source['version']) is not int or source['version'] != 3:
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
         raise ValueError('EVEX database must contain instructions')
     seen = set()
     for instruction in instructions:
-        fields = {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'broadcast_bits', 'embedded_rounding'}
-        if not isinstance(instruction, dict) or set(instruction) != fields:
+        if not isinstance(instruction, dict):
+            raise ValueError('Unexpected EVEX instruction entry')
+        layout = instruction.get('layout')
+        if not isinstance(layout, str) or layout not in LAYOUTS:
+            raise ValueError('Unsupported EVEX operand layout')
+        fields = {'mnemonic', 'extension', 'opcode', 'map', 'pp', 'w', 'layout'}
+        fields |= {'broadcast_bits', 'embedded_rounding'} if layout == 'rvm' else {'element_bits', 'index_bits'}
+        if set(instruction) != fields:
             raise ValueError('Unexpected EVEX instruction fields')
         name = instruction['mnemonic']
         if not isinstance(name, str) or not name.isascii() or not name.islower() or not name.isalnum() or not name[0].isalpha() or name in seen:
@@ -37,13 +44,27 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
                 raise ValueError(f'Unsupported EVEX {key} for {name}')
         if type(instruction['w']) is not int or instruction['w'] not in (0, 1):
             raise ValueError(f'Invalid EVEX.W for {name}')
-        if type(instruction['broadcast_bits']) is not int or instruction['broadcast_bits'] not in (32, 64):
-            raise ValueError(f'Invalid EVEX broadcast width for {name}')
-        if type(instruction['embedded_rounding']) is not bool:
-            raise ValueError(f'Invalid embedded rounding capability for {name}')
+        if layout == 'rvm':
+            if type(instruction['broadcast_bits']) is not int or instruction['broadcast_bits'] not in (32, 64):
+                raise ValueError(f'Invalid EVEX broadcast width for {name}')
+            if type(instruction['embedded_rounding']) is not bool:
+                raise ValueError(f'Invalid embedded rounding capability for {name}')
+        else:
+            for key in ['element_bits', 'index_bits']:
+                if type(instruction[key]) is not int or instruction[key] not in (32, 64):
+                    raise ValueError(f'Invalid EVEX VSIB {key} for {name}')
+            if instruction['map'] != '0F38' or instruction['pp'] != '66':
+                raise ValueError(f'Invalid EVEX gather/scatter prefix for {name}')
+            if instruction['w'] != int(instruction['element_bits'] == 64):
+                raise ValueError(f'EVEX gather/scatter W does not match element width for {name}')
         opcode = instruction['opcode']
         if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
             raise ValueError(f'Invalid EVEX opcode for {name}')
+        if layout != 'rvm':
+            op = int(opcode, 16)
+            base = 0x90 if layout == 'gather' else 0xA0
+            if op not in range(base, base + 4) or (op & 1) != int(instruction['index_bits'] == 64):
+                raise ValueError(f'EVEX gather/scatter opcode does not match layout/index width for {name}')
     if len(instructions) > 255:
         raise ValueError('EVEX mnemonic index range exceeded')
     groups = source['form_groups']
@@ -79,14 +100,27 @@ def generate(data: bytes) -> str:
         vector = VECTOR_NAMES[vector_bits]
         prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instruction['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl{vector_bits}; Opcode: ${instruction['opcode']}"
         name = instruction['mnemonic']
-        bits = instruction['broadcast_bits']
-        variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
+        layout = instruction['layout']
+        if layout == 'rvm':
+            bits = instruction['broadcast_bits']
+            variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', vector_bits // 8, f'm{vector_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
+            register_bits, index_length, index_size = vector_bits, 'dbvlNone', 'xmsUnspecified'
+        else:
+            bits, index_bits = instruction['element_bits'], instruction['index_bits']
+            lane_bits = max(bits, index_bits)
+            register_bits = max(128, vector_bits * bits // lane_bits)
+            index_vector_bits = max(128, vector_bits * index_bits // lane_bits)
+            index_length, index_size = f'dbvl{index_vector_bits}', f'xms{index_bits}'
+            argument = f'vm{index_bits}{VECTOR_NAMES[index_vector_bits][0]}'
+            variants = [('ermVsib', f'xms{bits}', bits // 8, argument)]
         for kind, size, scale, argument in variants:
             requires_vl = str(vector_bits != 512)
-            rounding = str(instruction['embedded_rounding'] and vector_bits == 512 and kind == 'ermRegister')
+            rounding = str(layout == 'rvm' and instruction['embedded_rounding'] and vector_bits == 512 and kind == 'ermRegister')
             indices[index].append(len(form_lines))
-            form_lines.append(f"    ({prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding})")
-            signature_lines.append(f"    '{name} {vector}, {vector}, {argument}'")
+            form_lines.append(f"    ({prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {LAYOUTS[layout]}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size})")
+            register = VECTOR_NAMES[register_bits]
+            operands = f'{vector}, {vector}, {argument}' if layout == 'rvm' else f'{register}, {argument}' if layout == 'gather' else f'{argument}, {register}'
+            signature_lines.append(f"    '{name} {operands}'")
     starts, flat_indices = [], []
     for values in indices:
         starts.append(len(flat_indices))
