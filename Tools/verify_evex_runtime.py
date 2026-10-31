@@ -1,0 +1,467 @@
+from __future__ import annotations
+
+import argparse
+import ctypes
+import hashlib
+import json
+import platform
+import re
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+UNIT = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexRuntime.pas'
+FIXTURE = ROOT / 'Tests/References/evex_runtime_fixture.s'
+HOST = ROOT / 'Tests/References/evex_runtime_host.c'
+VL_BYTES = {'dbvl128': 16, 'dbvl256': 32, 'dbvl512': 64}
+REGS = {'dbvl128': 'xmm', 'dbvl256': 'ymm', 'dbvl512': 'zmm'}
+MEM = {4: 'dword', 8: 'qword', 16: 'xmmword', 32: 'ymmword', 64: 'zmmword'}
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise RuntimeError(message)
+
+
+def run(args: list[str], **kwargs) -> subprocess.CompletedProcess:
+    result = subprocess.run(args, capture_output=True, text=True, **kwargs)
+    require(result.returncode == 0, f'{args[0]} returned {result.returncode}\n{result.stdout}\n{result.stderr}')
+    return result
+
+
+def tool(name: str) -> str:
+    result = shutil.which(name)
+    require(result is not None, f'Required tool missing: {name}')
+    return str(result)
+
+
+def forms() -> list[dict]:
+    text = (ROOT / 'Source/NativeAsm.Evex.Db.Generated.pas').read_text(encoding='utf-8-sig')
+    names_block = re.search(r'CEvexMnemonicNames:.*?=\s*\((.*?)\);', text, re.S)
+    require(names_block is not None, 'Mnemonic array missing')
+    names = re.findall(r"'([^']+)'", names_block.group(1))
+    result = []
+    for raw in re.findall(r'\(MnemonicIndex:\s*\d+;[^\n]+\)', text):
+        fields = dict(re.findall(r'(\w+):\s*([^;)]+)', raw))
+        fields['name'] = names[int(fields['MnemonicIndex'])]
+        fields['id'] = len(result)
+        fields['needs_vl'] = fields['RequiresVL'] == 'True'
+        fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
+        fields['width'] = VL_BYTES[fields['RegisterLength']]
+        result.append(fields)
+    require(len(result) == 138 and len(names) == 26, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    return result
+
+
+def static_check(db: list[dict]) -> None:
+    raw = UNIT.read_bytes()
+    text = raw.decode('utf-8-sig')
+    require(b'\n' not in raw.replace(b'\r\n', b''), 'Pascal source must use CRLF')
+    declarations = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    implementations = re.findall(r'procedure TEvexRuntimeTests\.(\w+)\s*(?:;|\()', text)
+    require(len(declarations) == 27 and len(set(declarations)) == 27, 'Expected 27 runtime fixture methods')
+    require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
+    guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
+    require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
+    require(guard.count('SkipRuntime(') == 2 and 'raise ETestIgnored.Create(Reason)' in text and 'TDUnitX.CurrentRunner.Log(TLogLevel.Information, Reason)' in text and 'TEvexCpuFeatures.Supports(Required)' in guard, 'Runtime skip/gate contract')
+    body = text.split('procedure TEvexRuntimeTests.RunForm', 1)[1].split('procedure TEvexRuntimeTests.VectorCase', 1)[0]
+    require(body.index('RequireRuntime(') < body.index('TExecutableCode.Create'), 'Executable allocation before gate')
+    require(body.index('TEvexCpuFeatures.SupportsForm') < body.index('TEvexInstructionEncoder.EncodeForm'), 'Per-form gate missing')
+    require('finally\n      RestoreState.Run' in body.replace('\r\n', '\n'), 'Exception-path MXCSR restoration missing')
+    require('TEvexInstructionEncoder.SelectForm' in body and 'TEvexInstructionEncoder.EncodeForm' in body, 'Must test real NativeASM encoder')
+    require('PAGE_NOACCESS' in text and 'CompareMem(Base, @ExpectedMemory[0], MemorySize)' in text, 'Guard/full-memory oracle missing')
+    require(sum(not f['needs_vl'] for f in db) == 46, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 92, 'F+VL form count')
+    for suffix in ('dpr', 'dproj'):
+        project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
+        data = project.read_bytes()
+        require(b'\n' not in data.replace(b'\r\n', b''), f'{suffix} must use CRLF')
+        require(data.count(b'DUnitX\\NativeAsm.Tests.EvexRuntime.pas') == 1, f'{suffix} integration count')
+    ET.parse(ROOT / 'Tests/NativeAsmDUnitXTests.dproj')
+    print('Static contracts: 27 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
+    print('These text-level checks do not compile or execute Pascal.')
+
+
+def assemble(source: str, stem: str, folder: Path) -> tuple[bytes, dict[str, int]]:
+    path = folder / f'{stem}.s'
+    path.write_text(source, encoding='ascii')
+    blobs = []
+    symbols = {}
+    for name in ('as', 'clang'):
+        obj = folder / f'{stem}_{name}.o'
+        binary = folder / f'{stem}_{name}.bin'
+        if name == 'as':
+            run([tool('as'), '--64', '-o', str(obj), str(path)])
+        else:
+            run([tool('clang'), '-target', 'x86_64-unknown-linux-gnu', '-c', str(path), '-o', str(obj)])
+        run([tool('objcopy'), '-O', 'binary', '--only-section=.text', str(obj), str(binary)])
+        blobs.append(binary.read_bytes())
+        require('R_X86_64_' not in run([tool('objdump'), '-r', str(obj)]).stdout, f'{stem}: unexpected relocation')
+        if name == 'as':
+            symbols = {n: int(v, 16) for v, n in re.findall(r'^([0-9a-fA-F]+)\s+\w\s+(\w+)$', run([tool('nm'), '-n', str(obj)]).stdout, re.M)}
+            disassembly = run([tool('objdump'), '-d', '-Mintel', str(obj)]).stdout
+            require('(bad)' not in disassembly, f'{stem}: undecodable instruction')
+    require(blobs[0] == blobs[1], f'{stem}: GNU as / Clang byte mismatch')
+    return blobs[0], symbols
+
+
+def fixture_check(folder: Path) -> tuple[str, str]:
+    source = FIXTURE.read_text(encoding='ascii')
+    blob, symbols = assemble(source, 'fixture', folder)
+    constants = {
+        'CLoadVectors': 'runtime_load_vectors', 'CStoreVector': 'runtime_store_vector',
+        'CLoadMask': 'runtime_load_mask', 'CStoreMask': 'runtime_store_mask',
+        'CSetupGolden': 'runtime_setup', 'CFinishGolden': 'runtime_finish',
+        'CMxcsrSaveGolden': 'mxcsr_save', 'CMxcsrRestoreGolden': 'mxcsr_restore'
+    }
+    text = UNIT.read_text(encoding='utf-8-sig')
+    for name, symbol in constants.items():
+        match = re.search(rf'{name}: array\[0\.\.(\d+)\] of Byte = \((.*?)\);', text, re.S)
+        require(match is not None, f'{name} not found')
+        value = bytes(int(v, 16) for v in re.findall(r'\$([0-9A-Fa-f]{2})', match.group(2)))
+        require(len(value) == int(match.group(1)) + 1, f'{name} declared size')
+        require(value == blob[symbols[symbol]:symbols[symbol + '_end']], f'{name} differs from both assemblers')
+    def section(name: str) -> str:
+        content = source.split(name + ':', 1)[1].split(name + '_end:', 1)[0]
+        return '\n'.join(line for line in content.splitlines() if line.strip() and not line.strip().endswith(':'))
+    print(f'Fixture: {len(blob)} bytes, 8 Pascal constants match GNU as and Clang')
+    return section('runtime_setup'), section('runtime_finish')
+
+
+def cases(db: list[dict]) -> list[dict]:
+    result = []
+    def add(f: dict, kind: str = 'vector', **options) -> None:
+        result.append({'form': f['id'], 'kind': kind, 'mask': 0xA55A, 'zero': False,
+                       'unmasked': False, 'guarded': False, 'null': False, 'disp': 0,
+                       'mode': 0, 'rc': 0, 'sae': False, **options})
+    vector = [f for f in db if f['Layout'] in ('eolRvm', 'eolRm')]
+    vsib = [f for f in db if f['RmKind'] == 'ermVsib']
+    for f in vector:
+        for zero in (False, True):
+            add(f, zero=zero)
+    for f in vsib:
+        add(f, 'vsib')
+    for f in vector:
+        if not f['needs_vl']:
+            add(f, mask=0)
+            add(f, mask=0, zero=True)
+            add(f, mask=0, unmasked=True)
+        if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
+            add(f, guarded=True)
+            add(f, guarded=True, zero=True)
+    for f in vsib:
+        if not f['needs_vl']:
+            add(f, 'vsib', guarded=True)
+            add(f, 'vsib', mask=0, null=True)
+    for f in db:
+        if not f['needs_vl'] and f['RmKind'] != 'ermRegister':
+            n = int(f['TupleScale'])
+            for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
+                add(f, 'vsib' if f['RmKind'] == 'ermVsib' else 'vector', disp=disp)
+    for f in vector:
+        if f['needs_vl'] or f['RmKind'] != 'ermRegister':
+            continue
+        if f['name'] in ('vaddps', 'vaddpd'):
+            for mode in range(5):
+                for rc in range(4):
+                    add(f, 'rounding', zero=True, mode=mode, rc=rc)
+        if f['name'] in ('vminps', 'vminpd', 'vmaxps', 'vmaxpd', 'vcvtps2pd'):
+            for sae in (False, True):
+                add(f, 'sae', unmasked=True, mask=0, sae=sae)
+        if f['name'] in ('vminps', 'vminpd', 'vmaxps', 'vmaxpd'):
+            add(f, 'signedzero', unmasked=True, mask=0)
+    require(len(result) == 740, 'Review runtime case count')
+    require({c['form'] for c in result} == set(range(138)), 'Reference cases must cover every form')
+    return result
+
+
+def instruction(f: dict, c: dict) -> str:
+    reg = lambda field, n: REGS[f[field]] + str(n)
+    mask = '' if c['unmasked'] else '{k1}' + ('{z}' if c['zero'] else '')
+    disp = c['disp']
+    address = 'rdx' + (f" + {reg('VsibIndexLength', 3)}*{f['size']}" if f['RmKind'] == 'ermVsib' else '')
+    if disp:
+        address += f' {"+" if disp > 0 else "-"} {abs(disp)}'
+    if f['RmKind'] == 'ermRegister':
+        rm = reg('RmRegisterLength', 2)
+    else:
+        rm = f"[{address}]" if f['RmKind'] == 'ermVsib' else f"{MEM[f['size']]} ptr [{address}]"
+        if f['RmKind'] == 'ermBroadcast':
+            lanes = f['width'] // (8 if f['name'] in ('vcvtps2pd', 'vcvtdq2pd') else f['size'])
+            rm += f'{{1to{lanes}}}'
+    dst = reg('RegisterLength', 0)
+    if f['Layout'] == 'eolRvm':
+        operands = f"{dst}{mask}, {reg('VectorLength', 1)}, {rm}"
+    elif f['Layout'] == 'eolScatter':
+        operands = f'{rm}{mask}, {dst}'
+    else:
+        operands = f'{dst}{mask}, {rm}'
+    if c['mode']:
+        operands += ', {' + ('rn-sae', 'rd-sae', 'ru-sae', 'rz-sae')[c['mode'] - 1] + '}'
+    elif c['sae']:
+        operands += ', {sae}'
+    return f"{f['name']} {operands}"
+
+
+def reference_kernels(db: list[dict], tests: list[dict], folder: Path, setup: str, finish: str) -> list[bytes]:
+    bodies = list(dict.fromkeys(instruction(db[c['form']], c) for c in tests))
+    source = ['.intel_syntax noprefix', '.text']
+    for i, body in enumerate(bodies):
+        source.extend([f'kernel_{i}:', setup, body, finish, f'kernel_{i}_end:'])
+    blob, symbols = assemble('\n'.join(source) + '\n', 'kernels', folder)
+    mapping = {body: blob[symbols[f'kernel_{i}']:symbols[f'kernel_{i}_end']] for i, body in enumerate(bodies)}
+    print(f'Reference matrix: {len(tests)} cases, {len(bodies)} unique kernels, {len(blob)} bytes, all 138 forms')
+    print(f'Reference kernel SHA-256: {hashlib.sha256(blob).hexdigest()}')
+    return [mapping[instruction(db[c['form']], c)] for c in tests]
+
+
+def put(data: bytearray, offset: int, fmt: str, value) -> None:
+    struct.pack_into('<' + fmt, data, offset, value)
+
+
+def get(data: bytes | bytearray, offset: int, fmt: str):
+    return struct.unpack_from('<' + fmt, data, offset)[0]
+
+
+def element_size(name: str) -> int:
+    return 4 if name in ('vaddps', 'vminps', 'vmaxps', 'vpxord') else 8
+
+
+def vector_oracle(f: dict, c: dict, data: bytearray) -> bytes:
+    name, width = f['name'], f['width']
+    size = element_size(name)
+    data[128:192] = b'\xa5' * 64
+    data[256:320] = b'\xcc' * 64
+    if name in ('vcvtps2pd', 'vcvtdq2pd'):
+        for i in range(16):
+            value = i - 8 + 0.5 if name == 'vcvtps2pd' else i - 8
+            if name == 'vcvtdq2pd' and i < 2:
+                value = (-2147483648, 2147483647)[i]
+            put(data, 64 + i*4, 'f' if name == 'vcvtps2pd' else 'i', value)
+    else:
+        fmt = 'f' if size == 4 else 'd'
+        for i in range(64 // size):
+            if name == 'vpxord':
+                put(data, i*4, 'I', 0xA5A50000 | i)
+                put(data, 64+i*4, 'I', 0x5A5A8000 | (16-i))
+            elif name == 'vpxorq':
+                put(data, i*8, 'Q', 0xA5A5000055AA0000 | i)
+                put(data, 64+i*8, 'Q', 0x5A5A8000AA550000 | (8-i))
+            else:
+                put(data, i*size, fmt, i - (8 if size == 4 else 4))
+                put(data, 64+i*size, fmt, (7 if size == 4 else 3) - 2*i)
+    expected = bytearray(64)
+    for i in range(width // size):
+        offset = i*size
+        if not c['unmasked'] and not c['mask'] & (1 << i):
+            if not c['zero']:
+                expected[offset:offset+size] = data[128+offset:128+offset+size]
+            continue
+        j = 0 if f['RmKind'] == 'ermBroadcast' else i
+        fmt = 'f' if size == 4 else 'd'
+        if name in ('vpxord', 'vpxorq'):
+            integer = 'I' if size == 4 else 'Q'
+            put(expected, offset, integer, get(data, offset, integer) ^ get(data, 64+j*size, integer))
+        elif name in ('vcvtps2pd', 'vcvtdq2pd'):
+            put(expected, offset, 'd', get(data, 64+j*4, 'f' if name == 'vcvtps2pd' else 'i'))
+        else:
+            a, b = get(data, offset, fmt), get(data, 64+j*size, fmt)
+            value = a + b if name.startswith('vadd') else min(a, b) if name.startswith('vmin') else max(a, b)
+            put(expected, offset, fmt, value)
+    return bytes(expected)
+
+
+def special_oracle(f: dict, c: dict, data: bytearray) -> tuple[bytes, int]:
+    size = element_size(f['name'])
+    fmt = 'I' if size == 4 else 'Q'
+    expected = bytearray(64)
+    requested = 0x1F80
+    if c['kind'] == 'rounding':
+        requested = 0x1F81 | (c['rc'] << 13)
+        rounding = c['rc'] if c['mode'] == 0 else c['mode'] - 1
+        for i in range(64 // size):
+            negative = bool(i & 2)
+            sign = (1 << (size*8-1)) if negative else 0
+            a = (0x3F800000 if size == 4 else 0x3FF0000000000000) | sign
+            b = (0x33800000 if size == 4 else 0x3CA0000000000000) | sign
+            put(data, i*size, fmt, a)
+            put(data, 64+i*size, fmt, b)
+            if c['mask'] & (1 << i):
+                away = (rounding == 1 and negative) or (rounding == 2 and not negative)
+                put(expected, i*size, fmt, a + int(away))
+        result = requested | (0x20 if c['mode'] == 0 else 0)
+    elif c['kind'] == 'sae':
+        requested = 0x1F84
+        if f['name'] == 'vcvtps2pd':
+            for i in range(8):
+                put(data, 64+i*4, 'I', 0x7F800001)
+                put(expected, i*8, 'Q', 0x7FF8000020000000)
+        else:
+            for i in range(64 // size):
+                put(data, i*size, fmt, 0x7F800001 if size == 4 else 0x7FF0000000000001)
+                value = 0x40000000 if size == 4 else 0x4000000000000000
+                put(data, 64+i*size, fmt, value)
+                put(expected, i*size, fmt, value)
+        result = requested | (0 if c['sae'] else 1)
+    else:
+        for i in range(64 // size):
+            sign = 1 << (size*8-1)
+            put(data, i*size, fmt, sign if i % 2 == 0 else 0)
+            put(data, 64+i*size, fmt, sign if i % 2 else 0)
+        expected[:] = data[64:128]
+        result = requested
+    put(data, 328, 'I', requested)
+    return bytes(expected), result
+
+
+def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
+    data = bytearray(352)
+    put(data, 320, 'I', c['mask'])
+    put(data, 328, 'I', 0x1F80)
+    mxcsr = 0x1F80
+    allocation = None
+    guard = None
+    memory_expected = None
+    memory_size = 0
+    memory_base = 0
+    try:
+        if c['kind'] == 'vector':
+            expected = vector_oracle(f, c, data)
+            if f['RmKind'] != 'ermRegister':
+                if c['guarded']:
+                    page = ctypes.c_size_t()
+                    guard = lib.evex_reference_guard(ctypes.byref(page))
+                    require(bool(guard), 'Guard allocation failed')
+                    memory_base = guard + page.value - f['size']
+                else:
+                    allocation = ctypes.create_string_buffer(b'\xd3' * 32768, 32768)
+                    memory_base = ctypes.addressof(allocation) + 16384
+                ctypes.memmove(memory_base + c['disp'], bytes(data[64:64+f['size']]), f['size'])
+                put(data, 344, 'Q', memory_base)
+        elif c['kind'] == 'vsib':
+            data[128:192] = bytes((i*7+3) & 255 for i in range(64))
+            size = f['size']
+            index_size = int(f['VsibIndexSize'].removeprefix('xms')) // 8
+            lanes = VL_BYTES[f['VectorLength']] // max(size, index_size)
+            if c['guarded']:
+                page = ctypes.c_size_t()
+                guard = lib.evex_reference_guard(ctypes.byref(page))
+                require(bool(guard), 'Guard allocation failed')
+                memory_base, memory_size, base_offset = guard, page.value, 512
+            else:
+                allocation = ctypes.create_string_buffer(32768)
+                memory_base, memory_size, base_offset = ctypes.addressof(allocation), 32768, 16384
+            memory_expected = bytearray((i*29+17) & 255 for i in range(memory_size))
+            ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
+            if not c['null']:
+                put(data, 344, 'Q', memory_base+base_offset)
+            expected = bytearray(data[128:192] if f['Layout'] == 'eolScatter' else bytes(64))
+            for i in range(lanes):
+                active = bool(c['mask'] & (1 << i))
+                ix = page.value // size if c['guarded'] and not active else i*2-16
+                put(data, 192+i*index_size, 'i' if index_size == 4 else 'q', ix)
+                offset = base_offset + ix*size + c['disp']
+                if active:
+                    require(not c['null'] and 0 <= offset <= memory_size-size, 'Invalid active VSIB reference address')
+                    if f['Layout'] == 'eolGather':
+                        expected[i*size:(i+1)*size] = memory_expected[offset:offset+size]
+                    else:
+                        memory_expected[offset:offset+size] = data[128+i*size:128+(i+1)*size]
+                elif f['Layout'] == 'eolGather':
+                    expected[i*size:(i+1)*size] = data[128+i*size:128+(i+1)*size]
+        else:
+            expected, mxcsr = special_oracle(f, c, data)
+        before = bytes(data)
+        context = (ctypes.c_ubyte * 352).from_buffer(data)
+        code_buffer = ctypes.create_string_buffer(code, len(code))
+        status = lib.evex_reference_run(code_buffer, len(code), context, int(f['needs_vl']))
+        label = f"case {index}: {c['kind']} / {instruction(f, c)}"
+        require(status == 0, f'{label}: native helper status {status}')
+        require(data[256:320] == expected, f'{label}: vector mismatch\nexpected {bytes(expected).hex()}\nactual   {data[256:320].hex()}')
+        require(data[:256] == before[:256] and data[320:324] == before[320:324] and data[344:352] == before[344:352], f'{label}: input clobbered')
+        require(get(data, 324, 'I') == (0 if c['kind'] == 'vsib' else c['mask'] & 0xFFFF), f'{label}: mask writeback')
+        require(get(data, 336, 'I') == mxcsr, f"{label}: MXCSR {get(data, 336, 'I'):04x} != {mxcsr:04x}")
+        require(get(data, 332, 'I') == get(data, 340, 'I'), f'{label}: MXCSR not restored')
+        if memory_expected is not None:
+            require(ctypes.string_at(memory_base, memory_size) == memory_expected, f'{label}: memory image / inactive lanes changed')
+    finally:
+        if guard:
+            require(lib.evex_reference_guard_free(guard, page.value) == 0, 'Guard release failed')
+
+
+def native_child(manifest: Path) -> int:
+    content = json.loads(manifest.read_text())
+    lib = ctypes.CDLL(content['library'])
+    lib.evex_reference_gate.argtypes = [ctypes.c_int]
+    lib.evex_reference_gate.restype = ctypes.c_int
+    lib.evex_reference_run.argtypes = [ctypes.c_void_p, ctypes.c_size_t, ctypes.c_void_p, ctypes.c_int]
+    lib.evex_reference_run.restype = ctypes.c_int
+    lib.evex_reference_guard.argtypes = [ctypes.POINTER(ctypes.c_size_t)]
+    lib.evex_reference_guard.restype = ctypes.c_void_p
+    lib.evex_reference_guard_free.argtypes = [ctypes.c_void_p, ctypes.c_size_t]
+    lib.evex_reference_guard_free.restype = ctypes.c_int
+    if not lib.evex_reference_gate(0):
+        print('SKIP: native reference requires AVX512F and XSAVE/OSXSAVE/XCR0 state; no EVEX executed', flush=True)
+        return 77
+    passed, skipped = 0, 0
+    for i, c in enumerate(content['cases']):
+        f = content['forms'][c['form']]
+        if not lib.evex_reference_gate(int(f['needs_vl'])):
+            skipped += 1
+            continue
+        print(f"native case {i}: {c['kind']} form {f['id']}", flush=True)
+        native_case(lib, f, c, bytes.fromhex(content['kernels'][i]), i)
+        passed += 1
+    print(f'Native Linux reference execution: {passed} passed, {skipped} skipped; NOT Delphi/Windows execution', flush=True)
+    return 0
+
+
+def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], folder: Path) -> None:
+    require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64', 'amd64'), 'Native reference runner supports Linux x86_64 only')
+    library = folder / 'evex_runtime_host.so'
+    run([tool('gcc'), '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror', '-shared', '-fPIC', '-fno-tree-vectorize',
+         '-mno-avx', '-mno-avx2', '-mno-avx512f', '-o', str(library), str(HOST)])
+    manifest = folder / 'native.json'
+    manifest.write_text(json.dumps({'library': str(library), 'forms': db, 'cases': tests, 'kernels': [b.hex() for b in kernels]}))
+    result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--native-child', str(manifest)], capture_output=True, text=True, timeout=120)
+    if result.returncode == 77:
+        print(result.stdout.strip())
+        return
+    require(result.returncode == 0, f'Native reference child failed ({result.returncode})\n' + '\n'.join(result.stdout.splitlines()[-5:]) + '\n' + result.stderr)
+    print(result.stdout.splitlines()[-1])
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description='EVEX runtime test source, assembler references and optional independent Linux reference execution')
+    parser.add_argument('--assemblers', action='store_true')
+    parser.add_argument('--native-reference', action='store_true', help='Execute independently assembled references in a gated isolated Linux child, not NativeASM')
+    parser.add_argument('--native-child', type=Path, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+    if args.native_child:
+        return native_child(args.native_child)
+    db = forms()
+    static_check(db)
+    tests = cases(db)
+    print(f'Runtime case specification: {len(tests)} cases, 138 forms; DUnitX execution still required')
+    if args.assemblers or args.native_reference:
+        with tempfile.TemporaryDirectory(prefix='nativeasm_evex_runtime_') as temp:
+            folder = Path(temp)
+            setup, finish = fixture_check(folder)
+            kernels = reference_kernels(db, tests, folder, setup, finish)
+            if args.native_reference:
+                native_reference(db, tests, kernels, folder)
+    print('No DCC64 build, DUnitX execution or Windows CPU-gate validation performed by this tool.')
+    return 0
+
+
+if __name__ == '__main__':
+    try:
+        raise SystemExit(main())
+    except (OSError, RuntimeError, ValueError, subprocess.TimeoutExpired) as error:
+        print(f'FAIL: {error}', file=sys.stderr)
+        raise SystemExit(1)
