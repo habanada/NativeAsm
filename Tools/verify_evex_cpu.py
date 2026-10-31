@@ -60,7 +60,7 @@ def main() -> None:
     require(enum is not None, 'Missing TCpuFeature')
     features = [name.strip() for name in enum.group(1).split(',')]
     require(features[:34] == OLD_FEATURES, 'Legacy CPU feature ordinals changed')
-    require(features[34:37] == ['cfAVX512F', 'cfAVX512VL', 'cfAVX512DQ'], 'AVX512 ordinals changed')
+    require(features[34:38] == ['cfAVX512F', 'cfAVX512VL', 'cfAVX512DQ', 'cfAVX512BW'], 'AVX512 ordinals changed')
     for header, expected in PROTECTED_ROUTINES.items():
         require(hashlib.sha256(block(cpu, header).encode()).hexdigest() == expected, f'Protected legacy CPU routine changed: {header}')
     for name, expected in PROTECTED_RECORDS.items():
@@ -69,7 +69,7 @@ def main() -> None:
     detect = block(cpu, 'class procedure TCpuFeatures.DetectHardware;')
     leaf7 = detect.split('if MaxLeaf >= 7 then', 1)[1].split('if MaxLeaf >= $0D then', 1)[0]
     require('R := System.GetCPUID(7, 0);' in leaf7, 'Leaf 7 subleaf 0 is not explicitly selected')
-    for feature, mask in [('cfAVX512F', '$00010000'), ('cfAVX512VL', '$80000000'), ('cfAVX512DQ', '$00020000')]:
+    for feature, mask in [('cfAVX512F', '$00010000'), ('cfAVX512VL', '$80000000'), ('cfAVX512DQ', '$00020000'), ('cfAVX512BW', '$40000000')]:
         require(f'Add({feature}, (R.EBX and {mask}) <> 0);' in leaf7, f'Incorrect CPUID mapping: {feature}')
     state = compact(block(cpu, 'function TCpuAvx512Status.StateUsable:'))
     require('RequiredState:UInt64=$E6;' in state, 'Required XSTATE mask must include bits 1/2/5/6/7')
@@ -77,22 +77,26 @@ def main() -> None:
     require('Result:=CpuAvx512FandStateUsable;' in compact(block(cpu, 'function TCpuAvx512Status.Avx512FUsable:')), 'AVX512F hardware/state prerequisite missing')
     require('Result:=CpuAvx512VLandAvx512FUsable;' in compact(block(cpu, 'function TCpuAvx512Status.Avx512VLUsable:')), 'AVX512VL must depend on usable AVX512F')
     require('Result:=CpuAvx512DQandAvx512FUsable;' in compact(block(cpu, 'function TCpuAvx512Status.Avx512DQUsable:')), 'AVX512DQ must depend on usable AVX512F')
+    require('Result:=CpuAvx512BWandAvx512FUsable;' in compact(block(cpu, 'function TCpuAvx512Status.Avx512BWUsable:')), 'AVX512BW foundation/state prerequisite missing')
     query = block(cpu, 'class function TCpuFeatures.QueryAvx512:')
     for statement in ['Result := Default(TCpuAvx512Status);', 'Result.Avx := QueryAvx;', "GetModuleHandle('kernel32.dll')", "GetProcAddress(Module, 'GetEnabledXStateFeatures')", 'if Module = 0 then Exit;', 'if not Assigned(Proc) then Exit;', 'Result.XStateApiAvailable := True;', 'Result.EnabledXStateFeatures := Proc();']:
         require(statement in query, f'Missing Windows probe contract: {statement}')
     require(query.index('if not Assigned(Proc) then Exit;') < query.index('Result.XStateApiAvailable := True;') < query.index('Result.EnabledXStateFeatures := Proc();'), 'API availability must be checked before calling it')
     require('Result.CpuAvx512DQ := HardwareSupports(cfAVX512DQ);' in query, 'QueryAvx512 must expose DQ hardware status')
+    require('Result.CpuAvx512BW := HardwareSupports(cfAVX512BW);' in query, 'QueryAvx512 must expose BW hardware status')
     require('external ' not in query.lower(), 'No hard import for optional Windows API')
     require('TGetEnabledXStateFeaturesProc = function: UInt64; stdcall;' in cpu, 'Windows API return width/calling convention changed')
     supports = block(cpu, 'class function TCpuFeatures.Supports(')
-    require('cfAVX512F, cfAVX512VL, cfAVX512DQ:' in supports and 'Avx512 := QueryAvx512;' in supports, 'Central Supports does not gate AVX512')
+    require('cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW:' in supports and 'Avx512 := QueryAvx512;' in supports, 'Central Supports does not gate AVX512')
     require('HardwareSupports(cfAVX512F)' in supports, 'Missing foundation hardware guard')
     require('TEvexInstructionDb.RequiredExtensions(FormIndex)' in facade, 'EVEX gate must use DB requirements')
     require('if Required = [] then Exit(False);' in facade, 'Empty EVEX requirement must fail closed')
     require('eeAVX512F: if not Status.Avx512FUsable then Exit(False);' in facade, 'Missing F requirement')
     require('eeAVX512VL: if not Status.Avx512VLUsable then Exit(False);' in facade, 'Missing VL requirement')
     require('eeAVX512DQ: if not Status.Avx512DQUsable then Exit(False);' in facade, 'Missing DQ requirement')
+    require('eeAVX512BW: if not Status.Avx512BWUsable then Exit(False);' in facade, 'Missing BW requirement')
     require('HardwareSupports(cfAVX512DQ)' in facade, 'Missing DQ host hardware guard')
+    require('HardwareSupports(cfAVX512BW)' in facade, 'Missing BW host hardware guard')
     require('else\n        Exit(False);' in facade, 'Unknown extensions must fail closed')
     require('RegisterLength' not in facade and 'VectorLength' not in facade, 'Runtime gate must not infer requirements from operand width')
     host_form = block(facade, 'class function TEvexCpuFeatures.SupportsForm(FormIndex: Integer):')
@@ -102,25 +106,26 @@ def main() -> None:
     generated = (ROOT / 'Source' / 'NativeAsm.Evex.Db.Generated.pas').read_text()
     records = re.findall(r'^    \(MnemonicIndex: .*?\)(?=,?\r?$)', generated, re.M)
     require(bool(records), 'Missing EVEX form metadata')
-    foundation, dq, vl, mixed = 0, 0, 0, 0
+    foundation, dq, bw, vl, mixed = 0, 0, 0, 0, 0
     for index, record in enumerate(records):
         fields = dict(re.findall(r'(\w+): (\w+)', record))
-        require(fields['Extension'] in ('eeAVX512F', 'eeAVX512DQ'), 'Unreviewed EVEX extension in runtime gate')
-        require((index < 1410) == (fields['Extension'] == 'eeAVX512F'), 'AVX-512DQ DQ extension boundary changed')
+        require(fields['Extension'] in ('eeAVX512F', 'eeAVX512DQ', 'eeAVX512BW'), 'Unreviewed EVEX extension in runtime gate')
+        require(fields['Extension'] == ('eeAVX512F' if index < 1410 else 'eeAVX512DQ' if index < 1623 else 'eeAVX512BW'), 'AVX-512F/DQ/BW extension boundaries changed')
         expected_vl = fields['VectorLength'] in ('dbvl128', 'dbvl256')
         require(fields['RequiresVL'] == str(expected_vl), 'DB VL requirement differs from encoded width')
         if fields['Extension'] == 'eeAVX512DQ': dq += 1
+        elif fields['Extension'] == 'eeAVX512BW': bw += 1
         else: foundation += 1
         if expected_vl: vl += 1
         if fields['RmKind'] == 'ermVsib' and fields['VectorLength'] == 'dbvl512' and fields['RegisterLength'] == 'dbvl256': mixed += 1
     require(mixed == 4, 'Mixed-width VSIB test expectation needs review')
     tests = ROOT / 'Tests' / 'DUnitX'
-    cpu_tests = check_tests(tests / 'NativeAsm.Tests.CpuFeatures.pas', 'TCpuFeaturesTests', ['Avx512ChecksStateMaskCrossProduct', 'Avx512HostStatusMatchesDirectQueries', 'Avx512RequiresWindowsApi', 'Avx512SyntheticHardwareMatrix', 'Avx512RequiresFoundationForDq'])
+    cpu_tests = check_tests(tests / 'NativeAsm.Tests.CpuFeatures.pas', 'TCpuFeaturesTests', ['Avx512ChecksStateMaskCrossProduct', 'Avx512HostStatusMatchesDirectQueries', 'Avx512RequiresWindowsApi', 'Avx512SyntheticHardwareMatrix', 'Avx512RequiresFoundationForDq', 'Avx512RequiresFoundationForBw'])
     evex_tests = check_tests(tests / 'NativeAsm.Tests.X86Evex.pas', 'TEvexEncodingTests', ['CpuGateAllFormRequirements', 'CpuGateUsesEncodedVsibWidth', 'CpuGateRejectsMissingStateForAllForms', 'CpuGateRejectsInvalidFormIndices', 'CpuGateLeavesOfflineEncodingAvailable'])
     for file in [CPU, FACADE, tests / 'NativeAsm.Tests.CpuFeatures.pas', tests / 'NativeAsm.Tests.X86Evex.pas']:
         data = file.read_bytes()
         require(b'\n' not in data.replace(b'\r\n', b''), f'Non-CRLF Pascal file: {file.name}')
-    print(f'Static CPU gate contracts OK: stable legacy ordinals/records/routines; {len(records)} forms ({foundation} F forms, {dq} DQ forms, {vl} VL-required, {mixed} mixed-width VSIB examples)')
+    print(f'Static CPU gate contracts OK: stable legacy ordinals/records/routines; {len(records)} forms ({foundation} F forms, {dq} DQ forms, {bw} BW forms, {vl} VL-required, {mixed} mixed-width VSIB examples)')
     print(f'Test declarations OK: {cpu_tests} CPU feature methods; {evex_tests} EVEX methods')
     print('Static checks only: no Delphi/FPC compilation, Windows API execution or DUnitX test run.')
 

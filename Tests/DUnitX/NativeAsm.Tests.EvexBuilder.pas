@@ -127,6 +127,7 @@ const
   TupleNames: array[0..7] of string = ('vinsertf32x4', 'vinsertf64x4', 'vinserti32x4', 'vinserti64x4', 'vextractf32x4', 'vextractf64x4', 'vextracti32x4', 'vextracti64x4');
   DqNames: array[0..16] of string = ('vandps', 'vandpd', 'vandnps', 'vandnpd', 'vorps', 'vorpd', 'vxorps', 'vxorpd', 'vpmullq', 'vinsertf64x2', 'vinsertf32x8', 'vinserti64x2', 'vinserti32x8', 'vextractf64x2', 'vextractf32x8', 'vextracti64x2', 'vextracti32x8');
   DqConvertNames: array[0..11] of string = ('vcvtqq2pd', 'vcvtqq2ps', 'vcvtuqq2pd', 'vcvtuqq2ps', 'vcvtpd2qq', 'vcvtpd2uqq', 'vcvttpd2qq', 'vcvttpd2uqq', 'vcvtps2qq', 'vcvtps2uqq', 'vcvttps2qq', 'vcvttps2uqq');
+  BwNames: array[0..21] of string = ('vpaddb', 'vpaddw', 'vpsubb', 'vpsubw', 'vpaddsb', 'vpaddsw', 'vpaddusb', 'vpaddusw', 'vpsubsb', 'vpsubsw', 'vpsubusb', 'vpsubusw', 'vpavgb', 'vpavgw', 'vpminsb', 'vpminsw', 'vpminub', 'vpminuw', 'vpmaxsb', 'vpmaxsw', 'vpmaxub', 'vpmaxuw');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -164,6 +165,8 @@ begin
         262..273: B.Evex(DqConvertNames[Mode - 262], [V(0), V(1)]);
         274..285: B.Evex(DqConvertNames[Mode - 274], [V(0), V(1)], Default(TEvexOptions));
         286..297: B.Evex(DqConvertNames[Mode - 286], [V(0), V(1)], Default(TEvexOptions), erNone, False, evlh512);
+        298..319: B.Evex(BwNames[Mode - 298], [V(0), V(1), V(2)]);
+        320..341: B.Evex(BwNames[Mode - 320], [V(0), V(1), V(2)], Default(TEvexOptions));
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -518,7 +521,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 297 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 341 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;

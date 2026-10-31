@@ -260,8 +260,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1755), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(223), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -424,7 +424,7 @@ begin
     F := TEvexInstructionDb.Form(I);
     Extensions := TEvexInstructionDb.RequiredExtensions(I);
     NeedsVL := F^.VectorLength <> dbvl512;
-    if I < 1410 then Expected := [eeAVX512F] else Expected := [eeAVX512DQ];
+    if I < 1410 then Expected := [eeAVX512F] else if I < 1623 then Expected := [eeAVX512DQ] else Expected := [eeAVX512BW];
     if NeedsVL then Include(Expected, eeAVX512VL);
     Assert.IsTrue(Extensions = Expected, IntToStr(I));
     Assert.AreEqual(Boolean(NeedsVL), Boolean(F^.RequiresVL), IntToStr(I));
@@ -1926,8 +1926,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1755), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(223), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2348,6 +2348,7 @@ begin
   Result.CpuAvx512F := True;
   Result.CpuAvx512VL := True;
   Result.CpuAvx512DQ := True;
+  Result.CpuAvx512BW := True;
   Result.XStateApiAvailable := True;
   Result.EnabledXStateFeatures := $E7;
 end;
@@ -2362,6 +2363,7 @@ begin
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F], S));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512VL], S));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512DQ], S));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512BW], S));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F, eeAVX512VL], S));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512DQ, eeAVX512VL], S));
   S.CpuAvx512VL := False;
@@ -2374,6 +2376,7 @@ begin
   Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512F], S));
   Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512VL], S));
   Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512DQ], S));
+  Assert.IsFalse(TEvexCpuFeatures.Supports([eeAVX512BW], S));
 end;
 
 procedure TEvexEncodingTests.CpuGateAllFormRequirements;
@@ -2391,7 +2394,10 @@ begin
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.VectorLength = dbvl512), IntToStr(I));
     S := CompleteCpuStatus;
     S.CpuAvx512DQ := False;
-    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension = eeAVX512F), IntToStr(I));
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension <> eeAVX512DQ), IntToStr(I));
+    S := CompleteCpuStatus;
+    S.CpuAvx512BW := False;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension <> eeAVX512BW), IntToStr(I));
     S := CompleteCpuStatus;
     S.CpuAvx512F := False;
     Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
@@ -2487,10 +2493,12 @@ begin
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512F]) = TCpuFeatures.Supports(cfAVX512F));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512VL]) = TCpuFeatures.Supports(cfAVX512VL));
   Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512DQ]) = TCpuFeatures.Supports(cfAVX512DQ));
+  Assert.IsTrue(TEvexCpuFeatures.Supports([eeAVX512BW]) = TCpuFeatures.Supports(cfAVX512BW));
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     Expected := S.Avx512FUsable;
     if TEvexInstructionDb.Form(I)^.Extension = eeAVX512DQ then Expected := Expected and S.Avx512DQUsable;
+    if TEvexInstructionDb.Form(I)^.Extension = eeAVX512BW then Expected := Expected and S.Avx512BWUsable;
     if TEvexInstructionDb.Form(I)^.RequiresVL then Expected := Expected and S.Avx512VLUsable;
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I) = Expected, IntToStr(I));
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = Expected, IntToStr(I));
@@ -2864,8 +2872,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1623), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(201), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1755), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(223), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
   Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
   Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));

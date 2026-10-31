@@ -8,7 +8,7 @@ uses
   Winapi.Windows;
 
 type
-  TCpuFeature = (cfAES, cfSHA, cfLZCNT, cfBMI1, cfSSE2, cfSSSE3, cfSSE42, cfPOPCNT, cfPCLMULQDQ, cfRDRAND, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSH, cfCLFLUSHOPT, cfCLWB, cfPREFETCHW, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfFXSR, cfXSAVE, cfOSXSAVE, cfXSAVEOPT, cfXSAVEC, cfXSAVES, cfAVX, cfAVX2, cfFMA, cfBMI2, cfSSE3, cfSSE41, cfSSE4A, cfAVX512F, cfAVX512VL, cfAVX512DQ);
+  TCpuFeature = (cfAES, cfSHA, cfLZCNT, cfBMI1, cfSSE2, cfSSSE3, cfSSE42, cfPOPCNT, cfPCLMULQDQ, cfRDRAND, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSH, cfCLFLUSHOPT, cfCLWB, cfPREFETCHW, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfFXSR, cfXSAVE, cfOSXSAVE, cfXSAVEOPT, cfXSAVEC, cfXSAVES, cfAVX, cfAVX2, cfFMA, cfBMI2, cfSSE3, cfSSE41, cfSSE4A, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW);
   TCpuFeatureSet = set of TCpuFeature;
 
   TCpuAvxStatus = record
@@ -32,10 +32,12 @@ type
     XStateApiAvailable: Boolean;
     EnabledXStateFeatures: UInt64;
     CpuAvx512DQ: Boolean;
+    CpuAvx512BW: Boolean;
     function StateUsable: Boolean;
     function Avx512FUsable: Boolean;
     function Avx512VLUsable: Boolean;
     function Avx512DQUsable: Boolean;
+    function Avx512BWUsable: Boolean;
   end;
 
   TCpuBmiStatus = record
@@ -110,6 +112,11 @@ begin
   Result := CpuAvx512DQ and Avx512FUsable;
 end;
 
+function TCpuAvx512Status.Avx512BWUsable: Boolean;
+begin
+  Result := CpuAvx512BW and Avx512FUsable;
+end;
+
 class constructor TCpuFeatures.Create;
 begin
   InitializeCriticalSection(FAvxLock);
@@ -167,6 +174,7 @@ begin
     Add(cfAVX512F, (R.EBX and $00010000) <> 0);
     Add(cfAVX512VL, (R.EBX and $80000000) <> 0);
     Add(cfAVX512DQ, (R.EBX and $00020000) <> 0);
+    Add(cfAVX512BW, (R.EBX and $40000000) <> 0);
     Add(cfRDSEED, (R.EBX and $00040000) <> 0);
     Add(cfCLFLUSHOPT, (R.EBX and $00800000) <> 0);
     Add(cfCLWB, (R.EBX and $01000000) <> 0);
@@ -255,6 +263,7 @@ begin
   Result.CpuAvx512F := HardwareSupports(cfAVX512F);
   Result.CpuAvx512VL := HardwareSupports(cfAVX512VL);
   Result.CpuAvx512DQ := HardwareSupports(cfAVX512DQ);
+  Result.CpuAvx512BW := HardwareSupports(cfAVX512BW);
   Result.Avx := QueryAvx;
   Module := GetModuleHandle('kernel32.dll');
   if Module = 0 then Exit;
@@ -291,7 +300,7 @@ begin
           Result := False;
         end;
       end;
-    cfAVX512F, cfAVX512VL, cfAVX512DQ:
+    cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW:
       begin
         if not HardwareSupports(cfAVX512F) or not HardwareSupports(Feature) then Exit(False);
         Avx512 := QueryAvx512;
@@ -299,6 +308,7 @@ begin
           cfAVX512F: Result := Avx512.Avx512FUsable;
           cfAVX512VL: Result := Avx512.Avx512VLUsable;
           cfAVX512DQ: Result := Avx512.Avx512DQUsable;
+          cfAVX512BW: Result := Avx512.Avx512BWUsable;
         else
           Result := False;
         end;
@@ -348,6 +358,7 @@ begin
     cfAVX512F: Result := 'AVX512F';
     cfAVX512VL: Result := 'AVX512VL';
     cfAVX512DQ: Result := 'AVX512DQ';
+    cfAVX512BW: Result := 'AVX512BW';
   else
     Result := 'Unknown';
   end;

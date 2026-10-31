@@ -29,6 +29,7 @@ uses
   NativeAsm.Tests.EvexInsertExtract in 'DUnitX\NativeAsm.Tests.EvexInsertExtract.pas',
   NativeAsm.Tests.EvexDq in 'DUnitX\NativeAsm.Tests.EvexDq.pas',
   NativeAsm.Tests.EvexDqConvert in 'DUnitX\NativeAsm.Tests.EvexDqConvert.pas',
+  NativeAsm.Tests.EvexBw in 'DUnitX\NativeAsm.Tests.EvexBw.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

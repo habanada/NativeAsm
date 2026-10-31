@@ -10,11 +10,35 @@ SOURCE = ROOT / 'Tools' / 'evex_db.json'
 OUTPUT = ROOT / 'Source' / 'NativeAsm.Evex.Db.Generated.pas'
 MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
-EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ'}
+EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ', 'AVX512BW': 'eeAVX512BW'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
 LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'convert': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4', 'tuple2': 'etkTuple2', 'tuple8': 'etkTuple8'}
 VECTOR_LAYOUTS = ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
+BW_ENCODINGS = {
+    'vpaddb': ('0F', 'FC'),
+    'vpaddw': ('0F', 'FD'),
+    'vpsubb': ('0F', 'F8'),
+    'vpsubw': ('0F', 'F9'),
+    'vpaddsb': ('0F', 'EC'),
+    'vpaddsw': ('0F', 'ED'),
+    'vpaddusb': ('0F', 'DC'),
+    'vpaddusw': ('0F', 'DD'),
+    'vpsubsb': ('0F', 'E8'),
+    'vpsubsw': ('0F', 'E9'),
+    'vpsubusb': ('0F', 'D8'),
+    'vpsubusw': ('0F', 'D9'),
+    'vpavgb': ('0F', 'E0'),
+    'vpavgw': ('0F', 'E3'),
+    'vpminsb': ('0F38', '38'),
+    'vpminsw': ('0F', 'EA'),
+    'vpminub': ('0F', 'DA'),
+    'vpminuw': ('0F38', '3A'),
+    'vpmaxsb': ('0F38', '3C'),
+    'vpmaxsw': ('0F', 'EE'),
+    'vpmaxub': ('0F', 'DE'),
+    'vpmaxuw': ('0F38', '3E'),
+}
 
 
 def encoding_fields(layout: str) -> set[str]:
@@ -41,8 +65,13 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
     if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
         raise ValueError(f'Invalid EVEX opcode for {name}')
     if layout in VECTOR_LAYOUTS:
-        if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (32, 64):
+        if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (0, 32, 64):
             raise ValueError(f'Invalid EVEX broadcast width for {name}')
+        if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout == 'rvm' and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
+            raise ValueError(f'Unsupported non-broadcast EVEX family for {name}')
+        if item.get('extension') == 'AVX512BW':
+            if not (layout == 'rvm' and (item['map'], item['opcode']) == BW_ENCODINGS.get(name) and item['pp'] == '66' and item['w'] == 0 and item['tuple'] == 'full' and item['broadcast_bits'] == 0 and not item['embedded_rounding'] and not item['sae']):
+                raise ValueError(f'Invalid AVX512BW full-vector encoding for {name}')
         if type(item['embedded_rounding']) is not bool:
             raise ValueError(f'Invalid embedded rounding capability for {name}')
         if type(item['sae']) is not bool or (item['sae'] and item['embedded_rounding']):
@@ -141,7 +170,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11, 12):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -159,6 +188,8 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
             raise ValueError('Insert/extract EVEX layouts require schema version 9')
         if instruction.get('extension') == 'AVX512DQ' and source['version'] < 10:
             raise ValueError('AVX512DQ EVEX forms require schema version 10')
+        if instruction.get('extension') == 'AVX512BW' and source['version'] < 12:
+            raise ValueError('AVX512BW EVEX forms require schema version 12')
         if layout == 'convert' and source['version'] < 11:
             raise ValueError('Packed DQ conversion forms require schema version 11')
         fields = {'mnemonic', 'extension'} | encoding_fields(layout)
@@ -264,7 +295,8 @@ def generate(data: bytes) -> str:
                     memory_bits = vector_bits
                     rm_register_bits = vector_bits
                     register_bits = max(128, vector_bits // 2)
-            variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_register_bits]), ('ermMemory', f'xms{memory_bits}', memory_bits // 8, f'm{memory_bits}'), ('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst')]
+            variants = [('ermRegister', 'xmsUnspecified', 0, VECTOR_NAMES[rm_register_bits]), ('ermMemory', f'xms{memory_bits}', memory_bits // 8, f'm{memory_bits}')]
+            if bits: variants.append(('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst'))
             tuple_kind = TUPLES[instruction['tuple']]
             index_length, index_size = 'dbvlNone', 'xmsUnspecified'
         elif layout == 'move':

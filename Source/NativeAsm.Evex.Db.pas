@@ -10,7 +10,7 @@ uses
   NativeAsm.X86.Model;
 
 type
-  TEvexExtension = (eeAVX512F, eeAVX512VL, eeAVX512DQ);
+  TEvexExtension = (eeAVX512F, eeAVX512VL, eeAVX512DQ, eeAVX512BW);
   TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast, ermVsib);
   TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm, eolMr, eolRmi, eolRvmi, eolVmi, eolKvm, eolKvmi, eolMri);

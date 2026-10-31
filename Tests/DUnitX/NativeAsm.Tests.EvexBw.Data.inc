@@ -1,0 +1,3 @@
+  BwNames: array[0..21] of string = ('vpaddb', 'vpaddw', 'vpsubb', 'vpsubw', 'vpaddsb', 'vpaddsw', 'vpaddusb', 'vpaddusw', 'vpsubsb', 'vpsubsw', 'vpsubusb', 'vpsubusw', 'vpavgb', 'vpavgw', 'vpminsb', 'vpminsw', 'vpminub', 'vpminuw', 'vpmaxsb', 'vpmaxsw', 'vpmaxub', 'vpmaxuw');
+  BwMnemonicIds: array[0..21] of Integer = (201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222);
+  BwFirstForms: array[0..21] of Integer = (1623, 1629, 1635, 1641, 1647, 1653, 1659, 1665, 1671, 1677, 1683, 1689, 1695, 1701, 1707, 1713, 1719, 1725, 1731, 1737, 1743, 1749);
