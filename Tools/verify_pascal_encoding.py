@@ -110,51 +110,79 @@ def comparable_request(request: str) -> str:
     return '|'.join(fields)
 
 
+CAPSTONE6_ALPHA11_SHA256 = '16254d38b85af67dd741e3ac1ce82693f33912c497c05dfe339f579a378a4d2b'
+
+
+def capstone_abi(major: int, minor: int, fingerprint: str) -> tuple[type[ctypes.Structure], int]:
+    require(ctypes.sizeof(ctypes.c_void_p) == 8, 'Capstone adapters require a 64-bit process')
+    require(major == 3 or (major, minor) == (6, 0), f'Unsupported Capstone API {major}.{minor}')
+    if major == 6:
+        require(fingerprint == CAPSTONE6_ALPHA11_SHA256, 'Unverified Capstone 6 build: validate matching headers/ABI before accepting another library')
+    fields = [('id', ctypes.c_uint)]
+    if major == 6:
+        fields += [('alias_id', ctypes.c_uint64)]
+    fields += [('address', ctypes.c_uint64), ('size', ctypes.c_uint16),
+               ('bytes', ctypes.c_ubyte*(24 if major == 6 else 16)), ('mnemonic', ctypes.c_char*32), ('op_str', ctypes.c_char*160)]
+    if major == 6:
+        fields += [('is_alias', ctypes.c_bool), ('usesAliasDetails', ctypes.c_bool), ('illegal', ctypes.c_bool)]
+    fields += [('detail', ctypes.c_void_p)]
+    class Insn(ctypes.Structure):
+        _fields_ = fields
+    return Insn, 4 if major == 6 else 3
+
+
 def capstone_child(manifest: Path) -> int:
     content = json.loads(manifest.read_text())
+    fingerprint = hashlib.sha256(Path(content['library']).read_bytes()).hexdigest()
     lib = ctypes.CDLL(content['library'])
+    lib.cs_version.argtypes = [ctypes.POINTER(ctypes.c_int), ctypes.POINTER(ctypes.c_int)]
+    lib.cs_version.restype = ctypes.c_uint
     major, minor = ctypes.c_int(), ctypes.c_int()
     lib.cs_version(ctypes.byref(major), ctypes.byref(minor))
-    require(major.value == 3, 'This explicit ABI adapter supports the supplied Capstone 3 library only')
-    class Insn(ctypes.Structure):
-        _fields_ = [('id', ctypes.c_uint), ('address', ctypes.c_uint64), ('size', ctypes.c_uint16),
-                    ('bytes', ctypes.c_ubyte*16), ('mnemonic', ctypes.c_char*32), ('op_str', ctypes.c_char*160), ('detail', ctypes.c_void_p)]
+    Insn, architecture = capstone_abi(major.value, minor.value, fingerprint)
     lib.cs_open.argtypes = [ctypes.c_int, ctypes.c_int, ctypes.POINTER(ctypes.c_size_t)]
+    lib.cs_open.restype = ctypes.c_int
     lib.cs_disasm.argtypes = [ctypes.c_size_t, ctypes.c_void_p, ctypes.c_size_t, ctypes.c_uint64, ctypes.c_size_t, ctypes.POINTER(ctypes.POINTER(Insn))]
     lib.cs_disasm.restype = ctypes.c_size_t
     lib.cs_free.argtypes = [ctypes.POINTER(Insn), ctypes.c_size_t]
+    lib.cs_free.restype = None
     lib.cs_close.argtypes = [ctypes.POINTER(ctypes.c_size_t)]
+    lib.cs_close.restype = ctypes.c_int
     handle = ctypes.c_size_t()
-    require(lib.cs_open(3, 8, ctypes.byref(handle)) == 0, 'Capstone x86-64 open failed')
+    require(lib.cs_open(architecture, 8, ctypes.byref(handle)) == 0, 'Capstone x86-64 open failed')
     stats = {family: {'full_match': 0, 'no_decode': 0, 'mismatch': 0, 'address_format_normalized': 0} for family in ('EVEX','Opmask')}
     examples, mismatches = [], []
-    for case in content['cases']:
-        blob = bytes.fromhex(case['hex'])
-        output = ctypes.POINTER(Insn)()
-        count = lib.cs_disasm(handle.value, blob, len(blob), 0, 1, ctypes.byref(output))
-        status, decoded, normalized, format_normalized = 'no_decode', '', '', False
-        if count:
-            item = output[0]
-            decoded = item.mnemonic.decode() + ' ' + item.op_str.decode()
-            try:
-                prefix = 'addr32 ' if blob[0] == 0x67 else ''
-                normalized = request_for(prefix + decoded, content['memory_widths'])
-                equal = comparable_request(normalized) == comparable_request(case['request'])
-                status = 'full_match' if item.size == len(blob) and equal else 'mismatch'
-                format_normalized = status == 'full_match' and normalized != case['request']
-            except ValueError:
-                status = 'mismatch'
-            finally:
-                lib.cs_free(output, count)
-        family = 'Opmask' if case['request'].startswith('K|') else 'EVEX'
-        stats[family][status] += 1
-        stats[family]['address_format_normalized'] += int(format_normalized)
-        if status == 'mismatch':
-            mismatches.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex']})
-        if status != 'full_match' and len(examples) < 16:
-            examples.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex'], 'status': status})
-    lib.cs_close(ctypes.byref(handle))
-    print(json.dumps({'api': f'{major.value}.{minor.value}', 'sha256': hashlib.sha256(Path(content['library']).read_bytes()).hexdigest(), 'stats': stats, 'examples': examples, 'mismatches': mismatches}))
+    try:
+        for case in content['cases']:
+            blob = bytes.fromhex(case['hex'])
+            output = ctypes.POINTER(Insn)()
+            count = lib.cs_disasm(handle.value, blob, len(blob), 0, 1, ctypes.byref(output))
+            status, decoded, normalized, format_normalized = 'no_decode', '', '', False
+            if count:
+                try:
+                    item = output[0]
+                    decoded = item.mnemonic.decode('ascii') + ' ' + item.op_str.decode('ascii')
+                    prefix = 'addr32 ' if blob[0] == 0x67 else ''
+                    normalized = request_for(prefix + decoded, content['memory_widths'])
+                    equal = comparable_request(normalized) == comparable_request(case['request'])
+                    valid = not getattr(item, 'illegal', False) and bytes(item.bytes[:item.size]) == blob
+                    status = 'full_match' if item.size == len(blob) and equal and valid else 'mismatch'
+                    format_normalized = status == 'full_match' and normalized != case['request']
+                except ValueError:
+                    status = 'mismatch'
+                finally:
+                    lib.cs_free(output, count)
+            family = 'Opmask' if case['request'].startswith('K|') else 'EVEX'
+            stats[family][status] += 1
+            stats[family]['address_format_normalized'] += int(format_normalized)
+            if status == 'mismatch':
+                mismatches.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex']})
+            if status != 'full_match' and len(examples) < 16:
+                examples.append({'expected': case['asm'], 'decoded': decoded, 'hex': case['hex'], 'status': status})
+    finally:
+        require(lib.cs_close(ctypes.byref(handle)) == 0, 'Capstone close failed')
+    print(json.dumps({'api': f'{major.value}.{minor.value}', 'sha256': fingerprint, 'architecture': architecture,
+                      'instruction_struct_bytes': ctypes.sizeof(Insn), 'stats': stats, 'examples': examples, 'mismatches': mismatches}))
     return 0
 
 
