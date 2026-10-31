@@ -19,6 +19,7 @@ uses
   NativeAsm.Tests.X86Evex in 'DUnitX\NativeAsm.Tests.X86Evex.pas',
   NativeAsm.Tests.EvexRuntime in 'DUnitX\NativeAsm.Tests.EvexRuntime.pas',
   NativeAsm.Tests.Opmask in 'DUnitX\NativeAsm.Tests.Opmask.pas',
+  NativeAsm.Tests.EvexBuilder in 'DUnitX\NativeAsm.Tests.EvexBuilder.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

@@ -2,6 +2,9 @@ program NativeAsmEncodingProbe;
 
 uses
   System.SysUtils,
+{$IFDEF NATIVEASM_BUILDER_PROBE}
+  NativeAsm.Builder,
+{$ENDIF}
   NativeAsm.X86.Model,
   NativeAsm.Evex.Db,
   NativeAsm.Evex.Encoder,
@@ -112,6 +115,9 @@ var
   Operands: TArray<TX86Operand>;
   Bytes: TBytes;
   I, FormIndex: Integer;
+{$IFDEF NATIVEASM_BUILDER_PROBE}
+  Builder: TAsmBuilder;
+{$ENDIF}
 begin
   Family := Take(Value, '|');
   Mnemonic := Take(Value, '|');
@@ -136,12 +142,32 @@ begin
   if Family = 'E' then
   begin
     FormIndex := TEvexInstructionEncoder.SelectForm(Mnemonic, Operands, Options, Rounding, Sae);
+{$IFDEF NATIVEASM_BUILDER_PROBE}
+    Builder := TAsmBuilder.New;
+    try
+      Builder.Evex(Mnemonic, Operands, Options, Rounding, Sae);
+      Bytes := Builder.Build;
+    finally
+      Builder.Free;
+    end;
+{$ELSE}
     Bytes := TEvexInstructionEncoder.EncodeForm(FormIndex, Operands, Options, Rounding, Sae);
+{$ENDIF}
   end
   else if Family = 'K' then
   begin
     FormIndex := TOpmaskInstructionEncoder.SelectForm(Mnemonic, Operands);
+{$IFDEF NATIVEASM_BUILDER_PROBE}
+    Builder := TAsmBuilder.New;
+    try
+      Builder.Opmask(Mnemonic, Operands);
+      Bytes := Builder.Build;
+    finally
+      Builder.Free;
+    end;
+{$ELSE}
     Bytes := TOpmaskInstructionEncoder.EncodeForm(FormIndex, Operands);
+{$ENDIF}
   end
   else
     raise EArgumentException.Create('Unsupported instruction family');

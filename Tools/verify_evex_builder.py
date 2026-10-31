@@ -1,0 +1,255 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import platform
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from encoding_reference import assemble, require, run
+import verify_pascal_encoding as pascal
+import verify_evex_db
+import verify_evex_runtime as runtime
+import verify_opmask
+import verify_opmask_runtime
+
+ROOT = Path(__file__).resolve().parents[1]
+TEST = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexBuilder.pas'
+EXTRA_UNITS = ['Builder', 'Encoder', 'StaticEncoder', 'Rules', 'ByteBuffer', 'BitManip',
+               'Simd', 'Simd.Types', 'Simd.Db', 'Simd.Db.Generated', 'Simd.Encoder',
+               'Avx', 'Avx.Types', 'Avx.Db', 'Avx.Db.Generated', 'Avx.Encoder',
+               'Bmi', 'Bmi.Db', 'Bmi.Db.Generated', 'Bmi.Encoder']
+WINDOWS_STUB = '''unit Winapi.Windows;
+interface
+uses SysUtils;
+const MEM_COMMIT = $1000; MEM_RESERVE = $2000; MEM_RELEASE = $8000;
+  PAGE_READWRITE = 4; PAGE_EXECUTE_READ = $20;
+function VirtualAlloc(Address: Pointer; Size: NativeUInt; AllocationType, Protect: Cardinal): Pointer;
+function VirtualProtect(Address: Pointer; Size: NativeUInt; Protect: Cardinal; var OldProtect: Cardinal): Boolean;
+function VirtualFree(Address: Pointer; Size: NativeUInt; FreeType: Cardinal): Boolean;
+function FlushInstructionCache(Process: THandle; Address: Pointer; Size: NativeUInt): Boolean;
+function GetCurrentProcess: THandle;
+implementation
+function VirtualAlloc(Address: Pointer; Size: NativeUInt; AllocationType, Protect: Cardinal): Pointer;
+begin raise Exception.Create('Windows API forbidden in offline Builder probe'); end;
+function VirtualProtect(Address: Pointer; Size: NativeUInt; Protect: Cardinal; var OldProtect: Cardinal): Boolean;
+begin raise Exception.Create('Windows API forbidden in offline Builder probe'); end;
+function VirtualFree(Address: Pointer; Size: NativeUInt; FreeType: Cardinal): Boolean;
+begin raise Exception.Create('Windows API forbidden in offline Builder probe'); end;
+function FlushInstructionCache(Process: THandle; Address: Pointer; Size: NativeUInt): Boolean;
+begin raise Exception.Create('Windows API forbidden in offline Builder probe'); end;
+function GetCurrentProcess: THandle;
+begin raise Exception.Create('Windows API forbidden in offline Builder probe'); end;
+end.
+'''
+
+
+def normalized(text: str) -> str:
+    for name in ('SysUtils', 'Classes', 'Generics.Collections'):
+        text = text.replace('System.' + name, name)
+    return text
+
+
+def build(compiler: Path, units: Path, folder: Path, checked: bool) -> tuple[Path, Path, list[str]]:
+    direct, _ = pascal.build_probe(compiler, units, folder, checked)
+    for name in EXTRA_UNITS:
+        source = ROOT / 'Source' / ('NativeAsm.' + name + '.pas')
+        (folder / source.name).write_text(normalized(source.read_text(encoding='utf-8-sig')), encoding='utf-8')
+    for family in ('Simd', 'Avx', 'Bmi'):
+        for part in ('Declarations', 'Implementation'):
+            name = f'NativeAsm.{family}.Api.{part}.inc'
+            (folder / name).write_bytes((ROOT / 'Source' / name).read_bytes())
+    (folder / 'Winapi.Windows.pas').write_text(WINDOWS_STUB, encoding='utf-8')
+    flags = ['-n', '-Mdelphi', '-dWIN64', '-dNATIVEASM_BUILDER_PROBE', '-B', '-vew',
+             '-Fu' + str(units / 'rtl'), '-Fu' + str(units / 'rtl-objpas'),
+             '-Fu' + str(units / 'rtl-generics'), '-Fu' + str(folder), '-Fi' + str(folder)]
+    flags += ['-Cr', '-Co', '-gl'] if checked else ['-O2']
+    exe = folder / 'builder_probe'
+    result = run([str(compiler), *flags, '-o' + str(exe), 'NativeAsm.EncodingProbe.dpr'], cwd=folder)
+    require('Error:' not in result.stdout, 'Builder probe compile failed')
+    require(TEST.is_file(), 'Builder fixture missing')
+    text = TEST.read_text(encoding='utf-8-sig')
+    methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(methods and len(methods) == len(set(methods)), 'No or duplicate Builder tests')
+    text = normalized(text).replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '')
+    text = text.replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexBuilderTests);', '')
+    (folder / TEST.name).write_text(text, encoding='utf-8')
+    runner = 'program builder_checks; uses SysUtils, NativeAsm.Tests.EvexBuilder; var T: TEvexBuilderTests; begin T := TEvexBuilderTests.Create; try\n'
+    runner += ''.join(f"Writeln('{m}'); T.{m};\n" for m in methods)
+    runner += "finally T.Free; end; Writeln('All shared Builder test bodies passed'); end.\n"
+    (folder / 'builder_checks.dpr').write_text(runner, encoding='utf-8')
+    checks = folder / 'builder_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'builder_checks.dpr'], cwd=folder)
+    result = run([str(checks)])
+    require(result.stdout.strip().endswith('All shared Builder test bodies passed'), 'Missing Builder completion marker')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(methods)} shared Builder test bodies passed (assertion shim, NOT DUnitX)')
+    return exe, direct, methods
+
+
+PUBLIC_METHODS = """
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder; overload;
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+      Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): TAsmBuilder; overload;
+    function Opmask(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder;
+"""
+
+
+def static_check() -> int:
+    path = ROOT / 'Source/NativeAsm.Builder.pas'
+    raw = path.read_bytes()
+    require(raw.startswith(b'\xef\xbb\xbf') and b'\n' not in raw.replace(b'\r\n', b''), 'Builder BOM/CRLF changed')
+    text = path.read_text(encoding='utf-8-sig')
+    start = text.index('function TAsmBuilder.Evex(')
+    end = text.index('// ---------------------------------------------------------------------------\n\n// MOV ', start)
+    additions = text[start:end]
+    old = text[:start] + text[end:]
+    require(old.count(PUBLIC_METHODS) == 1, 'Builder public API mismatch')
+    old = old.replace(PUBLIC_METHODS, '')
+    old = old.replace('  NativeAsm.Encoder,\n  NativeAsm.X86.Model,\n  NativeAsm.Evex.Encoder;', '  NativeAsm.Encoder;')
+    old = old.replace('  NativeAsm.InstructionDB,\n  NativeAsm.Opmask.Encoder;', '  NativeAsm.InstructionDB;')
+    require(hashlib.sha256(old.encode()).hexdigest() == '5ba2ab93c15baa6d80b12d191fed88408c1abe2e23f37a32eda3b233b416e2fe', 'Existing Builder implementation or layout changed')
+    require(additions.count('FEncoder.TakePendingInstructionOptions;') == 2, 'Missing prefix cleanup')
+    require(additions.count('Result := EmitBytes(Code);') == 2, 'Must reuse existing raw append path')
+    require('Default(TEvexOptions)' in additions and 'TEvexCpuFeatures' not in additions, 'Default/options or offline contract changed')
+    for name, encoder in [('Evex','TEvexInstructionEncoder'), ('Opmask','TOpmaskInstructionEncoder')]:
+        marker = 'function TAsmBuilder.' + name + '('
+        body = additions[additions.rindex(marker):]
+        require(body.index('TakePendingInstructionOptions') < body.index(encoder + '.Encode(') < body.index('EmitBytes(Code)'), 'Prefix/validation/append order changed')
+    tests = TEST.read_text(encoding='utf-8-sig')
+    methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', tests)
+    definitions = re.findall(r'procedure TEvexBuilderTests\.(\w+)', tests)
+    require(len(methods) == 30 and len(set(methods)) == 30, 'Expected 30 Builder test methods')
+    require(all(definitions.count(m) == 1 for m in methods), 'Builder test declaration/definition mismatch')
+    require('B.Pxor(XMM0, XMM1).Vaddps(YMM0, YMM1, YMM2).Andn(RAX, RCX, RDX)' in tests, 'Existing helper coexistence check missing')
+    require('for Mode := 0 to 3 do CheckPendingPrefix(P, Mode)' in tests and 'CheckPendingPrefix(P, 5)' in tests, 'Valid/invalid pending-prefix matrix missing')
+    for path in [TEST, ROOT/'Tests/Standalone/NativeAsm.EncodingProbe.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dproj']:
+        data = path.read_bytes()
+        require(b'\n' not in data.replace(b'\r\n',b''), f'CRLF required: {path.name}')
+    for suffix in ['dpr','dproj']:
+        text = (ROOT/f'Tests/NativeAsmDUnitXTests.{suffix}').read_text(encoding='utf-8-sig')
+        require(text.count('DUnitX\\NativeAsm.Tests.EvexBuilder.pas') == 1, 'Builder fixture integration missing/duplicated')
+    ET.parse(ROOT/'Tests/NativeAsmDUnitXTests.dproj')
+    print('Static: existing Builder preserved by hash projection; 30 tests; prefix/append, helper and project contracts OK')
+    return len(methods)
+
+
+def fragment_check(folder: Path) -> dict:
+    refs = json.loads((ROOT/'Tests/References/evex_builder_reference.json').read_text())
+    require(len(refs) == len({c['name'] for c in refs}) == 14, 'Expected 14 unique Builder fragments')
+    expected = {c['name']: bytes.fromhex(c['hex']) for c in refs}
+    values = assemble([c['asm'] for c in refs], folder, 'builder_fragments')
+    require(values == [expected[c['name']] for c in refs], 'Builder fragment assembler mismatch')
+    source = TEST.read_text(encoding='utf-8-sig')
+    matches = re.findall(r"Golden\('([^']+)', B, \[(.*?)\]\);", source, re.S)
+    require({name for name,_ in matches} == set(expected), 'Missing Pascal Builder fragment')
+    for name, body in matches:
+        value = bytes(int(v,16) for v in re.findall(r'\$([0-9A-Fa-f]{2})', body))
+        require(value == expected[name], f'Pascal fragment Golden mismatch: {name}')
+    result = {'fragments': len(refs), 'bytes': sum(map(len,values)), 'sha256': hashlib.sha256(b''.join(values)).hexdigest()}
+    print(f'Builder fragments: {len(refs)} / {result["bytes"]} bytes match Pascal literals, GNU as, Clang and GCC')
+    return result
+
+
+def mutation_checks(compiler: Path, units: Path, folder: Path) -> list[str]:
+    source = folder/'NativeAsm.Builder.pas'
+    original = source.read_text()
+    start = original.index('function TAsmBuilder.Evex(')
+    evex = original.index('function TAsmBuilder.Evex(', start+1)
+    opmask = original.index('function TAsmBuilder.Opmask(', evex)
+    end = original.index('// ---------------------------------------------------------------------------\n\n// MOV ', opmask)
+    body, kbody = original[evex:opmask], original[opmask:end]
+    mutations = [
+        ('evex_missing_cleanup', evex, opmask, body.replace('    FEncoder.TakePendingInstructionOptions;\n','')),
+        ('opmask_missing_cleanup', opmask, end, kbody.replace('    FEncoder.TakePendingInstructionOptions;\n','')),
+        ('evex_lost_options', evex, opmask, body.replace('Encode(Mnemonic, Operands, Options, Rounding, SuppressExceptions)', 'Encode(Mnemonic, Operands, Default(TEvexOptions), Rounding, SuppressExceptions)')),
+        ('evex_lost_rounding', evex, opmask, body.replace('Options, Rounding, SuppressExceptions);', 'Options, erNone, SuppressExceptions);')),
+        ('evex_lost_sae', evex, opmask, body.replace('Options, Rounding, SuppressExceptions);', 'Options, Rounding, False);')),
+        ('evex_partial_append_on_error', evex, opmask, body.replace('  Code := TEvexInstructionEncoder.Encode', '  FEncoder.EmitRaw($90);\n  Code := TEvexInstructionEncoder.Encode')),
+    ]
+    flags = ['-n','-Mdelphi','-dWIN64','-B','-vew','-Cr','-Co','-gl',
+             '-Fu'+str(units/'rtl'),'-Fu'+str(units/'rtl-objpas'),'-Fu'+str(units/'rtl-generics'),'-Fu'+str(folder),'-Fi'+str(folder)]
+    detected = []
+    try:
+        for name, a, b, replacement in mutations:
+            require(replacement != original[a:b], 'Ineffective mutation')
+            source.write_text(original[:a]+replacement+original[b:])
+            exe = folder/('mutation_'+name)
+            run([str(compiler),*flags,'-o'+str(exe),'builder_checks.dpr'],cwd=folder)
+            output = subprocess.run([str(exe)],capture_output=True,text=True,timeout=120)
+            require(output.returncode != 0 and 'All shared Builder test bodies passed' not in output.stdout, 'Undetected mutation: '+name)
+            require('Exception:' in output.stderr or 'EInvalidOpException:' in output.stderr, 'Mutation did not fail through an assertion/exception: '+name)
+            detected.append(name)
+    finally:
+        source.write_text(original)
+    print(f'Mutation review: {len(detected)} deliberately defective temporary Builder variants detected by shared test bodies')
+    return detected
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description='Compile the real Builder and compare its EVEX/Opmask output with independent assemblers.')
+    parser.add_argument('--fpc', type=Path, required=True)
+    parser.add_argument('--fpc-units', type=Path, required=True)
+    parser.add_argument('--capstone', type=Path)
+    parser.add_argument('--asan', type=Path)
+    parser.add_argument('--native', action='store_true')
+    parser.add_argument('--report', type=Path)
+    parser.add_argument('--mutations', action='store_true', help='Compile six defective temporary Builder variants and require test failures')
+    args = parser.parse_args()
+    compiler, units = args.fpc.resolve(), args.fpc_units.resolve()
+    require(compiler.is_file() and (units / 'rtl/system.ppu').is_file(), 'Invalid FPC paths')
+    print('FPC version:', run([str(compiler), '-iV']).stdout.strip())
+    print('Temporary Linux copies; namespace substitutions and fail-closed Windows API stubs. Builder.Run is NOT executed.')
+    static_check()
+    db = runtime.forms()
+    sizes = pascal.memory_widths(db)
+    golden, statements = verify_evex_db.golden_bytes()
+    refs = verify_opmask.references()
+    statements = statements + [c['asm'] for c in refs] + verify_opmask.exhaustive()
+    requests = [pascal.request_for(s, sizes) for s in statements]
+    with tempfile.TemporaryDirectory(prefix='nativeasm-builder-') as temp:
+        folder = Path(temp)
+        fragments = fragment_check(folder)
+        reference = assemble(statements, folder)
+        require(reference[:len(golden)] == golden, 'EVEX Golden mismatch')
+        require(reference[len(golden):len(golden)+len(refs)] == [bytes.fromhex(c['hex']) for c in refs], 'Opmask Golden mismatch')
+        outputs = []
+        mutations = []
+        for checked in (True, False):
+            exe, direct, methods = build(compiler, units, folder / ('checked' if checked else 'optimized'), checked)
+            actual, low = pascal.probe(exe, requests), pascal.probe(direct, requests)
+            require(actual == low, 'Builder versus direct encoder mismatch')
+            for i, ((form, value), expected) in enumerate(zip(actual, reference)):
+                require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
+                if len(golden) <= i < len(golden)+len(refs):
+                    require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
+            require({f for f,_ in actual[:len(golden)]} == set(range(210)), 'Builder EVEX coverage incomplete')
+            outputs.append(actual)
+            if checked and args.mutations:
+                mutations = mutation_checks(compiler, units, exe.parent)
+            print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
+        require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
+        report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
+                  'builder_methods_per_profile': len(methods), 'evex_forms': 210, 'opmask_forms': 13,
+                  'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations}
+        if args.capstone:
+            cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,(_,v) in zip(statements, requests, outputs[1])]
+            report['capstone'] = pascal.check_capstone(args.capstone, args.asan, cases, sizes, folder)
+            report['capstone_complete'] = not any(v['no_decode'] or v['mismatch'] for v in report['capstone']['stats'].values())
+        if args.native:
+            require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64','amd64'), 'Native checks require Linux x86_64')
+            pascal.evex_native(exe, db, sizes, folder)
+            report['opmask_runtime'] = verify_opmask_runtime.verify(exe, pascal.probe, pascal.request_for, folder)
+        if args.report:
+            args.report.write_text(json.dumps(report, indent=2)+'\n')
+    print('No DCC64, DUnitX, Windows API, exception/unwind or automatic execution-gate verification.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
