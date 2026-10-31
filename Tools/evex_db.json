@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "instructions": [
     {"mnemonic": "vaddpd", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64, "embedded_rounding": true, "layout": "rvm", "tuple": "full", "sae": false},
     {"mnemonic": "vaddps", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32, "embedded_rounding": true, "layout": "rvm", "tuple": "full", "sae": false},
@@ -141,6 +141,17 @@
     {"mnemonic": "vshufi64x2", "extension": "AVX512F", "opcode": "43", "map": "0F3A", "pp": "66", "w": 1, "layout": "rvmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false},
     {"mnemonic": "vshufps", "extension": "AVX512F", "opcode": "C6", "map": "0F", "pp": "none", "w": 0, "layout": "rvmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false},
     {"mnemonic": "vshufpd", "extension": "AVX512F", "opcode": "C6", "map": "0F", "pp": "66", "w": 1, "layout": "rvmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false}
+,
+    {"mnemonic": "vpslld", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 0, "layout": "vmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 6},
+    {"mnemonic": "vpsllq", "extension": "AVX512F", "opcode": "73", "map": "0F", "pp": "66", "w": 1, "layout": "vmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 6},
+    {"mnemonic": "vpsrld", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 0, "layout": "vmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 2},
+    {"mnemonic": "vpsrlq", "extension": "AVX512F", "opcode": "73", "map": "0F", "pp": "66", "w": 1, "layout": "vmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 2},
+    {"mnemonic": "vpsrad", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 0, "layout": "vmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 4},
+    {"mnemonic": "vpsraq", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 1, "layout": "vmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 4},
+    {"mnemonic": "vprold", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 0, "layout": "vmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 1},
+    {"mnemonic": "vprolq", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 1, "layout": "vmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 1},
+    {"mnemonic": "vprord", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 0, "layout": "vmi", "broadcast_bits": 32, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 0},
+    {"mnemonic": "vprorq", "extension": "AVX512F", "opcode": "72", "map": "0F", "pp": "66", "w": 1, "layout": "vmi", "broadcast_bits": 64, "embedded_rounding": false, "tuple": "full", "sae": false, "fixed_reg": 0}
   ],
   "form_groups": [
     {"mnemonic": "vaddpd", "vector_bits": 512},
@@ -564,6 +575,36 @@
     {"mnemonic": "vpermilps", "vector_bits": 512, "variant": 0},
     {"mnemonic": "vpermilpd", "vector_bits": 128, "variant": 0},
     {"mnemonic": "vpermilpd", "vector_bits": 256, "variant": 0},
-    {"mnemonic": "vpermilpd", "vector_bits": 512, "variant": 0}
+    {"mnemonic": "vpermilpd", "vector_bits": 512, "variant": 0},
+    {"mnemonic": "vpslld", "vector_bits": 128},
+    {"mnemonic": "vpslld", "vector_bits": 256},
+    {"mnemonic": "vpslld", "vector_bits": 512},
+    {"mnemonic": "vpsllq", "vector_bits": 128},
+    {"mnemonic": "vpsllq", "vector_bits": 256},
+    {"mnemonic": "vpsllq", "vector_bits": 512},
+    {"mnemonic": "vpsrld", "vector_bits": 128},
+    {"mnemonic": "vpsrld", "vector_bits": 256},
+    {"mnemonic": "vpsrld", "vector_bits": 512},
+    {"mnemonic": "vpsrlq", "vector_bits": 128},
+    {"mnemonic": "vpsrlq", "vector_bits": 256},
+    {"mnemonic": "vpsrlq", "vector_bits": 512},
+    {"mnemonic": "vpsrad", "vector_bits": 128},
+    {"mnemonic": "vpsrad", "vector_bits": 256},
+    {"mnemonic": "vpsrad", "vector_bits": 512},
+    {"mnemonic": "vpsraq", "vector_bits": 128},
+    {"mnemonic": "vpsraq", "vector_bits": 256},
+    {"mnemonic": "vpsraq", "vector_bits": 512},
+    {"mnemonic": "vprold", "vector_bits": 128},
+    {"mnemonic": "vprold", "vector_bits": 256},
+    {"mnemonic": "vprold", "vector_bits": 512},
+    {"mnemonic": "vprolq", "vector_bits": 128},
+    {"mnemonic": "vprolq", "vector_bits": 256},
+    {"mnemonic": "vprolq", "vector_bits": 512},
+    {"mnemonic": "vprord", "vector_bits": 128},
+    {"mnemonic": "vprord", "vector_bits": 256},
+    {"mnemonic": "vprord", "vector_bits": 512},
+    {"mnemonic": "vprorq", "vector_bits": 128},
+    {"mnemonic": "vprorq", "vector_bits": 256},
+    {"mnemonic": "vprorq", "vector_bits": 512}
   ]
 }

@@ -58,7 +58,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 1170 and len(names) == 140, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 1260 and len(names) == 150, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -99,8 +99,8 @@ def static_check(db: list[dict]) -> None:
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
             require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 400, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 770, 'F+VL form count')
+    require(sum(not f['needs_vl'] for f in db) == 430, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 830, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
@@ -260,9 +260,9 @@ def cases(db: list[dict]) -> list[dict]:
                     for scenario in range(5):
                         add(f, 'arithmetic_exception', exception=exception, mode=mode,
                             unmasked=scenario == 0, mask=0 if scenario in (1, 2) else 0xA55A, zero=scenario in (2, 4))
-    require(len(result) == 2122, 'Review Existing ZMM0 runtime case count')
-    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'a2f48d8300324f579e366d2bbef8addb734bf9d9a4fd289cd961e39e9d00261e', 'Existing ZMM0 case metadata changed')
-    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '2ca1b140456afaf9341647a01da02587ef7ca3f04819078a5e12c6ec774fb9f8', 'Existing ZMM0 reference instructions changed')
+    require(len(result) == 2122, 'Review Floating-point arithmetic runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'a2f48d8300324f579e366d2bbef8addb734bf9d9a4fd289cd961e39e9d00261e', 'Floating-point arithmetic case metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '2ca1b140456afaf9341647a01da02587ef7ca3f04819078a5e12c6ec774fb9f8', 'Floating-point arithmetic reference instructions changed')
     for f in db[264:300]:
         require(f['name'] in ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq') and f['Layout'] == 'eolRvm', 'Review integer runtime family')
         for zero in (False, True):
@@ -295,9 +295,9 @@ def cases(db: list[dict]) -> list[dict]:
         if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
             for zero in (False, True):
                 add(f, 'integer', mask=0, zero=zero, rotation=0, memory_mode=2)
-    require(len(result) == 2950, 'Review Existing ZMM1 runtime case count')
-    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'db61e886fc6d45d7c50172df27bce288813e74f858ed18fa9034a1e0243e4e85', 'Existing ZMM1 case metadata changed')
-    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == 'ebccd2e6940648fcaa909f612b2dbb63cc6b28a207083ba523264e90f9c9e7d8', 'Existing ZMM1 runtime instructions changed')
+    require(len(result) == 2950, 'Review Integer addition and subtraction runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'db61e886fc6d45d7c50172df27bce288813e74f858ed18fa9034a1e0243e4e85', 'Integer addition and subtraction case metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == 'ebccd2e6940648fcaa909f612b2dbb63cc6b28a207083ba523264e90f9c9e7d8', 'Integer addition and subtraction runtime instructions changed')
     for f in db[300:543]:
         require(f['name'] in families.NAMES and f['Layout'] == 'eolRvm', 'Review integer runtime family')
         for zero in (False, True):
@@ -330,9 +330,9 @@ def cases(db: list[dict]) -> list[dict]:
         if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
             for zero in (False, True):
                 add(f, 'integer', mask=0, zero=zero, rotation=0, memory_mode=2)
-    require(len(result) == 10483, 'Review Existing ZMM2 runtime case count')
-    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '2ec598bec8b5e8b90818ff84bad48612fa9b052cb939614d23d95f5f1d7e264a', 'Existing ZMM2 runtime metadata changed')
-    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '574dece962f18b6e9530589e944c21f037d3ccc6765f79421a03028369efb2c1', 'Existing ZMM2 runtime instructions changed')
+    require(len(result) == 10483, 'Review Integer family runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '2ec598bec8b5e8b90818ff84bad48612fa9b052cb939614d23d95f5f1d7e264a', 'Integer family runtime metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '574dece962f18b6e9530589e944c21f037d3ccc6765f79421a03028369efb2c1', 'Integer family runtime instructions changed')
     for f in db[543:867]:
         for pattern in range(fma.PATTERNS):
             for rc in range(4):
@@ -361,9 +361,9 @@ def cases(db: list[dict]) -> list[dict]:
             scale = int(f['TupleScale'])
             for disp in (-128*scale, 127*scale, -129*scale, 128*scale, scale+1, -scale-1):
                 add(f, 'fma', pattern=0, memory_mode=0, disp=disp)
-    require(len(result) == 41731, 'Review Existing ZMM3 runtime case count')
-    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '8ddfbd134c5f12bbb04ba4369a608784b5ae4f6adc5103313ded361a173e9472', 'Existing ZMM3 runtime metadata changed')
-    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '569671209947b3b8a55c647b95c8b6e33fd8255ec3b99868572f454f03877ae4', 'Existing ZMM3 runtime instructions changed')
+    require(len(result) == 41731, 'Review Packed FMA runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '8ddfbd134c5f12bbb04ba4369a608784b5ae4f6adc5103313ded361a173e9472', 'Packed FMA runtime metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '569671209947b3b8a55c647b95c8b6e33fd8255ec3b99868572f454f03877ae4', 'Packed FMA runtime instructions changed')
     for f in db[867:1053]:
         for pattern in range(permutation.PATTERNS):
             add(f, 'permutation', pattern=pattern, mask=0, unmasked=True, memory_mode=0)
@@ -384,11 +384,11 @@ def cases(db: list[dict]) -> list[dict]:
             scale = int(f['TupleScale'])
             for disp in (-128*scale, 127*scale, -129*scale, 128*scale, scale+1, -scale-1):
                 add(f, 'permutation', pattern=4, memory_mode=0, disp=disp)
-    require(len(result) == 47435, 'Review Existing ZMM4 runtime case count')
+    require(len(result) == 47435, 'Review Permutation and unpack runtime case count')
 
 
 
-    require({c['form'] for c in result} == set(range(1053)), 'Existing ZMM4 runtime regression must retain all 1053 previously modeled forms')
+    require({c['form'] for c in result} == set(range(1053)), 'Permutation and unpack runtime regression must retain all 1053 previously modeled forms')
     return result
 
 

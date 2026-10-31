@@ -653,7 +653,7 @@ begin
       end;
       case F^.Layout of
         eolRvm: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), V(1, Width(F^.VectorLength)), Rm);
-        eolRmi: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm, TX86Operand.ImmOp(27));
+        eolRmi, eolVmi: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm, TX86Operand.ImmOp(27));
         eolRvmi: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), V(1, Width(F^.VectorLength)), Rm, TX86Operand.ImmOp(27));
         eolRm, eolGather: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm);
         eolMr, eolScatter: Ops := TArray<TX86Operand>.Create(Rm, V(0, Width(F^.RegisterLength)));

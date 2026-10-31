@@ -12,15 +12,17 @@ MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
 EXTENSIONS = {'AVX512F': 'eeAVX512F'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf'}
-VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi')
+VECTOR_LAYOUTS = ('rvm', 'rm', 'rmi', 'rvmi', 'vmi')
 
 
 def encoding_fields(layout: str) -> set[str]:
     fields = {'opcode', 'map', 'pp', 'w', 'layout'}
     if layout in VECTOR_LAYOUTS:
-        return fields | {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'}
+        result = fields | {'broadcast_bits', 'embedded_rounding', 'tuple', 'sae'}
+        if layout == 'vmi': result.add('fixed_reg')
+        return result
     if layout == 'move':
         return fields | {'store_opcode', 'element_bits', 'tuple'}
     return fields | {'element_bits', 'index_bits'}
@@ -44,12 +46,14 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
             raise ValueError(f'Invalid standalone SAE capability for {name}')
         if not isinstance(item['tuple'], str) or item['tuple'] not in TUPLES:
             raise ValueError(f'Invalid EVEX tuple kind for {name}')
-        if layout in ('rvm', 'rmi', 'rvmi') and item['tuple'] != 'full':
+        if layout in ('rvm', 'rmi', 'rvmi', 'vmi') and item['tuple'] != 'full':
             raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
         if layout == 'rm' and item['tuple'] != 'half':
             raise ValueError(f'Unsupported EVEX layout/tuple combination for {name}')
-        if layout in ('rmi', 'rvmi') and (item['embedded_rounding'] or item['sae']):
+        if layout in ('rmi', 'rvmi', 'vmi') and (item['embedded_rounding'] or item['sae']):
             raise ValueError(f'Immediate EVEX layout does not support SAE/ER for {name}')
+        if layout == 'vmi' and (type(item['fixed_reg']) is not int or item['fixed_reg'] not in range(8)):
+            raise ValueError(f'Invalid fixed ModRM reg field for {name}')
         if layout == 'rm' and (item['broadcast_bits'] != 32 or item['embedded_rounding'] or item['w'] != 0 or item['map'] != '0F'):
             raise ValueError(f'Unsupported EVEX half-vector conversion for {name}')
         if layout == 'rm':
@@ -91,7 +95,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -214,7 +218,8 @@ def generate(data: bytes) -> str:
             sae = str(layout in ('rvm', 'rm') and instruction['sae'] and vector_bits == 512 and kind == 'ermRegister')
             rm_length = f'dbvl{rm_register_bits}' if rm_register_bits and not store else 'dbvlNone'
             indices[index].append(len(form_lines))
-            form_lines.append(f"    ({form_prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {form_layout}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size}; RmRegisterLength: {rm_length}; SupportsSae: {sae}; TupleKind: {tuple_kind})")
+            fixed_reg = instruction.get('fixed_reg', 0)
+            form_lines.append(f"    ({form_prefix}; RmKind: {kind}; RmSize: {size}; TupleScale: {scale}; RequiresVL: {requires_vl}; SupportsEmbeddedRounding: {rounding}; Layout: {form_layout}; RegisterLength: dbvl{register_bits}; VsibIndexLength: {index_length}; VsibIndexSize: {index_size}; RmRegisterLength: {rm_length}; SupportsSae: {sae}; TupleKind: {tuple_kind}; FixedRegValue: {fixed_reg})")
             register = VECTOR_NAMES[register_bits]
             if layout == 'rvm':
                 operands = f'{vector}, {vector}, {argument}'
@@ -222,6 +227,8 @@ def generate(data: bytes) -> str:
                 operands = f'{vector}, {vector}, {argument}, imm8'
             elif layout == 'rmi':
                 operands = f'{register}, {argument}, imm8'
+            elif layout == 'vmi':
+                operands = f'{vector}, {argument}, imm8'
             elif layout in ('gather', 'rm', 'move') and not store:
                 operands = f'{register}, {argument}'
             else:

@@ -87,6 +87,7 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexInteger.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexPermutation.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexImmediate.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.EvexFixedImmediate.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Win64Frame.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

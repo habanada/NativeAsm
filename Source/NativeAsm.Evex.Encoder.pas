@@ -114,6 +114,11 @@ begin
         RmIndex := 2;
         OperandCount := 4;
       end;
+    eolVmi:
+      begin
+        RmIndex := 1;
+        OperandCount := 3;
+      end;
     eolRm: RmIndex := 1;
     eolMr:
       begin
@@ -137,7 +142,7 @@ begin
   end;
   if not ValidVector(Operands[RegIndex], Form.RegisterLength) then Exit;
   if (Form.Layout in [eolRvm, eolRvmi]) and not ValidVector(Operands[1], Form.VectorLength) then Exit;
-  if (Form.Layout = eolRmi) and not ValidRaw8(Operands[2]) then Exit;
+  if (Form.Layout in [eolRmi, eolVmi]) and not ValidRaw8(Operands[2]) then Exit;
   if (Form.Layout = eolRvmi) and not ValidRaw8(Operands[3]) then Exit;
   O := Operands[RmIndex];
   case Form.RmKind of
@@ -196,6 +201,18 @@ begin
     D.OperandCount := 3;
     E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 2, F^.TupleScale, Flags);
     Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
+  end;
+  if F^.Layout = eolVmi then
+  begin
+    D.ModRMKind := mkFixedRegField;
+    D.FixedRegValue := F^.FixedRegValue;
+    D.ModRmOperandIdx := 1;
+    D.ImmediateOperandIdx := 2;
+    D.ImmKind := ikRaw8;
+    D.ImmediateBytes := 1;
+    D.OperandCount := 4;
+    E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, 0, 3, F^.TupleScale, Flags);
+    Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], Operands[2], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
   end;
   if F^.Layout = eolRmi then
   begin

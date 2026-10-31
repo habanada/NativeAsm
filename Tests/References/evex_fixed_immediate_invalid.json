@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpslld_imm_256",
+      "asm": "{evex} vpslld xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpslld_imm_neg129",
+      "asm": "{evex} vpslld xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpslld_wrong_rm_width",
+      "asm": "{evex} vpslld xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpslld_wrong_dest_width",
+      "asm": "{evex} vpslld ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpslld_wrong_broadcast_width",
+      "asm": "{evex} vpslld xmm1{k1}, qword ptr [rax]{1to4}, 1"
+    },
+    {
+      "name": "vpsllq_imm_256",
+      "asm": "{evex} vpsllq xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpsllq_imm_neg129",
+      "asm": "{evex} vpsllq xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpsllq_wrong_rm_width",
+      "asm": "{evex} vpsllq xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpsllq_wrong_dest_width",
+      "asm": "{evex} vpsllq ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpsllq_wrong_broadcast_width",
+      "asm": "{evex} vpsllq xmm1{k1}, dword ptr [rax]{1to2}, 1"
+    },
+    {
+      "name": "vpsrld_imm_256",
+      "asm": "{evex} vpsrld xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpsrld_imm_neg129",
+      "asm": "{evex} vpsrld xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpsrld_wrong_rm_width",
+      "asm": "{evex} vpsrld xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpsrld_wrong_dest_width",
+      "asm": "{evex} vpsrld ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpsrld_wrong_broadcast_width",
+      "asm": "{evex} vpsrld xmm1{k1}, qword ptr [rax]{1to4}, 1"
+    },
+    {
+      "name": "vpsrlq_imm_256",
+      "asm": "{evex} vpsrlq xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpsrlq_imm_neg129",
+      "asm": "{evex} vpsrlq xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpsrlq_wrong_rm_width",
+      "asm": "{evex} vpsrlq xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpsrlq_wrong_dest_width",
+      "asm": "{evex} vpsrlq ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpsrlq_wrong_broadcast_width",
+      "asm": "{evex} vpsrlq xmm1{k1}, dword ptr [rax]{1to2}, 1"
+    },
+    {
+      "name": "vpsrad_imm_256",
+      "asm": "{evex} vpsrad xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpsrad_imm_neg129",
+      "asm": "{evex} vpsrad xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpsrad_wrong_rm_width",
+      "asm": "{evex} vpsrad xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpsrad_wrong_dest_width",
+      "asm": "{evex} vpsrad ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpsrad_wrong_broadcast_width",
+      "asm": "{evex} vpsrad xmm1{k1}, qword ptr [rax]{1to4}, 1"
+    },
+    {
+      "name": "vpsraq_imm_256",
+      "asm": "{evex} vpsraq xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpsraq_imm_neg129",
+      "asm": "{evex} vpsraq xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpsraq_wrong_rm_width",
+      "asm": "{evex} vpsraq xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpsraq_wrong_dest_width",
+      "asm": "{evex} vpsraq ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpsraq_wrong_broadcast_width",
+      "asm": "{evex} vpsraq xmm1{k1}, dword ptr [rax]{1to2}, 1"
+    },
+    {
+      "name": "vprold_imm_256",
+      "asm": "{evex} vprold xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vprold_imm_neg129",
+      "asm": "{evex} vprold xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vprold_wrong_rm_width",
+      "asm": "{evex} vprold xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vprold_wrong_dest_width",
+      "asm": "{evex} vprold ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vprold_wrong_broadcast_width",
+      "asm": "{evex} vprold xmm1{k1}, qword ptr [rax]{1to4}, 1"
+    },
+    {
+      "name": "vprolq_imm_256",
+      "asm": "{evex} vprolq xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vprolq_imm_neg129",
+      "asm": "{evex} vprolq xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vprolq_wrong_rm_width",
+      "asm": "{evex} vprolq xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vprolq_wrong_dest_width",
+      "asm": "{evex} vprolq ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vprolq_wrong_broadcast_width",
+      "asm": "{evex} vprolq xmm1{k1}, dword ptr [rax]{1to2}, 1"
+    },
+    {
+      "name": "vprord_imm_256",
+      "asm": "{evex} vprord xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vprord_imm_neg129",
+      "asm": "{evex} vprord xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vprord_wrong_rm_width",
+      "asm": "{evex} vprord xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vprord_wrong_dest_width",
+      "asm": "{evex} vprord ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vprord_wrong_broadcast_width",
+      "asm": "{evex} vprord xmm1{k1}, qword ptr [rax]{1to4}, 1"
+    },
+    {
+      "name": "vprorq_imm_256",
+      "asm": "{evex} vprorq xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vprorq_imm_neg129",
+      "asm": "{evex} vprorq xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vprorq_wrong_rm_width",
+      "asm": "{evex} vprorq xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vprorq_wrong_dest_width",
+      "asm": "{evex} vprorq ymm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vprorq_wrong_broadcast_width",
+      "asm": "{evex} vprorq xmm1{k1}, dword ptr [rax]{1to2}, 1"
+    }
+  ]
+}

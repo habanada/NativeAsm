@@ -353,14 +353,14 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(golden)]} == set(range(1170)), 'Builder EVEX coverage incomplete')
+            require({f for f,_ in actual[:len(golden)]} == set(range(1260)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
                 mutations = mutation_checks(compiler, units, exe.parent)
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'evex_forms': 1170, 'opmask_forms': 13,
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'evex_forms': 1260, 'opmask_forms': 13,
                   'legacy_standalone_per_profile': {'static_db_regression': 'passed', 'encoding_passed': 277, 'encoding_failed': 0},
                   'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
                   'runtime_fixture_per_profile': {'offline_passed': 7, 'runtime_ignored': 58, 'windows_apis_executed': False}}
