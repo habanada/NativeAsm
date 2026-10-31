@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpaddd_vl128_er",
+      "asm": "vpaddd xmm1{k1}, xmm2, xmm3, {rn-sae}"
+    },
+    {
+      "name": "vpaddd_vl256_er",
+      "asm": "vpaddd ymm1{k1}, ymm2, ymm3, {rd-sae}"
+    },
+    {
+      "name": "vpaddd_vl512_er",
+      "asm": "vpaddd zmm1{k1}, zmm2, zmm3, {ru-sae}"
+    },
+    {
+      "name": "vpaddd_sae",
+      "asm": "vpaddd zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpaddd_mem_er",
+      "asm": "vpaddd zmm1{k1}, zmm2, zmmword ptr [rax], {rz-sae}"
+    },
+    {
+      "name": "vpaddd_bcst_er",
+      "asm": "vpaddd zmm1{k1}, zmm2, dword ptr [rax]{1to16}, {rn-sae}"
+    },
+    {
+      "name": "vpaddd_mixed_width",
+      "asm": "vpaddd zmm1{k1}, ymm2, zmm3"
+    },
+    {
+      "name": "vpaddd_store",
+      "asm": "vpaddd zmmword ptr [rax]{k1}, zmm2, zmm3"
+    },
+    {
+      "name": "vpaddd_immediate",
+      "asm": "vpaddd zmm1{k1}, zmm2, 3"
+    },
+    {
+      "name": "vpaddd_wrong_bcst",
+      "asm": "vpaddd zmm1{k1}, zmm2, dword ptr [rax]{1to8}"
+    },
+    {
+      "name": "vpaddd_wrong_mem",
+      "asm": "vpaddd zmm1{k1}, zmm2, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpaddd_lock",
+      "asm": "lock vpaddd zmm1{k1}, zmm2, zmm3",
+      "accepted_aliases": {
+        "clang": "62f16d49fecb"
+      }
+    },
+    {
+      "name": "vpaddq_vl128_er",
+      "asm": "vpaddq xmm1{k1}, xmm2, xmm3, {rn-sae}"
+    },
+    {
+      "name": "vpaddq_vl256_er",
+      "asm": "vpaddq ymm1{k1}, ymm2, ymm3, {rd-sae}"
+    },
+    {
+      "name": "vpaddq_vl512_er",
+      "asm": "vpaddq zmm1{k1}, zmm2, zmm3, {ru-sae}"
+    },
+    {
+      "name": "vpaddq_sae",
+      "asm": "vpaddq zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpaddq_mem_er",
+      "asm": "vpaddq zmm1{k1}, zmm2, zmmword ptr [rax], {rz-sae}"
+    },
+    {
+      "name": "vpaddq_bcst_er",
+      "asm": "vpaddq zmm1{k1}, zmm2, qword ptr [rax]{1to8}, {rn-sae}"
+    },
+    {
+      "name": "vpaddq_mixed_width",
+      "asm": "vpaddq zmm1{k1}, ymm2, zmm3"
+    },
+    {
+      "name": "vpaddq_store",
+      "asm": "vpaddq zmmword ptr [rax]{k1}, zmm2, zmm3"
+    },
+    {
+      "name": "vpaddq_immediate",
+      "asm": "vpaddq zmm1{k1}, zmm2, 3"
+    },
+    {
+      "name": "vpaddq_wrong_bcst",
+      "asm": "vpaddq zmm1{k1}, zmm2, qword ptr [rax]{1to4}"
+    },
+    {
+      "name": "vpaddq_wrong_mem",
+      "asm": "vpaddq zmm1{k1}, zmm2, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpaddq_lock",
+      "asm": "lock vpaddq zmm1{k1}, zmm2, zmm3",
+      "accepted_aliases": {
+        "clang": "62f1ed49d4cb"
+      }
+    },
+    {
+      "name": "vpsubd_vl128_er",
+      "asm": "vpsubd xmm1{k1}, xmm2, xmm3, {rn-sae}"
+    },
+    {
+      "name": "vpsubd_vl256_er",
+      "asm": "vpsubd ymm1{k1}, ymm2, ymm3, {rd-sae}"
+    },
+    {
+      "name": "vpsubd_vl512_er",
+      "asm": "vpsubd zmm1{k1}, zmm2, zmm3, {ru-sae}"
+    },
+    {
+      "name": "vpsubd_sae",
+      "asm": "vpsubd zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpsubd_mem_er",
+      "asm": "vpsubd zmm1{k1}, zmm2, zmmword ptr [rax], {rz-sae}"
+    },
+    {
+      "name": "vpsubd_bcst_er",
+      "asm": "vpsubd zmm1{k1}, zmm2, dword ptr [rax]{1to16}, {rn-sae}"
+    },
+    {
+      "name": "vpsubd_mixed_width",
+      "asm": "vpsubd zmm1{k1}, ymm2, zmm3"
+    },
+    {
+      "name": "vpsubd_store",
+      "asm": "vpsubd zmmword ptr [rax]{k1}, zmm2, zmm3"
+    },
+    {
+      "name": "vpsubd_immediate",
+      "asm": "vpsubd zmm1{k1}, zmm2, 3"
+    },
+    {
+      "name": "vpsubd_wrong_bcst",
+      "asm": "vpsubd zmm1{k1}, zmm2, dword ptr [rax]{1to8}"
+    },
+    {
+      "name": "vpsubd_wrong_mem",
+      "asm": "vpsubd zmm1{k1}, zmm2, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpsubd_lock",
+      "asm": "lock vpsubd zmm1{k1}, zmm2, zmm3",
+      "accepted_aliases": {
+        "clang": "62f16d49facb"
+      }
+    },
+    {
+      "name": "vpsubq_vl128_er",
+      "asm": "vpsubq xmm1{k1}, xmm2, xmm3, {rn-sae}"
+    },
+    {
+      "name": "vpsubq_vl256_er",
+      "asm": "vpsubq ymm1{k1}, ymm2, ymm3, {rd-sae}"
+    },
+    {
+      "name": "vpsubq_vl512_er",
+      "asm": "vpsubq zmm1{k1}, zmm2, zmm3, {ru-sae}"
+    },
+    {
+      "name": "vpsubq_sae",
+      "asm": "vpsubq zmm1{k1}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "vpsubq_mem_er",
+      "asm": "vpsubq zmm1{k1}, zmm2, zmmword ptr [rax], {rz-sae}"
+    },
+    {
+      "name": "vpsubq_bcst_er",
+      "asm": "vpsubq zmm1{k1}, zmm2, qword ptr [rax]{1to8}, {rn-sae}"
+    },
+    {
+      "name": "vpsubq_mixed_width",
+      "asm": "vpsubq zmm1{k1}, ymm2, zmm3"
+    },
+    {
+      "name": "vpsubq_store",
+      "asm": "vpsubq zmmword ptr [rax]{k1}, zmm2, zmm3"
+    },
+    {
+      "name": "vpsubq_immediate",
+      "asm": "vpsubq zmm1{k1}, zmm2, 3"
+    },
+    {
+      "name": "vpsubq_wrong_bcst",
+      "asm": "vpsubq zmm1{k1}, zmm2, qword ptr [rax]{1to4}"
+    },
+    {
+      "name": "vpsubq_wrong_mem",
+      "asm": "vpsubq zmm1{k1}, zmm2, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpsubq_lock",
+      "asm": "lock vpsubq zmm1{k1}, zmm2, zmm3",
+      "accepted_aliases": {
+        "clang": "62f1ed49fbcb"
+      }
+    }
+  ]
+}

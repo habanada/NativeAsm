@@ -52,8 +52,12 @@ type
     procedure VsibCase(FormIndex: Integer; Mask: Cardinal; Guarded, NullBase: Boolean; Disp: Integer = 0);
     procedure VsibGroup(RequiresVL: Boolean; Layout: TEvexOperandLayout; Guarded: Boolean = False; NullBase: Boolean = False);
     procedure RoundingCases(IsDouble: Boolean);
+    procedure ArithmeticRoundingCases(const Name: string);
+    procedure ArithmeticExceptionCases(const Name: string; DivideByZero: Boolean);
     procedure MoveCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean; MemoryMode: Integer = 0; Disp: Integer = 0);
     procedure MoveGroup(RequiresVL: Boolean; Kind: TEvexRmKind; Store: Boolean);
+    procedure IntegerCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+      Rotation, RoundingControl, MemoryMode: Integer);
   public
     [Test] procedure ContextLayoutContract;
     [Test] procedure KernelWrapperGoldenBytes;
@@ -92,6 +96,16 @@ type
     [Test] procedure MoveMaskedGuardPage;
     [Test] procedure MoveZeroMaskNullBase;
     [Test] procedure MoveCompressedDisplacements;
+    [Test] procedure MultiplyEmbeddedRounding;
+    [Test] procedure SubtractEmbeddedRounding;
+    [Test] procedure DivideEmbeddedRounding;
+    [Test] procedure ArithmeticInvalidExceptions;
+    [Test] procedure DivisionByZeroExceptions;
+    [Test] procedure IntegerScalarOracleContract;
+    [Test] procedure IntegerWraparoundAllForms;
+    [Test] procedure IntegerMxcsrPreservation;
+    [Test] procedure IntegerMaskedGuardPage;
+    [Test] procedure IntegerZeroMaskNullBase;
   end;
 
 implementation
@@ -297,11 +311,69 @@ begin
   end;
 end;
 
+function IsIntegerArithmetic(const Name: string): Boolean;
+begin
+  Result := (Name = 'vpaddd') or (Name = 'vpaddq') or (Name = 'vpsubd') or (Name = 'vpsubq');
+end;
+
+procedure InitializeIntegerOperands(out Left, Right: TEvexRuntimeVector; Size, Rotation: Integer);
+const
+  LeftD: array[0..7] of Cardinal = ($FFFFFFFF, $7FFFFFFF, $80000000, 0, $12345678, $FFFFFF00, $FFFFFFFF, $00010000);
+  RightD: array[0..7] of Cardinal = (1, 1, 1, 1, $FEDCBA98, $00000100, $FFFFFFFF, $00010001);
+  LeftQ: array[0..7] of UInt64 = (UInt64($FFFFFFFFFFFFFFFF), UInt64($7FFFFFFFFFFFFFFF), UInt64($8000000000000000), 0,
+    UInt64($0123456789ABCDEF), UInt64($FFFFFFFF00000000), UInt64($FFFFFFFFFFFFFFFF), UInt64($0000000100000000));
+  RightQ: array[0..7] of UInt64 = (1, 1, 1, 1, UInt64($FEDCBA9876543210), UInt64($0000000100000000),
+    UInt64($FFFFFFFFFFFFFFFF), UInt64($0000000100000001));
+var
+  I, J: Integer;
+begin
+  Left := Default(TEvexRuntimeVector);
+  Right := Default(TEvexRuntimeVector);
+  for I := 0 to 64 div Size - 1 do
+  begin
+    J := (I + Rotation) mod 8;
+    if Size = 4 then
+    begin
+      Left.DWords[I] := LeftD[J];
+      Right.DWords[I] := RightD[J];
+    end
+    else
+    begin
+      Left.QWords[I] := LeftQ[J];
+      Right.QWords[I] := RightQ[J];
+    end;
+  end;
+end;
+
+procedure IntegerElementExpected(var Output: TEvexRuntimeVector; const Left, Right: TEvexRuntimeVector;
+  LeftOffset, RightOffset, Size: Integer; Subtract: Boolean);
+var
+  I, Value, Carry: Integer;
+begin
+  Carry := 0;
+  for I := 0 to Size - 1 do
+  begin
+    if Subtract then
+    begin
+      Value := Integer(Left.Bytes[LeftOffset + I]) - Integer(Right.Bytes[RightOffset + I]) - Carry;
+      Carry := Ord(Value < 0);
+      if Value < 0 then Inc(Value, 256);
+    end
+    else
+    begin
+      Value := Integer(Left.Bytes[LeftOffset + I]) + Integer(Right.Bytes[RightOffset + I]) + Carry;
+      Carry := Value shr 8;
+    end;
+    Output.Bytes[LeftOffset + I] := Byte(Value and $FF);
+  end;
+end;
+
 function ElementBytes(const Name: string): Integer;
 begin
-  if (Name = 'vaddps') or (Name = 'vminps') or (Name = 'vmaxps') or (Name = 'vpxord') then Exit(4);
+  if (Name = 'vaddps') or (Name = 'vminps') or (Name = 'vmaxps') or (Name = 'vpxord') or
+    (Name = 'vmulps') or (Name = 'vsubps') or (Name = 'vdivps') or (Name = 'vpaddd') or (Name = 'vpsubd') then Exit(4);
   if (Name = 'vaddpd') or (Name = 'vminpd') or (Name = 'vmaxpd') or (Name = 'vpxorq') or
-    (Name = 'vcvtps2pd') or (Name = 'vcvtdq2pd') then Exit(8);
+    (Name = 'vcvtps2pd') or (Name = 'vcvtdq2pd') or (Name = 'vmulpd') or (Name = 'vsubpd') or (Name = 'vdivpd') or (Name = 'vpaddq') or (Name = 'vpsubq') then Exit(8);
   raise EArgumentException.Create('No scalar runtime oracle for ' + Name);
 end;
 
@@ -313,7 +385,8 @@ begin
   Data.RequestedMxcsr := $1F80;
   FillChar(Data.Destination, SizeOf(Data.Destination), $A5);
   FillChar(Data.Output, SizeOf(Data.Output), $CC);
-  if (Name = 'vcvtps2pd') or (Name = 'vcvtdq2pd') then
+  if IsIntegerArithmetic(Name) then InitializeIntegerOperands(Data.Left, Data.Right, ElementBytes(Name), 0)
+  else if (Name = 'vcvtps2pd') or (Name = 'vcvtdq2pd') then
   begin
     for I := 0 to 15 do
       if Name = 'vcvtps2pd' then Data.Right.Singles[I] := I - 8 + 0.5
@@ -335,6 +408,11 @@ begin
       begin
         Data.Left.Singles[I] := I - 8;
         Data.Right.Singles[I] := 7 - 2 * I;
+        if Name = 'vdivps' then
+        begin
+          Data.Right.Singles[I] := 1 shl (I mod 4);
+          if (I and 2) <> 0 then Data.Right.Singles[I] := -Data.Right.Singles[I];
+        end;
       end
   else
     for I := 0 to 7 do
@@ -347,6 +425,11 @@ begin
       begin
         Data.Left.Doubles[I] := I - 4;
         Data.Right.Doubles[I] := 3 - 2 * I;
+        if Name = 'vdivpd' then
+        begin
+          Data.Right.Doubles[I] := 1 shl (I mod 4);
+          if (I and 2) <> 0 then Data.Right.Doubles[I] := -Data.Right.Doubles[I];
+        end;
       end;
 end;
 
@@ -366,8 +449,15 @@ begin
     end;
     J := I;
     if Options.Broadcast then J := 0;
-    if Name = 'vaddps' then Result.Singles[I] := Data.Left.Singles[I] + Data.Right.Singles[J]
+    if IsIntegerArithmetic(Name) then IntegerElementExpected(Result, Data.Left, Data.Right, I * Size, J * Size, Size, (Name = 'vpsubd') or (Name = 'vpsubq'))
+    else if Name = 'vaddps' then Result.Singles[I] := Data.Left.Singles[I] + Data.Right.Singles[J]
     else if Name = 'vaddpd' then Result.Doubles[I] := Data.Left.Doubles[I] + Data.Right.Doubles[J]
+    else if Name = 'vmulps' then Result.Singles[I] := Data.Left.Singles[I] * Data.Right.Singles[J]
+    else if Name = 'vmulpd' then Result.Doubles[I] := Data.Left.Doubles[I] * Data.Right.Doubles[J]
+    else if Name = 'vsubps' then Result.Singles[I] := Data.Left.Singles[I] - Data.Right.Singles[J]
+    else if Name = 'vsubpd' then Result.Doubles[I] := Data.Left.Doubles[I] - Data.Right.Doubles[J]
+    else if Name = 'vdivps' then Result.Singles[I] := Data.Left.Singles[I] / Data.Right.Singles[J]
+    else if Name = 'vdivpd' then Result.Doubles[I] := Data.Left.Doubles[I] / Data.Right.Doubles[J]
     else if Name = 'vpxord' then Result.DWords[I] := Data.Left.DWords[I] xor Data.Right.DWords[J]
     else if Name = 'vpxorq' then Result.QWords[I] := Data.Left.QWords[I] xor Data.Right.QWords[J]
     else if Name = 'vcvtps2pd' then Result.Doubles[I] := Data.Right.Singles[J]
@@ -560,7 +650,7 @@ begin
     VectorCase(I, $A55A, True, False, Guarded);
     Inc(Count);
   end;
-  if RequiresVL then Assert.AreEqual(Integer(20), Integer(Count)) else Assert.AreEqual(Integer(10), Integer(Count));
+  if RequiresVL then Assert.AreEqual(Integer(40), Integer(Count)) else Assert.AreEqual(Integer(20), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.VsibCase(FormIndex: Integer; Mask: Cardinal; Guarded, NullBase: Boolean; Disp: Integer);
@@ -688,7 +778,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(210), Integer(Count));
+  Assert.AreEqual(Integer(300), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
@@ -846,6 +936,211 @@ begin
       if Mode = erNone then Assert.AreEqual(Cardinal(Data.RequestedMxcsr or $20), Cardinal(Data.ResultMxcsr), 'precision positive control')
       else Assert.AreEqual(Cardinal(Data.RequestedMxcsr), Cardinal(Data.ResultMxcsr), 'ER implies SAE and preserves sticky flags');
     end;
+end;
+
+procedure TEvexRuntimeTests.ArithmeticRoundingCases(const Name: string);
+var
+  Data: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  Options: TEvexOptions;
+  Mode: TEvexRoundingMode;
+  F, Size, I, Rc, EffectiveRc: Integer;
+  One, SignBit, Sign, A, B, Value: UInt64;
+  Increment: Boolean;
+begin
+  RequireRuntime(False);
+  Size := ElementBytes(Name);
+  Options := Default(TEvexOptions);
+  Options.MaskID := 1;
+  Options.Zeroing := True;
+  F := TEvexInstructionEncoder.SelectForm(Name, [VectorOperand(0, dbvl512), VectorOperand(1, dbvl512), VectorOperand(2, dbvl512)], Options);
+  Assert.IsTrue(F >= 0);
+  if Size = 4 then One := $3F800000 else One := UInt64($3FF0000000000000);
+  SignBit := UInt64(1) shl (Size * 8 - 1);
+  for Mode := erNone to erTruncate do
+    for Rc := 0 to 3 do
+    begin
+      Data := Default(TEvexRuntimeContext);
+      Data.Mask := $A55A;
+      Data.RequestedMxcsr := $1F81 or (Cardinal(Rc) shl 13);
+      Expected := Default(TEvexRuntimeVector);
+      if Mode = erNone then EffectiveRc := Rc else EffectiveRc := Ord(Mode) - 1;
+      for I := 0 to 64 div Size - 1 do
+      begin
+        if (I and 2) <> 0 then Sign := SignBit else Sign := 0;
+        if (Name = 'vmulps') or (Name = 'vmulpd') then
+        begin
+          A := (One + 1) or Sign;
+          B := One + 1;
+          Value := (One + 2) or Sign;
+        end
+        else if (Name = 'vsubps') or (Name = 'vsubpd') then
+        begin
+          A := One or Sign;
+          if Size = 4 then B := $33800000 else B := UInt64($3CA0000000000000);
+          B := B or (Sign xor SignBit);
+          Value := A;
+        end
+        else
+        begin
+          A := One or Sign;
+          if Size = 4 then
+          begin
+            B := $40400000;
+            Value := $3EAAAAAA;
+          end
+          else
+          begin
+            B := UInt64($4008000000000000);
+            Value := UInt64($3FD5555555555555);
+          end;
+          Value := Value or Sign;
+        end;
+        Increment := ((EffectiveRc = 1) and (Sign <> 0)) or ((EffectiveRc = 2) and (Sign = 0));
+        if (EffectiveRc = 0) and (Name = 'vdivps') then Increment := True;
+        if Increment then Inc(Value);
+        if Size = 4 then
+        begin
+          Data.Left.DWords[I] := Cardinal(A);
+          Data.Right.DWords[I] := Cardinal(B);
+          if (Data.Mask and (Cardinal(1) shl I)) <> 0 then Expected.DWords[I] := Cardinal(Value);
+        end
+        else
+        begin
+          Data.Left.QWords[I] := A;
+          Data.Right.QWords[I] := B;
+          if (Data.Mask and (Cardinal(1) shl I)) <> 0 then Expected.QWords[I] := Value;
+        end;
+      end;
+      RunForm(F, Data, Options, Mode);
+      CheckVector(Expected, Data.Output, Name + ' mode ' + IntToStr(Ord(Mode)) + ' MXCSR RC ' + IntToStr(Rc));
+      Assert.AreEqual(Cardinal(Data.Mask), Cardinal(Data.MaskAfter), Name + ' mask preservation');
+      if Mode = erNone then Assert.AreEqual(Cardinal(Data.RequestedMxcsr or $20), Cardinal(Data.ResultMxcsr), Name + ' precision positive control')
+      else Assert.AreEqual(Cardinal(Data.RequestedMxcsr), Cardinal(Data.ResultMxcsr), Name + ' ER suppresses precision and preserves sticky flags');
+    end;
+end;
+
+procedure TEvexRuntimeTests.ArithmeticExceptionCases(const Name: string; DivideByZero: Boolean);
+var
+  Data: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  Options: TEvexOptions;
+  Mode: TEvexRoundingMode;
+  F, Size, I, Scenario: Integer;
+  One, Infinity, SignBit, Sign, A, B, Value: UInt64;
+  ExpectedMxcsr, ExceptionFlag: Cardinal;
+  Active, AnyActive: Boolean;
+begin
+  RequireRuntime(False);
+  Size := ElementBytes(Name);
+  Options := Default(TEvexOptions);
+  F := TEvexInstructionEncoder.SelectForm(Name, [VectorOperand(0, dbvl512), VectorOperand(1, dbvl512), VectorOperand(2, dbvl512)], Options);
+  Assert.IsTrue(F >= 0);
+  if Size = 4 then
+  begin
+    One := $3F800000;
+    Infinity := $7F800000;
+  end
+  else
+  begin
+    One := UInt64($3FF0000000000000);
+    Infinity := UInt64($7FF0000000000000);
+  end;
+  SignBit := UInt64(1) shl (Size * 8 - 1);
+  for Mode := erNone to erNearest do
+    for Scenario := 0 to 4 do
+    begin
+      Data := Default(TEvexRuntimeContext);
+      FillChar(Data.Destination, SizeOf(Data.Destination), $A5);
+      FillChar(Data.Output, SizeOf(Data.Output), $CC);
+      Expected := Default(TEvexRuntimeVector);
+      Options := Default(TEvexOptions);
+      if Scenario <> 0 then Options.MaskID := 1;
+      Options.Zeroing := (Scenario = 2) or (Scenario = 4);
+      if (Scenario = 1) or (Scenario = 2) then Data.Mask := 0 else Data.Mask := $A55A;
+      if DivideByZero then
+      begin
+        Data.RequestedMxcsr := $1F81;
+        ExceptionFlag := 4;
+      end
+      else
+      begin
+        Data.RequestedMxcsr := $1F84;
+        ExceptionFlag := 1;
+      end;
+      AnyActive := False;
+      for I := 0 to 64 div Size - 1 do
+      begin
+        if (I and 2) <> 0 then Sign := SignBit else Sign := 0;
+        if DivideByZero then
+        begin
+          A := One or Sign;
+          B := 0;
+          Value := Infinity or Sign;
+        end
+        else
+        begin
+          if (Name = 'vmulps') or (Name = 'vmulpd') or (Name = 'vsubps') or (Name = 'vsubpd') then A := Infinity or Sign else A := 0;
+          if (Name = 'vsubps') or (Name = 'vsubpd') then B := A else B := 0;
+          if Size = 4 then Value := $FFC00000 else Value := UInt64($FFF8000000000000);
+        end;
+        Active := (Options.MaskID = 0) or ((Data.Mask and (Cardinal(1) shl I)) <> 0);
+        AnyActive := AnyActive or Active;
+        if Size = 4 then
+        begin
+          Data.Left.DWords[I] := Cardinal(A);
+          Data.Right.DWords[I] := Cardinal(B);
+          if Active then Expected.DWords[I] := Cardinal(Value)
+          else if not Options.Zeroing then Expected.DWords[I] := Data.Destination.DWords[I];
+        end
+        else
+        begin
+          Data.Left.QWords[I] := A;
+          Data.Right.QWords[I] := B;
+          if Active then Expected.QWords[I] := Value
+          else if not Options.Zeroing then Expected.QWords[I] := Data.Destination.QWords[I];
+        end;
+      end;
+      ExpectedMxcsr := Data.RequestedMxcsr;
+      if (Mode = erNone) and AnyActive then ExpectedMxcsr := ExpectedMxcsr or ExceptionFlag;
+      RunForm(F, Data, Options, Mode);
+      CheckVector(Expected, Data.Output, Name + ' exception mode ' + IntToStr(Ord(Mode)) + ' scenario ' + IntToStr(Scenario));
+      Assert.AreEqual(Cardinal(Data.Mask), Cardinal(Data.MaskAfter), Name + ' exception mask preservation');
+      Assert.AreEqual(ExpectedMxcsr, Cardinal(Data.ResultMxcsr), Name + ' masked/SAE exception flags');
+    end;
+end;
+
+procedure TEvexRuntimeTests.MultiplyEmbeddedRounding;
+begin
+  ArithmeticRoundingCases('vmulps');
+  ArithmeticRoundingCases('vmulpd');
+end;
+
+procedure TEvexRuntimeTests.SubtractEmbeddedRounding;
+begin
+  ArithmeticRoundingCases('vsubps');
+  ArithmeticRoundingCases('vsubpd');
+end;
+
+procedure TEvexRuntimeTests.DivideEmbeddedRounding;
+begin
+  ArithmeticRoundingCases('vdivps');
+  ArithmeticRoundingCases('vdivpd');
+end;
+
+procedure TEvexRuntimeTests.ArithmeticInvalidExceptions;
+const
+  Names: array[0..5] of string = ('vmulps', 'vmulpd', 'vsubps', 'vsubpd', 'vdivps', 'vdivpd');
+var
+  I: Integer;
+begin
+  for I := 0 to High(Names) do ArithmeticExceptionCases(Names[I], False);
+end;
+
+procedure TEvexRuntimeTests.DivisionByZeroExceptions;
+begin
+  ArithmeticExceptionCases('vdivps', True);
+  ArithmeticExceptionCases('vdivpd', True);
 end;
 
 procedure TEvexRuntimeTests.SingleEmbeddedRounding;
@@ -1247,6 +1542,168 @@ begin
       MoveCase(I, $A55A, False, False, 0, Disp);
     end;
   end;
+end;
+
+procedure TEvexRuntimeTests.IntegerScalarOracleContract;
+const
+  Names: array[0..3] of string = ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq');
+  ExpectedD: array[0..3, 0..7] of Cardinal = (
+    ($00000000, $80000000, $80000001, $00000001, $11111110, $00000000, $FFFFFFFE, $00020001),
+    ($FFFFFFFE, $7FFFFFFE, $7FFFFFFF, $FFFFFFFF, $13579BE0, $FFFFFE00, $00000000, $FFFFFFFF),
+    ($00000000, $80000000, $80000001, $00000001, $12345679, $FFFFFF01, $00000000, $00010001),
+    ($FFFFFFFE, $7FFFFFFE, $7FFFFFFF, $FFFFFFFF, $12345677, $FFFFFEFF, $FFFFFFFE, $0000FFFF)
+  );
+  ExpectedQ: array[0..3, 0..7] of UInt64 = (
+    (UInt64($0000000000000000), UInt64($8000000000000000), UInt64($8000000000000001), UInt64($0000000000000001), UInt64($FFFFFFFFFFFFFFFF), UInt64($0000000000000000), UInt64($FFFFFFFFFFFFFFFE), UInt64($0000000200000001)),
+    (UInt64($FFFFFFFFFFFFFFFE), UInt64($7FFFFFFFFFFFFFFE), UInt64($7FFFFFFFFFFFFFFF), UInt64($FFFFFFFFFFFFFFFF), UInt64($02468ACF13579BDF), UInt64($FFFFFFFE00000000), UInt64($0000000000000000), UInt64($FFFFFFFFFFFFFFFF)),
+    (UInt64($0000000000000000), UInt64($8000000000000000), UInt64($8000000000000001), UInt64($0000000000000001), UInt64($0123456789ABCDF0), UInt64($FFFFFFFF00000001), UInt64($0000000000000000), UInt64($0000000100000001)),
+    (UInt64($FFFFFFFFFFFFFFFE), UInt64($7FFFFFFFFFFFFFFE), UInt64($7FFFFFFFFFFFFFFF), UInt64($FFFFFFFFFFFFFFFF), UInt64($0123456789ABCDEE), UInt64($FFFFFFFEFFFFFFFF), UInt64($FFFFFFFFFFFFFFFE), UInt64($00000000FFFFFFFF))
+  );
+var
+  Data: TEvexRuntimeContext;
+  Options: TEvexOptions;
+  Actual, Expected: TEvexRuntimeVector;
+  N, W, Broadcast, Mode, I, Size, Row: Integer;
+begin
+  for N := 0 to 3 do
+    for W := 0 to 2 do
+      for Broadcast := 0 to 1 do
+        for Mode := 0 to 4 do
+        begin
+          InitializeVectorCase(Names[N], Data);
+          Size := ElementBytes(Names[N]);
+          Data.Mask := $A55A;
+          if Mode in [1, 2] then Data.Mask := 0;
+          Options := Default(TEvexOptions);
+          if Mode <> 0 then Options.MaskID := 1;
+          Options.Zeroing := Mode in [2, 4];
+          Options.Broadcast := Broadcast = 1;
+          Actual := ScalarVectorExpected(Names[N], Data, 16 shl W, Options);
+          Expected := Default(TEvexRuntimeVector);
+          Row := Broadcast * 2 + N div 2;
+          for I := 0 to (16 shl W) div Size - 1 do
+            if (Mode = 0) or ((Data.Mask and (Cardinal(1) shl I)) <> 0) then
+            begin
+              if Size = 4 then Expected.DWords[I] := ExpectedD[Row, I mod 8]
+              else Expected.QWords[I] := ExpectedQ[Row, I mod 8];
+            end
+            else if not Options.Zeroing then Move(Data.Destination.Bytes[I * Size], Expected.Bytes[I * Size], Size);
+          CheckVector(Expected, Actual, Names[N] + ' checked modular oracle');
+        end;
+end;
+
+procedure TEvexRuntimeTests.IntegerCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+  Rotation, RoundingControl, MemoryMode: Integer);
+var
+  F: PEvexDbForm;
+  Data, Before: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  Options: TEvexOptions;
+  Name: string;
+  Window, ExpectedMemory: TBytes;
+  Guard: TGuardedRuntimeMemory;
+  Size, ReadBytes: Integer;
+begin
+  F := TEvexInstructionDb.Form(FormIndex);
+  RequireRuntime(F^.RequiresVL);
+  Name := TEvexInstructionDb.MnemonicName(F^.MnemonicIndex);
+  Assert.IsTrue(IsIntegerArithmetic(Name));
+  Size := ElementBytes(Name);
+  InitializeVectorCase(Name, Data);
+  InitializeIntegerOperands(Data.Left, Data.Right, Size, Rotation);
+  Data.Mask := Mask;
+  Data.RequestedMxcsr := $1F85 or (Cardinal(RoundingControl) shl 13);
+  Options := FormOptions(FormIndex, Zeroing, Unmasked);
+  Expected := ScalarVectorExpected(Name, Data, VectorBytes(F^.RegisterLength), Options);
+  Guard := nil;
+  try
+    if F^.RmKind in [ermMemory, ermBroadcast] then
+    begin
+      ReadBytes := TX86MemoryOperand.Create(TX86Address.BaseDisp(TX86RegisterRef.Gp(2, xrw64)), F^.RmSize).SizeBytes;
+      if MemoryMode = 0 then
+      begin
+        SetLength(Window, ReadBytes + 32);
+        FillChar(Window[0], Length(Window), $D3);
+        Move(Data.Right, Window[16], ReadBytes);
+        ExpectedMemory := Copy(Window);
+        Data.Memory := @Window[16];
+      end
+      else if MemoryMode = 1 then
+      begin
+        Assert.AreEqual(Cardinal(1), Mask);
+        Assert.IsFalse(Unmasked);
+        Guard := TGuardedRuntimeMemory.Create;
+        SetLength(ExpectedMemory, Integer(Guard.PageSize));
+        FillChar(ExpectedMemory[0], Length(ExpectedMemory), $D3);
+        Move(Data.Right, ExpectedMemory[Length(ExpectedMemory) - Size], Size);
+        Move(ExpectedMemory[0], Guard.Base^, Length(ExpectedMemory));
+        Data.Memory := Guard.At(Integer(Guard.PageSize) - Size);
+      end
+      else
+      begin
+        Assert.AreEqual(Integer(2), MemoryMode);
+        Assert.AreEqual(Cardinal(0), Mask);
+        Assert.IsFalse(Unmasked);
+        Data.Memory := nil;
+      end;
+    end;
+    Before := Data;
+    RunForm(FormIndex, Data, Options);
+    CheckVector(Expected, Data.Output, Name + ' modular integer result');
+    Assert.AreEqual(Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter), Name + ' read-only mask');
+    Assert.AreEqual(Cardinal(Before.RequestedMxcsr), Cardinal(Data.ResultMxcsr), Name + ' unchanged MXCSR');
+    Assert.IsTrue(CompareMem(@Before.Left, @Data.Left, 256), Name + ' input context unchanged');
+    if Guard <> nil then Assert.IsTrue(CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory)), Name + ' guard-page input unchanged')
+    else if Length(Window) <> 0 then Assert.IsTrue(CompareMem(@Window[0], @ExpectedMemory[0], Length(Window)), Name + ' memory input unchanged');
+  finally
+    Guard.Free;
+  end;
+end;
+
+procedure TEvexRuntimeTests.IntegerWraparoundAllForms;
+var
+  I, Rotation: Integer;
+begin
+  RequireRuntime(True);
+  for I := 264 to 299 do
+    for Rotation := 0 to 7 do IntegerCase(I, $FFFF, False, True, Rotation, 0, 0);
+end;
+
+procedure TEvexRuntimeTests.IntegerMxcsrPreservation;
+var
+  I, RC, Mode: Integer;
+  Mask: Cardinal;
+begin
+  RequireRuntime(True);
+  for I := 264 to 299 do
+    if TEvexInstructionDb.Form(I)^.RmKind = ermRegister then
+      for RC := 0 to 3 do
+        for Mode := 0 to 4 do
+        begin
+          Mask := $A55A;
+          if Mode in [1, 2] then Mask := 0;
+          IntegerCase(I, Mask, Mode in [2, 4], Mode = 0, 0, RC, 0);
+        end;
+end;
+
+procedure TEvexRuntimeTests.IntegerMaskedGuardPage;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 264 to 299 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do IntegerCase(I, 1, Mode = 1, False, 0, 0, 1);
+end;
+
+procedure TEvexRuntimeTests.IntegerZeroMaskNullBase;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 264 to 299 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do IntegerCase(I, 0, Mode = 1, False, 0, 0, 2);
 end;
 
 initialization

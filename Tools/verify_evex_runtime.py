@@ -54,7 +54,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 210 and len(names) == 34, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 300 and len(names) == 44, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -64,7 +64,7 @@ def static_check(db: list[dict]) -> None:
     require(b'\n' not in raw.replace(b'\r\n', b''), 'Pascal source must use CRLF')
     declarations = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
     implementations = re.findall(r'procedure TEvexRuntimeTests\.(\w+)\s*(?:;|\()', text)
-    require(len(declarations) == 37 and len(set(declarations)) == 37, 'Expected 37 runtime fixture methods')
+    require(len(declarations) == 47 and len(set(declarations)) == 47, 'Expected 47 runtime fixture methods')
     require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
     guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
     require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
@@ -90,15 +90,20 @@ def static_check(db: list[dict]) -> None:
     require('Data.RequestedMxcsr := $1F85' in move and 'Cardinal($1F85), Cardinal(Data.ResultMxcsr)' in move, 'Move MXCSR preservation missing')
     require('Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter)' in move and 'if not Zeroing then Move(Data.Destination.Bytes' in move, 'Move mask/merge oracle missing')
     require('mod NativeUInt(Width)' in move and 'NativeInt(Offset) - NativeInt(Disp)' in move, 'Move effective-address alignment contract missing')
-    require(sum(not f['needs_vl'] for f in db) == 70, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 140, 'F+VL form count')
+    vector_group = text.split('procedure TEvexRuntimeTests.VectorGroup', 1)[1].split('procedure TEvexRuntimeTests.VsibCase', 1)[0]
+    require('Integer(40), Integer(Count)' in vector_group and 'Integer(20), Integer(Count)' in vector_group, 'Packed arithmetic runtime group inventory')
+    for needs_vl, count in ((False, 20), (True, 40)):
+        for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
+            require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db) == count, 'Runtime vector group count disagrees with DB')
+    require(sum(not f['needs_vl'] for f in db) == 100, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 200, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
         require(b'\n' not in data.replace(b'\r\n', b''), f'{suffix} must use CRLF')
         require(data.count(b'DUnitX\\NativeAsm.Tests.EvexRuntime.pas') == 1, f'{suffix} integration count')
     ET.parse(ROOT / 'Tests/NativeAsmDUnitXTests.dproj')
-    print('Static contracts: 37 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
+    print('Static contracts: 47 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
     print('These text-level checks do not compile or execute Pascal.')
 
 
@@ -154,7 +159,7 @@ def cases(db: list[dict]) -> list[dict]:
         result.append({'form': f['id'], 'kind': kind, 'mask': 0xA55A, 'zero': False,
                        'unmasked': False, 'guarded': False, 'null': False, 'disp': 0,
                        'mode': 0, 'rc': 0, 'sae': False, **options})
-    vector = [f for f in db if f['Layout'] in ('eolRvm', 'eolRm') and f['TupleKind'] != 'etkFullMem']
+    vector = [f for f in db[:138] if f['Layout'] in ('eolRvm', 'eolRm') and f['TupleKind'] != 'etkFullMem']
     vsib = [f for f in db if f['RmKind'] == 'ermVsib']
     for f in vector:
         for zero in (False, True):
@@ -173,7 +178,7 @@ def cases(db: list[dict]) -> list[dict]:
         if not f['needs_vl']:
             add(f, 'vsib', guarded=True)
             add(f, 'vsib', mask=0, null=True)
-    for f in db:
+    for f in db[:138]:
         if not f['needs_vl'] and f['RmKind'] != 'ermRegister' and f['TupleKind'] != 'etkFullMem':
             n = int(f['TupleScale'])
             for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
@@ -223,6 +228,71 @@ def cases(db: list[dict]) -> list[dict]:
         for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
             add(f, 'move', disp=disp)
     require(len(result) == 1616, 'Review extended runtime case count')
+    require({c['form'] for c in result} == set(range(210)), 'Existing vector and move form coverage changed')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '08bb2c7a8222e3f9ae73c30592a25a92d16ea9e0c028110c4b411ee7ad02a850', 'Existing vector and move case metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '44079da8c773c9294b56e0f4682b7e7a21c99e22c2ecde923ff3dee5fcc3a7d4', 'Existing vector and move reference instructions changed')
+    for f in db[210:264]:
+        require(f['Layout'] == 'eolRvm' and f['TupleKind'] == 'etkFull', 'Arithmetic coverage requires reviewed layout/tuple')
+        for zero in (False, True):
+            add(f, zero=zero)
+        if not f['needs_vl']:
+            add(f, mask=0)
+            add(f, mask=0, zero=True)
+            add(f, mask=0, unmasked=True)
+        if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
+            add(f, guarded=True)
+            add(f, guarded=True, zero=True)
+            if not f['needs_vl']:
+                n = int(f['TupleScale'])
+                for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
+                    add(f, disp=disp)
+        if not f['needs_vl'] and f['RmKind'] == 'ermRegister':
+            for mode in range(5):
+                for rc in range(4):
+                    add(f, 'arithmetic_rounding', zero=True, mode=mode, rc=rc)
+            exceptions = ['invalid', 'divide_zero'] if f['name'].startswith('vdiv') else ['invalid']
+            for exception in exceptions:
+                for mode in (0, 1):
+                    for scenario in range(5):
+                        add(f, 'arithmetic_exception', exception=exception, mode=mode,
+                            unmasked=scenario == 0, mask=0 if scenario in (1, 2) else 0xA55A, zero=scenario in (2, 4))
+    require(len(result) == 2122, 'Review Existing ZMM0 runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'a2f48d8300324f579e366d2bbef8addb734bf9d9a4fd289cd961e39e9d00261e', 'Existing ZMM0 case metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '2ca1b140456afaf9341647a01da02587ef7ca3f04819078a5e12c6ec774fb9f8', 'Existing ZMM0 reference instructions changed')
+    for f in db[264:]:
+        require(f['name'] in ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq') and f['Layout'] == 'eolRvm', 'Review integer runtime family')
+        for zero in (False, True):
+            add(f, zero=zero)
+        if not f['needs_vl']:
+            add(f, mask=0)
+            add(f, mask=0, zero=True)
+            add(f, mask=0, unmasked=True)
+        if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
+            add(f, guarded=True)
+            add(f, guarded=True, zero=True)
+            if not f['needs_vl']:
+                n = int(f['TupleScale'])
+                for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
+                    add(f, disp=disp)
+    for f in db[264:]:
+        for rotation in range(8):
+            add(f, 'integer', mask=0xFFFF, unmasked=True, rotation=rotation, memory_mode=0)
+    for f in db[264:]:
+        if f['RmKind'] == 'ermRegister':
+            for rc in range(4):
+                for mode in range(5):
+                    add(f, 'integer', rc=rc, unmasked=mode == 0, mask=0 if mode in (1, 2) else 0xA55A,
+                        zero=mode in (2, 4), rotation=0, memory_mode=0)
+    for f in db[264:]:
+        if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
+            for zero in (False, True):
+                add(f, 'integer', mask=1, zero=zero, rotation=0, memory_mode=1)
+    for f in db[264:]:
+        if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
+            for zero in (False, True):
+                add(f, 'integer', mask=0, zero=zero, rotation=0, memory_mode=2)
+    require(len(result) == 2950, 'Review Existing ZMM1 runtime case count')
+
     require({c['form'] for c in result} == set(range(len(db))), 'Reference cases must cover every form')
     return result
 
@@ -252,7 +322,7 @@ def instruction(f: dict, c: dict) -> str:
         operands += ', {' + ('rn-sae', 'rd-sae', 'ru-sae', 'rz-sae')[c['mode'] - 1] + '}'
     elif c['sae']:
         operands += ', {sae}'
-    prefix = '{evex} ' if f['TupleKind'] == 'etkFullMem' and c['unmasked'] else ''
+    prefix = '{evex} ' if c['unmasked'] and (f['TupleKind'] == 'etkFullMem' or f['needs_vl']) else ''
     return f"{prefix}{f['name']} {operands}"
 
 
@@ -277,7 +347,18 @@ def get(data: bytes | bytearray, offset: int, fmt: str):
 
 
 def element_size(name: str) -> int:
-    return 4 if name in ('vaddps', 'vminps', 'vmaxps', 'vpxord') else 8
+    return 4 if name in ('vaddps', 'vminps', 'vmaxps', 'vpxord', 'vmulps', 'vsubps', 'vdivps', 'vpaddd', 'vpsubd') else 8
+
+
+def integer_inputs(size: int, rotation: int = 0) -> tuple[list[int], list[int]]:
+    if size == 4:
+        left = [0xFFFFFFFF, 0x7FFFFFFF, 0x80000000, 0, 0x12345678, 0xFFFFFF00, 0xFFFFFFFF, 0x00010000]
+        right = [1, 1, 1, 1, 0xFEDCBA98, 0x100, 0xFFFFFFFF, 0x00010001]
+    else:
+        left = [0xFFFFFFFFFFFFFFFF, 0x7FFFFFFFFFFFFFFF, 0x8000000000000000, 0, 0x0123456789ABCDEF,
+                0xFFFFFFFF00000000, 0xFFFFFFFFFFFFFFFF, 0x0000000100000000]
+        right = [1, 1, 1, 1, 0xFEDCBA9876543210, 0x0000000100000000, 0xFFFFFFFFFFFFFFFF, 0x0000000100000001]
+    return ([left[(i+rotation) % 8] for i in range(64//size)], [right[(i+rotation) % 8] for i in range(64//size)])
 
 
 def vector_oracle(f: dict, c: dict, data: bytearray) -> bytes:
@@ -285,7 +366,12 @@ def vector_oracle(f: dict, c: dict, data: bytearray) -> bytes:
     size = element_size(name)
     data[128:192] = b'\xa5' * 64
     data[256:320] = b'\xcc' * 64
-    if name in ('vcvtps2pd', 'vcvtdq2pd'):
+    if name in ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq'):
+        left, right = integer_inputs(size, c.get('rotation', 0))
+        for i, (a, b) in enumerate(zip(left, right)):
+            put(data, i*size, 'I' if size == 4 else 'Q', a)
+            put(data, 64+i*size, 'I' if size == 4 else 'Q', b)
+    elif name in ('vcvtps2pd', 'vcvtdq2pd'):
         for i in range(16):
             value = i - 8 + 0.5 if name == 'vcvtps2pd' else i - 8
             if name == 'vcvtdq2pd' and i < 2:
@@ -302,7 +388,8 @@ def vector_oracle(f: dict, c: dict, data: bytearray) -> bytes:
                 put(data, 64+i*8, 'Q', 0x5A5A8000AA550000 | (8-i))
             else:
                 put(data, i*size, fmt, i - (8 if size == 4 else 4))
-                put(data, 64+i*size, fmt, (7 if size == 4 else 3) - 2*i)
+                right = ((1 << (i % 4)) * (-1 if i & 2 else 1)) if name.startswith('vdiv') else (7 if size == 4 else 3) - 2*i
+                put(data, 64+i*size, fmt, right)
     expected = bytearray(64)
     for i in range(width // size):
         offset = i*size
@@ -312,19 +399,72 @@ def vector_oracle(f: dict, c: dict, data: bytearray) -> bytes:
             continue
         j = 0 if f['RmKind'] == 'ermBroadcast' else i
         fmt = 'f' if size == 4 else 'd'
-        if name in ('vpxord', 'vpxorq'):
+        if name in ('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq'):
+            integer = 'I' if size == 4 else 'Q'
+            a, b = get(data, offset, integer), get(data, 64+j*size, integer)
+            value = a + b if name.startswith('vpadd') else a - b
+            put(expected, offset, integer, value % (1 << (size*8)))
+        elif name in ('vpxord', 'vpxorq'):
             integer = 'I' if size == 4 else 'Q'
             put(expected, offset, integer, get(data, offset, integer) ^ get(data, 64+j*size, integer))
         elif name in ('vcvtps2pd', 'vcvtdq2pd'):
             put(expected, offset, 'd', get(data, 64+j*4, 'f' if name == 'vcvtps2pd' else 'i'))
         else:
             a, b = get(data, offset, fmt), get(data, 64+j*size, fmt)
-            value = a + b if name.startswith('vadd') else min(a, b) if name.startswith('vmin') else max(a, b)
+            value = a + b if name.startswith('vadd') else a * b if name.startswith('vmul') else a - b if name.startswith('vsub') else a / b if name.startswith('vdiv') else min(a, b) if name.startswith('vmin') else max(a, b)
             put(expected, offset, fmt, value)
     return bytes(expected)
 
 
+def arithmetic_oracle(f: dict, c: dict, data: bytearray) -> tuple[bytes, int]:
+    name, size = f['name'], element_size(f['name'])
+    fmt, sign_bit = ('I' if size == 4 else 'Q'), 1 << (size*8-1)
+    one = 0x3F800000 if size == 4 else 0x3FF0000000000000
+    infinity = 0x7F800000 if size == 4 else 0x7FF0000000000000
+    expected = bytearray(64)
+    data[128:192] = b'\xa5' * 64
+    data[256:320] = b'\xcc' * 64
+    rounding = c['rc'] if c['mode'] == 0 else c['mode'] - 1
+    requested = 0x1F81 | (c['rc'] << 13)
+    raised = 0
+    if c['kind'] == 'arithmetic_exception':
+        requested = 0x1F81 if c['exception'] == 'divide_zero' else 0x1F84
+    for i in range(64 // size):
+        sign = sign_bit if i & 2 else 0
+        active = c['unmasked'] or bool(c['mask'] & (1 << i))
+        if c['kind'] == 'arithmetic_rounding':
+            if name.startswith('vmul'):
+                a, b, lower = (one + 1) | sign, one + 1, (one + 2) | sign
+            elif name.startswith('vsub'):
+                a = one | sign
+                b = (0x33800000 if size == 4 else 0x3CA0000000000000) | (sign ^ sign_bit)
+                lower = a
+            else:
+                a, b = one | sign, 0x40400000 if size == 4 else 0x4008000000000000
+                lower = (0x3EAAAAAA if size == 4 else 0x3FD5555555555555) | sign
+            increment = (rounding == 1 and bool(sign)) or (rounding == 2 and not sign)
+            increment |= rounding == 0 and name.startswith('vdiv') and size == 4
+            value, flag = lower + int(increment), 0x20
+        elif c['exception'] == 'divide_zero':
+            a, b, value, flag = one | sign, 0, infinity | sign, 4
+        else:
+            a = (infinity | sign) if name.startswith(('vmul', 'vsub')) else 0
+            b = a if name.startswith('vsub') else 0
+            value, flag = (0xFFC00000 if size == 4 else 0xFFF8000000000000), 1
+        put(data, i*size, fmt, a)
+        put(data, 64+i*size, fmt, b)
+        if active:
+            put(expected, i*size, fmt, value)
+            raised |= flag
+        elif not c['zero']:
+            expected[i*size:(i+1)*size] = data[128+i*size:128+(i+1)*size]
+    put(data, 328, 'I', requested)
+    return bytes(expected), requested | (raised if c['mode'] == 0 else 0)
+
+
 def special_oracle(f: dict, c: dict, data: bytearray) -> tuple[bytes, int]:
+    if c['kind'] in ('arithmetic_rounding', 'arithmetic_exception'):
+        return arithmetic_oracle(f, c, data)
     size = element_size(f['name'])
     fmt = 'I' if size == 4 else 'Q'
     expected = bytearray(64)
@@ -391,6 +531,34 @@ def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
                     memory_base = ctypes.addressof(allocation) + 16384
                 ctypes.memmove(memory_base + c['disp'], bytes(data[64:64+f['size']]), f['size'])
                 put(data, 344, 'Q', memory_base)
+        elif c['kind'] == 'integer':
+            expected = vector_oracle(f, c, data)
+            mxcsr = 0x1F85 | (c['rc'] << 13)
+            put(data, 328, 'I', mxcsr)
+            if f['RmKind'] != 'ermRegister':
+                memory_mode = c['memory_mode']
+                size = element_size(f['name'])
+                if memory_mode == 0:
+                    memory_size = f['size'] + 32
+                    allocation = ctypes.create_string_buffer(memory_size)
+                    memory_base = ctypes.addressof(allocation)
+                    offset = 16
+                    memory_expected = bytearray(b'\xd3' * memory_size)
+                    memory_expected[offset:offset+f['size']] = data[64:64+f['size']]
+                elif memory_mode == 1:
+                    require(c['mask'] == 1 and not c['unmasked'], 'Masked integer guard fixture')
+                    page = ctypes.c_size_t()
+                    guard = lib.evex_reference_guard(ctypes.byref(page))
+                    require(bool(guard), 'Guard allocation failed')
+                    memory_base, memory_size = guard, page.value
+                    offset = memory_size - size
+                    memory_expected = bytearray(b'\xd3' * memory_size)
+                    memory_expected[offset:offset+size] = data[64:64+size]
+                else:
+                    require(memory_mode == 2 and c['mask'] == 0 and not c['unmasked'], 'Null integer fixture')
+                if memory_mode != 2:
+                    ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
+                    put(data, 344, 'Q', memory_base+offset)
         elif c['kind'] == 'move':
             mxcsr = 0x1F85
             put(data, 328, 'I', mxcsr)
@@ -508,6 +676,66 @@ def native_child(manifest: Path) -> int:
     return 0
 
 
+def native_arithmetic_controls(db: list[dict], tests: list[dict], folder: Path, library: Path) -> None:
+    selections = [
+        ('wrong_multiply_opcode', 'vmulps', 'vector', 0, 0, False, 'vector mismatch'),
+        ('reversed_subtract_sources', 'vsubps', 'vector', 0, 0, False, 'vector mismatch'),
+        ('lost_rounding', 'vdivps', 'arithmetic_rounding', 3, 3, False, 'vector mismatch'),
+        ('lost_sae', 'vmulpd', 'arithmetic_exception', 1, 0, True, 'MXCSR')]
+    setup, finish = fixture_check(folder)
+    selected, assembly = [], ['.intel_syntax noprefix', '.text']
+    for name, mnemonic, kind, mode, rc, unmasked, diagnostic in selections:
+        matching = [c for c in tests if db[c['form']]['name'] == mnemonic and c['kind'] == kind
+                    and not db[c['form']]['needs_vl'] and db[c['form']]['RmKind'] == 'ermRegister'
+                    and c['mode'] == mode and c['rc'] == rc and c['unmasked'] == unmasked
+                    and (not c['zero'] or kind == 'arithmetic_rounding')]
+        require(bool(matching), 'Missing arithmetic control case: ' + name)
+        case = matching[0]
+        original = instruction(db[case['form']], case)
+        if name == 'wrong_multiply_opcode': defective = original.replace('vmulps', 'vaddps', 1)
+        elif name == 'reversed_subtract_sources': defective = original.replace('zmm1, zmm2', 'zmm2, zmm1', 1)
+        else: defective = re.sub(r',?\s*\{r[nudz]-sae\}', '', original)
+        require(original != defective, 'Ineffective arithmetic control: ' + name)
+        assembly.extend([name + ':', setup, defective, finish, name + '_end:'])
+        selected.append((name, case, diagnostic))
+    blob, symbols = assemble('\n'.join(assembly) + '\n', 'arithmetic_controls', folder)
+    for name, case, diagnostic in selected:
+        code = blob[symbols[name]:symbols[name + '_end']]
+        manifest = folder / (name + '.json')
+        manifest.write_text(json.dumps({'library': str(library), 'forms': db, 'cases': [case], 'kernels': [code.hex()]}))
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--native-child', str(manifest)], capture_output=True, text=True, timeout=120)
+        if result.returncode == 77:
+            print('SKIP: arithmetic defect controls need AVX512F; no controls counted as detected')
+            return
+        require(result.returncode == 1 and diagnostic in result.stderr, 'Arithmetic control did not fail through the expected oracle: ' + name + '\n' + result.stdout + result.stderr)
+    print('Arithmetic negative controls: 4 defective kernels detected by result/exception oracles, not by crashes')
+
+
+def native_integer_controls(db: list[dict], tests: list[dict], folder: Path, library: Path) -> None:
+    setup, finish = fixture_check(folder)
+    controls = [('wrong_add_opcode', 'vpaddd', False), ('reversed_integer_subtract', 'vpsubq', False),
+                ('wrong_element_width', 'vpaddq', False), ('lost_integer_zeroing', 'vpsubd', True)]
+    for name, mnemonic, zero in controls:
+        c = next(c for c in tests if c['kind'] == 'integer' and db[c['form']]['name'] == mnemonic
+                 and db[c['form']]['RmKind'] == 'ermRegister' and not db[c['form']]['needs_vl']
+                 and c['zero'] == zero and c['mask'] == 0xA55A and not c['unmasked'])
+        body = instruction(db[c['form']], c)
+        if name == 'wrong_add_opcode': defective = body.replace('vpaddd', 'vpsubd', 1)
+        elif name == 'reversed_integer_subtract': defective = body.replace('zmm1, zmm2', 'zmm2, zmm1', 1)
+        elif name == 'wrong_element_width': defective = body.replace('vpaddq', 'vpaddd', 1)
+        else: defective = body.replace('{z}', '', 1)
+        require(defective != body, 'Ineffective integer defect control')
+        blob, _ = assemble('.intel_syntax noprefix\n.text\n'+setup+'\n'+defective+'\n'+finish+'\n', name, folder)
+        manifest = folder / (name+'.json')
+        manifest.write_text(json.dumps({'library': str(library), 'forms': db, 'cases': [c], 'kernels': [blob.hex()]}))
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--native-child', str(manifest)], capture_output=True, text=True, timeout=120)
+        if result.returncode == 77:
+            print('SKIP: integer defect controls need AVX512F; not counted as detected')
+            return
+        require(result.returncode == 1 and 'vector mismatch' in result.stderr, 'Integer control failed to detect wrong result: '+name+'\n'+result.stdout+result.stderr)
+    print('Integer negative controls: 4 defective kernels detected by vector oracles, not by crashes')
+
+
 def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], folder: Path) -> None:
     require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64', 'amd64'), 'Native reference runner supports Linux x86_64 only')
     library = folder / 'evex_runtime_host.so'
@@ -521,6 +749,8 @@ def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], fo
         return
     require(result.returncode == 0, f'Native reference child failed ({result.returncode})\n' + '\n'.join(result.stdout.splitlines()[-5:]) + '\n' + result.stderr)
     print(result.stdout.splitlines()[-1])
+    native_arithmetic_controls(db, tests, folder, library)
+    native_integer_controls(db, tests, folder, library)
 
 
 def main() -> int:

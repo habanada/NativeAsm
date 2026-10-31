@@ -20,6 +20,10 @@ REFERENCE = ROOT / 'Tests' / 'References' / 'evex_reference.s'
 INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_vsib_invalid.json'
 SAE_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_sae_invalid.json'
 MOVE_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_move_invalid.json'
+ARITHMETIC_TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.EvexArithmetic.pas'
+ARITHMETIC_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_arithmetic_invalid.json'
+INTEGER_TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.EvexInteger.pas'
+INTEGER_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_integer_invalid.json'
 
 
 def require(condition: bool, message: str) -> None:
@@ -62,9 +66,16 @@ def verify_generator(data: bytes) -> int:
     require(hashlib.sha256('\n'.join(existing_form_records).encode()).hexdigest() == 'e0479c5205b6f83e9e1c2b46f085b63555cbeda917a8ab9ee07e99828fba1d43', 'Existing RVM and VSIB form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:84]).encode()).hexdigest() == '30cd5e5b46c0f43f60aa9ff8df04229521aad0e62009ef28ad9b5fca9698cf41', 'Existing RVM and VSIB signatures or form IDs changed')
     require(hashlib.sha256('\n'.join(records[:138]).encode()).hexdigest() == 'f64d9d9f1d4598545ecb98ea5169479d0bb5af7a2aa4f3da4e852d8923d8df9b', 'Existing non-move form metadata changed')
-    require(hashlib.sha256('\n'.join(sigs[:138]).encode()).hexdigest() == '9048614eeb4f95376edfa1c3fa8832d652facc525dd3f6c770e944e4ef1cc1a1', 'Existing non-move signatures or form IDs changed')
+    require(hashlib.sha256('\n'.join(sigs[:138]).encode()).hexdigest() == '9048614eeb4f95376edfa1c3fa8832d652facc525dd3f6c770e944e4ef1cc1a1', 'Existing non-move signatures/IDs changed')
+    require(hashlib.sha256('\n'.join(records[:210]).encode()).hexdigest() == '65b00ebebf11e50eaa40d5529e781ec3515a1e1445f590b927c7e69cd9393d16', 'Existing vector and move form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:210]).encode()).hexdigest() == 'ec225a3e6cc6c988a2d6270ef24092781d51225b4db88226ec997f2c24e62182', 'Existing vector and move signatures/IDs changed')
     names = [item['mnemonic'] for item in instructions]
-    require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing RVM mnemonic IDs changed')
+    require(names[34:40] == ['vmulps', 'vmulpd', 'vsubps', 'vsubpd', 'vdivps', 'vdivpd'], 'Existing ZMM0 mnemonic IDs changed')
+    require(hashlib.sha256('\n'.join(records[:264]).encode()).hexdigest() == '16d88d79aadfdf350d4af046e66cb0dded6904a351bb78d9c4d2726d005cdf86', 'Existing ZMM0 form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:264]).encode()).hexdigest() == 'ec4efa610882d852ab23c9a17258050d0e3ada24740de893a004bcfa977f390e', 'Existing ZMM0 signatures/IDs changed')
+    require(names[40:] == ['vpaddd', 'vpaddq', 'vpsubd', 'vpsubq'], 'Existing ZMM1 mnemonic IDs changed')
+    require(len(records) == 300, 'Expected 300 reviewed EVEX forms')
+    require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing ZMM mnemonic IDs changed')
     old_signatures = []
     for name, bits in [('vaddpd', 64), ('vaddps', 32), ('vpxord', 32), ('vpxorq', 64)]:
         old_signatures.extend(f'{name} zmm, zmm, {argument}' for argument in ['zmm', 'm512', f'm{bits}bcst'])
@@ -229,7 +240,7 @@ def verify_generator(data: bytes) -> int:
 
 
 def golden_bytes() -> tuple[list[bytes], list[str]]:
-    text = TESTS.read_text(encoding='utf-8-sig')
+    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig')
     arrays = re.findall(r'CheckBytes\(\[([^\]]+)\]', text)
     values = []
     for array in arrays:
@@ -241,12 +252,16 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
     require(len(values) == len(rows) and bool(rows), 'Assembler and DUnitX Golden counts differ')
     require([int(index) for index, _ in rows] == list(range(len(rows))), 'Assembler case labels are not consecutive')
     statements = [statement for _, statement in rows]
-    require(hashlib.sha256(b''.join(values[:72])).hexdigest() == '4456b15a289ac881b42a0396e7469b7e09b4e62fccbd18b9e5053390c4ad84cd', 'Existing RVM reference bytes changed')
+    require(hashlib.sha256(b''.join(values[:72])).hexdigest() == '4456b15a289ac881b42a0396e7469b7e09b4e62fccbd18b9e5053390c4ad84cd', 'Existing RVM Golden bytes changed')
     require(hashlib.sha256('\n'.join(statements[:72]).encode()).hexdigest() == '53fad338ca43968977999477f92b8e84d7f32c6dbbca5cf6016f12e44b66f4c1', 'Existing RVM assembler references changed')
-    require(hashlib.sha256(b''.join(values[:254])).hexdigest() == 'e7f0444bb4f4c422b90e46bdd42b1778b4fdad6ec2ad75b289e09458e375c96a', 'Existing RVM and VSIB reference bytes changed')
+    require(hashlib.sha256(b''.join(values[:254])).hexdigest() == 'e7f0444bb4f4c422b90e46bdd42b1778b4fdad6ec2ad75b289e09458e375c96a', 'Existing RVM and VSIB Golden bytes changed')
     require(hashlib.sha256('\n'.join(statements[:254]).encode()).hexdigest() == '41b3b16f8d42bfda9057833a9b33ae017990b50f09ab5b4c5209af5d536fb684', 'Existing RVM and VSIB assembler references changed')
-    require(hashlib.sha256(b''.join(values[:478])).hexdigest() == '55b00f6f4c08e83cfdc0648875a1be1d79ba4585b13a1bc7d4af3753665ca3ff', 'Existing non-move reference bytes changed')
+    require(hashlib.sha256(b''.join(values[:478])).hexdigest() == '55b00f6f4c08e83cfdc0648875a1be1d79ba4585b13a1bc7d4af3753665ca3ff', 'Existing non-move Golden bytes changed')
     require(hashlib.sha256('\n'.join(statements[:478]).encode()).hexdigest() == '0354cac51b950c2d6185903c4371b40ade7bdb68fb4229291ddd889a7f9be6ae', 'Existing non-move reference instructions changed')
+    require(hashlib.sha256(b''.join(values[:772])).hexdigest() == '10ee19e28714362de53164a6b937861bb1a1248595b8d22e80bdca48b74aba8b', 'Existing vector and move Golden bytes changed')
+    require(hashlib.sha256('\n'.join(statements[:772]).encode()).hexdigest() == '97552eec77bf0df8b2d6e997f9df4a7a049ce05d962036d9e35be97b3e2a7ece', 'Existing vector and move reference instructions changed')
+    require(hashlib.sha256(b''.join(values[:1210])).hexdigest() == '74a02e54015bcbae114aa3b3868cfae90515ffb94e246f4b582f5b151feac437', 'Existing ZMM0 Golden bytes changed')
+    require(hashlib.sha256('\n'.join(statements[:1210]).encode()).hexdigest() == 'b1b4dcc11636b567eba128ed9e4a8a6d7716ce90d243d162c5d85c43f91be641', 'Existing ZMM0 reference instructions changed')
     coverage, vsib_coverage, move_coverage = set(), set(), set()
     source = json.loads(gen.SOURCE.read_bytes())
     by_name = {item['mnemonic']: item for item in source['instructions']}
@@ -337,6 +352,8 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         verify_invalid_assembly(tools, work, INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, SAE_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, MOVE_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, ARITHMETIC_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, INTEGER_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

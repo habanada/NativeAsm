@@ -20,6 +20,8 @@ uses
   NativeAsm.Tests.EvexRuntime in 'DUnitX\NativeAsm.Tests.EvexRuntime.pas',
   NativeAsm.Tests.Opmask in 'DUnitX\NativeAsm.Tests.Opmask.pas',
   NativeAsm.Tests.EvexBuilder in 'DUnitX\NativeAsm.Tests.EvexBuilder.pas',
+  NativeAsm.Tests.EvexArithmetic in 'DUnitX\NativeAsm.Tests.EvexArithmetic.pas',
+  NativeAsm.Tests.EvexInteger in 'DUnitX\NativeAsm.Tests.EvexInteger.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import platform
 import re
 import subprocess
@@ -89,7 +90,106 @@ def build(compiler: Path, units: Path, folder: Path, checked: bool) -> tuple[Pat
     result = run([str(checks)])
     require(result.stdout.strip().endswith('All shared Builder test bodies passed'), 'Missing Builder completion marker')
     print(f'FPC {"checked" if checked else "optimized"}: {len(methods)} shared Builder test bodies passed (assertion shim, NOT DUnitX)')
+    runtime_offline_checks(compiler, units, folder, checked)
     return exe, direct, methods
+
+
+def runtime_offline_checks(compiler: Path, units: Path, folder: Path, checked: bool) -> dict:
+    fixture = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexRuntime.pas'
+    text = normalized(fixture.read_text(encoding='utf-8-sig'))
+    methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(methods) == len(set(methods)) == 47, 'Runtime fixture method inventory')
+    text = text.replace('DUnitX.TestFramework', 'NativeAsm.RuntimeProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '')
+    text = text.replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexRuntimeTests);', '')
+    (folder / fixture.name).write_text(text, encoding='utf-8')
+    windows = WINDOWS_STUB
+    windows = windows.replace('  PAGE_READWRITE = 4;', '  PAGE_NOACCESS = 1; PAGE_READWRITE = 4;')
+    windows = windows.replace('function VirtualAlloc', 'type TSystemInfo = record dwPageSize: Cardinal; end;\nprocedure GetSystemInfo(var Info: TSystemInfo);\nfunction VirtualAlloc', 1)
+    windows = windows.replace('implementation\n', "implementation\nprocedure GetSystemInfo(var Info: TSystemInfo);\nbegin raise Exception.Create('Windows API forbidden in runtime offline probe'); end;\n")
+    (folder / 'Winapi.Windows.pas').write_text(windows, encoding='utf-8')
+    (folder / 'NativeAsm.Extensions.pas').write_text('''unit NativeAsm.Extensions;
+interface
+uses SysUtils;
+type TExecutableCode = class
+  constructor Create(const Code: TBytes);
+  function Run(Arg: UInt64): UInt64;
+end;
+implementation
+constructor TExecutableCode.Create(const Code: TBytes);
+begin inherited Create; raise Exception.Create('Executable allocation forbidden in runtime offline probe'); end;
+function TExecutableCode.Run(Arg: UInt64): UInt64;
+begin raise Exception.Create('Execution forbidden in runtime offline probe'); end;
+end.
+''', encoding='utf-8')
+    (folder / 'NativeAsm.Evex.Cpu.pas').write_text('''unit NativeAsm.Evex.Cpu;
+interface
+uses SysUtils, NativeAsm.Evex.Db;
+type TEvexCpuFeatures = class
+  class function Supports(Required: TEvexExtensions): Boolean; static;
+  class function SupportsForm(FormIndex: Integer): Boolean; static;
+end;
+implementation
+class function TEvexCpuFeatures.Supports(Required: TEvexExtensions): Boolean;
+begin raise Exception.Create('Windows CPU gate forbidden in runtime offline probe'); end;
+class function TEvexCpuFeatures.SupportsForm(FormIndex: Integer): Boolean;
+begin raise Exception.Create('Windows form gate forbidden in runtime offline probe'); end;
+end.
+''', encoding='utf-8')
+    (folder / 'DUnitX.Exceptions.pas').write_text('unit DUnitX.Exceptions; interface uses SysUtils; type ETestIgnored = class(Exception); implementation end.\n', encoding='utf-8')
+    (folder / 'NativeAsm.RuntimeProbeAssertions.pas').write_text('''unit NativeAsm.RuntimeProbeAssertions;
+interface
+uses SysUtils;
+type
+  TLogLevel = (Information);
+  TProbeRunner = class
+    procedure Log(Level: TLogLevel; const Message: string);
+  end;
+  TDUnitX = class
+    class function CurrentRunner: TProbeRunner; static;
+  end;
+  Assert = class
+    class procedure AreEqual(Expected, Actual: Integer; const Message: string = ''); overload; static;
+    class procedure AreEqual(Expected, Actual: Cardinal; const Message: string = ''); overload; static;
+    class procedure AreEqual(Expected, Actual: UInt64; const Message: string = ''); overload; static;
+    class procedure IsTrue(Value: Boolean; const Message: string = ''); static;
+    class procedure IsFalse(Value: Boolean; const Message: string = ''); static;
+  end;
+implementation
+var Runner: TProbeRunner;
+procedure TProbeRunner.Log(Level: TLogLevel; const Message: string);
+begin end;
+class function TDUnitX.CurrentRunner: TProbeRunner;
+begin Result := Runner; end;
+class procedure Assert.AreEqual(Expected, Actual: Integer; const Message: string);
+begin if Expected <> Actual then raise Exception.Create('Integer mismatch: ' + Message); end;
+class procedure Assert.AreEqual(Expected, Actual: Cardinal; const Message: string);
+begin if Expected <> Actual then raise Exception.Create('Cardinal mismatch: ' + Message); end;
+class procedure Assert.AreEqual(Expected, Actual: UInt64; const Message: string);
+begin if Expected <> Actual then raise Exception.Create('UInt64 mismatch: ' + Message); end;
+class procedure Assert.IsTrue(Value: Boolean; const Message: string);
+begin if not Value then raise Exception.Create('Expected True: ' + Message); end;
+class procedure Assert.IsFalse(Value: Boolean; const Message: string);
+begin if Value then raise Exception.Create('Expected False: ' + Message); end;
+initialization Runner := TProbeRunner.Create;
+finalization Runner.Free;
+end.
+''', encoding='utf-8')
+    runner = 'program runtime_offline_checks; uses SysUtils, DUnitX.Exceptions, NativeAsm.Tests.EvexRuntime; var T: TEvexRuntimeTests; Passed, Ignored: Integer; begin Passed := 0; Ignored := 0; T := TEvexRuntimeTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); try T.{name}; Inc(Passed); except on E: ETestIgnored do Inc(Ignored); end;\n" for name in methods)
+    runner += "finally T.Free; end; if (Passed <> 4) or (Ignored <> 43) then raise Exception.Create('Runtime offline pass/ignore contract'); Writeln('Runtime offline: 4 passed, 43 ignored'); end.\n"
+    (folder / 'runtime_offline_checks.dpr').write_text(runner, encoding='utf-8')
+    flags = ['-n', '-Mdelphi', '-dWIN64', '-B', '-vew', '-Fu' + str(units / 'rtl'), '-Fu' + str(units / 'rtl-objpas'),
+             '-Fu' + str(units / 'rtl-generics'), '-Fu' + str(folder), '-Fi' + str(folder)]
+    flags += ['-Cr', '-Co', '-gl'] if checked else ['-O2']
+    exe = folder / 'runtime_offline_checks'
+    run([str(compiler), *flags, '-o' + str(exe), 'runtime_offline_checks.dpr'], cwd=folder)
+    env = os.environ.copy()
+    env.pop('NATIVEASM_EVEX_RUNTIME', None)
+    output = run([str(exe)], env=env)
+    require(output.stdout.strip().endswith('Runtime offline: 4 passed, 43 ignored'), 'Runtime offline completion marker')
+    print(f'FPC {"checked" if checked else "optimized"} runtime fixture: compiled; 4 offline bodies passed, 43 runtime bodies ignored. Fail-closed API/execution stubs, NOT DUnitX/Windows.')
+    return {'offline_passed': 4, 'runtime_ignored': 43, 'windows_apis_executed': False}
 
 
 PUBLIC_METHODS = """
@@ -128,6 +228,7 @@ def static_check() -> int:
     require(all(definitions.count(m) == 1 for m in methods), 'Builder test declaration/definition mismatch')
     require('B.Pxor(XMM0, XMM1).Vaddps(YMM0, YMM1, YMM2).Andn(RAX, RCX, RDX)' in tests, 'Existing helper coexistence check missing')
     require('for Mode := 0 to 3 do CheckPendingPrefix(P, Mode)' in tests and 'CheckPendingPrefix(P, 5)' in tests, 'Valid/invalid pending-prefix matrix missing')
+    require('for Mode := 6 to 13 do CheckPendingPrefix(P, Mode)' in tests and "('vpaddd', 'vpaddq', 'vpsubd', 'vpsubq')" in tests, 'Integer pending-prefix regression matrix missing')
     for path in [TEST, ROOT/'Tests/Standalone/NativeAsm.EncodingProbe.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dproj']:
         data = path.read_bytes()
         require(b'\n' not in data.replace(b'\r\n',b''), f'CRLF required: {path.name}')
@@ -228,15 +329,16 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(golden)]} == set(range(210)), 'Builder EVEX coverage incomplete')
+            require({f for f,_ in actual[:len(golden)]} == set(range(300)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
                 mutations = mutation_checks(compiler, units, exe.parent)
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'evex_forms': 210, 'opmask_forms': 13,
-                  'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations}
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 23, 'integer_methods_per_profile': 22, 'evex_forms': 300, 'opmask_forms': 13,
+                  'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
+                  'runtime_fixture_per_profile': {'offline_passed': 4, 'runtime_ignored': 43, 'windows_apis_executed': False}}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,(_,v) in zip(statements, requests, outputs[1])]
             report['capstone'] = pascal.check_capstone(args.capstone, args.asan, cases, sizes, folder)

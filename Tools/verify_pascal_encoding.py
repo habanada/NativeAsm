@@ -75,6 +75,40 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared opmask check bodies passed'), 'Missing check completion marker')
     print(f'FPC {"range/overflow checked" if checked else "optimized -O2"}: {len(methods)} shared Opmask test bodies passed (assertion shim, NOT DUnitX)')
+    arithmetic = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexArithmetic.pas'
+    text = arithmetic.read_text(encoding='utf-8-sig')
+    arithmetic_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(arithmetic_methods) == 23 and len(set(arithmetic_methods)) == 23, 'Expected 23 arithmetic test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexArithmeticTests);', '')
+    (folder / arithmetic.name).write_text(text, encoding='utf-8')
+    runner = 'program arithmetic_checks; uses SysUtils, NativeAsm.Tests.EvexArithmetic; var T: TEvexArithmeticTests; begin T := TEvexArithmeticTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in arithmetic_methods)
+    runner += "finally T.Free; end; Writeln('All shared arithmetic check bodies passed'); end.\n"
+    (folder / 'arithmetic_checks.dpr').write_text(runner)
+    checks = folder / 'arithmetic_checks'
+    compiled = run([str(compiler), *flags, '-o' + str(checks), 'arithmetic_checks.dpr'], cwd=folder)
+    require('Error:' not in compiled.stdout, 'FPC arithmetic compile error')
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared arithmetic check bodies passed'), 'Missing arithmetic completion marker')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(arithmetic_methods)} shared arithmetic test bodies passed (assertion shim, NOT DUnitX)')
+    integer = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInteger.pas'
+    text = integer.read_text(encoding='utf-8-sig')
+    integer_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(integer_methods) == 22 and len(set(integer_methods)) == 22, 'Expected 22 integer test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexIntegerTests);', '')
+    (folder / integer.name).write_text(text, encoding='utf-8')
+    runner = 'program integer_checks; uses SysUtils, NativeAsm.Tests.EvexInteger; var T: TEvexIntegerTests; begin T := TEvexIntegerTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in integer_methods)
+    runner += "finally T.Free; end; Writeln('All shared integer check bodies passed'); end.\n"
+    (folder / 'integer_checks.dpr').write_text(runner)
+    checks = folder / 'integer_checks'
+    compiled = run([str(compiler), *flags, '-o' + str(checks), 'integer_checks.dpr'], cwd=folder)
+    require('Error:' not in compiled.stdout, 'FPC integer compile error')
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared integer check bodies passed'), 'Missing integer completion marker')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(integer_methods)} shared integer test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -232,7 +266,9 @@ def evex_native(exe: Path, db: list[dict], sizes: dict, folder: Path) -> None:
     blob, symbols = runtime.assemble('\n'.join(source)+'\n', 'fpc_runtime', folder)
     kernels = {body: blob[symbols[f'actual_{i}']:symbols[f'actual_{i}_end']] for i, body in enumerate(bodies)}
     values = [kernels[body] for body in instructions]
-    require(values == independent, 'FPC encoder bytes differ in full runtime scaffolding')
+    for i, (actual, expected) in enumerate(zip(values, independent)):
+        require(actual == expected, f'FPC runtime kernel {i} mismatch: {instructions[i]} expected {expected.hex()} actual {actual.hex()}')
+    require(len(values) == len(independent), 'FPC runtime kernel count mismatch')
     print('Runtime targets and all VMOV/KMOV scaffolding transfers now originate from the executed FPC production encoder.')
     runtime.native_reference(db, tests, values, folder)
 
@@ -273,11 +309,11 @@ def main() -> int:
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(210)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(300)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':210,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':300,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':23,'shared_integer_test_methods_per_profile':22,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)
