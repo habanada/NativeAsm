@@ -18,6 +18,7 @@ import generate_evex_fma_family_tests as fma
 import generate_evex_permutation_tests as permutation
 import generate_evex_immediate_tests as immediate
 import generate_evex_fixed_immediate_tests as fixed_immediate
+import generate_evex_compare_tests as compare
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.X86Evex.pas'
@@ -44,6 +45,9 @@ IMMEDIATE_INVALID_REFERENCE = ROOT / 'Tests/References/evex_immediate_invalid.js
 FIXED_IMMEDIATE_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexFixedImmediate.Golden.inc'
 FIXED_IMMEDIATE_REFERENCE = ROOT / 'Tests/References/evex_fixed_immediate_reference.s'
 FIXED_IMMEDIATE_INVALID_REFERENCE = ROOT / 'Tests/References/evex_fixed_immediate_invalid.json'
+COMPARE_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexCompare.Golden.inc'
+COMPARE_REFERENCE = ROOT / 'Tests/References/evex_compare_reference.s'
+COMPARE_INVALID_REFERENCE = ROOT / 'Tests/References/evex_compare_invalid.json'
 
 
 def require(condition: bool, message: str) -> None:
@@ -82,7 +86,7 @@ def verify_generator(data: bytes) -> int:
         if 'variant' in group:
             instruction = {key: value for key, value in instruction['variants'][group['variant']].items() if key != 'vector_bits'}
         return instruction
-    expected_count = sum(3 if group_instruction(group)['layout'] in ('rvm', 'rm', 'move', 'rmi', 'rvmi', 'vmi') else 1 for group in groups)
+    expected_count = sum(3 if group_instruction(group)['layout'] in ('rvm', 'rm', 'move', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') else 1 for group in groups)
     require(len(records) == expected_count == len(sigs), 'Generated form count mismatch')
     require(all('FixedRegValue: 0' in record for record in records[:1170]), 'Historical EVEX forms gained a fixed ModRM field value')
     stable_records = [re.sub(r'; FixedRegValue: 0\)$', ')', record) for record in records]
@@ -109,6 +113,7 @@ def verify_generator(data: bytes) -> int:
     permutation.reviewed()
     require(tuple(names[129:140]) == tuple(s[0] for s in immediate.SPECS[:11]), 'Immediate-controlled full-tuple mnemonic IDs changed')
     require(tuple(names[140:150]) == tuple(s[0] for s in fixed_immediate.SPECS), 'Fixed-ModRM immediate shift and rotate mnemonic IDs changed')
+    require(tuple(names[150:164]) == tuple(s[0] for s in compare.SPECS), 'K-destination compare and test mnemonic IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:543]).encode()).hexdigest() == '11f36f0dc16653a2bdaab6334beb17b94a8aa766ece2c05df38fa50fb8755819', 'Integer family form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:543]).encode()).hexdigest() == 'fca3744b27de35bba96cae75e3b39151e9e8d0f4099c0e60f2228805fdccd00b', 'Integer family signatures/IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:867]).encode()).hexdigest() == '31f2a5d247576885c8ce6cb6584cc6c2c5d88c76fb7cc0eb7e2c26ea708e275c', 'Packed FMA form metadata changed')
@@ -117,7 +122,9 @@ def verify_generator(data: bytes) -> int:
     require(hashlib.sha256('\n'.join(sigs[:1053]).encode()).hexdigest() == '887922a3ca3d7e87c08b61e78e6aeebee2ae6da071ce12235619cdd9795eb11d', 'Permutation and unpack signatures/IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:1170]).encode()).hexdigest() == 'c45f19efaf7d83785673096514e34adbb64ca8fb5f853dd8333ea8bc4b9159e2', 'Immediate-controlled full-tuple form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:1170]).encode()).hexdigest() == '159c8f2d9ac5ec27ad605516397207a77e8be85d352ef46a823471e3052357a7', 'Immediate-controlled full-tuple signatures/IDs changed')
-    require(len(records) == 1260, 'Expected 1260 reviewed EVEX forms')
+    require(hashlib.sha256('\n'.join(stable_records[:1260]).encode()).hexdigest() == '4ba53f80795db3fb253314470e53c8f140a10a9afaff56ccb62abc4969dcb1cd', 'Fixed-ModRM immediate shift and rotate form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:1260]).encode()).hexdigest() == '2491eb4b89659865e4fac7768ab3ffc1a18cb17dd7215b98f7ca0b2381f7b25e', 'Fixed-ModRM immediate shift and rotate signatures/IDs changed')
+    require(len(records) == 1386, 'Expected 1386 reviewed EVEX forms')
     require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing ZMM mnemonic IDs changed')
     old_signatures = []
     for name, bits in [('vaddpd', 64), ('vaddps', 32), ('vpxord', 32), ('vpxorq', 64)]:
@@ -136,11 +143,11 @@ def verify_generator(data: bytes) -> int:
     for group in groups:
         instruction = group_instruction(group)
         bits, layout = group['vector_bits'], instruction['layout']
-        kinds = range(3) if layout in ('rvm', 'rm', 'move', 'rmi', 'rvmi', 'vmi') else range(1)
+        kinds = range(3) if layout in ('rvm', 'rm', 'move', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') else range(1)
         for kind in kinds:
             record = records[cursor]
             fields = dict(re.findall(r'(\w+): (\w+)', record))
-            if layout in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi'):
+            if layout in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi'):
                 divisor = 2 if instruction['tuple'] == 'half' else 1
                 memory_bits = bits // divisor
                 scale = 0 if kind == 0 else memory_bits // 8 if kind == 1 else instruction['broadcast_bits'] // 8
@@ -173,7 +180,7 @@ def verify_generator(data: bytes) -> int:
                 require(fields['VsibIndexLength'] == f'dbvl{index_bits}', 'VSIB index register width mismatch')
                 require(fields['VsibIndexSize'] == f"xms{instruction['index_bits']}", 'VSIB index element size mismatch')
                 require(fields['RmSize'] == f"xms{instruction['element_bits']}" and fields['RmKind'] == 'ermVsib', 'VSIB memory metadata mismatch')
-            sae = layout in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi') and instruction['sae'] and kind == 0 and bits == 512
+            sae = layout in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvmi') and instruction['sae'] and kind == 0 and bits == 512
             require(fields['SupportsSae'] == str(sae), 'Standalone SAE metadata mismatch')
             require(fields['VectorLength'] == f'dbvl{bits}', 'Vector length mismatch')
             require(fields['TupleScale'] == str(scale), 'Tuple scale mismatch')
@@ -289,6 +296,9 @@ def verify_generator(data: bytes) -> int:
     item = copy.deepcopy(source)
     item['instructions'][0]['fixed_reg'] = 0
     bad_inputs.append(json.dumps(item).encode())
+    item = copy.deepcopy(source)
+    item['version'] = 7
+    bad_inputs.append(json.dumps(item).encode())
     for i, invalid in enumerate(bad_inputs):
         try:
             gen.generate(invalid)
@@ -300,14 +310,14 @@ def verify_generator(data: bytes) -> int:
 
 
 def golden_bytes() -> tuple[list[bytes], list[str]]:
-    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig') + PERM_TESTS.read_text(encoding='utf-8-sig') + IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + FIXED_IMMEDIATE_TESTS.read_text(encoding='utf-8-sig')
+    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig') + PERM_TESTS.read_text(encoding='utf-8-sig') + IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + FIXED_IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + COMPARE_TESTS.read_text(encoding='utf-8-sig')
     arrays = re.findall(r'CheckBytes\(\[([^\]]+)\]', text)
     values = []
     for array in arrays:
         tokens = [value.strip() for value in array.split(',')]
         require(all(re.fullmatch(r'\$[0-9A-F]{2}', token) for token in tokens), 'Malformed Golden byte literal')
         values.append(bytes(int(token[1:], 16) for token in tokens))
-    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii')
+    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii')
     rows = re.findall(r'^evex_(\d+):\n  ([^\n]+)$', reference, re.M)
     require(len(values) == len(rows) and bool(rows), 'Assembler and DUnitX Golden counts differ')
     require([int(index) for index, _ in rows] == list(range(len(rows))), 'Assembler case labels are not consecutive')
@@ -337,7 +347,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
         name = match.group(1)
         instruction = by_name[name]
         vectors = re.findall(r'\b(xmm|ymm|zmm)\d+', statement)
-        if instruction['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi'):
+        if instruction['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi'):
             kind = 'bcst' if '{1to' in statement else 'mem' if ' ptr ' in statement else 'reg'
             coverage.add((name, vectors[0], kind))
             if re.search(r',\s*-?(?:0x[0-9a-fA-F]+|\d+)\s*$', statement): immediate_coverage.add((name, vectors[0], kind))
@@ -349,7 +359,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
             require(len(vectors) == 2 and '[' in statement, 'VSIB reference needs data and vector index')
             data, index = vectors if instruction['layout'] == 'gather' else list(reversed(vectors))
             vsib_coverage.add((name, data, index))
-    expected = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' not in g and by_name[g['mnemonic']]['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi') for kind in ['reg', 'mem', 'bcst']}
+    expected = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' not in g and by_name[g['mnemonic']]['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') for kind in ['reg', 'mem', 'bcst']}
     expected_immediate = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' in g for kind in ['reg', 'mem', 'bcst']}
     require(expected <= coverage, 'Golden references do not cover all vector form classes')
     require(expected_immediate <= immediate_coverage, 'Golden references do not cover all immediate variant form classes')
@@ -377,6 +387,29 @@ def run(command: list[str]) -> str:
     return result.stdout
 
 
+def compare_alias(statement: str, mnemonic: str) -> bool:
+    match = re.search(r'\b(vcmp(?:ps|pd))\s+.*?,\s*(-?(?:0x[0-9a-fA-F]+|\d+))\s*$', statement)
+    if match is None:
+        return False
+    predicates = ('eq','lt','le','unord','neq','nlt','nle','ord','eq_uq','nge','ngt','false','neq_oq','ge','gt','true','eq_os','lt_oq','le_oq','unord_s','neq_us','nlt_uq','nle_uq','ord_s','eq_us','nge_uq','ngt_uq','false_os','neq_os','ge_oq','gt_oq','true_us')
+    suffix = match.group(1)[4:]
+    predicate = predicates[int(match.group(2), 0) & 31]
+    return mnemonic == 'vcmp' + predicate + suffix
+
+
+def integer_compare_alias(statement: str, mnemonic: str) -> bool:
+    match = re.search(r'\b(vpcmp(?:d|q|ud|uq))\s+.*?,\s*(-?(?:0x[0-9a-fA-F]+|\d+))\s*$', statement)
+    if match is None:
+        return False
+    imm = int(match.group(2), 0) & 7
+    if imm in (3, 7):
+        return False
+    base = match.group(1)
+    suffix = base[5:]
+    predicates = ('eq','lt','le','','neq','nlt','nle','')
+    return mnemonic == 'vpcmp' + predicates[imm] + suffix
+
+
 def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
     tools = {name: shutil.which(name) for name in ['as', 'clang', 'objcopy', 'objdump']}
     require(all(tools.values()), '--assemblers requires GNU as, Clang, objcopy and objdump on PATH')
@@ -386,7 +419,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         work = Path(directory)
         outputs = []
         combined = work / 'combined.s'
-        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
+        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
         for name in ['as', 'clang']:
             obj, binary = work / (name + '.o'), work / (name + '.bin')
             command = [tools[name], '--64', '--fatal-warnings', str(combined), '-o', str(obj)] if name == 'as' else [tools[name], '-c', '-target', 'x86_64-unknown-linux-gnu', '-Wa,--fatal-warnings', str(combined), '-o', str(obj)]
@@ -404,7 +437,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
             for i, (statement, instruction) in enumerate(zip(statements, instructions)):
                 wanted = re.search(r'\b(v\w+)\s+', statement).group(1)
                 found = re.search(r'\b(v\w+)\s+', instruction)
-                require(found is not None and found.group(1) == wanted, f'{name} disassembly mnemonic mismatch at case {i}')
+                require(found is not None and (found.group(1) == wanted or compare_alias(statement, found.group(1)) or integer_compare_alias(statement, found.group(1))), f'{name} disassembly mnemonic mismatch at case {i}')
                 vectors = re.findall(r'\b(?:xmm|ymm|zmm)\d+', statement)
                 require(vectors == re.findall(r'\b(?:xmm|ymm|zmm)\d+', instruction), f'{name} disassembly vector registers mismatch at case {i}')
                 require(re.findall(r'\{(?:r[nudz]-sae|sae|k[1-7]|z)\}', statement) == re.findall(r'\{(?:r[nudz]-sae|sae|k[1-7]|z)\}', instruction), f'{name} decorator mismatch at case {i}')
@@ -430,6 +463,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         verify_invalid_assembly(tools, work, PERM_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, IMMEDIATE_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, FIXED_IMMEDIATE_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, COMPARE_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

@@ -260,6 +260,8 @@ begin
     eolScatter, eolMr: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(0, F^.RegisterLength));
     eolRmi, eolVmi: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), Rm, TX86Operand.ImmOp(27));
     eolRvmi: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), VectorOperand(1, F^.VectorLength), Rm, TX86Operand.ImmOp(27));
+    eolKvm: Result := TArray<TX86Operand>.Create(TX86Operand.RegOp(TX86RegisterRef.Mask(0)), VectorOperand(1, F^.VectorLength), Rm);
+    eolKvmi: Result := TArray<TX86Operand>.Create(TX86Operand.RegOp(TX86RegisterRef.Mask(0)), VectorOperand(1, F^.VectorLength), Rm, TX86Operand.ImmOp(27));
   else
     raise EArgumentOutOfRangeException.Create('Runtime operand layout');
   end;
@@ -924,7 +926,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(1260), Integer(Count));
+  Assert.AreEqual(Integer(1386), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;

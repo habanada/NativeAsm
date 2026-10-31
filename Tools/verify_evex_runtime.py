@@ -58,7 +58,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 1260 and len(names) == 150, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 1386 and len(names) == 164, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -99,8 +99,8 @@ def static_check(db: list[dict]) -> None:
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
             require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 430, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 830, 'F+VL form count')
+    require(sum(not f['needs_vl'] for f in db) == 472, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 914, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
@@ -200,7 +200,7 @@ def cases(db: list[dict]) -> list[dict]:
         if f['name'] in ('vminps', 'vminpd', 'vmaxps', 'vmaxpd'):
             add(f, 'signedzero', unmasked=True, mask=0)
     require(len(result) == 740, 'Review runtime case count')
-    require({c['form'] for c in result} == set(range(138)), 'Existing runtime reference cases must retain all 138 non-move forms')
+    require({c['form'] for c in result} == set(range(138)), 'Existing non-move runtime reference cases must retain all 138 original forms')
     old_cases = json.dumps(result, sort_keys=True, separators=(',', ':')).encode()
     require(hashlib.sha256(old_cases).hexdigest() == '970336e36e23ebe33e3b5d83ed0708eb95f51ab34dcc79ee675e3d86667db10c', 'Existing non-move runtime case metadata changed')
     old_instructions = '\n'.join(instruction(db[c['form']], c) for c in result).encode()

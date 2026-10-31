@@ -168,6 +168,24 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared fixed immediate check bodies passed'), 'Fixed immediate completion marker missing')
     print(f'FPC {"checked" if checked else "optimized"}: {len(fixed_methods)} shared fixed immediate test bodies passed (assertion shim, NOT DUnitX)')
+    compare = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexCompare.pas'
+    text = compare.read_text(encoding='utf-8-sig')
+    compare_methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
+    require(len(compare_methods) == len(set(compare_methods)) == 21, 'Expected 21 compare test bodies')
+    text = text.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    text = text.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexCompareTests);', '')
+    (folder / compare.name).write_text(text, encoding='utf-8')
+    for include in (ROOT / 'Tests/DUnitX').glob('NativeAsm.Tests.EvexCompare.*.inc'):
+        (folder / include.name).write_bytes(include.read_bytes())
+    runner = 'program compare_checks; uses SysUtils, NativeAsm.Tests.EvexCompare; var T: TEvexCompareTests; begin T := TEvexCompareTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in compare_methods)
+    runner += "finally T.Free; end; Writeln('All shared compare check bodies passed'); end.\n"
+    (folder / 'compare_checks.dpr').write_text(runner)
+    checks = folder / 'compare_checks'
+    run([str(compiler), *flags, '-o' + str(checks), 'compare_checks.dpr'], cwd=folder)
+    output = run([str(checks)])
+    require(output.stdout.strip().endswith('All shared compare check bodies passed'), 'Compare completion marker missing')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(compare_methods)} shared compare test bodies passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -254,7 +272,13 @@ def capstone_child(manifest: Path) -> int:
             if count:
                 try:
                     item = output[0]
-                    decoded = item.mnemonic.decode('ascii') + ' ' + item.op_str.decode('ascii')
+                    decoded_mnemonic = item.mnemonic.decode('ascii')
+                    decoded_operands = item.op_str.decode('ascii')
+                    decoded = decoded_mnemonic + ' ' + decoded_operands
+                    if verify_evex_db.compare_alias(case['asm'], decoded_mnemonic) or verify_evex_db.integer_compare_alias(case['asm'], decoded_mnemonic):
+                        wanted = re.search(r'\b(v\w+)\s+', case['asm']).group(1)
+                        immediate = re.search(r',\s*(-?(?:0x[0-9a-fA-F]+|\d+))\s*$', case['asm']).group(1)
+                        decoded = wanted + ' ' + decoded_operands + ', ' + immediate
                     prefix = 'addr32 ' if blob[0] == 0x67 else ''
                     normalized = request_for(prefix + decoded, content['memory_widths'])
                     equal = comparable_request(normalized) == comparable_request(case['request'])
@@ -370,11 +394,11 @@ def main() -> int:
                 require(value == expected, f'Pascal byte mismatch at {i}: {statements[i]} expected {expected.hex()} actual {value.hex()}')
                 if len(old_values) <= i < len(old_values)+len(refs):
                     require(form == refs[i-len(old_values)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(1260)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(1386)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1260,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':1386,'opmask_forms':13,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[-1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)
