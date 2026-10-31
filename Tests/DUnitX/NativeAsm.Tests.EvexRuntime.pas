@@ -58,6 +58,8 @@ type
     procedure MoveGroup(RequiresVL: Boolean; Kind: TEvexRmKind; Store: Boolean);
     procedure IntegerCase(FormIndex: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
       Rotation, RoundingControl, MemoryMode: Integer);
+    procedure FmaCase(FormIndex, Pattern: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+      RoundingControl, MemoryMode: Integer; Rounding: TEvexRoundingMode = erNone; Disp: Integer = 0);
   public
     [Test] procedure ContextLayoutContract;
     [Test] procedure KernelWrapperGoldenBytes;
@@ -111,6 +113,13 @@ type
     [Test] procedure IntegerFamilyMxcsrPreservation;
     [Test] procedure IntegerFamilyMaskedGuardPage;
     [Test] procedure IntegerFamilyZeroMaskNullBase;
+    [Test] procedure FmaOracleContract;
+    [Test] procedure FmaAllForms;
+    [Test] procedure FmaMaskAndMxcsr;
+    [Test] procedure FmaEmbeddedRounding;
+    [Test] procedure FmaMaskedGuardPage;
+    [Test] procedure FmaZeroMaskNullBase;
+    [Test] procedure FmaCompressedDisplacements;
   end;
 
 implementation
@@ -124,6 +133,8 @@ uses
   NativeAsm.Simd.Types,
   NativeAsm.Avx,
   NativeAsm.Evex.Cpu;
+
+{$I NativeAsm.Tests.EvexFma.RuntimeData.inc}
 
 const
   CLoadVectors: array[0..26] of Byte = (
@@ -767,7 +778,7 @@ var
 begin
   RequireRuntime(RequiresVL);
   Count := 0;
-  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  for I := 0 to 542 do
   begin
     F := TEvexInstructionDb.Form(I);
     if (F^.TupleKind = etkFullMem) or (F^.RequiresVL <> RequiresVL) or not (F^.Layout in [eolRvm, eolRm]) or (F^.RmKind <> Kind) then Continue;
@@ -903,7 +914,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(543), Integer(Count));
+  Assert.AreEqual(Integer(867), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
@@ -962,7 +973,7 @@ var
   F: PEvexDbForm;
 begin
   RequireRuntime(False);
-  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  for I := 0 to 542 do
   begin
     F := TEvexInstructionDb.Form(I);
     if (F^.TupleKind = etkFullMem) or F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
@@ -977,7 +988,7 @@ var
   F: PEvexDbForm;
 begin
   RequireRuntime(False);
-  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  for I := 0 to 542 do
   begin
     F := TEvexInstructionDb.Form(I);
     if (F^.TupleKind = etkFullMem) or F^.RequiresVL or not (F^.Layout in [eolRvm, eolRm]) then Continue;
@@ -1424,7 +1435,7 @@ var
   F: PEvexDbForm;
 begin
   RequireRuntime(False);
-  for I := 0 to TEvexInstructionDb.FormCount - 1 do
+  for I := 0 to 542 do
   begin
     F := TEvexInstructionDb.Form(I);
     if (F^.TupleKind = etkFullMem) or F^.RequiresVL or (F^.RmKind = ermRegister) then Continue;
@@ -1876,6 +1887,208 @@ begin
   for I := 300 to 542 do
     if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
       for Mode := 0 to 1 do IntegerCase(I, 0, Mode = 1, False, 0, 0, 2);
+end;
+
+procedure TEvexRuntimeTests.FmaCase(FormIndex, Pattern: Integer; Mask: Cardinal; Zeroing, Unmasked: Boolean;
+  RoundingControl, MemoryMode: Integer; Rounding: TEvexRoundingMode; Disp: Integer);
+var
+  F: PEvexDbForm;
+  Data, Before: TEvexRuntimeContext;
+  Expected: TEvexRuntimeVector;
+  Options: TEvexOptions;
+  Window, ExpectedMemory: TBytes;
+  Guard: TGuardedRuntimeMemory;
+  Name: string;
+  N, I, Size, RC, Row, ReadBytes: Integer;
+  ExpectedMxcsr: Cardinal;
+begin
+  F := TEvexInstructionDb.Form(FormIndex);
+  RequireRuntime(F^.RequiresVL);
+  N := (FormIndex - 543) div 9;
+  Assert.IsTrue((N >= 0) and (N <= 35));
+  Assert.IsTrue((Pattern >= 0) and (Pattern < CFmaPatternCount));
+  Name := TEvexInstructionDb.MnemonicName(F^.MnemonicIndex);
+  Size := 4;
+  if Odd(N) then Size := 8;
+  Data := Default(TEvexRuntimeContext);
+  for I := 0 to 64 div Size - 1 do
+  begin
+    if Size = 4 then
+    begin
+      Data.Destination.DWords[I] := Cardinal(CFmaInputs[N, Pattern].Destination[I]);
+      Data.Left.DWords[I] := Cardinal(CFmaInputs[N, Pattern].Left[I]);
+      Data.Right.DWords[I] := Cardinal(CFmaInputs[N, Pattern].Right[I]);
+    end
+    else
+    begin
+      Data.Destination.QWords[I] := CFmaInputs[N, Pattern].Destination[I];
+      Data.Left.QWords[I] := CFmaInputs[N, Pattern].Left[I];
+      Data.Right.QWords[I] := CFmaInputs[N, Pattern].Right[I];
+    end;
+  end;
+  Data.Mask := Mask;
+  Data.RequestedMxcsr := $1F84 or (Cardinal(RoundingControl) shl 13);
+  ExpectedMxcsr := Data.RequestedMxcsr;
+  Options := FormOptions(FormIndex, Zeroing, Unmasked);
+  RC := RoundingControl;
+  if Rounding <> erNone then RC := Ord(Rounding) - 1;
+  Row := ((N * CFmaPatternCount + Pattern) * 2 + Ord(Options.Broadcast)) * 4 + RC;
+  Expected := Default(TEvexRuntimeVector);
+  for I := 0 to VectorBytes(F^.RegisterLength) div Size - 1 do
+    if Unmasked or ((Mask and (Cardinal(1) shl I)) <> 0) then
+    begin
+      if Size = 4 then Expected.DWords[I] := Cardinal(CFmaResults[Row].Values[I])
+      else Expected.QWords[I] := CFmaResults[Row].Values[I];
+      if Rounding = erNone then ExpectedMxcsr := ExpectedMxcsr or CFmaResults[Row].Raised[I];
+    end
+    else if not Zeroing then Move(Data.Destination.Bytes[I * Size], Expected.Bytes[I * Size], Size);
+  Guard := nil;
+  try
+    if F^.RmKind in [ermMemory, ermBroadcast] then
+    begin
+      ReadBytes := TX86MemoryOperand.Create(TX86Address.BaseDisp(TX86RegisterRef.Gp(2, xrw64)), F^.RmSize).SizeBytes;
+      if MemoryMode = 0 then
+      begin
+        SetLength(Window, 32768);
+        FillChar(Window[0], Length(Window), $D3);
+        Move(Data.Right, Window[16384 + Disp], ReadBytes);
+        ExpectedMemory := Copy(Window);
+        Data.Memory := @Window[16384];
+      end
+      else if MemoryMode = 1 then
+      begin
+        Assert.AreEqual(Cardinal(1), Mask);
+        Assert.IsFalse(Unmasked);
+        Assert.AreEqual(Integer(0), Disp);
+        Guard := TGuardedRuntimeMemory.Create;
+        SetLength(ExpectedMemory, Integer(Guard.PageSize));
+        FillChar(ExpectedMemory[0], Length(ExpectedMemory), $D3);
+        Move(Data.Right, ExpectedMemory[Length(ExpectedMemory) - Size], Size);
+        Move(ExpectedMemory[0], Guard.Base^, Length(ExpectedMemory));
+        Data.Memory := Guard.At(Integer(Guard.PageSize) - Size);
+      end
+      else
+      begin
+        Assert.AreEqual(Integer(2), MemoryMode);
+        Assert.AreEqual(Cardinal(0), Mask);
+        Assert.AreEqual(Integer(0), Disp);
+        Assert.IsFalse(Unmasked);
+        Data.Memory := nil;
+      end;
+    end;
+    Before := Data;
+    RunForm(FormIndex, Data, Options, Rounding, False, Disp);
+    CheckVector(Expected, Data.Output, Name + ' single-rounded FMA result');
+    Assert.AreEqual(Cardinal(Mask and $FFFF), Cardinal(Data.MaskAfter), Name + ' read-only mask');
+    Assert.AreEqual(Cardinal(ExpectedMxcsr), Cardinal(Data.ResultMxcsr), Name + ' active-lane exception flags');
+    Assert.IsTrue(CompareMem(@Before.Left, @Data.Left, 256), Name + ' input context unchanged');
+    if Guard <> nil then Assert.IsTrue(CompareMem(Guard.Base, @ExpectedMemory[0], Length(ExpectedMemory)), Name + ' guard input unchanged')
+    else if Length(Window) <> 0 then Assert.IsTrue(CompareMem(@Window[0], @ExpectedMemory[0], Length(Window)), Name + ' memory input unchanged');
+  finally
+    Guard.Free;
+  end;
+end;
+
+procedure TEvexRuntimeTests.FmaOracleContract;
+var
+  N, RC, Row: Integer;
+  Expected: UInt64;
+begin
+  Assert.AreEqual(Integer(10), Integer(CFmaPatternCount));
+  Assert.AreEqual(Integer(36), Integer(Length(CFmaInputs)));
+  Assert.AreEqual(Integer(2880), Integer(Length(CFmaResults)));
+  for N := 0 to 5 do
+    for RC := 0 to 3 do
+    begin
+      Row := ((N * CFmaPatternCount + 1) * 2) * 4 + RC;
+      if Odd(N) then Expected := UInt64($B970000000000000) else Expected := UInt64($A8800000);
+      Assert.IsTrue(CFmaResults[Row].Values[0] = Expected, '132/213/231 fused cancellation, not mul/add');
+      Assert.AreEqual(Byte(0), Byte(CFmaResults[Row].Raised[0]));
+    end;
+end;
+
+procedure TEvexRuntimeTests.FmaAllForms;
+var
+  I, Pattern, RC: Integer;
+begin
+  RequireRuntime(True);
+  for I := 543 to 866 do
+    for Pattern := 0 to CFmaPatternCount - 1 do
+      for RC := 0 to 3 do FmaCase(I, Pattern, 0, False, True, RC, 0);
+end;
+
+procedure TEvexRuntimeTests.FmaMaskAndMxcsr;
+var
+  I, RC, Pattern, Mode: Integer;
+  Mask: Cardinal;
+begin
+  RequireRuntime(True);
+  for I := 543 to 866 do
+    for RC := 0 to 3 do
+      for Pattern := 0 to 1 do
+        for Mode := 0 to 3 do
+        begin
+          Mask := 0;
+          if Mode >= 2 then Mask := $A55A;
+          FmaCase(I, Pattern * 6, Mask, Odd(Mode), False, RC, 0);
+        end;
+end;
+
+procedure TEvexRuntimeTests.FmaEmbeddedRounding;
+var
+  N, Pattern, RC: Integer;
+  Rounding: TEvexRoundingMode;
+begin
+  RequireRuntime(False);
+  for N := 0 to 35 do
+    for Pattern := 0 to CFmaPatternCount - 1 do
+      for RC := 0 to 3 do
+        for Rounding := erNearest to erTruncate do
+          FmaCase(543 + N * 9 + 6, Pattern, 0, False, True, RC, 0, Rounding);
+end;
+
+procedure TEvexRuntimeTests.FmaMaskedGuardPage;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 543 to 866 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do FmaCase(I, 0, 1, Mode = 1, False, 0, 1);
+end;
+
+procedure TEvexRuntimeTests.FmaZeroMaskNullBase;
+var
+  I, Mode: Integer;
+begin
+  RequireRuntime(True);
+  for I := 543 to 866 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+      for Mode := 0 to 1 do FmaCase(I, 6, 0, Mode = 1, False, 0, 2);
+end;
+
+procedure TEvexRuntimeTests.FmaCompressedDisplacements;
+var
+  I, J, Scale, Disp: Integer;
+begin
+  RequireRuntime(True);
+  for I := 543 to 866 do
+    if TEvexInstructionDb.Form(I)^.RmKind in [ermMemory, ermBroadcast] then
+    begin
+      Scale := TEvexInstructionDb.Form(I)^.TupleScale;
+      for J := 0 to 5 do
+      begin
+        case J of
+          0: Disp := -128 * Scale;
+          1: Disp := 127 * Scale;
+          2: Disp := -129 * Scale;
+          3: Disp := 128 * Scale;
+          4: Disp := Scale + 1;
+        else Disp := -Scale - 1;
+        end;
+        FmaCase(I, 0, $A55A, False, False, 0, 0, erNone, Disp);
+      end;
+    end;
 end;
 
 {$I NativeAsm.Tests.EvexInteger.Oracle.inc}

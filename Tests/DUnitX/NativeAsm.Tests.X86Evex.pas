@@ -259,8 +259,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(543), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(71), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(867), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(107), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -1919,8 +1919,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(543), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(71), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(867), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(107), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2835,8 +2835,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(543), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(71), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(867), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(107), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
   Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
   Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));

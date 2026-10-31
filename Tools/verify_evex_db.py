@@ -14,6 +14,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import generate_evex_db as gen
 import generate_evex_integer_family_tests as families
+import generate_evex_fma_family_tests as fma
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.X86Evex.pas'
@@ -28,6 +29,9 @@ INTEGER_INVALID_REFERENCE = ROOT / 'Tests' / 'References' / 'evex_integer_invali
 FAMILY_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInteger.Families.inc'
 FAMILY_REFERENCE = ROOT / 'Tests/References/evex_integer_families_reference.s'
 FAMILY_INVALID_REFERENCE = ROOT / 'Tests/References/evex_integer_families_invalid.json'
+FMA_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexFma.Golden.inc'
+FMA_REFERENCE = ROOT / 'Tests/References/evex_fma_reference.s'
+FMA_INVALID_REFERENCE = ROOT / 'Tests/References/evex_fma_invalid.json'
 
 
 def require(condition: bool, message: str) -> None:
@@ -80,9 +84,12 @@ def verify_generator(data: bytes) -> int:
     require(names[40:44] == ['vpaddd', 'vpaddq', 'vpsubd', 'vpsubq'], 'Existing ZMM1 mnemonic IDs changed')
     require(hashlib.sha256('\n'.join(records[:300]).encode()).hexdigest() == '0623c4f70c6efe9bf42053dfed3a1a9d13570d388e78fc27997caa4eee415fa6', 'Existing ZMM1 form metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:300]).encode()).hexdigest() == '10076608a0e3fa72b6edfa3f8ca733e9d58747d1e6b0fe202772472483bdb5a2', 'Existing ZMM1 signatures/IDs changed')
-    require(tuple(names[44:]) == families.NAMES, 'Existing ZMM2 mnemonic IDs changed')
+    require(tuple(names[44:71]) == families.NAMES, 'Existing ZMM2 mnemonic IDs changed')
     families.reviewed()
-    require(len(records) == 543, 'Expected 543 reviewed EVEX forms')
+    fma.reviewed()
+    require(hashlib.sha256('\n'.join(records[:543]).encode()).hexdigest() == '11f36f0dc16653a2bdaab6334beb17b94a8aa766ece2c05df38fa50fb8755819', 'Existing ZMM2 form metadata changed')
+    require(hashlib.sha256('\n'.join(sigs[:543]).encode()).hexdigest() == 'fca3744b27de35bba96cae75e3b39151e9e8d0f4099c0e60f2228805fdccd00b', 'Existing ZMM2 signatures/IDs changed')
+    require(len(records) == 867, 'Expected 867 reviewed EVEX forms')
     require(names[:4] == ['vaddpd', 'vaddps', 'vpxord', 'vpxorq'], 'Existing ZMM mnemonic IDs changed')
     old_signatures = []
     for name, bits in [('vaddpd', 64), ('vaddps', 32), ('vpxord', 32), ('vpxorq', 64)]:
@@ -237,7 +244,7 @@ def verify_generator(data: bytes) -> int:
     item = copy.deepcopy(source)
     item['version'] = 4
     bad_inputs.append(json.dumps(item).encode())
-    for index in range(44, 71):
+    for index in range(44, 107):
         for key, value in [('extension', 'AVX512DQ'), ('tuple', 'quarter'), ('w', 2), ('broadcast_bits', 16), ('sae', 1), ('embedded_rounding', 1)]:
             item = copy.deepcopy(source)
             item['instructions'][index][key] = value
@@ -253,14 +260,14 @@ def verify_generator(data: bytes) -> int:
 
 
 def golden_bytes() -> tuple[list[bytes], list[str]]:
-    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig')
+    text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig')
     arrays = re.findall(r'CheckBytes\(\[([^\]]+)\]', text)
     values = []
     for array in arrays:
         tokens = [value.strip() for value in array.split(',')]
         require(all(re.fullmatch(r'\$[0-9A-F]{2}', token) for token in tokens), 'Malformed Golden byte literal')
         values.append(bytes(int(token[1:], 16) for token in tokens))
-    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii')
+    reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii')
     rows = re.findall(r'^evex_(\d+):\n  ([^\n]+)$', reference, re.M)
     require(len(values) == len(rows) and bool(rows), 'Assembler and DUnitX Golden counts differ')
     require([int(index) for index, _ in rows] == list(range(len(rows))), 'Assembler case labels are not consecutive')
@@ -277,6 +284,8 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
     require(hashlib.sha256('\n'.join(statements[:1210]).encode()).hexdigest() == 'b1b4dcc11636b567eba128ed9e4a8a6d7716ce90d243d162c5d85c43f91be641', 'Existing ZMM0 reference instructions changed')
     require(hashlib.sha256(b''.join(values[:1470])).hexdigest() == 'e1d64ac21318ad889501310538bcd25ae508999ef469c990791f264ef2ddd419', 'Existing ZMM1 Golden bytes changed')
     require(hashlib.sha256('\n'.join(statements[:1470]).encode()).hexdigest() == '2c62daaa437827dda0ada4c838ec4b12f67ffd43e68e5f7db403a1d8078c8b54', 'Existing ZMM1 reference instructions changed')
+    require(hashlib.sha256(b''.join(values[:8760])).hexdigest() == '1c240c3d9227cab613628f631d57eafe5123f15d79f29f1eec78c508e92d7489', 'Existing ZMM2 Golden bytes changed')
+    require(hashlib.sha256('\n'.join(statements[:8760]).encode()).hexdigest() == 'ab49efea4e148673e993e2b6382cfc79b307f8a80b0c305203b2843b7ef2372a', 'Existing ZMM2 assembler references changed')
     coverage, vsib_coverage, move_coverage = set(), set(), set()
     source = json.loads(gen.SOURCE.read_bytes())
     by_name = {item['mnemonic']: item for item in source['instructions']}
@@ -332,7 +341,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         work = Path(directory)
         outputs = []
         combined = work / 'combined.s'
-        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
+        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
         for name in ['as', 'clang']:
             obj, binary = work / (name + '.o'), work / (name + '.bin')
             command = [tools[name], '--64', '--fatal-warnings', str(combined), '-o', str(obj)] if name == 'as' else [tools[name], '-c', '-target', 'x86_64-unknown-linux-gnu', '-Wa,--fatal-warnings', str(combined), '-o', str(obj)]
@@ -372,6 +381,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         verify_invalid_assembly(tools, work, ARITHMETIC_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, INTEGER_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, FAMILY_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, FMA_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

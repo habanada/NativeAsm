@@ -73,16 +73,16 @@ def reviewed() -> list[dict]:
     return instructions[40:71]
 
 
-def positive_cases() -> dict[str, list[tuple[str, int]]]:
+def positive_cases(names: tuple[str, ...] = NAMES, first_form: int = 300, size_fn=family_size) -> dict[str, list[tuple[str, int]]]:
     result = {group: [] for group in GROUPS}
-    for n, name in enumerate(NAMES):
-        size = family_size(name)
+    for n, name in enumerate(names):
+        size = size_fn(name)
         for wi, (bits, vector, mem) in enumerate(((128, 'xmm', 'xmmword'), (256, 'ymm', 'ymmword'), (512, 'zmm', 'zmmword'))):
             def add(group: str, kind: int = 0, mask: int = 1, zero: bool = False, ids: tuple[int, int, int] = (17, 18, 31), address: str = 'r13+r12*4+64', addr32: bool = False) -> None:
                 target = f'{vector}{ids[0]}' + (f'{{k{mask}}}' if mask else '') + ('{z}' if zero else '')
                 rm = f'{vector}{ids[2]}' if kind == 0 else f'{mem} ptr [{address}]' if kind == 1 else f'{"dword" if size == 4 else "qword"} ptr [{address}]{{1to{bits // (size * 8)}}}'
                 prefix = 'addr32 ' if addr32 else ''
-                result[group].append((f'{prefix}{{evex}} {name} {target}, {vector}{ids[1]}, {rm}', 300 + n * 9 + wi * 3 + kind))
+                result[group].append((f'{prefix}{{evex}} {name} {target}, {vector}{ids[1]}, {rm}', first_form + n * 9 + wi * 3 + kind))
             for kind in range(3):
                 for mask, zero in ((0, False), (1, False), (7, True)):
                     add('FamilyAllForms', kind, mask, zero)
@@ -104,10 +104,10 @@ def positive_cases() -> dict[str, list[tuple[str, int]]]:
     return result
 
 
-def negatives() -> dict:
+def negatives(names: tuple[str, ...] = NAMES, size_fn=family_size) -> dict:
     result = []
-    for name in NAMES:
-        size = family_size(name)
+    for name in names:
+        size = size_fn(name)
         for bits, v, other, mem in ((128, 'xmm', 'ymm', 'xmmword'), (256, 'ymm', 'zmm', 'ymmword'), (512, 'zmm', 'xmm', 'zmmword')):
             prefix = f'{{evex}} {name} '
             normal = f'{v}1{{k1}}, {v}2'

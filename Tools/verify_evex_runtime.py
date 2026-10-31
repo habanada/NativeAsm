@@ -15,6 +15,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import generate_evex_integer_family_tests as families
+import generate_evex_fma_family_tests as fma
 
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexRuntime.pas'
@@ -56,7 +57,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 543 and len(names) == 71, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 867 and len(names) == 107, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -66,7 +67,7 @@ def static_check(db: list[dict]) -> None:
     require(b'\n' not in raw.replace(b'\r\n', b''), 'Pascal source must use CRLF')
     declarations = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
     implementations = re.findall(r'procedure TEvexRuntimeTests\.(\w+)\s*(?:;|\()', text)
-    require(len(declarations) == 52 and len(set(declarations)) == 52, 'Expected 52 runtime fixture methods')
+    require(len(declarations) == 59 and len(set(declarations)) == 59, 'Expected 59 runtime fixture methods')
     require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
     guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
     require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
@@ -96,16 +97,16 @@ def static_check(db: list[dict]) -> None:
     require('Integer(94), Integer(Count)' in vector_group and 'Integer(47), Integer(Count)' in vector_group, 'Packed arithmetic runtime group inventory')
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
-            require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 181, 'F-only form count')
-    require(sum(f['needs_vl'] for f in db) == 362, 'F+VL form count')
+            require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
+    require(sum(not f['needs_vl'] for f in db) == 289, 'F-only form count')
+    require(sum(f['needs_vl'] for f in db) == 578, 'F+VL form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
         require(b'\n' not in data.replace(b'\r\n', b''), f'{suffix} must use CRLF')
         require(data.count(b'DUnitX\\NativeAsm.Tests.EvexRuntime.pas') == 1, f'{suffix} integration count')
     ET.parse(ROOT / 'Tests/NativeAsmDUnitXTests.dproj')
-    print('Static contracts: 52 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
+    print('Static contracts: 59 methods, explicit opt-in, CPU/form gates, MXCSR finally, project integration OK')
     print('These text-level checks do not compile or execute Pascal.')
 
 
@@ -296,7 +297,7 @@ def cases(db: list[dict]) -> list[dict]:
     require(len(result) == 2950, 'Review Existing ZMM1 runtime case count')
     require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == 'db61e886fc6d45d7c50172df27bce288813e74f858ed18fa9034a1e0243e4e85', 'Existing ZMM1 case metadata changed')
     require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == 'ebccd2e6940648fcaa909f612b2dbb63cc6b28a207083ba523264e90f9c9e7d8', 'Existing ZMM1 runtime instructions changed')
-    for f in db[300:]:
+    for f in db[300:543]:
         require(f['name'] in families.NAMES and f['Layout'] == 'eolRvm', 'Review integer runtime family')
         for zero in (False, True):
             add(f, zero=zero)
@@ -311,24 +312,56 @@ def cases(db: list[dict]) -> list[dict]:
                 n = int(f['TupleScale'])
                 for disp in (-128*n, 127*n, -129*n, 128*n, n+1, -n-1):
                     add(f, disp=disp)
-    for f in db[300:]:
+    for f in db[300:543]:
         for rotation in range(16):
             add(f, 'integer', mask=0xFFFF, unmasked=True, rotation=rotation, memory_mode=0)
-    for f in db[300:]:
+    for f in db[300:543]:
         if f['RmKind'] == 'ermRegister':
             for rc in range(4):
                 for mode in range(5):
                     add(f, 'integer', rc=rc, unmasked=mode == 0, mask=0 if mode in (1, 2) else 0xA55A,
                         zero=mode in (2, 4), rotation=0, memory_mode=0)
-    for f in db[300:]:
+    for f in db[300:543]:
         if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
             for zero in (False, True):
                 add(f, 'integer', mask=1, zero=zero, rotation=0, memory_mode=1)
-    for f in db[300:]:
+    for f in db[300:543]:
         if f['RmKind'] in ('ermMemory', 'ermBroadcast'):
             for zero in (False, True):
                 add(f, 'integer', mask=0, zero=zero, rotation=0, memory_mode=2)
     require(len(result) == 10483, 'Review Existing ZMM2 runtime case count')
+    require(hashlib.sha256(json.dumps(result, sort_keys=True, separators=(',', ':')).encode()).hexdigest() == '2ec598bec8b5e8b90818ff84bad48612fa9b052cb939614d23d95f5f1d7e264a', 'Existing ZMM2 runtime metadata changed')
+    require(hashlib.sha256('\n'.join(instruction(db[c['form']], c) for c in result).encode()).hexdigest() == '574dece962f18b6e9530589e944c21f037d3ccc6765f79421a03028369efb2c1', 'Existing ZMM2 runtime instructions changed')
+    for f in db[543:]:
+        for pattern in range(fma.PATTERNS):
+            for rc in range(4):
+                add(f, 'fma', pattern=pattern, rc=rc, mask=0, unmasked=True, memory_mode=0)
+    for f in db[543:]:
+        for rc in range(4):
+            for pattern in (0, 6):
+                for mode in range(4):
+                    add(f, 'fma', pattern=pattern, rc=rc, mask=0 if mode < 2 else 0xA55A, zero=bool(mode % 2), memory_mode=0)
+    for f in db[543:]:
+        if f['SupportsEmbeddedRounding'] == 'True':
+            for pattern in range(fma.PATTERNS):
+                for rc in range(4):
+                    for rounding in range(1, 5):
+                        add(f, 'fma', pattern=pattern, rc=rc, mode=rounding, mask=0, unmasked=True, memory_mode=0)
+    for f in db[543:]:
+        if f['RmKind'] != 'ermRegister':
+            for zero in (False, True):
+                add(f, 'fma', pattern=0, mask=1, zero=zero, memory_mode=1)
+    for f in db[543:]:
+        if f['RmKind'] != 'ermRegister':
+            for zero in (False, True):
+                add(f, 'fma', pattern=6, mask=0, zero=zero, memory_mode=2)
+    for f in db[543:]:
+        if f['RmKind'] != 'ermRegister':
+            scale = int(f['TupleScale'])
+            for disp in (-128*scale, 127*scale, -129*scale, 128*scale, scale+1, -scale-1):
+                add(f, 'fma', pattern=0, memory_mode=0, disp=disp)
+    require(len(result) == 41731, 'Review Existing ZMM3 runtime case count')
+
 
     require({c['form'] for c in result} == set(range(len(db))), 'Reference cases must cover every form')
     return result
@@ -607,6 +640,47 @@ def native_case(lib, f: dict, c: dict, code: bytes, index: int) -> None:
                 if memory_mode != 2:
                     ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
                     put(data, 344, 'Q', memory_base+offset)
+        elif c['kind'] == 'fma':
+            n = (f['id'] - 543) // 9
+            size = fma.element_size(f['name'])
+            fmt = 'I' if size == 4 else 'Q'
+            for lane in range(64 // size):
+                d, l, r = fma.input_lane(n, c['pattern'], lane)
+                put(data, 128+lane*size, fmt, d)
+                put(data, lane*size, fmt, l)
+                put(data, 64+lane*size, fmt, r)
+            mxcsr = 0x1F84 | (c['rc'] << 13)
+            put(data, 328, 'I', mxcsr)
+            values, flags = fma.oracle(n, c['pattern'], f['RmKind'] == 'ermBroadcast', c['mode']-1 if c['mode'] else c['rc'])
+            expected = bytearray(64)
+            for lane in range(f['width'] // size):
+                if c['unmasked'] or c['mask'] & (1 << lane):
+                    put(expected, lane*size, fmt, values[lane])
+                    if not c['mode']: mxcsr |= flags[lane]
+                elif not c['zero']:
+                    expected[lane*size:(lane+1)*size] = data[128+lane*size:128+(lane+1)*size]
+            if f['RmKind'] != 'ermRegister':
+                memory_mode = c['memory_mode']
+                if memory_mode == 0:
+                    memory_size, offset = 32768, 16384+c['disp']
+                    allocation = ctypes.create_string_buffer(memory_size)
+                    memory_base = ctypes.addressof(allocation)
+                    memory_expected = bytearray(b'\xd3' * memory_size)
+                    memory_expected[offset:offset+f['size']] = data[64:64+f['size']]
+                elif memory_mode == 1:
+                    require(c['mask'] == 1 and not c['unmasked'] and c['disp'] == 0, 'Masked FMA guard fixture')
+                    page = ctypes.c_size_t()
+                    guard = lib.evex_reference_guard(ctypes.byref(page))
+                    require(bool(guard), 'Guard allocation failed')
+                    memory_base, memory_size = guard, page.value
+                    offset = memory_size-size
+                    memory_expected = bytearray(b'\xd3' * memory_size)
+                    memory_expected[offset:offset+size] = data[64:64+size]
+                else:
+                    require(memory_mode == 2 and c['mask'] == 0 and not c['unmasked'] and c['disp'] == 0, 'Null FMA fixture')
+                if memory_mode != 2:
+                    ctypes.memmove(memory_base, bytes(memory_expected), memory_size)
+                    put(data, 344, 'Q', memory_base+offset-c['disp'])
         elif c['kind'] == 'move':
             mxcsr = 0x1F85
             put(data, 328, 'I', mxcsr)
@@ -808,6 +882,47 @@ def native_integer_family_controls(db: list[dict], tests: list[dict], folder: Pa
     print('Integer family negative controls: 8 defective kernels detected by vector oracles, not by crashes')
 
 
+def native_fma_controls(db: list[dict], tests: list[dict], folder: Path, library: Path) -> None:
+    setup, finish = fixture_check(folder)
+    controls = [
+        ('wrong_132_order', 'vfmadd132ps', 0, 0, 0, False, 'vfmadd213ps', 'vector mismatch'),
+        ('swapped_213_sources', 'vfmadd213pd', 0, 0, 0, False, None, 'vector mismatch'),
+        ('lost_negative_product', 'vfnmadd231ps', 0, 0, 0, False, 'vfmadd231ps', 'vector mismatch'),
+        ('wrong_addend_sign', 'vfnmsub213pd', 0, 0, 0, False, 'vfnmadd213pd', 'vector mismatch'),
+        ('reversed_alternating_parity', 'vfmaddsub132ps', 0, 0, 0, False, 'vfmsubadd132ps', 'vector mismatch'),
+        ('wrong_fma_element_width', 'vfmadd231pd', 0, 0, 0, False, 'vfmadd231ps', 'vector mismatch'),
+        ('separately_rounded_mul_add', 'vfmadd132ps', 1, 0, 0, False, None, 'vector mismatch'),
+        ('lost_fma_rounding', 'vfmadd213pd', 2, 3, 1, False, None, 'vector mismatch'),
+        ('lost_fma_sae', 'vfmadd132ps', 6, 1, 0, False, None, 'MXCSR'),
+        ('lost_fma_zeroing', 'vfmsub231ps', 0, 0, 0, True, None, 'vector mismatch')]
+    for name, mnemonic, pattern, mode, rc, zero, replacement, diagnostic in controls:
+        c = next(c for c in tests if c['kind'] == 'fma' and db[c['form']]['name'] == mnemonic
+                 and not db[c['form']]['needs_vl'] and db[c['form']]['RmKind'] == 'ermRegister'
+                 and c['pattern'] == pattern and c['mode'] == mode and c['rc'] == rc
+                 and c['unmasked'] == (not zero) and c['zero'] == zero and c['mask'] == 0)
+        original = instruction(db[c['form']], c)
+        if replacement:
+            defective = original.replace(mnemonic, replacement, 1)
+        elif name == 'swapped_213_sources':
+            defective = original.replace('zmm1, zmm2', 'zmm2, zmm1', 1)
+        elif name == 'separately_rounded_mul_add':
+            defective = 'vmulps zmm0, zmm0, zmm2\nvaddps zmm0, zmm0, zmm1'
+        elif name == 'lost_fma_zeroing':
+            defective = original.replace('{z}', '', 1)
+        else:
+            defective = re.sub(r',?\s*\{r[nudz]-sae\}', '', original)
+        require(defective != original, 'Ineffective FMA defect control: '+name)
+        blob, _ = assemble('.intel_syntax noprefix\n.text\n'+setup+'\n'+defective+'\n'+finish+'\n', name, folder)
+        manifest = folder / (name+'.json')
+        manifest.write_text(json.dumps({'library': str(library), 'forms': db, 'cases': [c], 'kernels': [blob.hex()]}))
+        result = subprocess.run([sys.executable, str(Path(__file__).resolve()), '--native-child', str(manifest)], capture_output=True, text=True, timeout=120)
+        if result.returncode == 77:
+            print('SKIP: FMA defect controls require AVX512F; not counted as detected')
+            return
+        require(result.returncode == 1 and diagnostic in result.stderr, 'FMA control did not detect expected error: '+name+'\n'+result.stdout+result.stderr)
+    print('FMA negative controls: 10 defective kernels detected by results/flags, including separate mul/add, not by crashes')
+
+
 def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], folder: Path) -> None:
     require(sys.platform == 'linux' and platform.machine().lower() in ('x86_64', 'amd64'), 'Native reference runner supports Linux x86_64 only')
     library = folder / 'evex_runtime_host.so'
@@ -824,6 +939,7 @@ def native_reference(db: list[dict], tests: list[dict], kernels: list[bytes], fo
     native_arithmetic_controls(db, tests, folder, library)
     native_integer_controls(db, tests, folder, library)
     native_integer_family_controls(db, tests, folder, library)
+    native_fma_controls(db, tests, folder, library)
 
 
 def main() -> int:

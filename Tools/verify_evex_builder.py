@@ -115,8 +115,10 @@ def runtime_offline_checks(compiler: Path, units: Path, folder: Path, checked: b
     text = normalized(fixture.read_text(encoding='utf-8-sig'))
     include = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexInteger.Oracle.inc'
     (folder / include.name).write_bytes(include.read_bytes())
+    include = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexFma.RuntimeData.inc'
+    (folder / include.name).write_bytes(include.read_bytes())
     methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
-    require(len(methods) == len(set(methods)) == 52, 'Runtime fixture method inventory')
+    require(len(methods) == len(set(methods)) == 59, 'Runtime fixture method inventory')
     text = text.replace('DUnitX.TestFramework', 'NativeAsm.RuntimeProbeAssertions')
     text = text.replace('[TestFixture]', '').replace('[Test]', '')
     text = text.replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexRuntimeTests);', '')
@@ -195,7 +197,7 @@ end.
 ''', encoding='utf-8')
     runner = 'program runtime_offline_checks; uses SysUtils, DUnitX.Exceptions, NativeAsm.Tests.EvexRuntime; var T: TEvexRuntimeTests; Passed, Ignored: Integer; begin Passed := 0; Ignored := 0; T := TEvexRuntimeTests.Create; try\n'
     runner += ''.join(f"Writeln('{name}'); try T.{name}; Inc(Passed); except on E: ETestIgnored do Inc(Ignored); end;\n" for name in methods)
-    runner += "finally T.Free; end; if (Passed <> 5) or (Ignored <> 47) then raise Exception.Create('Runtime offline pass/ignore contract'); Writeln('Runtime offline: 5 passed, 47 ignored'); end.\n"
+    runner += "finally T.Free; end; if (Passed <> 6) or (Ignored <> 53) then raise Exception.Create('Runtime offline pass/ignore contract'); Writeln('Runtime offline: 6 passed, 53 ignored'); end.\n"
     (folder / 'runtime_offline_checks.dpr').write_text(runner, encoding='utf-8')
     flags = ['-n', '-Mdelphi', '-dWIN64', '-B', '-vew', '-Fu' + str(units / 'rtl'), '-Fu' + str(units / 'rtl-objpas'),
              '-Fu' + str(units / 'rtl-generics'), '-Fu' + str(folder), '-Fi' + str(folder)]
@@ -205,9 +207,9 @@ end.
     env = os.environ.copy()
     env.pop('NATIVEASM_EVEX_RUNTIME', None)
     output = run([str(exe)], env=env)
-    require(output.stdout.strip().endswith('Runtime offline: 5 passed, 47 ignored'), 'Runtime offline completion marker')
-    print(f'FPC {"checked" if checked else "optimized"} runtime fixture: compiled; 5 offline bodies passed, 47 runtime bodies ignored. Fail-closed API/execution stubs, NOT DUnitX/Windows.')
-    return {'offline_passed': 5, 'runtime_ignored': 47, 'windows_apis_executed': False}
+    require(output.stdout.strip().endswith('Runtime offline: 6 passed, 53 ignored'), 'Runtime offline completion marker')
+    print(f'FPC {"checked" if checked else "optimized"} runtime fixture: compiled; 6 offline bodies passed, 53 runtime bodies ignored. Fail-closed API/execution stubs, NOT DUnitX/Windows.')
+    return {'offline_passed': 6, 'runtime_ignored': 53, 'windows_apis_executed': False}
 
 
 PUBLIC_METHODS = """
@@ -246,7 +248,7 @@ def static_check() -> int:
     require(all(definitions.count(m) == 1 for m in methods), 'Builder test declaration/definition mismatch')
     require('B.Pxor(XMM0, XMM1).Vaddps(YMM0, YMM1, YMM2).Andn(RAX, RCX, RDX)' in tests, 'Existing helper coexistence check missing')
     require('for Mode := 0 to 3 do CheckPendingPrefix(P, Mode)' in tests and 'CheckPendingPrefix(P, 5)' in tests, 'Valid/invalid pending-prefix matrix missing')
-    require('for Mode := 6 to 67 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests, 'Integer pending-prefix regression matrix missing')
+    require('for Mode := 6 to 139 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests and "'vfmsubadd231pd'" in tests, 'Integer pending-prefix regression matrix missing')
     for path in [TEST, ROOT/'Tests/Standalone/NativeAsm.EncodingProbe.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dproj']:
         data = path.read_bytes()
         require(b'\n' not in data.replace(b'\r\n',b''), f'CRLF required: {path.name}')
@@ -347,17 +349,17 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(golden)]} == set(range(543)), 'Builder EVEX coverage incomplete')
+            require({f for f,_ in actual[:len(golden)]} == set(range(867)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
                 mutations = mutation_checks(compiler, units, exe.parent)
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 23, 'integer_methods_per_profile': 28, 'evex_forms': 543, 'opmask_forms': 13,
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'evex_forms': 867, 'opmask_forms': 13,
                   'legacy_standalone_per_profile': {'static_db_regression': 'passed', 'encoding_passed': 277, 'encoding_failed': 0},
                   'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
-                  'runtime_fixture_per_profile': {'offline_passed': 5, 'runtime_ignored': 47, 'windows_apis_executed': False}}
+                  'runtime_fixture_per_profile': {'offline_passed': 6, 'runtime_ignored': 53, 'windows_apis_executed': False}}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,(_,v) in zip(statements, requests, outputs[1])]
             report['capstone'] = pascal.check_capstone(args.capstone, args.asan, cases, sizes, folder)

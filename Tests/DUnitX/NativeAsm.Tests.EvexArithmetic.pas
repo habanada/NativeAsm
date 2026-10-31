@@ -43,12 +43,19 @@ type
     [Test] procedure BroadcastTupleBoundaries;
     [Test] procedure AddressBytes;
     [Test] procedure AliasBytes;
+    [Test] procedure FmaAllForms;
+    [Test] procedure FmaRegisterBanks;
+    [Test] procedure FmaMasks;
+    [Test] procedure FmaTupleBoundaries;
+    [Test] procedure FmaAddresses;
+    [Test] procedure FmaAliases;
+    [Test] procedure FmaRounding;
   end;
 
 implementation
 
 const
-  Names: array[0..5] of string = ('vmulps', 'vmulpd', 'vsubps', 'vsubpd', 'vdivps', 'vdivpd');
+  {$I NativeAsm.Tests.EvexFma.Data.inc}
   Widths: array[0..2] of TX86RegisterWidth = (xrw128, xrw256, xrw512);
   Lengths: array[0..2] of TDbVectorLength = (dbvl128, dbvl256, dbvl512);
   Sizes: array[0..2] of TX86MemorySize = (xms128, xms256, xms512);
@@ -125,27 +132,25 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(543), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(71), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(867), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(107), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
   begin
-    Assert.AreEqual(Integer(34 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
-    Assert.AreEqual(Integer(9), TEvexInstructionDb.MnemonicFormCount(34 + N));
+    Assert.AreEqual(Integer(MnemonicIds[N]), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
+    Assert.AreEqual(Integer(9), TEvexInstructionDb.MnemonicFormCount(MnemonicIds[N]));
     for W := 0 to 2 do
       for Kind := 0 to 2 do
       begin
-        F := 210 + N * 9 + W * 3 + Kind;
-        Assert.AreEqual(F, TEvexInstructionDb.MnemonicFormIndex(34 + N, W * 3 + Kind));
-        Assert.AreEqual(Integer(34 + N), Integer(TEvexInstructionDb.Form(F)^.MnemonicIndex));
+        F := FormStarts[N] + W * 3 + Kind;
+        Assert.AreEqual(F, TEvexInstructionDb.MnemonicFormIndex(MnemonicIds[N], W * 3 + Kind));
+        Assert.AreEqual(Integer(MnemonicIds[N]), Integer(TEvexInstructionDb.Form(F)^.MnemonicIndex));
       end;
   end;
 end;
 
 procedure TEvexArithmeticTests.FeatureTupleAndRoundingMetadata;
-const
-  Opcodes: array[0..5] of Byte = ($59, $59, $5C, $5C, $5E, $5E);
 var
   N, W, Kind, Index, Scale: Integer;
   F: PEvexDbForm;
@@ -154,10 +159,10 @@ begin
     for W := 0 to 2 do
       for Kind := 0 to 2 do
       begin
-        Index := 210 + N * 9 + W * 3 + Kind;
+        Index := FormStarts[N] + W * 3 + Kind;
         F := TEvexInstructionDb.Form(Index);
         Assert.AreEqual(Byte(Opcodes[N]), Byte(F^.Opcode));
-        Assert.IsTrue(F^.OpcodeMap = dbom1);
+        if N < 6 then Assert.IsTrue(F^.OpcodeMap = dbom1) else Assert.IsTrue(F^.OpcodeMap = dbom2);
         Assert.IsTrue(F^.Layout = eolRvm);
         Assert.IsTrue(F^.TupleKind = etkFull);
         Assert.IsTrue(F^.VectorLength = Lengths[W]);
@@ -179,7 +184,7 @@ begin
         else
         begin
           Assert.IsTrue(F^.W = dbw0);
-          Assert.IsTrue(F^.MandatoryPrefix = mpNone);
+          if N < 6 then Assert.IsTrue(F^.MandatoryPrefix = mpNone) else Assert.IsTrue(F^.MandatoryPrefix = mp66);
         end;
         Scale := 0;
         if Kind = 0 then Assert.IsTrue(F^.RmSize = xmsUnspecified)
@@ -212,7 +217,7 @@ begin
     for W := 0 to 2 do
       for Kind := 0 to 2 do
       begin
-        F := 210 + N * 9 + W * 3 + Kind;
+        F := FormStarts[N] + W * 3 + Kind;
         Ops := OperandsFor(N, W, Kind);
         Options := O(0, False, Kind = 2);
         Assert.AreEqual(F, TEvexInstructionEncoder.SelectForm(Names[N], Ops, Options));
@@ -379,9 +384,9 @@ begin
     for W := 0 to 2 do
       for Kind := 0 to 2 do
       begin
-        F := 210 + N * 9 + W * 3 + Kind;
+        F := FormStarts[N] + W * 3 + Kind;
         Ops := OperandsFor(N, W, Kind);
-        for Other := 210 + N * 9 to 218 + N * 9 do
+        for Other := FormStarts[N] to FormStarts[N] + 8 do
           if Other <> F then
           begin
             Raised := False;
@@ -396,6 +401,12 @@ procedure TEvexArithmeticTests.RejectUnknownAndScalarNames;
 begin
   Reject('', [V(0), V(1), V(2)], O);
   Reject('unknown', [V(0), V(1), V(2)], O);
+  Reject('vfmadd132ss', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vfmadd213sd', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vfmadd231ph', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vfmsub132ss', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vfnmadd213sd', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
+  Reject('vfnmsub231ss', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
   Reject('vmulss', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
   Reject('vdivsd', [V(0, xrw128), V(1, xrw128), V(2, xrw128)], O);
 end;
@@ -877,6 +888,8 @@ begin
   CheckBytes([$62, $A1, $FD, $49, $5E, $C9], Encode(261, 'vdivpd', [V(17, xrw512), V(0, xrw512), V(17, xrw512)], O(1, False, False), erNone));
   CheckBytes([$62, $81, $85, $41, $5E, $CF], Encode(261, 'vdivpd', [V(17, xrw512), V(31, xrw512), V(31, xrw512)], O(1, False, False), erNone));
 end;
+
+{$I NativeAsm.Tests.EvexFma.Golden.inc}
 
 initialization
   TDUnitX.RegisterTestFixture(TEvexArithmeticTests);
