@@ -79,6 +79,7 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.InstructionEncoding.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.X86Encoding.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.X86Selection.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.X86Evex.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Win64Frame.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "instructions": [
+    {"mnemonic": "vaddpd", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64},
+    {"mnemonic": "vaddps", "extension": "AVX512F", "opcode": "58", "map": "0F", "pp": "none", "w": 0, "broadcast_bits": 32},
+    {"mnemonic": "vpxord", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 32},
+    {"mnemonic": "vpxorq", "extension": "AVX512F", "opcode": "EF", "map": "0F", "pp": "66", "w": 1, "broadcast_bits": 64}
+  ]
+}
