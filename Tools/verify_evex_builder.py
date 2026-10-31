@@ -162,7 +162,7 @@ end.
 interface
 uses SysUtils;
 type
-  EProbeRuntimePrerequisite = class(Exception);
+  ERuntimePrerequisiteFailure = class(Exception);
   TLogLevel = (Information);
   TProbeRunner = class
     procedure Log(Level: TLogLevel; const Message: string);
@@ -174,9 +174,9 @@ type
     class procedure AreEqual(Expected, Actual: Integer; const Message: string = ''); overload; static;
     class procedure AreEqual(Expected, Actual: Cardinal; const Message: string = ''); overload; static;
     class procedure AreEqual(Expected, Actual: UInt64; const Message: string = ''); overload; static;
-    class procedure Fail(const Message: string); static;
     class procedure IsTrue(Value: Boolean; const Message: string = ''); static;
     class procedure IsFalse(Value: Boolean; const Message: string = ''); static;
+    class procedure Fail(const Message: string = ''); static;
   end;
 implementation
 var Runner: TProbeRunner;
@@ -190,23 +190,19 @@ class procedure Assert.AreEqual(Expected, Actual: Cardinal; const Message: strin
 begin if Expected <> Actual then raise Exception.Create('Cardinal mismatch: ' + Message); end;
 class procedure Assert.AreEqual(Expected, Actual: UInt64; const Message: string);
 begin if Expected <> Actual then raise Exception.Create('UInt64 mismatch: ' + Message); end;
-class procedure Assert.Fail(const Message: string);
-begin
-  if Message = 'EVEX runtime not enabled: set NATIVEASM_EVEX_RUNTIME=1' then
-    raise EProbeRuntimePrerequisite.Create(Message);
-  raise Exception.Create(Message);
-end;
 class procedure Assert.IsTrue(Value: Boolean; const Message: string);
 begin if not Value then raise Exception.Create('Expected True: ' + Message); end;
 class procedure Assert.IsFalse(Value: Boolean; const Message: string);
 begin if Value then raise Exception.Create('Expected False: ' + Message); end;
+class procedure Assert.Fail(const Message: string);
+begin raise ERuntimePrerequisiteFailure.Create(Message); end;
 initialization Runner := TProbeRunner.Create;
 finalization Runner.Free;
 end.
 ''', encoding='utf-8')
-    runner = 'program runtime_offline_checks; uses SysUtils, NativeAsm.RuntimeProbeAssertions, NativeAsm.Tests.EvexRuntime; var T: TEvexRuntimeTests; Passed, Blocked: Integer; begin Passed := 0; Blocked := 0; T := TEvexRuntimeTests.Create; try\n'
-    runner += ''.join(f"Writeln('{name}'); try T.{name}; Inc(Passed); except on E: EProbeRuntimePrerequisite do Inc(Blocked); end;\n" for name in methods)
-    runner += "finally T.Free; end; if (Passed <> 7) or (Blocked <> 58) then raise Exception.Create('Runtime offline pass/prerequisite contract'); Writeln('Runtime offline: 7 passed, 58 blocked'); end.\n"
+    runner = 'program runtime_offline_checks; uses SysUtils, NativeAsm.RuntimeProbeAssertions, NativeAsm.Tests.EvexRuntime; var T: TEvexRuntimeTests; Passed, Failed: Integer; begin Passed := 0; Failed := 0; T := TEvexRuntimeTests.Create; try\n'
+    runner += ''.join(f"Writeln('{name}'); try T.{name}; Inc(Passed); except on E: ERuntimePrerequisiteFailure do begin if Pos('EVEX runtime not enabled:', E.Message) <> 1 then raise; Inc(Failed); end; end;\n" for name in methods)
+    runner += "finally T.Free; end; if (Passed <> 7) or (Failed <> 58) then raise Exception.Create('Runtime offline pass/fail contract'); Writeln('Runtime offline: 7 passed, 58 prerequisite failures'); end.\n"
     (folder / 'runtime_offline_checks.dpr').write_text(runner, encoding='utf-8')
     flags = ['-n', '-Mdelphi', '-dWIN64', '-B', '-vew', '-Fu' + str(units / 'rtl'), '-Fu' + str(units / 'rtl-objpas'),
              '-Fu' + str(units / 'rtl-generics'), '-Fu' + str(folder), '-Fi' + str(folder)]
@@ -216,9 +212,9 @@ end.
     env = os.environ.copy()
     env.pop('NATIVEASM_EVEX_RUNTIME', None)
     output = run([str(exe)], env=env)
-    require(output.stdout.strip().endswith('Runtime offline: 7 passed, 58 blocked'), 'Runtime offline completion marker')
-    print(f'FPC {"checked" if checked else "optimized"} runtime fixture: compiled; 7 offline bodies passed, 58 runtime bodies blocked. Fail-closed API/execution stubs, NOT DUnitX/Windows.')
-    return {'offline_passed': 7, 'runtime_blocked': 58, 'windows_apis_executed': False}
+    require(output.stdout.strip().endswith('Runtime offline: 7 passed, 58 prerequisite failures'), 'Runtime offline completion marker')
+    print(f'FPC {"checked" if checked else "optimized"} runtime fixture: compiled; 7 offline bodies passed, 58 expected prerequisite failures. Fail-closed API/execution stubs, NOT DUnitX/Windows.')
+    return {'offline_passed': 7, 'runtime_prerequisite_failures': 58, 'windows_apis_executed': False}
 
 
 PUBLIC_METHODS = """
@@ -259,7 +255,7 @@ def static_check() -> int:
     require(all(definitions.count(m) == 1 for m in methods), 'Builder test declaration/definition mismatch')
     require('B.Pxor(XMM0, XMM1).Vaddps(YMM0, YMM1, YMM2).Andn(RAX, RCX, RDX)' in tests, 'Existing helper coexistence check missing')
     require('for Mode := 0 to 3 do CheckPendingPrefix(P, Mode)' in tests and 'CheckPendingPrefix(P, 5)' in tests, 'Valid/invalid pending-prefix matrix missing')
-    require('for Mode := 6 to 387 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests and "'vfmsubadd231pd'" in tests and "'vptestnmq'" in tests and "'vinsertf32x4'" in tests and "'vextracti64x4'" in tests and "'vpmullq'" in tests and "'vextracti32x8'" in tests and "'vcvtqq2ps'" in tests and "'vcvttps2uqq'" in tests, 'EVEX pending-prefix regression matrix missing')
+    require('for Mode := 6 to 399 do CheckPendingPrefix(P, Mode)' in tests and "'vpmuludq'" in tests and "'vfmsubadd231pd'" in tests and "'vptestnmq'" in tests and "'vinsertf32x4'" in tests and "'vextracti64x4'" in tests and "'vpmullq'" in tests and "'vextracti32x8'" in tests and "'vcvtqq2ps'" in tests and "'vcvttps2uqq'" in tests, 'EVEX pending-prefix regression matrix missing')
     for path in [TEST, ROOT/'Tests/Standalone/NativeAsm.EncodingProbe.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dpr', ROOT/'Tests/NativeAsmDUnitXTests.dproj']:
         data = path.read_bytes()
         require(b'\n' not in data.replace(b'\r\n',b''), f'CRLF required: {path.name}')
@@ -363,17 +359,17 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
-            require({f for f,_ in actual[:len(golden)]} == set(range(1893)), 'Builder EVEX coverage incomplete')
+            require({f for f,_ in actual[:len(golden)]} == set(range(1929)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
                 mutations = mutation_checks(compiler, units, exe.parent)
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'dq_convert_methods_per_profile': 15, 'bw_methods_per_profile': 12, 'bw_pack_methods_per_profile': 12, 'bw_compare_methods_per_profile': 14, 'evex_forms': 1893, 'opmask_forms': 13,
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'dq_convert_methods_per_profile': 15, 'bw_methods_per_profile': 12, 'bw_pack_methods_per_profile': 12, 'bw_compare_methods_per_profile': 14, 'bw_shift_methods_per_profile': 14, 'evex_forms': 1929, 'opmask_forms': 13,
                   'legacy_standalone_per_profile': {'static_db_regression': 'passed', 'encoding_passed': 277, 'encoding_failed': 0},
                   'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
-                  'runtime_fixture_per_profile': {'offline_passed': 7, 'runtime_blocked': 58, 'windows_apis_executed': False}}
+                  'runtime_fixture_per_profile': {'offline_passed': 7, 'runtime_prerequisite_failures': 58, 'windows_apis_executed': False}}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,(_,v) in zip(statements, requests, outputs[-1])]
             report['capstone'] = pascal.check_capstone(args.capstone, args.asan, cases, sizes, folder)

@@ -108,8 +108,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1893), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(246), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1929), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(252), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vpermilpd zmm, m64bcst, imm8', TEvexInstructionDb.SourceSignature(1169));
   for N := 0 to High(FixedImmediateNames) do
   begin

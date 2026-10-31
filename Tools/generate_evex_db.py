@@ -55,6 +55,15 @@ BW_ENCODINGS = {
     'vpshufb': ('0F38', '00'),
 }
 
+BW_WORD_SHIFTS = {
+    'vpsllw': ('vmi', '0F', '71', 0, 6),
+    'vpsrlw': ('vmi', '0F', '71', 0, 2),
+    'vpsraw': ('vmi', '0F', '71', 0, 4),
+    'vpsllvw': ('rvm', '0F38', '12', 1, None),
+    'vpsrlvw': ('rvm', '0F38', '10', 1, None),
+    'vpsravw': ('rvm', '0F38', '11', 1, None),
+}
+
 BW_K_ENCODINGS = {
     'vpcmpeqb': ('kvm', '0F', '74', 0),
     'vpcmpeqw': ('kvm', '0F', '75', 0),
@@ -93,10 +102,10 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
     if layout in VECTOR_LAYOUTS:
         if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (0, 32, 64):
             raise ValueError(f'Invalid EVEX broadcast width for {name}')
-        if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout in ('rvm', 'kvm', 'kvmi') and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
+        if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout in ('rvm', 'vmi', 'kvm', 'kvmi') and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
             raise ValueError(f'Unsupported non-broadcast EVEX family for {name}')
         if item.get('extension') == 'AVX512BW':
-            if not ((layout == 'rvm' and (item['map'], item['opcode']) == BW_ENCODINGS.get(name) and item['w'] == 0) or ((layout, item['map'], item['opcode'], item['w']) == BW_K_ENCODINGS.get(name))) or item['pp'] != '66' or item['tuple'] != 'full' or item['broadcast_bits'] != 0 or item['embedded_rounding'] or item['sae']:
+            if not ((layout == 'rvm' and (item['map'], item['opcode']) == BW_ENCODINGS.get(name) and item['w'] == 0) or ((layout, item['map'], item['opcode'], item['w']) == BW_K_ENCODINGS.get(name)) or (layout, item['map'], item['opcode'], item['w'], item.get('fixed_reg')) == BW_WORD_SHIFTS.get(name)) or item['pp'] != '66' or item['tuple'] != 'full' or item['broadcast_bits'] != 0 or item['embedded_rounding'] or item['sae']:
                 raise ValueError(f'Invalid AVX512BW full-vector encoding for {name}')
         if type(item['embedded_rounding']) is not bool:
             raise ValueError(f'Invalid embedded rounding capability for {name}')

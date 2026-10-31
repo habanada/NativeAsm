@@ -3122,7 +3122,13 @@
     {"mnemonic": "vpcmpb", "extension": "AVX512BW", "opcode": "3F", "map": "0F3A", "pp": "66", "w": 0, "broadcast_bits": 0, "embedded_rounding": false, "layout": "kvmi", "tuple": "full", "sae": false},
     {"mnemonic": "vpcmpub", "extension": "AVX512BW", "opcode": "3E", "map": "0F3A", "pp": "66", "w": 0, "broadcast_bits": 0, "embedded_rounding": false, "layout": "kvmi", "tuple": "full", "sae": false},
     {"mnemonic": "vpcmpw", "extension": "AVX512BW", "opcode": "3F", "map": "0F3A", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "kvmi", "tuple": "full", "sae": false},
-    {"mnemonic": "vpcmpuw", "extension": "AVX512BW", "opcode": "3E", "map": "0F3A", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "kvmi", "tuple": "full", "sae": false}
+    {"mnemonic": "vpcmpuw", "extension": "AVX512BW", "opcode": "3E", "map": "0F3A", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "kvmi", "tuple": "full", "sae": false},
+    {"mnemonic": "vpsllw", "extension": "AVX512BW", "opcode": "71", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 0, "embedded_rounding": false, "layout": "vmi", "tuple": "full", "sae": false, "fixed_reg": 6},
+    {"mnemonic": "vpsrlw", "extension": "AVX512BW", "opcode": "71", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 0, "embedded_rounding": false, "layout": "vmi", "tuple": "full", "sae": false, "fixed_reg": 2},
+    {"mnemonic": "vpsraw", "extension": "AVX512BW", "opcode": "71", "map": "0F", "pp": "66", "w": 0, "broadcast_bits": 0, "embedded_rounding": false, "layout": "vmi", "tuple": "full", "sae": false, "fixed_reg": 4},
+    {"mnemonic": "vpsllvw", "extension": "AVX512BW", "opcode": "12", "map": "0F38", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "rvm", "tuple": "full", "sae": false},
+    {"mnemonic": "vpsrlvw", "extension": "AVX512BW", "opcode": "10", "map": "0F38", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "rvm", "tuple": "full", "sae": false},
+    {"mnemonic": "vpsravw", "extension": "AVX512BW", "opcode": "11", "map": "0F38", "pp": "66", "w": 1, "broadcast_bits": 0, "embedded_rounding": false, "layout": "rvm", "tuple": "full", "sae": false}
   ],
   "form_groups": [
     {
@@ -5926,6 +5932,24 @@
     {"mnemonic": "vpcmpw", "vector_bits": 512},
     {"mnemonic": "vpcmpuw", "vector_bits": 128},
     {"mnemonic": "vpcmpuw", "vector_bits": 256},
-    {"mnemonic": "vpcmpuw", "vector_bits": 512}
+    {"mnemonic": "vpcmpuw", "vector_bits": 512},
+    {"mnemonic": "vpsllw", "vector_bits": 128},
+    {"mnemonic": "vpsllw", "vector_bits": 256},
+    {"mnemonic": "vpsllw", "vector_bits": 512},
+    {"mnemonic": "vpsrlw", "vector_bits": 128},
+    {"mnemonic": "vpsrlw", "vector_bits": 256},
+    {"mnemonic": "vpsrlw", "vector_bits": 512},
+    {"mnemonic": "vpsraw", "vector_bits": 128},
+    {"mnemonic": "vpsraw", "vector_bits": 256},
+    {"mnemonic": "vpsraw", "vector_bits": 512},
+    {"mnemonic": "vpsllvw", "vector_bits": 128},
+    {"mnemonic": "vpsllvw", "vector_bits": 256},
+    {"mnemonic": "vpsllvw", "vector_bits": 512},
+    {"mnemonic": "vpsrlvw", "vector_bits": 128},
+    {"mnemonic": "vpsrlvw", "vector_bits": 256},
+    {"mnemonic": "vpsrlvw", "vector_bits": 512},
+    {"mnemonic": "vpsravw", "vector_bits": 128},
+    {"mnemonic": "vpsravw", "vector_bits": 256},
+    {"mnemonic": "vpsravw", "vector_bits": 512}
   ]
 }
