@@ -204,7 +204,7 @@ def runtime_data() -> str:
         lines.append('    (')
         for pattern in range(PATTERNS):
             lanes = [input_lane(n,pattern,lane) for lane in range(64//element_size(NAMES[n]))]
-            fields = '; '.join(key+': '+vector([row[k] for row in lanes]) for k,key in enumerate(('Destination','Left','Right')))
+            fields = ';\r\n       '.join(key+': '+vector([row[k] for row in lanes]) for k,key in enumerate(('Destination','Left','Right')))
             lines.append('      ('+fields+')'+(',' if pattern < PATTERNS-1 else ''))
         lines.append('    )'+(',' if n < len(NAMES)-1 else ''))
     lines.extend(['  );', f'  CFmaResults: array[0..{len(NAMES)*PATTERNS*8-1}] of TFmaResult = ('])

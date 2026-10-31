@@ -41,6 +41,14 @@ def require(cond: bool, msg: str) -> None:
 
 
 def main() -> int:
+    for directory in (SRC, ROOT / "Tests"):
+        for path in directory.rglob("*"):
+            if path.suffix.lower() not in (".pas", ".inc", ".dpr", ".dpk"):
+                continue
+            for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                require(len(line) <= 1023,
+                        f"{path.relative_to(ROOT)}:{number} exceeds the Delphi line length limit")
+
     subprocess.run([sys.executable, str(ROOT / "Tools" / "verify_instruction_db.py")],
                    check=True, cwd=ROOT)
 

@@ -88,6 +88,7 @@ def verify_generator(data: bytes) -> int:
     generated = gen.generate(data)
     require(gen.OUTPUT.read_bytes() == generated.encode('utf-8'), 'EVEX generated database is stale')
     require('\n' not in generated.replace('\r\n', ''), 'Generated EVEX database is not CRLF')
+    require(all(len(line) <= 1023 for line in generated.splitlines()), 'Generated EVEX source exceeds the Delphi line length limit')
     require(hashlib.sha256(data).hexdigest() in generated, 'EVEX source hash is missing')
     records = form_records(generated)
     sigs = signatures(generated)

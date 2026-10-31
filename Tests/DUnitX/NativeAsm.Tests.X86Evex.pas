@@ -31,6 +31,7 @@ type
     function VectorOperand(ID: Integer; VectorLength: TDbVectorLength): TX86Operand;
     function VsibOperands(FormIndex: Integer): TArray<TX86Operand>;
     function FormOperands(FormIndex: Integer): TArray<TX86Operand>;
+    function FormLengthHint(FormIndex: Integer): TEvexVectorLengthHint;
     function CompleteCpuStatus: TCpuAvx512Status;
   public
     [Test] procedure IndependentDatabaseAndLegacyCount;
@@ -378,8 +379,8 @@ begin
   O[0] := Zmm(1);
   O[1] := Zmm(2);
   O[2] := Zmm(3);
-  Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm('vsubps', O, Options(0, False, False)));
-  ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode('vsubps', O); end);
+  Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm('unknown_evex_mnemonic', O, Options(0, False, False)));
+  ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode('unknown_evex_mnemonic', O); end);
   ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(4, O, Options(0, False, False)); end);
   ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode('vaddps', [O[0], O[1]]); end);
 end;
@@ -415,20 +416,24 @@ procedure TEvexEncodingTests.FeatureMetadata;
 var
   I: Integer;
   F: PEvexDbForm;
-  Extensions: TEvexExtensions;
-  NeedsVL: Boolean;
+  Extensions, Expected: TEvexExtensions;
+  NeedsVL, ExpectedRounding, ExpectedSae: Boolean;
 begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
     Extensions := TEvexInstructionDb.RequiredExtensions(I);
-    if I < 36 then NeedsVL := I >= 12
-    else if I < 84 then NeedsVL := ((I - 36) mod 3) <> 2
-    else NeedsVL := ((I - 84) mod 9) < 6;
-    Assert.IsTrue(eeAVX512F in Extensions);
-    Assert.AreEqual(Boolean(NeedsVL), Boolean(eeAVX512VL in Extensions));
-    Assert.AreEqual(Boolean(NeedsVL), Boolean(F^.RequiresVL));
-    Assert.AreEqual(Boolean((I = 0) or (I = 3)), Boolean(F^.SupportsEmbeddedRounding));
+    NeedsVL := F^.VectorLength <> dbvl512;
+    if I < 1410 then Expected := [eeAVX512F] else Expected := [eeAVX512DQ];
+    if NeedsVL then Include(Expected, eeAVX512VL);
+    Assert.IsTrue(Extensions = Expected, IntToStr(I));
+    Assert.AreEqual(Boolean(NeedsVL), Boolean(F^.RequiresVL), IntToStr(I));
+    ExpectedRounding := (F^.VectorLength = dbvl512) and (F^.RmKind = ermRegister) and
+      (F^.MnemonicIndex in [0, 1, 34..39, 71..106, 189..194, 197, 198]);
+    ExpectedSae := (F^.VectorLength = dbvl512) and (F^.RmKind = ermRegister) and
+      (F^.MnemonicIndex in [20..24, 150, 151, 195, 196, 199, 200]);
+    Assert.AreEqual(ExpectedRounding, F^.SupportsEmbeddedRounding, IntToStr(I));
+    Assert.AreEqual(ExpectedSae, F^.SupportsSae, IntToStr(I));
   end;
 end;
 
@@ -443,36 +448,14 @@ begin
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     F := TEvexInstructionDb.Form(I);
-    if F^.Layout = eolRvm then
-    begin
-      SetLength(O, 3);
-      O[0] := VectorOperand(31, F^.VectorLength);
-      O[1] := VectorOperand(16, F^.VectorLength);
-      if F^.RmKind = ermRegister then O[2] := VectorOperand(17, F^.VectorLength)
-      else O[2] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 64), F^.RmSize);
-      Opt := Options(7, True, F^.RmKind = ermBroadcast);
-    end
-    else if F^.Layout = eolRm then
-    begin
-      SetLength(O, 2);
-      O[0] := VectorOperand(31, F^.RegisterLength);
-      if F^.RmKind = ermRegister then O[1] := VectorOperand(17, F^.RmRegisterLength)
-      else O[1] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 64), F^.RmSize);
-      Opt := Options(7, True, F^.RmKind = ermBroadcast);
-    end
-    else if F^.Layout = eolMr then
-    begin
-      O := FormOperands(I);
-      Opt := Options(7, False, False);
-    end
-    else
-    begin
-      O := VsibOperands(I);
-      Opt := Options(7, False, False);
-    end;
-    Assert.AreEqual(Integer(I), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt));
+    O := FormOperands(I);
+    Opt := Options(7, not (F^.Layout in [eolGather, eolScatter, eolKvm, eolKvmi, eolMr]) and
+      not ((F^.Layout = eolMri) and (F^.RmKind = ermMemory)), F^.RmKind = ermBroadcast);
+    Assert.AreEqual(I, TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex),
+      O, Opt, erNone, False, FormLengthHint(I)), IntToStr(I));
     A := TEvexInstructionEncoder.EncodeForm(I, O, Opt);
-    B := TEvexInstructionEncoder.Encode(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt);
+    B := TEvexInstructionEncoder.Encode(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex),
+      O, Opt, erNone, False, FormLengthHint(I));
     CheckBytes(A, B);
   end;
 end;
@@ -1895,18 +1878,42 @@ end;
 function TEvexEncodingTests.FormOperands(FormIndex: Integer): TArray<TX86Operand>;
 var
   F: PEvexDbForm;
-  RmIndex: Integer;
+  RmIndex, RegIndex, Count, ImmIndex: Integer;
 begin
   F := TEvexInstructionDb.Form(FormIndex);
   if F^.Layout in [eolGather, eolScatter] then Exit(VsibOperands(FormIndex));
-  if F^.Layout = eolMr then
-    Exit(TArray<TX86Operand>.Create(Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), F^.RmSize), VectorOperand(17, F^.RegisterLength)));
-  if F^.Layout = eolRvm then RmIndex := 2 else RmIndex := 1;
-  SetLength(Result, RmIndex + 1);
-  Result[0] := VectorOperand(17, F^.RegisterLength);
+  RegIndex := 0;
+  ImmIndex := -1;
+  case F^.Layout of
+    eolRvm, eolKvm: begin RmIndex := 2; Count := 3; end;
+    eolRvmi, eolKvmi: begin RmIndex := 2; Count := 4; ImmIndex := 3; end;
+    eolRm: begin RmIndex := 1; Count := 2; end;
+    eolRmi, eolVmi: begin RmIndex := 1; Count := 3; ImmIndex := 2; end;
+    eolMr: begin RmIndex := 0; RegIndex := 1; Count := 2; end;
+    eolMri: begin RmIndex := 0; RegIndex := 1; Count := 3; ImmIndex := 2; end;
+  else
+    raise EInvalidOpException.Create('Unsupported EVEX test operand layout');
+  end;
+  SetLength(Result, Count);
+  if F^.Layout in [eolKvm, eolKvmi] then
+    Result[RegIndex] := TX86Operand.RegOp(TX86RegisterRef.Mask(3))
+  else
+    Result[RegIndex] := VectorOperand(17, F^.RegisterLength);
   if RmIndex = 2 then Result[1] := VectorOperand(18, F^.VectorLength);
   if F^.RmKind = ermRegister then Result[RmIndex] := VectorOperand(19, F^.RmRegisterLength)
   else Result[RmIndex] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), F^.RmSize);
+  if ImmIndex >= 0 then Result[ImmIndex] := TX86Operand.ImmOp(3);
+end;
+
+function TEvexEncodingTests.FormLengthHint(FormIndex: Integer): TEvexVectorLengthHint;
+begin
+  case TEvexInstructionDb.Form(FormIndex)^.VectorLength of
+    dbvl128: Result := evlh128;
+    dbvl256: Result := evlh256;
+    dbvl512: Result := evlh512;
+  else
+    raise EInvalidOpException.Create('Vector length expected in EVEX test');
+  end;
 end;
 
 procedure TEvexEncodingTests.StableTupleAndSaeMetadata;
@@ -2008,19 +2015,19 @@ begin
     if F^.SupportsSae then
     begin
       Inc(Supported);
-      Assert.AreEqual(Integer(I), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True));
+      Assert.AreEqual(Integer(I), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True, FormLengthHint(I)));
       A := TEvexInstructionEncoder.EncodeForm(I, O, Opt, erNone, True);
-      B := TEvexInstructionEncoder.Encode(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True);
+      B := TEvexInstructionEncoder.Encode(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True, FormLengthHint(I));
       CheckBytes(A, B);
       Assert.AreEqual(Byte($10), Byte(A[3] and $70));
     end
     else
     begin
-      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True));
+      Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex), O, Opt, erNone, True, FormLengthHint(I)));
       ExpectEvexError(procedure begin TEvexInstructionEncoder.EncodeForm(I, O, Opt, erNone, True); end);
     end;
   end;
-  Assert.AreEqual(Integer(5), Integer(Supported));
+  Assert.AreEqual(Integer(11), Integer(Supported));
 end;
 
 procedure TEvexEncodingTests.RejectsSaeRoundingCombinations;
@@ -2282,7 +2289,7 @@ end;
 
 procedure TEvexEncodingTests.SaeApiDefaultsUnchanged;
 var
-  I: Integer;
+  I, Selected: Integer;
   O: TArray<TX86Operand>;
   Opt: TEvexOptions;
   Name: string;
@@ -2293,11 +2300,23 @@ begin
     O := FormOperands(I);
     Opt := Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast);
     Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
-    A := TEvexInstructionEncoder.Encode(Name, O, Opt);
-    B := TEvexInstructionEncoder.Encode(Name, O, Opt, erNone, False);
+    Selected := TEvexInstructionEncoder.SelectForm(Name, O, Opt);
+    Assert.AreEqual(Selected, TEvexInstructionEncoder.SelectForm(Name, O, Opt, erNone, False));
+    if Selected < 0 then
+    begin
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode(Name, O, Opt); end);
+      ExpectEvexError(procedure begin TEvexInstructionEncoder.Encode(Name, O, Opt, erNone, False); end);
+      A := TEvexInstructionEncoder.EncodeForm(I, O, Opt);
+      B := TEvexInstructionEncoder.Encode(Name, O, Opt, erNone, False, FormLengthHint(I));
+    end
+    else
+    begin
+      Assert.AreEqual(I, Selected, IntToStr(I));
+      A := TEvexInstructionEncoder.Encode(Name, O, Opt);
+      B := TEvexInstructionEncoder.Encode(Name, O, Opt, erNone, False);
+    end;
     CheckBytes(A, B);
-    Assert.AreEqual(Integer(I), TEvexInstructionEncoder.SelectForm(Name, O, Opt, erNone, False));
-    if TEvexInstructionDb.Form(I)^.RmKind <> ermRegister then Continue;
+    if (Selected < 0) or (TEvexInstructionDb.Form(I)^.RmKind <> ermRegister) then Continue;
     A := TEvexInstructionEncoder.Encode(Name, O);
     B := TEvexInstructionEncoder.Encode(Name, O, Options(0, False, False), erNone, False);
     CheckBytes(A, B);
@@ -2370,6 +2389,7 @@ begin
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
     S.CpuAvx512VL := False;
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.VectorLength = dbvl512), IntToStr(I));
+    S := CompleteCpuStatus;
     S.CpuAvx512DQ := False;
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension = eeAVX512F), IntToStr(I));
     S := CompleteCpuStatus;

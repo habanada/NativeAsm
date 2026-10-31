@@ -72,7 +72,9 @@ def static_check(db: list[dict]) -> None:
     require(all(implementations.count(name) == 1 for name in declarations), 'Missing/duplicate test implementation')
     guard = text.split('procedure TEvexRuntimeTests.RequireRuntime', 1)[1].split('procedure TEvexRuntimeTests.RunForm', 1)[0]
     require("GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1'" in guard, 'Explicit runtime opt-in lost')
-    require(guard.count('SkipRuntime(') == 2 and 'raise ETestIgnored.Create(Reason)' in text and 'TDUnitX.CurrentRunner.Log(TLogLevel.Information, Reason)' in text and 'TEvexCpuFeatures.Supports(Required)' in guard, 'Runtime skip/gate contract')
+    require(guard.count('FailRuntimePrerequisite(') == 2 and 'Assert.Fail(Reason);' in text and 'TDUnitX.CurrentRunner.Log(TLogLevel.Information, Reason)' in text and 'TEvexCpuFeatures.Supports(Required)' in guard, 'Runtime prerequisite/gate contract')
+    require('[Ignore' not in text and 'ETestIgnored' not in text and 'Assert.Pass' not in text,
+            'Runtime tests must execute or report unmet prerequisites without being ignored or reported as passed')
     body = text.split('procedure TEvexRuntimeTests.RunForm', 1)[1].split('procedure TEvexRuntimeTests.VectorCase', 1)[0]
     require(body.index('RequireRuntime(') < body.index('TExecutableCode.Create'), 'Executable allocation before gate')
     require(body.index('TEvexCpuFeatures.SupportsForm') < body.index('TEvexInstructionEncoder.EncodeForm'), 'Per-form gate missing')

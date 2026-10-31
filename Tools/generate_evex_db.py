@@ -231,6 +231,13 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     return instructions, groups
 
 
+def format_numeric_array(values: list[int]) -> str:
+    return ',\r\n'.join(
+        '    ' + ', '.join(str(value) for value in values[start:start + 16])
+        for start in range(0, len(values), 16)
+    )
+
+
 def generate(data: bytes) -> str:
     instructions, groups = parse_source(data)
     names = {item['mnemonic']: index for index, item in enumerate(instructions)}
@@ -346,16 +353,16 @@ def generate(data: bytes) -> str:
         ',\r\n'.join(f"    '{item['mnemonic']}'" for item in instructions),
         '  );',
         f'  CEvexMnemonicLookupOrder: array[0..{len(instructions) - 1}] of Word = (',
-        '    ' + ', '.join(str(i) for i in sorted(range(len(instructions)), key=lambda i: instructions[i]['mnemonic'])),
+        format_numeric_array(sorted(range(len(instructions)), key=lambda i: instructions[i]['mnemonic'])),
         '  );',
         f'  CEvexMnemonicFormStart: array[0..{len(instructions) - 1}] of Word = (',
-        '    ' + ', '.join(str(i) for i in starts),
+        format_numeric_array(starts),
         '  );',
         f'  CEvexMnemonicFormCount: array[0..{len(instructions) - 1}] of Byte = (',
-        '    ' + ', '.join(str(len(values)) for values in indices),
+        format_numeric_array([len(values) for values in indices]),
         '  );',
         f'  CEvexMnemonicFormIndices: array[0..{len(flat_indices) - 1}] of Word = (',
-        '    ' + ', '.join(str(i) for i in flat_indices),
+        format_numeric_array(flat_indices),
         '  );',
         f'  CEvexForms: array[0..{len(form_lines) - 1}] of TEvexDbForm = (',
         ',\r\n'.join(form_lines),
@@ -369,7 +376,10 @@ def generate(data: bytes) -> str:
         'end.',
         ''
     ]
-    return '\r\n'.join(result)
+    output = '\r\n'.join(result)
+    if any(len(line) > 1023 for line in output.splitlines()):
+        raise ValueError('Generated EVEX source exceeds the Delphi line length limit')
+    return output
 
 
 def main() -> None:

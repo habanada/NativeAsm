@@ -134,7 +134,6 @@ implementation
 
 uses
   Winapi.Windows,
-  DUnitX.Exceptions,
   NativeAsm.Types,
   NativeAsm.Builder,
   NativeAsm.Extensions,
@@ -662,10 +661,10 @@ begin
   CheckBytes(Expected.Bytes, Actual.Bytes, Name);
 end;
 
-procedure SkipRuntime(const Reason: string);
+procedure FailRuntimePrerequisite(const Reason: string);
 begin
   TDUnitX.CurrentRunner.Log(TLogLevel.Information, Reason);
-  raise ETestIgnored.Create(Reason);
+  Assert.Fail(Reason);
 end;
 
 procedure TEvexRuntimeTests.RequireRuntime(RequiresVL: Boolean);
@@ -673,11 +672,11 @@ var
   Required: TEvexExtensions;
 begin
   if System.SysUtils.GetEnvironmentVariable('NATIVEASM_EVEX_RUNTIME') <> '1' then
-    SkipRuntime('EVEX runtime disabled: set NATIVEASM_EVEX_RUNTIME=1 after CPU-gate acceptance');
+    FailRuntimePrerequisite('EVEX runtime not enabled: set NATIVEASM_EVEX_RUNTIME=1');
   Required := [eeAVX512F];
   if RequiresVL then Include(Required, eeAVX512VL);
   if not TEvexCpuFeatures.Supports(Required) then
-    SkipRuntime('EVEX runtime unavailable: CPU/OS state or required F/VL feature missing');
+    FailRuntimePrerequisite('EVEX runtime unavailable: CPU/OS state or required F/VL feature missing');
 end;
 
 procedure TEvexRuntimeTests.RunForm(FormIndex: Integer; var Data: TEvexRuntimeContext; const Options: TEvexOptions;
@@ -693,7 +692,7 @@ var
 begin
   CheckContextLayout;
   RequireRuntime(TEvexInstructionDb.Form(FormIndex)^.RequiresVL);
-  if not TEvexCpuFeatures.SupportsForm(FormIndex) then SkipRuntime('EVEX form not supported by current CPU/OS');
+  if not TEvexCpuFeatures.SupportsForm(FormIndex) then FailRuntimePrerequisite('EVEX form not supported by current CPU/OS');
   Assert.IsTrue((Data.RequestedMxcsr and $1F80) = $1F80, 'Runtime fixture must mask all FP exceptions');
   Assert.IsTrue((Data.RequestedMxcsr and $FFFF0000) = 0, 'MXCSR reserved bits must be zero');
   Name := TEvexInstructionDb.SourceSignature(FormIndex);
