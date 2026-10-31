@@ -23,10 +23,10 @@ type
 
   TEvexInstructionEncoder = class sealed
   public
-    class function SelectForm(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone): Integer; static;
-    class function EncodeForm(FormIndex: Integer; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone): TBytes; static;
+    class function SelectForm(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): Integer; static;
+    class function EncodeForm(FormIndex: Integer; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): TBytes; static;
     class function Encode(const Mnemonic: string; const Operands: array of TX86Operand): TBytes; overload; static;
-    class function Encode(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone): TBytes; overload; static;
+    class function Encode(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): TBytes; overload; static;
   end;
 
 implementation
@@ -57,7 +57,7 @@ begin
   if Address.HasIndex and (Address.Index.ID > 15) then Exit(False);
 end;
 
-function VsibFormMatches(const Form: TEvexDbForm; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode): Boolean;
+function VsibFormMatches(const Form: TEvexDbForm; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): Boolean;
 var
   RegIndex, MemIndex: Integer;
   Address: TX86Address;
@@ -65,7 +65,7 @@ var
 begin
   Result := False;
   if Length(Operands) <> 2 then Exit;
-  if (Options.MaskID = 0) or (Options.MaskID > 7) or Options.Zeroing or Options.Broadcast or (Rounding <> erNone) then Exit;
+  if (Options.MaskID = 0) or (Options.MaskID > 7) or Options.Zeroing or Options.Broadcast or (Rounding <> erNone) or SuppressExceptions then Exit;
   if Form.Layout = eolGather then RegIndex := 0 else RegIndex := 1;
   MemIndex := 1 - RegIndex;
   if not ValidVector(Operands[RegIndex], Form.RegisterLength) then Exit;
@@ -84,14 +84,23 @@ begin
   Result := True;
 end;
 
-function FormMatches(const Form: TEvexDbForm; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode): Boolean;
+function FormMatches(const Form: TEvexDbForm; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): Boolean;
 var
   O: TX86Operand;
+  RmIndex: Integer;
 begin
-  if Form.Layout in [eolGather, eolScatter] then Exit(VsibFormMatches(Form, Operands, Options, Rounding));
+  if Form.Layout in [eolGather, eolScatter] then Exit(VsibFormMatches(Form, Operands, Options, Rounding, SuppressExceptions));
   Result := False;
-  if Length(Operands) <> 3 then Exit;
+  case Form.Layout of
+    eolRvm: RmIndex := 2;
+    eolRm: RmIndex := 1;
+  else
+    Exit;
+  end;
+  if Length(Operands) <> RmIndex + 1 then Exit;
   if (Options.MaskID > 7) or (Options.Zeroing and (Options.MaskID = 0)) then Exit;
+  if SuppressExceptions then
+    if not Form.SupportsSae or (Form.RmKind <> ermRegister) or (Form.VectorLength <> dbvl512) or (Rounding <> erNone) then Exit;
   case Rounding of
     erNone: ;
     erNearest, erDown, erUp, erTruncate:
@@ -99,18 +108,19 @@ begin
   else
     Exit;
   end;
-  if not ValidVector(Operands[0], Form.VectorLength) or not ValidVector(Operands[1], Form.VectorLength) then Exit;
-  O := Operands[2];
+  if not ValidVector(Operands[0], Form.RegisterLength) then Exit;
+  if (Form.Layout = eolRvm) and not ValidVector(Operands[1], Form.VectorLength) then Exit;
+  O := Operands[RmIndex];
   case Form.RmKind of
     ermRegister:
-      Result := not Options.Broadcast and ValidVector(O, Form.VectorLength);
+      Result := not Options.Broadcast and ValidVector(O, Form.RmRegisterLength);
     ermMemory, ermBroadcast:
       Result := (O.Kind = xokMemory) and O.Mem.IsValid and ValidAddress(O.Mem.Address) and
         (O.Mem.Size = Form.RmSize) and (Options.Broadcast = (Form.RmKind = ermBroadcast));
   end;
 end;
 
-class function TEvexInstructionEncoder.SelectForm(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode): Integer;
+class function TEvexInstructionEncoder.SelectForm(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): Integer;
 var
   M, I, F: Integer;
 begin
@@ -120,11 +130,11 @@ begin
   for I := 0 to TEvexInstructionDb.MnemonicFormCount(M) - 1 do
   begin
     F := TEvexInstructionDb.MnemonicFormIndex(M, I);
-    if FormMatches(TEvexInstructionDb.Form(F)^, Operands, Options, Rounding) then Exit(F);
+    if FormMatches(TEvexInstructionDb.Form(F)^, Operands, Options, Rounding, SuppressExceptions) then Exit(F);
   end;
 end;
 
-class function TEvexInstructionEncoder.EncodeForm(FormIndex: Integer; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode): TBytes;
+class function TEvexInstructionEncoder.EncodeForm(FormIndex: Integer; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): TBytes;
 var
   F: PEvexDbForm;
   D: TEncodingDescriptor;
@@ -132,7 +142,7 @@ var
   Flags: Cardinal;
 begin
   F := TEvexInstructionDb.Form(FormIndex);
-  if not FormMatches(F^, Operands, Options, Rounding) then raise EX86EvexError.Create('Invalid operands or options for EVEX form');
+  if not FormMatches(F^, Operands, Options, Rounding, SuppressExceptions) then raise EX86EvexError.Create('Invalid operands or options for EVEX form');
   D := Default(TEncodingDescriptor);
   D.Opcode := F^.Opcode;
   D.ModRMKind := mkFromOperands;
@@ -145,12 +155,20 @@ begin
     Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
   end;
   D.ModRegOperandIdx := 0;
-  D.ModRmOperandIdx := 2;
-  D.OperandCount := 4;
   Flags := DB_EF_EVEX_MASK;
   if Options.Zeroing then Flags := Flags or DB_EF_EVEX_ZERO;
   if Options.Broadcast then Flags := Flags or DB_EF_EVEX_B;
+  if SuppressExceptions then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_SAE;
   if Rounding <> erNone then Flags := Flags or DB_EF_EVEX_B or DB_EF_EVEX_RC or (Cardinal(Ord(Rounding) - 1) shl DB_EF_EVEX_RC_SHIFT);
+  if F^.Layout = eolRm then
+  begin
+    D.ModRmOperandIdx := 1;
+    D.OperandCount := 3;
+    E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 2, F^.TupleScale, Flags);
+    Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
+  end;
+  D.ModRmOperandIdx := 2;
+  D.OperandCount := 4;
   E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, 1, 3, F^.TupleScale, Flags);
   Result := TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], Operands[2], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]);
 end;
@@ -163,13 +181,13 @@ begin
   Result := Encode(Mnemonic, Operands, Options);
 end;
 
-class function TEvexInstructionEncoder.Encode(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode): TBytes;
+class function TEvexInstructionEncoder.Encode(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions; Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): TBytes;
 var
   F: Integer;
 begin
-  F := SelectForm(Mnemonic, Operands, Options, Rounding);
+  F := SelectForm(Mnemonic, Operands, Options, Rounding, SuppressExceptions);
   if F < 0 then raise EX86EvexError.CreateFmt('Unsupported EVEX form or operands: %s', [Mnemonic]);
-  Result := EncodeForm(F, Operands, Options, Rounding);
+  Result := EncodeForm(F, Operands, Options, Rounding, SuppressExceptions);
 end;
 
 end.

@@ -13,7 +13,8 @@ type
   TEvexExtension = (eeAVX512F, eeAVX512VL);
   TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast, ermVsib);
-  TEvexOperandLayout = (eolRvm, eolGather, eolScatter);
+  TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm);
+  TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf);
 
   TEvexDbForm = record
     MnemonicIndex: Word;
@@ -32,6 +33,9 @@ type
     RegisterLength: TDbVectorLength;
     VsibIndexLength: TDbVectorLength;
     VsibIndexSize: TX86MemorySize;
+    RmRegisterLength: TDbVectorLength;
+    SupportsSae: Boolean;
+    TupleKind: TEvexTupleKind;
   end;
   PEvexDbForm = ^TEvexDbForm;
 

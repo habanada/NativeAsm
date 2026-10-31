@@ -371,7 +371,7 @@ begin
           EvexControl := TX86EvexControl.ApxVex(MapToX86(Encoding.OpcodeMap), PrefixToX86(Encoding.MandatoryPrefix), W, ResolveVexL(Encoding.VectorLength), Encoding.HasFlag(DB_EF_EVEX_NF))
         else
           EvexControl := TX86EvexControl.Vector(MapToX86(Encoding.OpcodeMap), PrefixToX86(Encoding.MandatoryPrefix), W, ResolveEvexLength(Encoding.VectorLength), Encoding.HasFlag(DB_EF_EVEX_ZERO), Encoding.HasFlag(DB_EF_EVEX_B), MaskID(Encoding, Operands));
-        Prefix := TX86PrefixEncoder.Evex(EvexControl, PrefixOperands, ResolveEvexRounding(Encoding));
+        Prefix := TX86PrefixEncoder.Evex(EvexControl, PrefixOperands, ResolveEvexRounding(Encoding), Encoding.HasFlag(DB_EF_EVEX_SAE));
       end;
   end;
   Result := nil;

@@ -75,7 +75,7 @@ type
     class function Rex(AW: Boolean; const Operands: TX86PrefixOperands; AForce: Boolean = False): TX86PrefixEncoding; static;
     class function Rex2(AMap: TX86OpcodeMap; AW: Boolean; const Operands: TX86PrefixOperands): TX86PrefixEncoding; static;
     class function Vex(const Control: TX86VexControl; const Operands: TX86PrefixOperands): TX86PrefixEncoding; static;
-    class function Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding = xerNone): TX86PrefixEncoding; static;
+    class function Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding = xerNone; SuppressExceptions: Boolean = False): TX86PrefixEncoding; static;
   end;
 
 implementation
@@ -368,13 +368,21 @@ begin
   end;
 end;
 
-class function TX86PrefixEncoder.Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding): TX86PrefixEncoding;
+class function TX86PrefixEncoder.Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding; SuppressExceptions: Boolean): TX86PrefixEncoding;
 var
   R3, R4, X3, X4, B3, B4, V4, VLow4, U, LL: Byte;
 begin
   ValidateEvexControl(Control);
   ValidateOperandShape(Operands);
   LL := Byte(Control.VectorLength);
+  if SuppressExceptions then
+  begin
+    if (Control.Mode <> xemVector) or (Control.VectorLength <> xel512) or not Control.BroadcastOrRounding or (Rounding <> xerNone) then
+      raise EX86PrefixEncodingError.Create('Standalone SAE requires vector EVEX.512 with EVEX.b and without rounding control');
+    if Operands.HasAddress or not Operands.HasRm then raise EX86PrefixEncodingError.Create('Standalone SAE requires a register r/m operand');
+    if Operands.RmField.Kind <> xrkVector then raise EX86PrefixEncodingError.Create('Packed SAE requires a vector r/m operand');
+    LL := 0;
+  end;
   case Rounding of
     xerNone: ;
     xerNearest, xerDown, xerUp, xerTruncate:
