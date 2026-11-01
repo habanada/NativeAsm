@@ -40,6 +40,7 @@ var
   FileName: string;
   BaseAddress: NativeUInt;
   ShowMeta: Boolean;
+  Mode: TNativeAsmDisasmMode;
   Code: TBytes;
   Items: TArray<TNativeAsmDisasmInstruction>;
   I: Integer;
@@ -47,19 +48,24 @@ begin
   try
     if ParamCount < 1 then
     begin
-      Writeln('Usage: NativeAsmDisasm <file.bin> [base-address] [/meta]');
+      Writeln('Usage: NativeAsmDisasm <file.bin> [base-address] [/meta] [/32|/64]');
       Halt(1);
     end;
     FileName := ParamStr(1);
     BaseAddress := 0;
     ShowMeta := False;
-    if (ParamCount >= 2) and not SameText(ParamStr(2), '/meta') then BaseAddress := ParseBase(ParamStr(2));
-    for I := 2 to ParamCount do if SameText(ParamStr(I), '/meta') then ShowMeta := True;
+    Mode := dm64;
+    for I := 2 to ParamCount do
+      if SameText(ParamStr(I), '/meta') then ShowMeta := True
+      else if SameText(ParamStr(I), '/32') then Mode := dm32
+      else if SameText(ParamStr(I), '/64') then Mode := dm64
+      else BaseAddress := ParseBase(ParamStr(I));
     Code := TFile.ReadAllBytes(FileName);
-    Items := TNativeAsmDisassembler.DecodeAll(Code, BaseAddress);
+    Items := TNativeAsmDisassembler.DecodeAll(Code, BaseAddress, Mode);
     Writeln('NativeAsm InstructionDB Disassembler');
     Writeln('File      : ', FileName);
     Writeln('Size      : ', Length(Code), ' bytes');
+    if Mode = dm32 then Writeln('Mode      : x86-32');
     Writeln('Base      : $', IntToHex(BaseAddress, SizeOf(Pointer) * 2));
     Writeln('DB        : ', TInstructionDb.MnemonicCount, ' mnemonics / ', TInstructionDb.FormCount, ' forms');
     Writeln('EVEX      : ', TEvexInstructionDb.MnemonicCount, ' mnemonics / ', TEvexInstructionDb.FormCount, ' forms');

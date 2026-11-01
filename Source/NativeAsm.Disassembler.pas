@@ -16,6 +16,7 @@ uses
 
 type
   TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData, ddbEvex, ddbDecodeOnly, ddbOpmask);
+  TNativeAsmDisasmMode = (dm32, dm64);
 
   TNativeAsmDisasmInstruction = record
     Address: NativeUInt;
@@ -42,10 +43,10 @@ type
 
   TNativeAsmDisassembler = class sealed
   public
-    class function DecodeOne(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean; static;
-    class function DecodeAll(const Code: TBytes; BaseAddress: NativeUInt = 0): TArray<TNativeAsmDisasmInstruction>; static;
+    class function DecodeOne(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction; Mode: TNativeAsmDisasmMode = dm64): Boolean; static;
+    class function DecodeAll(const Code: TBytes; BaseAddress: NativeUInt = 0; Mode: TNativeAsmDisasmMode = dm64): TArray<TNativeAsmDisasmInstruction>; static;
     class function FormatInstruction(const Info: TNativeAsmDisasmInstruction; ShowAddress: Boolean = True; ShowBytes: Boolean = True): string; static;
-    class function FormatAll(const Code: TBytes; BaseAddress: NativeUInt = 0): string; static;
+    class function FormatAll(const Code: TBytes; BaseAddress: NativeUInt = 0; Mode: TNativeAsmDisasmMode = dm64): string; static;
     class function DatabaseName(Database: TNativeAsmDisasmDatabase): string; static;
   end;
 
@@ -3573,7 +3574,597 @@ begin
   if N > 0 then Move(Code[Offset], Info.Bytes[0], N);
 end;
 
-class function TNativeAsmDisassembler.DecodeOne(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+
+function Parse32RM(const Code: TBytes; Pos: Integer; Address16: Boolean; out RM: TDecodedRM): Boolean;
+const
+  B16: array[0..7] of Integer = (3, 3, 5, 5, -1, -1, 5, 3);
+  I16: array[0..7] of Integer = (6, 7, 6, 7, 6, 7, -1, -1);
+var
+  M, R, S, B, DispSize: Integer;
+  D: Int64;
+  U: UInt64;
+begin
+  Result := False;
+  RM := Default(TDecodedRM);
+  if Pos >= Length(Code) then Exit;
+  M := Code[Pos];
+  Inc(Pos);
+  RM.Present := True;
+  RM.ModValue := M shr 6;
+  RM.RegField := (M shr 3) and 7;
+  R := M and 7;
+  RM.RmField := R;
+  RM.Address32 := not Address16;
+  if RM.ModValue = 3 then
+  begin
+    RM.IsRegister := True;
+    RM.EndPos := Pos;
+    Exit(True);
+  end;
+  DispSize := 0;
+  if Address16 then
+  begin
+    if (RM.ModValue = 0) and (R = 6) then DispSize := 2
+    else
+    begin
+      RM.HasBase := B16[R] >= 0;
+      if RM.HasBase then RM.BaseReg := B16[R];
+      RM.HasIndex := I16[R] >= 0;
+      if RM.HasIndex then RM.IndexReg := I16[R];
+    end;
+    if RM.ModValue = 1 then DispSize := 1 else if RM.ModValue = 2 then DispSize := 2;
+  end
+  else
+  begin
+    if R = 4 then
+    begin
+      if Pos >= Length(Code) then Exit;
+      S := Code[Pos];
+      Inc(Pos);
+      RM.HasSib := True;
+      RM.Scale := 1 shl (S shr 6);
+      B := S and 7;
+      RM.HasIndex := ((S shr 3) and 7) <> 4;
+      if RM.HasIndex then RM.IndexReg := (S shr 3) and 7;
+      RM.HasBase := (RM.ModValue <> 0) or (B <> 5);
+      if RM.HasBase then RM.BaseReg := B else DispSize := 4;
+    end
+    else if (RM.ModValue = 0) and (R = 5) then DispSize := 4
+    else
+    begin
+      RM.HasBase := True;
+      RM.BaseReg := R;
+    end;
+    if RM.ModValue = 1 then DispSize := 1 else if RM.ModValue = 2 then DispSize := 4;
+  end;
+  if DispSize <> 0 then
+  begin
+    if (RM.ModValue = 0) and not RM.HasBase and not RM.HasIndex then
+    begin
+      if not ReadUnsigned(Code, Pos, DispSize, U) then Exit;
+      RM.Disp := Int64(U);
+    end
+    else if not ReadSigned(Code, Pos, DispSize, D) then Exit
+    else RM.Disp := D;
+    Inc(Pos, DispSize);
+  end;
+  RM.EndPos := Pos;
+  Result := True;
+end;
+
+function Format32Memory(const RM: TDecodedRM; Address16: Boolean; const SizeName, Segment: string): string;
+var S: string;
+begin
+  if not Address16 then Exit(SizeName + Segment + FormatMemoryEx(RM, '', ''));
+  S := '';
+  if RM.HasBase then S := GpRegName(RM.BaseReg, 16, False);
+  if RM.HasIndex then
+  begin
+    if S <> '' then S := S + '+';
+    S := S + GpRegName(RM.IndexReg, 16, False);
+  end;
+  if RM.Disp <> 0 then
+  begin
+    if S = '' then S := '$' + IntToHex(UInt64(RM.Disp), 1)
+    else S := S + SignedHex(RM.Disp);
+  end;
+  if S = '' then S := '0';
+  Result := SizeName + Segment + '[' + S + ']';
+end;
+
+function TryDecodeOnly32(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+const
+  Arithmetic: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', 'cmp');
+  Conditions: array[0..15] of string = ('o', 'no', 'b', 'ae', 'e', 'ne', 'be', 'a', 's', 'ns', 'p', 'np', 'l', 'ge', 'le', 'g');
+  Shifts: array[0..7] of string = ('rol', 'ror', 'rcl', 'rcr', 'shl', 'shr', 'shl', 'sar');
+  Unary: array[0..7] of string = ('test', '', 'not', 'neg', 'mul', 'imul', 'div', 'idiv');
+  SegNames: array[0..5] of string = ('es', 'cs', 'ss', 'ds', 'fs', 'gs');
+var
+  Pos, Op, Op2, W, Bits, R, Group, ImmBytes, RelativeBytes, EndPos: Integer;
+  Prefix66, Prefix67, PrefixLock, PrefixF2, PrefixF3, Address16, LockAllowed: Boolean;
+  Segment, Name, Operands, Left, Right, MemorySize: string;
+  RM: TDecodedRM;
+  U: UInt64;
+  D: Int64;
+  Target: NativeUInt;
+  HasTarget: Boolean;
+  function TakeRM: Boolean;
+  begin
+    Result := Parse32RM(Code, Pos, Address16, RM);
+    if Result then Pos := RM.EndPos;
+  end;
+  function RName(Index, Width: Integer): string;
+  begin
+    Result := GpRegName(Index, Width, False);
+  end;
+  function RMName(Width: Integer; const OverrideSize: string): string;
+  var N: string;
+  begin
+    if RM.IsRegister then Exit(RName(RM.RmField, Width));
+    N := OverrideSize;
+    if N = '' then
+      case Width of
+        8: N := 'byte ptr ';
+        16: N := 'word ptr ';
+        32: N := 'dword ptr ';
+        48: N := 'fword ptr ';
+        64: N := 'qword ptr ';
+      end;
+    Result := Format32Memory(RM, Address16, N, Segment);
+  end;
+  function ConsumeImmediate(Count: Integer; out Text: string): Boolean;
+  begin
+    Result := ReadUnsigned(Code, Pos, Count, U);
+    if not Result then Exit;
+    Text := '$' + IntToHex(U, 1);
+    Inc(Pos, Count);
+  end;
+  function TakeRelative(Count: Integer): Boolean;
+  begin
+    Result := ReadSigned(Code, Pos, Count, D);
+    if not Result then Exit;
+    Inc(Pos, Count);
+    if Prefix66 and (Count = 2) then Target := NativeUInt(UInt64(Int64(BaseAddress) + Pos + D) and $FFFF)
+    else Target := NativeUInt(UInt64(Int64(BaseAddress) + Pos + D) and $FFFFFFFF);
+    HasTarget := True;
+    Operands := '$' + IntToHex(UInt64(Target), 8);
+  end;
+begin
+  Result := False;
+  if (Offset < 0) or (Offset >= Length(Code)) then Exit;
+  Pos := Offset;
+  Prefix66 := False;
+  Prefix67 := False;
+  PrefixLock := False;
+  PrefixF2 := False;
+  PrefixF3 := False;
+  Segment := '';
+  Name := '';
+  Operands := '';
+  HasTarget := False;
+  LockAllowed := False;
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    case Code[Pos] of
+      $66: Prefix66 := True;
+      $67: Prefix67 := True;
+      $F0: PrefixLock := True;
+      $F2: begin PrefixF2 := True; PrefixF3 := False; end;
+      $F3: begin PrefixF3 := True; PrefixF2 := False; end;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else
+      Break;
+    end;
+    Inc(Pos);
+  end;
+  if Pos >= Length(Code) then Exit;
+  Op := Code[Pos];
+  Inc(Pos);
+  Address16 := Prefix67;
+  W := 32;
+  if Prefix66 then W := 16;
+  Bits := W;
+  R := Op and 7;
+  ImmBytes := 0;
+  RelativeBytes := 0;
+  RM := Default(TDecodedRM);
+  if (Op <= $3D) and ((Op and 7) in [4, 5]) then
+  begin
+    Name := Arithmetic[(Op shr 3) and 7];
+    Bits := W;
+    if (Op and 1) = 0 then Bits := 8;
+    Left := RName(0, Bits);
+    ImmBytes := Bits div 8;
+  end
+  else if (Op <= $3B) and ((Op and 7) <= 3) then
+  begin
+    Name := Arithmetic[(Op shr 3) and 7];
+    Bits := W;
+    if (Op and 1) = 0 then Bits := 8;
+    if not TakeRM then Exit;
+    if (Op and 2) = 0 then Operands := RMName(Bits, '') + ', ' + RName(RM.RegField, Bits)
+    else Operands := RName(RM.RegField, Bits) + ', ' + RMName(Bits, '');
+    LockAllowed := ((Op and 2) = 0) and not RM.IsRegister and (Name <> 'cmp');
+  end
+  else case Op of
+    $06: begin Name := 'push'; Operands := 'es'; end;
+    $07: begin Name := 'pop'; Operands := 'es'; end;
+    $0E: begin Name := 'push'; Operands := 'cs'; end;
+    $16: begin Name := 'push'; Operands := 'ss'; end;
+    $17: begin Name := 'pop'; Operands := 'ss'; end;
+    $1E: begin Name := 'push'; Operands := 'ds'; end;
+    $1F: begin Name := 'pop'; Operands := 'ds'; end;
+    $27: Name := 'daa';
+    $2F: Name := 'das';
+    $37: Name := 'aaa';
+    $3F: Name := 'aas';
+    $40..$47: begin Name := 'inc'; Operands := RName(R, W); end;
+    $48..$4F: begin Name := 'dec'; Operands := RName(R, W); end;
+    $50..$57: begin Name := 'push'; Operands := RName(R, W); end;
+    $58..$5F: begin Name := 'pop'; Operands := RName(R, W); end;
+    $60: if W = 16 then Name := 'pusha' else Name := 'pushad';
+    $61: if W = 16 then Name := 'popa' else Name := 'popad';
+    $63:
+      begin
+        Name := 'arpl';
+        if not TakeRM then Exit;
+        Operands := RMName(16, '') + ', ' + RName(RM.RegField, 16);
+      end;
+    $68, $6A: begin Name := 'push'; if Op = $6A then ImmBytes := 1 else ImmBytes := W div 8; end;
+    $69, $6B:
+      begin
+        Name := 'imul';
+        if not TakeRM then Exit;
+        Left := RName(RM.RegField, W) + ', ' + RMName(W, '');
+        if Op = $6B then ImmBytes := 1 else ImmBytes := W div 8;
+      end;
+    $6C..$6F:
+      case Op of
+        $6C: Name := 'insb';
+        $6D: if W = 16 then Name := 'insw' else Name := 'insd';
+        $6E: Name := 'outsb';
+        $6F: if W = 16 then Name := 'outsw' else Name := 'outsd';
+      end;
+    $70..$7F: begin Name := 'j' + Conditions[Op and 15]; RelativeBytes := 1; end;
+    $80, $81, $83:
+      begin
+        if not TakeRM then Exit;
+        Name := Arithmetic[RM.RegField];
+        Bits := W;
+        if Op = $80 then Bits := 8;
+        Left := RMName(Bits, '');
+        if Op = $81 then ImmBytes := Bits div 8 else ImmBytes := 1;
+        LockAllowed := not RM.IsRegister and (Name <> 'cmp');
+      end;
+    $84..$87:
+      begin
+        if not TakeRM then Exit;
+        Bits := W;
+        if (Op and 1) = 0 then Bits := 8;
+        if Op < $86 then Name := 'test' else Name := 'xchg';
+        Operands := RMName(Bits, '') + ', ' + RName(RM.RegField, Bits);
+        LockAllowed := (Name = 'xchg') and not RM.IsRegister;
+      end;
+    $88..$8B:
+      begin
+        Name := 'mov';
+        if not TakeRM then Exit;
+        Bits := W;
+        if (Op and 1) = 0 then Bits := 8;
+        if (Op and 2) = 0 then Operands := RMName(Bits, '') + ', ' + RName(RM.RegField, Bits)
+        else Operands := RName(RM.RegField, Bits) + ', ' + RMName(Bits, '');
+      end;
+    $8C, $8E:
+      begin
+        if not TakeRM or (RM.RegField > 5) or ((Op = $8E) and (RM.RegField = 1)) then Exit;
+        Name := 'mov';
+        if Op = $8C then Operands := RMName(16, '') + ', ' + SegNames[RM.RegField]
+        else Operands := SegNames[RM.RegField] + ', ' + RMName(16, '');
+      end;
+    $8D:
+      begin
+        Name := 'lea';
+        if not TakeRM or RM.IsRegister then Exit;
+        Operands := RName(RM.RegField, W) + ', ' + Format32Memory(RM, Address16, '', Segment);
+      end;
+    $8F:
+      begin
+        Name := 'pop';
+        if not TakeRM or (RM.RegField <> 0) then Exit;
+        Operands := RMName(W, '');
+      end;
+    $90: begin if PrefixF3 then begin Name := 'pause'; PrefixF3 := False; end else Name := 'nop'; end;
+    $91..$97: begin Name := 'xchg'; Operands := RName(0, W) + ', ' + RName(R, W); end;
+    $98: if W = 16 then Name := 'cbw' else Name := 'cwde';
+    $99: if W = 16 then Name := 'cwd' else Name := 'cdq';
+    $9A, $EA:
+      begin
+        if Op = $9A then Name := 'call' else Name := 'jmp';
+        if not ConsumeImmediate(W div 8, Left) or not ConsumeImmediate(2, Right) then Exit;
+        Operands := Right + ':' + Left;
+      end;
+    $9C: if W = 16 then Name := 'pushf' else Name := 'pushfd';
+    $9D: if W = 16 then Name := 'popf' else Name := 'popfd';
+    $9E: Name := 'sahf';
+    $9F: Name := 'lahf';
+    $A0..$A3:
+      begin
+        Name := 'mov';
+        Bits := W;
+        if (Op and 1) = 0 then Bits := 8;
+        if not ConsumeImmediate(4 - Ord(Address16) * 2, Right) then Exit;
+        MemorySize := 'dword ptr ';
+        if Bits = 8 then MemorySize := 'byte ptr ' else if Bits = 16 then MemorySize := 'word ptr ';
+        if (Op and 2) = 0 then Operands := RName(0, Bits) + ', ' + MemorySize + Segment + '[' + Right + ']'
+        else Operands := MemorySize + Segment + '[' + Right + '], ' + RName(0, Bits);
+      end;
+    $A8, $A9:
+      begin
+        Name := 'test';
+        Bits := W;
+        if Op = $A8 then Bits := 8;
+        Left := RName(0, Bits);
+        ImmBytes := Bits div 8;
+      end;
+    $A4..$A7, $AA..$AF:
+      begin
+        case Op of
+          $A4: Name := 'movsb';
+          $A5: if W = 16 then Name := 'movsw' else Name := 'movsd';
+          $A6: Name := 'cmpsb';
+          $A7: if W = 16 then Name := 'cmpsw' else Name := 'cmpsd';
+          $AA: Name := 'stosb';
+          $AB: if W = 16 then Name := 'stosw' else Name := 'stosd';
+          $AC: Name := 'lodsb';
+          $AD: if W = 16 then Name := 'lodsw' else Name := 'lodsd';
+          $AE: Name := 'scasb';
+          $AF: if W = 16 then Name := 'scasw' else Name := 'scasd';
+        else
+          Exit;
+        end;
+      end;
+    $B0..$B7: begin Name := 'mov'; Left := RName(R, 8); ImmBytes := 1; end;
+    $B8..$BF: begin Name := 'mov'; Left := RName(R, W); ImmBytes := W div 8; end;
+    $C0, $C1, $D0..$D3:
+      begin
+        if not TakeRM then Exit;
+        Name := Shifts[RM.RegField];
+        Bits := W;
+        if (Op and 1) = 0 then Bits := 8;
+        Left := RMName(Bits, '');
+        if Op in [$C0, $C1] then ImmBytes := 1
+        else if Op in [$D0, $D1] then Operands := Left + ', 1'
+        else Operands := Left + ', cl';
+      end;
+    $C2, $CA: begin if Op = $C2 then Name := 'ret' else Name := 'retf'; ImmBytes := 2; end;
+    $C3: Name := 'ret';
+    $CB: Name := 'retf';
+    $C4, $C5, $62:
+      begin
+        if not TakeRM or RM.IsRegister then Exit;
+        if Op = $C4 then Name := 'les' else if Op = $C5 then Name := 'lds' else Name := 'bound';
+        if Op = $62 then MemorySize := 'qword ptr ' else MemorySize := 'fword ptr ';
+        if W = 16 then MemorySize := 'dword ptr ';
+        Operands := RName(RM.RegField, W) + ', ' + RMName(W, MemorySize);
+      end;
+    $C6, $C7:
+      begin
+        if not TakeRM or (RM.RegField <> 0) then Exit;
+        Name := 'mov';
+        Bits := W;
+        if Op = $C6 then Bits := 8;
+        Left := RMName(Bits, '');
+        ImmBytes := Bits div 8;
+      end;
+    $C8:
+      begin
+        Name := 'enter';
+        if not ConsumeImmediate(2, Left) or not ConsumeImmediate(1, Right) then Exit;
+        Operands := Left + ', ' + Right;
+      end;
+    $C9: Name := 'leave';
+    $CC: Name := 'int3';
+    $CD: begin Name := 'int'; ImmBytes := 1; end;
+    $CE: Name := 'into';
+    $CF: if W = 16 then Name := 'iretw' else Name := 'iretd';
+    $D4, $D5: begin if Op = $D4 then Name := 'aam' else Name := 'aad'; ImmBytes := 1; end;
+    $D7: Name := 'xlat';
+    $9B: Name := 'wait';
+    $E0..$E3:
+      begin
+        case Op of
+          $E0: Name := 'loopne';
+          $E1: Name := 'loope';
+          $E2: Name := 'loop';
+          $E3: if Address16 then Name := 'jcxz' else Name := 'jecxz';
+        end;
+        RelativeBytes := 1;
+      end;
+    $E4..$E7:
+      begin
+        if (Op and 1) = 0 then Bits := 8 else Bits := W;
+        if Op in [$E4, $E5] then Name := 'in' else Name := 'out';
+        if not ConsumeImmediate(1, Right) then Exit;
+        if Op in [$E4, $E5] then Operands := RName(0, Bits) + ', ' + Right
+        else Operands := Right + ', ' + RName(0, Bits);
+      end;
+    $EC..$EF:
+      begin
+        if (Op and 1) = 0 then Bits := 8 else Bits := W;
+        if Op in [$EC, $ED] then begin Name := 'in'; Operands := RName(0, Bits) + ', dx'; end
+        else begin Name := 'out'; Operands := 'dx, ' + RName(0, Bits); end;
+      end;
+    $E8: begin Name := 'call'; if Prefix66 then RelativeBytes := 2 else RelativeBytes := 4; end;
+    $E9: begin Name := 'jmp'; if Prefix66 then RelativeBytes := 2 else RelativeBytes := 4; end;
+    $EB: begin Name := 'jmp'; RelativeBytes := 1; end;
+    $F6, $F7:
+      begin
+        if not TakeRM then Exit;
+        Name := Unary[RM.RegField];
+        if Name = '' then Exit;
+        Bits := W;
+        if Op = $F6 then Bits := 8;
+        Left := RMName(Bits, '');
+        if RM.RegField = 0 then ImmBytes := Bits div 8 else Operands := Left;
+        LockAllowed := not RM.IsRegister and ((Name = 'not') or (Name = 'neg'));
+      end;
+    $F4: Name := 'hlt';
+    $F5: Name := 'cmc';
+    $F8: Name := 'clc';
+    $F9: Name := 'stc';
+    $FA: Name := 'cli';
+    $FB: Name := 'sti';
+    $FC: Name := 'cld';
+    $FD: Name := 'std';
+    $FE, $FF:
+      begin
+        if not TakeRM then Exit;
+        Group := RM.RegField;
+        if Group > 6 then Exit;
+        if Op = $FE then begin if Group > 1 then Exit; Bits := 8; end else Bits := W;
+        case Group of
+          0: Name := 'inc';
+          1: Name := 'dec';
+          2, 3: Name := 'call';
+          4, 5: Name := 'jmp';
+          6: Name := 'push';
+        end;
+        if (Group in [3, 5]) and RM.IsRegister then Exit;
+        if Group in [3, 5] then
+        begin
+          if W = 16 then MemorySize := 'dword ptr ' else MemorySize := 'fword ptr ';
+          Operands := RMName(Bits, MemorySize);
+        end
+        else Operands := RMName(Bits, '');
+        LockAllowed := (Group <= 1) and not RM.IsRegister;
+      end;
+    $0F:
+      begin
+        if Pos >= Length(Code) then Exit;
+        Op2 := Code[Pos];
+        Inc(Pos);
+        case Op2 of
+          $1F:
+            begin
+              if not TakeRM or (RM.RegField <> 0) then Exit;
+              Name := 'nop';
+              Operands := RMName(W, '');
+            end;
+          $30: Name := 'wrmsr';
+          $31: Name := 'rdtsc';
+          $32: Name := 'rdmsr';
+          $33: Name := 'rdpmc';
+          $34: Name := 'sysenter';
+          $35: Name := 'sysexit';
+          $A2: Name := 'cpuid';
+          $A0: begin Name := 'push'; Operands := 'fs'; end;
+          $A1: begin Name := 'pop'; Operands := 'fs'; end;
+          $A8: begin Name := 'push'; Operands := 'gs'; end;
+          $A9: begin Name := 'pop'; Operands := 'gs'; end;
+          $C8..$CF: begin if Prefix66 then Exit; Name := 'bswap'; Operands := RName(Op2 and 7, 32); end;
+          $40..$4F:
+            begin
+              Name := 'cmov' + Conditions[Op2 and 15];
+              if not TakeRM then Exit;
+              Operands := RName(RM.RegField, W) + ', ' + RMName(W, '');
+            end;
+          $80..$8F:
+            begin
+              Name := 'j' + Conditions[Op2 and 15];
+              if Prefix66 then RelativeBytes := 2 else RelativeBytes := 4;
+            end;
+          $90..$9F:
+            begin
+              Name := 'set' + Conditions[Op2 and 15];
+              if not TakeRM then Exit;
+              Operands := RMName(8, '');
+            end;
+          $A3, $AB, $B3, $BB:
+            begin
+              case Op2 of
+                $A3: Name := 'bt';
+                $AB: Name := 'bts';
+                $B3: Name := 'btr';
+                $BB: Name := 'btc';
+              end;
+              if not TakeRM then Exit;
+              Operands := RMName(W, '') + ', ' + RName(RM.RegField, W);
+              LockAllowed := not RM.IsRegister and (Op2 <> $A3);
+            end;
+          $AF:
+            begin
+              Name := 'imul';
+              if not TakeRM then Exit;
+              Operands := RName(RM.RegField, W) + ', ' + RMName(W, '');
+            end;
+          $B0, $B1, $C0, $C1:
+            begin
+              if Op2 in [$B0, $B1] then Name := 'cmpxchg' else Name := 'xadd';
+              if not TakeRM then Exit;
+              Bits := W;
+              if (Op2 and 1) = 0 then Bits := 8;
+              Operands := RMName(Bits, '') + ', ' + RName(RM.RegField, Bits);
+              LockAllowed := not RM.IsRegister;
+            end;
+          $B6, $B7, $BE, $BF:
+            begin
+              if Op2 in [$B6, $B7] then Name := 'movzx' else Name := 'movsx';
+              if not TakeRM then Exit;
+              Bits := 8;
+              if (Op2 and 1) = 1 then Bits := 16;
+              if W <= Bits then Exit;
+              Operands := RName(RM.RegField, W) + ', ' + RMName(Bits, '');
+            end;
+          $BA:
+            begin
+              if not TakeRM then Exit;
+              Group := RM.RegField;
+              case Group of
+                4: Name := 'bt';
+                5: Name := 'bts';
+                6: Name := 'btr';
+                7: Name := 'btc';
+              else
+                Exit;
+              end;
+              Left := RMName(W, '');
+              ImmBytes := 1;
+              LockAllowed := not RM.IsRegister and (Group <> 4);
+            end;
+        end;
+      end;
+  end;
+  if Name = '' then Exit;
+  if PrefixLock and not LockAllowed then Exit;
+  if PrefixF2 or PrefixF3 then
+  begin
+    if not (Op in [$A4..$A7, $AA..$AF, $6C..$6F]) then Exit;
+  end;
+  if ImmBytes <> 0 then
+  begin
+    if not ConsumeImmediate(ImmBytes, Right) then Exit;
+    if Left <> '' then Operands := Left + ', ' + Right else Operands := Right;
+  end;
+  if RelativeBytes <> 0 then if not TakeRelative(RelativeBytes) then Exit;
+  EndPos := Pos;
+  if EndPos - Offset > 15 then Exit;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, Operands, 'X86-32', Info);
+  if Result and PrefixLock then Info.Text := 'lock ' + Info.Text;
+  if Result and PrefixF2 then Info.Text := 'repne ' + Info.Text;
+  if Result and PrefixF3 then Info.Text := 'rep ' + Info.Text;
+  if Result and HasTarget then
+  begin
+    Info.HasTarget := True;
+    Info.TargetAddress := Target;
+  end;
+end;
+
+class function TNativeAsmDisassembler.DecodeOne(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction; Mode: TNativeAsmDisasmMode): Boolean;
 var
   Prefix: TDecodePrefix;
   Vex: TVexPrefix;
@@ -3587,6 +4178,11 @@ begin
   Info.FormIndex := -1;
   Result := False;
   if (Offset < 0) or (Offset >= Length(Code)) then Exit;
+  if Mode = dm32 then
+  begin
+    if not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
+    Exit(True);
+  end;
   Best := Default(TDecodeCandidate);
   Best.FormIndex := -1;
   Best.Score := Low(Integer);
@@ -3663,14 +4259,14 @@ begin
   Result := True;
 end;
 
-class function TNativeAsmDisassembler.DecodeAll(const Code: TBytes; BaseAddress: NativeUInt): TArray<TNativeAsmDisasmInstruction>;
+class function TNativeAsmDisassembler.DecodeAll(const Code: TBytes; BaseAddress: NativeUInt; Mode: TNativeAsmDisasmMode): TArray<TNativeAsmDisasmInstruction>;
 var Offset, N: Integer; Info: TNativeAsmDisasmInstruction;
 begin
   SetLength(Result, 0);
   Offset := 0;
   while Offset < Length(Code) do
   begin
-    if not DecodeOne(Code, BaseAddress, Offset, Info) then Break;
+    if not DecodeOne(Code, BaseAddress, Offset, Info, Mode) then Break;
     N := Length(Result);
     SetLength(Result, N + 1);
     Result[N] := Info;
@@ -3704,10 +4300,10 @@ begin
   Result := Result + Info.Text;
 end;
 
-class function TNativeAsmDisassembler.FormatAll(const Code: TBytes; BaseAddress: NativeUInt): string;
+class function TNativeAsmDisassembler.FormatAll(const Code: TBytes; BaseAddress: NativeUInt; Mode: TNativeAsmDisasmMode): string;
 var SB: TStringBuilder; Items: TArray<TNativeAsmDisasmInstruction>; I: Integer;
 begin
-  Items := DecodeAll(Code, BaseAddress);
+  Items := DecodeAll(Code, BaseAddress, Mode);
   SB := TStringBuilder.Create;
   try
     for I := 0 to High(Items) do SB.AppendLine(FormatInstruction(Items[I]));
