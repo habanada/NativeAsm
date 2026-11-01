@@ -126,8 +126,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1929), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(252), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(1947), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(255), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vpunpckhqdq zmm, zmm, m64bcst', TEvexInstructionDb.SourceSignature(1052));
   for N := 0 to High(ImmediateNames) do
   begin
@@ -348,10 +348,10 @@ end;
 
 procedure TEvexImmediateTests.RejectUnimplementedImmediateNeighbors;
 begin
-  Reject('vpshuflw', [V(0, xrw128), V(1, xrw128), TX86Operand.ImmOp(1)], O);
-  Reject('vpshufhw', [V(0, xrw128), V(1, xrw128), TX86Operand.ImmOp(1)], O);
+  Reject('vpslldq', [V(0, xrw128), V(1, xrw128), TX86Operand.ImmOp(1)], O);
+  Reject('vpsrldq', [V(0, xrw128), V(1, xrw128), TX86Operand.ImmOp(1)], O);
   Reject('vperm2f128', [V(0, xrw256), V(1, xrw256), V(2, xrw256), TX86Operand.ImmOp(1)], O);
-  Reject('vpalignr', [V(0, xrw128), V(1, xrw128), V(2, xrw128), TX86Operand.ImmOp(1)], O);
+  Reject('vblendvps', [V(0, xrw128), V(1, xrw128), V(2, xrw128), TX86Operand.ImmOp(1)], O);
 end;
 
 {$I NativeAsm.Tests.EvexImmediate.Golden.inc}

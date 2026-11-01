@@ -94,8 +94,8 @@ end;
 procedure TEvexBwPackMulTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(1929), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(252), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(1947), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(255), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vpmaxuw zmm, zmm, m512', TEvexInstructionDb.SourceSignature(1754));
   for N := 0 to High(PackNames) do
   begin

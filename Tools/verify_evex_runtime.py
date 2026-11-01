@@ -58,7 +58,7 @@ def forms() -> list[dict]:
         fields['size'] = 0 if fields['RmKind'] == 'ermRegister' else int(fields['RmSize'].removeprefix('xms')) // 8
         fields['width'] = VL_BYTES[fields['RegisterLength']]
         result.append(fields)
-    require(len(result) == 1929 and len(names) == 252, 'Unexpected EVEX inventory; review runtime coverage explicitly')
+    require(len(result) == 1947 and len(names) == 255, 'Unexpected EVEX inventory; review runtime coverage explicitly')
     return result
 
 
@@ -101,8 +101,8 @@ def static_check(db: list[dict]) -> None:
     for needs_vl, count in ((False, 47), (True, 94)):
         for kind in ('ermRegister', 'ermMemory', 'ermBroadcast'):
             require(sum(f['needs_vl'] == needs_vl and f['RmKind'] == kind and f['TupleKind'] != 'etkFullMem' and f['Layout'] in ('eolRvm', 'eolRm') for f in db[:543]) == count, 'Runtime vector group count disagrees with DB')
-    require(sum(not f['needs_vl'] for f in db) == 669, 'Non-VL form count')
-    require(sum(f['needs_vl'] for f in db) == 1260, 'VL-required form count')
+    require(sum(not f['needs_vl'] for f in db) == 675, 'Non-VL form count')
+    require(sum(f['needs_vl'] for f in db) == 1272, 'VL-required form count')
     for suffix in ('dpr', 'dproj'):
         project = ROOT / f'Tests/NativeAsmDUnitXTests.{suffix}'
         data = project.read_bytes()
