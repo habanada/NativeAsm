@@ -82,8 +82,8 @@ end;
 procedure TEvexVbmiTests.InventoryAndStableFormIds;
 var N, W, K, F: Integer;
 begin
-  Assert.AreEqual(Integer(2097), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(280), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(2193), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(292), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vpabsq zmm, m64bcst', TEvexInstructionDb.SourceSignature(2054));
   for N := 0 to High(VbmiNames) do
   begin

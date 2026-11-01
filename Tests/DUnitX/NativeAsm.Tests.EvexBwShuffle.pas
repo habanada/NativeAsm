@@ -95,8 +95,8 @@ end;
 procedure TEvexBwShuffleTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(2097), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(280), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(2193), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(292), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vpsravw zmm, zmm, m512', TEvexInstructionDb.SourceSignature(1928));
   for N := 0 to High(ShuffleNames) do
   begin

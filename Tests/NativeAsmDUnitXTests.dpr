@@ -37,6 +37,7 @@ uses
   NativeAsm.Tests.EvexText in 'DUnitX\NativeAsm.Tests.EvexText.pas',
   NativeAsm.Tests.EvexByteAlgorithms in 'DUnitX\NativeAsm.Tests.EvexByteAlgorithms.pas',
   NativeAsm.Tests.EvexVbmi in 'DUnitX\NativeAsm.Tests.EvexVbmi.pas',
+  NativeAsm.Tests.EvexVbmi2Shift in 'DUnitX\NativeAsm.Tests.EvexVbmi2Shift.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

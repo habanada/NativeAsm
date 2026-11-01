@@ -94,6 +94,12 @@ BW_MASK_CONVERSIONS = {
 }
 
 VBMI_PERMUTES = {'vpermb': '8D', 'vpermi2b': '75', 'vpermt2b': '7D'}
+VBMI2_SHIFT = {
+    **{f'vpshld{suffix}': ('rvmi', '70' if suffix == 'w' else '71', w, bcst) for suffix,w,bcst in [('w',1,0),('d',0,32),('q',1,64)]},
+    **{f'vpshrd{suffix}': ('rvmi', '72' if suffix == 'w' else '73', w, bcst) for suffix,w,bcst in [('w',1,0),('d',0,32),('q',1,64)]},
+    **{f'vpshldv{suffix}': ('rvm', '70' if suffix == 'w' else '71', w, bcst) for suffix,w,bcst in [('w',1,0),('d',0,32),('q',1,64)]},
+    **{f'vpshrdv{suffix}': ('rvm', '72' if suffix == 'w' else '73', w, bcst) for suffix,w,bcst in [('w',1,0),('d',0,32),('q',1,64)]},
+}
 VBMI2_PACK = {'vpcompressb': ('compress', '63', 0), 'vpcompressw': ('compress', '63', 1), 'vpexpandb': ('expand', '62', 0), 'vpexpandw': ('expand', '62', 1)}
 
 BW_BYTE_MOVES = {'vmovdqu8': 0, 'vmovdqu16': 1}
@@ -139,6 +145,11 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
             raise ValueError(f'Invalid scalar broadcast encoding for {name}')
         return
     if layout in VECTOR_LAYOUTS:
+        if item.get('extension') == 'AVX512VBMI2':
+            expected = VBMI2_SHIFT.get(name)
+            if not expected or (layout, opcode, item['w'], item['broadcast_bits']) != expected or item['map'] != ('0F3A' if layout == 'rvmi' else '0F38') or item['pp'] != '66' or item['tuple'] != 'full' or item['embedded_rounding'] or item['sae']:
+                raise ValueError(f'Invalid VBMI2 funnel shift encoding for {name}')
+            return
         if item.get('extension') == 'AVX512VBMI':
             if layout != 'rvm' or opcode != VBMI_PERMUTES.get(name) or item['map'] != '0F38' or item['pp'] != '66' or item['w'] != 0 or item['broadcast_bits'] != 0 or item['tuple'] != 'full' or item['embedded_rounding'] or item['sae']:
                 raise ValueError(f'Invalid VBMI permute encoding for {name}')
@@ -257,7 +268,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -269,6 +280,9 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
         layout = instruction.get('layout')
         if not isinstance(layout, str) or layout not in LAYOUTS:
             raise ValueError('Unsupported EVEX operand layout')
+        if name := instruction.get('mnemonic'):
+            if name in VBMI2_SHIFT and source['version'] < 16:
+                raise ValueError('VBMI2 funnel-shift families require schema version 16')
         if (layout in ('compress', 'expand') or instruction.get('extension') in ('AVX512VBMI', 'AVX512VBMI2')) and source['version'] < 15:
             raise ValueError('VBMI/VBMI2 families require schema version 15')
         if layout in ('scalar_broadcast', 'packed_abs') and source['version'] < 14:

@@ -167,8 +167,8 @@ end;
 procedure TEvexDqConvertTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(2097), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(280), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(2193), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(292), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vextracti32x8 m256, zmm, imm8', TEvexInstructionDb.SourceSignature(1514));
   for N := 0 to High(DqConvertNames) do
   begin

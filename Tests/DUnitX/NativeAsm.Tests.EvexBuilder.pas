@@ -135,6 +135,7 @@ const
   BwShuffleNames: array[0..2] of string = ('vpshufhw', 'vpshuflw', 'vpalignr');
   ByteNames: array[0..7] of string = ('vpbroadcastb', 'vpbroadcastw', 'vpbroadcastd', 'vpbroadcastq', 'vpabsb', 'vpabsw', 'vpabsd', 'vpabsq');
   VbmiNames: array[0..6] of string = ('vpermb', 'vpermi2b', 'vpermt2b', 'vpcompressb', 'vpcompressw', 'vpexpandb', 'vpexpandw');
+  ShiftNames: array[0..11] of string = ('vpshldw', 'vpshldd', 'vpshldq', 'vpshrdw', 'vpshrdd', 'vpshrdq', 'vpshldvw', 'vpshldvd', 'vpshldvq', 'vpshrdvw', 'vpshrdvd', 'vpshrdvq');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -190,6 +191,10 @@ begin
         425..428: B.Evex(VbmiNames[Mode - 422], [V(0), V(1)]);
         429..431: B.Evex(VbmiNames[Mode - 429], [V(0), V(1), V(2)], Default(TEvexOptions));
         432..435: B.Evex(VbmiNames[Mode - 429], [V(0), V(1)], Default(TEvexOptions));
+        436..441: B.Evex(ShiftNames[Mode - 436], [V(0), V(1), V(2), TX86Operand.ImmOp(7)]);
+        442..447: B.Evex(ShiftNames[Mode - 442 + 6], [V(0), V(1), V(2)]);
+        448..453: B.Evex(ShiftNames[Mode - 448], [V(0), V(1), V(2), TX86Operand.ImmOp(7)], Default(TEvexOptions));
+        454..459: B.Evex(ShiftNames[Mode - 454 + 6], [V(0), V(1), V(2)], Default(TEvexOptions));
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -544,7 +549,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 435 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 459 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;

@@ -82,8 +82,8 @@ end;
 procedure TEvexByteAlgorithmsTests.InventoryAndFormIds;
 var N, W, K, F, PerWidth: Integer;
 begin
-  Assert.AreEqual(Integer(2097), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(280), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(2193), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(292), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vpmovm2w zmm, k', TEvexInstructionDb.SourceSignature(2000));
   for N := 0 to High(ByteNames) do
   begin
