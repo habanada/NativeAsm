@@ -102,6 +102,12 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexVbmi.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexVbmi2Shift.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Win64Frame.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Extended.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Isa.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.LegacyModern.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.AmdLegacy.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Neural.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

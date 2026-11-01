@@ -1,0 +1,6925 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": 0,
+      "hex": "62 f2 65 68 50 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1,
+      "hex": "62 f2 65 88 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 2,
+      "hex": "62 f2 65 18 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 3,
+      "hex": "62 fa 65 08 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 4,
+      "hex": "62",
+      "reason": "truncated"
+    },
+    {
+      "id": 5,
+      "hex": "62 f2",
+      "reason": "truncated"
+    },
+    {
+      "id": 6,
+      "hex": "62 f2 65",
+      "reason": "truncated"
+    },
+    {
+      "id": 7,
+      "hex": "62 f2 65 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 8,
+      "hex": "62 f2 65 08 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 9,
+      "hex": "62 82 45 60 50 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 10,
+      "hex": "62 82 45 80 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 11,
+      "hex": "62 82 45 10 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 12,
+      "hex": "62 8a 45 00 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 13,
+      "hex": "62 82",
+      "reason": "truncated"
+    },
+    {
+      "id": 14,
+      "hex": "62 82 45",
+      "reason": "truncated"
+    },
+    {
+      "id": 15,
+      "hex": "62 82 45 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 16,
+      "hex": "62 82 45 00 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 17,
+      "hex": "62 f2 65 ea 50 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 18,
+      "hex": "62 f2 65 9a 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 19,
+      "hex": "62 fa 65 8a 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 20,
+      "hex": "62 f2 65 8a",
+      "reason": "truncated"
+    },
+    {
+      "id": 21,
+      "hex": "62 f2 65 8a 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 22,
+      "hex": "62 f2 65 68 50 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 23,
+      "hex": "62 f2 65 88 50 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 24,
+      "hex": "62 fa 65 08 50 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 25,
+      "hex": "62 f2 65 08 50 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 26,
+      "hex": "67 62 f2 65 68 50 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 27,
+      "hex": "67 62 f2 65 88 50 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 28,
+      "hex": "67 62 fa 65 08 50 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 29,
+      "hex": "67",
+      "reason": "truncated"
+    },
+    {
+      "id": 30,
+      "hex": "67 62",
+      "reason": "truncated"
+    },
+    {
+      "id": 31,
+      "hex": "67 62 f2",
+      "reason": "truncated"
+    },
+    {
+      "id": 32,
+      "hex": "67 62 f2 65",
+      "reason": "truncated"
+    },
+    {
+      "id": 33,
+      "hex": "67 62 f2 65 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 34,
+      "hex": "67 62 f2 65 08 50 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 35,
+      "hex": "62 f2 65 78 50 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 36,
+      "hex": "62 f2 65 98 50 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 37,
+      "hex": "62 fa 65 18 50 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 38,
+      "hex": "62 f2 65 18",
+      "reason": "truncated"
+    },
+    {
+      "id": 39,
+      "hex": "62 f2 65 18 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 40,
+      "hex": "62 f2 65 18 50 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 41,
+      "hex": "62 82 4d f4 50 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 42,
+      "hex": "62 8a 4d 94 50 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 43,
+      "hex": "62 82 4d",
+      "reason": "truncated"
+    },
+    {
+      "id": 44,
+      "hex": "62 82 4d 94",
+      "reason": "truncated"
+    },
+    {
+      "id": 45,
+      "hex": "62 82 4d 94 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 46,
+      "hex": "62 82 4d 94 50 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 47,
+      "hex": "62 f2 65 a8 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 48,
+      "hex": "62 f2 65 38 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 49,
+      "hex": "62 fa 65 28 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 50,
+      "hex": "62 f2 65 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 51,
+      "hex": "62 f2 65 28 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 52,
+      "hex": "62 82 45 a0 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 53,
+      "hex": "62 82 45 30 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 54,
+      "hex": "62 8a 45 20 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 55,
+      "hex": "62 82 45 20",
+      "reason": "truncated"
+    },
+    {
+      "id": 56,
+      "hex": "62 82 45 20 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 57,
+      "hex": "62 f2 65 ba 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 58,
+      "hex": "62 fa 65 aa 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 59,
+      "hex": "62 f2 65 aa",
+      "reason": "truncated"
+    },
+    {
+      "id": 60,
+      "hex": "62 f2 65 aa 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 61,
+      "hex": "62 f2 65 68 50 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 62,
+      "hex": "62 f2 65 a8 50 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 63,
+      "hex": "62 fa 65 28 50 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 64,
+      "hex": "62 f2 65 28 50 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 65,
+      "hex": "67 62 f2 65 68 50 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 66,
+      "hex": "67 62 f2 65 a8 50 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 67,
+      "hex": "67 62 fa 65 28 50 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 68,
+      "hex": "67 62 f2 65 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 69,
+      "hex": "67 62 f2 65 28 50 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 70,
+      "hex": "62 f2 65 b8 50 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 71,
+      "hex": "62 fa 65 38 50 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 72,
+      "hex": "62 f2 65 38",
+      "reason": "truncated"
+    },
+    {
+      "id": 73,
+      "hex": "62 f2 65 38 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 74,
+      "hex": "62 f2 65 38 50 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 75,
+      "hex": "62 8a 4d b4 50 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 76,
+      "hex": "62 82 4d b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 77,
+      "hex": "62 82 4d b4 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 78,
+      "hex": "62 82 4d b4 50 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 79,
+      "hex": "62 f2 65 c8 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 80,
+      "hex": "62 f2 65 58 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 81,
+      "hex": "62 fa 65 48 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 82,
+      "hex": "62 f2 65 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 83,
+      "hex": "62 f2 65 48 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 84,
+      "hex": "62 82 45 c0 50 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 85,
+      "hex": "62 82 45 50 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 86,
+      "hex": "62 8a 45 40 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 87,
+      "hex": "62 82 45 40",
+      "reason": "truncated"
+    },
+    {
+      "id": 88,
+      "hex": "62 82 45 40 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 89,
+      "hex": "62 f2 65 da 50 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 90,
+      "hex": "62 fa 65 ca 50 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 91,
+      "hex": "62 f2 65 ca",
+      "reason": "truncated"
+    },
+    {
+      "id": 92,
+      "hex": "62 f2 65 ca 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 93,
+      "hex": "62 f2 65 68 50 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 94,
+      "hex": "62 f2 65 c8 50 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 95,
+      "hex": "62 fa 65 48 50 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 96,
+      "hex": "62 f2 65 48 50 88 20 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 97,
+      "hex": "67 62 f2 65 68 50 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 98,
+      "hex": "67 62 f2 65 c8 50 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 99,
+      "hex": "67 62 fa 65 48 50 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 100,
+      "hex": "67 62 f2 65 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 101,
+      "hex": "67 62 f2 65 48 50 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 102,
+      "hex": "62 f2 65 d8 50 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 103,
+      "hex": "62 fa 65 58 50 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 104,
+      "hex": "62 f2 65 58",
+      "reason": "truncated"
+    },
+    {
+      "id": 105,
+      "hex": "62 f2 65 58 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 106,
+      "hex": "62 f2 65 58 50 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 107,
+      "hex": "62 8a 4d d4 50 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 108,
+      "hex": "62 82 4d d4",
+      "reason": "truncated"
+    },
+    {
+      "id": 109,
+      "hex": "62 82 4d d4 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 110,
+      "hex": "62 82 4d d4 50 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 111,
+      "hex": "62 f2 65 68 51 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 112,
+      "hex": "62 f2 65 88 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 113,
+      "hex": "62 f2 65 18 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 114,
+      "hex": "62 fa 65 08 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 115,
+      "hex": "62 82 45 60 51 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 116,
+      "hex": "62 82 45 80 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 117,
+      "hex": "62 82 45 10 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 118,
+      "hex": "62 8a 45 00 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 119,
+      "hex": "62 f2 65 ea 51 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 120,
+      "hex": "62 f2 65 9a 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 121,
+      "hex": "62 fa 65 8a 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 122,
+      "hex": "62 f2 65 68 51 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 123,
+      "hex": "62 f2 65 88 51 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 124,
+      "hex": "62 fa 65 08 51 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 125,
+      "hex": "67 62 f2 65 68 51 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 126,
+      "hex": "67 62 f2 65 88 51 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 127,
+      "hex": "67 62 fa 65 08 51 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 128,
+      "hex": "62 f2 65 78 51 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 129,
+      "hex": "62 f2 65 98 51 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 130,
+      "hex": "62 fa 65 18 51 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 131,
+      "hex": "62 82 4d f4 51 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 132,
+      "hex": "62 8a 4d 94 51 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 133,
+      "hex": "62 f2 65 a8 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 134,
+      "hex": "62 f2 65 38 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 135,
+      "hex": "62 fa 65 28 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 136,
+      "hex": "62 82 45 a0 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 137,
+      "hex": "62 82 45 30 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 138,
+      "hex": "62 8a 45 20 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 139,
+      "hex": "62 f2 65 ba 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 140,
+      "hex": "62 fa 65 aa 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 141,
+      "hex": "62 f2 65 68 51 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 142,
+      "hex": "62 f2 65 a8 51 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 143,
+      "hex": "62 fa 65 28 51 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 144,
+      "hex": "67 62 f2 65 68 51 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 145,
+      "hex": "67 62 f2 65 a8 51 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 146,
+      "hex": "67 62 fa 65 28 51 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 147,
+      "hex": "62 f2 65 b8 51 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 148,
+      "hex": "62 fa 65 38 51 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 149,
+      "hex": "62 8a 4d b4 51 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 150,
+      "hex": "62 f2 65 c8 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 151,
+      "hex": "62 f2 65 58 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 152,
+      "hex": "62 fa 65 48 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 153,
+      "hex": "62 82 45 c0 51 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 154,
+      "hex": "62 82 45 50 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 155,
+      "hex": "62 8a 45 40 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 156,
+      "hex": "62 f2 65 da 51 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 157,
+      "hex": "62 fa 65 ca 51 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 158,
+      "hex": "62 f2 65 68 51 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 159,
+      "hex": "62 f2 65 c8 51 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 160,
+      "hex": "62 fa 65 48 51 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 161,
+      "hex": "67 62 f2 65 68 51 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 162,
+      "hex": "67 62 f2 65 c8 51 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 163,
+      "hex": "67 62 fa 65 48 51 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 164,
+      "hex": "62 f2 65 d8 51 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 165,
+      "hex": "62 fa 65 58 51 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 166,
+      "hex": "62 8a 4d d4 51 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 167,
+      "hex": "62 f2 65 68 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 168,
+      "hex": "62 f2 65 88 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 169,
+      "hex": "62 f2 65 18 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 170,
+      "hex": "62 fa 65 08 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 171,
+      "hex": "62 82 45 60 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 172,
+      "hex": "62 82 45 80 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 173,
+      "hex": "62 82 45 10 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 174,
+      "hex": "62 8a 45 00 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 175,
+      "hex": "62 f2 65 ea 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 176,
+      "hex": "62 f2 65 9a 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 177,
+      "hex": "62 fa 65 8a 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 178,
+      "hex": "62 f2 65 68 52 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 179,
+      "hex": "62 f2 65 88 52 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 180,
+      "hex": "62 fa 65 08 52 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 181,
+      "hex": "67 62 f2 65 68 52 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 182,
+      "hex": "67 62 f2 65 88 52 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 183,
+      "hex": "67 62 fa 65 08 52 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 184,
+      "hex": "62 f2 65 78 52 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 185,
+      "hex": "62 f2 65 98 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 186,
+      "hex": "62 fa 65 18 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 187,
+      "hex": "62 82 4d f4 52 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 188,
+      "hex": "62 8a 4d 94 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 189,
+      "hex": "62 f2 65 a8 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 190,
+      "hex": "62 f2 65 38 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 191,
+      "hex": "62 fa 65 28 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 192,
+      "hex": "62 82 45 a0 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 193,
+      "hex": "62 82 45 30 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 194,
+      "hex": "62 8a 45 20 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 195,
+      "hex": "62 f2 65 ba 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 196,
+      "hex": "62 fa 65 aa 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 197,
+      "hex": "62 f2 65 68 52 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 198,
+      "hex": "62 f2 65 a8 52 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 199,
+      "hex": "62 fa 65 28 52 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 200,
+      "hex": "67 62 f2 65 68 52 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 201,
+      "hex": "67 62 f2 65 a8 52 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 202,
+      "hex": "67 62 fa 65 28 52 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 203,
+      "hex": "62 f2 65 b8 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 204,
+      "hex": "62 fa 65 38 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 205,
+      "hex": "62 8a 4d b4 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 206,
+      "hex": "62 f2 65 c8 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 207,
+      "hex": "62 f2 65 58 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 208,
+      "hex": "62 fa 65 48 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 209,
+      "hex": "62 82 45 c0 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 210,
+      "hex": "62 82 45 50 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 211,
+      "hex": "62 8a 45 40 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 212,
+      "hex": "62 f2 65 da 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 213,
+      "hex": "62 fa 65 ca 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 214,
+      "hex": "62 f2 65 68 52 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 215,
+      "hex": "62 f2 65 c8 52 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 216,
+      "hex": "62 fa 65 48 52 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 217,
+      "hex": "67 62 f2 65 68 52 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 218,
+      "hex": "67 62 f2 65 c8 52 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 219,
+      "hex": "67 62 fa 65 48 52 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 220,
+      "hex": "62 f2 65 d8 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 221,
+      "hex": "62 fa 65 58 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 222,
+      "hex": "62 8a 4d d4 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 223,
+      "hex": "62 f2 65 68 53 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 224,
+      "hex": "62 f2 65 88 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 225,
+      "hex": "62 f2 65 18 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 226,
+      "hex": "62 fa 65 08 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 227,
+      "hex": "62 82 45 60 53 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 228,
+      "hex": "62 82 45 80 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 229,
+      "hex": "62 82 45 10 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 230,
+      "hex": "62 8a 45 00 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 231,
+      "hex": "62 f2 65 ea 53 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 232,
+      "hex": "62 f2 65 9a 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 233,
+      "hex": "62 fa 65 8a 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 234,
+      "hex": "62 f2 65 68 53 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 235,
+      "hex": "62 f2 65 88 53 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 236,
+      "hex": "62 fa 65 08 53 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 237,
+      "hex": "67 62 f2 65 68 53 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 238,
+      "hex": "67 62 f2 65 88 53 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 239,
+      "hex": "67 62 fa 65 08 53 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 240,
+      "hex": "62 f2 65 78 53 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 241,
+      "hex": "62 f2 65 98 53 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 242,
+      "hex": "62 fa 65 18 53 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 243,
+      "hex": "62 82 4d f4 53 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 244,
+      "hex": "62 8a 4d 94 53 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 245,
+      "hex": "62 f2 65 a8 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 246,
+      "hex": "62 f2 65 38 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 247,
+      "hex": "62 fa 65 28 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 248,
+      "hex": "62 82 45 a0 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 249,
+      "hex": "62 82 45 30 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 250,
+      "hex": "62 8a 45 20 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 251,
+      "hex": "62 f2 65 ba 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 252,
+      "hex": "62 fa 65 aa 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 253,
+      "hex": "62 f2 65 68 53 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 254,
+      "hex": "62 f2 65 a8 53 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 255,
+      "hex": "62 fa 65 28 53 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 256,
+      "hex": "67 62 f2 65 68 53 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 257,
+      "hex": "67 62 f2 65 a8 53 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 258,
+      "hex": "67 62 fa 65 28 53 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 259,
+      "hex": "62 f2 65 b8 53 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 260,
+      "hex": "62 fa 65 38 53 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 261,
+      "hex": "62 8a 4d b4 53 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 262,
+      "hex": "62 f2 65 c8 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 263,
+      "hex": "62 f2 65 58 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 264,
+      "hex": "62 fa 65 48 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 265,
+      "hex": "62 82 45 c0 53 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 266,
+      "hex": "62 82 45 50 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 267,
+      "hex": "62 8a 45 40 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 268,
+      "hex": "62 f2 65 da 53 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 269,
+      "hex": "62 fa 65 ca 53 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 270,
+      "hex": "62 f2 65 68 53 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 271,
+      "hex": "62 f2 65 c8 53 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 272,
+      "hex": "62 fa 65 48 53 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 273,
+      "hex": "67 62 f2 65 68 53 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 274,
+      "hex": "67 62 f2 65 c8 53 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 275,
+      "hex": "67 62 fa 65 48 53 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 276,
+      "hex": "62 f2 65 d8 53 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 277,
+      "hex": "62 fa 65 58 53 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 278,
+      "hex": "62 8a 4d d4 53 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 279,
+      "hex": "62 f2 66 68 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 280,
+      "hex": "62 f2 66 88 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 281,
+      "hex": "62 f2 66 18 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 282,
+      "hex": "62 fa 66 08 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 283,
+      "hex": "62 f2 66",
+      "reason": "truncated"
+    },
+    {
+      "id": 284,
+      "hex": "62 f2 66 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 285,
+      "hex": "62 f2 66 08 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 286,
+      "hex": "62 82 46 60 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 287,
+      "hex": "62 82 46 80 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 288,
+      "hex": "62 82 46 10 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 289,
+      "hex": "62 8a 46 00 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 290,
+      "hex": "62 82 46",
+      "reason": "truncated"
+    },
+    {
+      "id": 291,
+      "hex": "62 82 46 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 292,
+      "hex": "62 82 46 00 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 293,
+      "hex": "62 f2 66 ea 52 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 294,
+      "hex": "62 f2 66 9a 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 295,
+      "hex": "62 fa 66 8a 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 296,
+      "hex": "62 f2 66 8a",
+      "reason": "truncated"
+    },
+    {
+      "id": 297,
+      "hex": "62 f2 66 8a 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 298,
+      "hex": "62 f2 66 68 52 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 299,
+      "hex": "62 f2 66 88 52 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 300,
+      "hex": "62 fa 66 08 52 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 301,
+      "hex": "62 f2 66 08 52 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 302,
+      "hex": "67 62 f2 66 68 52 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 303,
+      "hex": "67 62 f2 66 88 52 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 304,
+      "hex": "67 62 fa 66 08 52 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 305,
+      "hex": "67 62 f2 66",
+      "reason": "truncated"
+    },
+    {
+      "id": 306,
+      "hex": "67 62 f2 66 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 307,
+      "hex": "67 62 f2 66 08 52 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 308,
+      "hex": "62 f2 66 78 52 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 309,
+      "hex": "62 f2 66 98 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 310,
+      "hex": "62 fa 66 18 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 311,
+      "hex": "62 f2 66 18",
+      "reason": "truncated"
+    },
+    {
+      "id": 312,
+      "hex": "62 f2 66 18 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 313,
+      "hex": "62 f2 66 18 52 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 314,
+      "hex": "62 82 4e f4 52 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 315,
+      "hex": "62 8a 4e 94 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 316,
+      "hex": "62 82 4e",
+      "reason": "truncated"
+    },
+    {
+      "id": 317,
+      "hex": "62 82 4e 94",
+      "reason": "truncated"
+    },
+    {
+      "id": 318,
+      "hex": "62 82 4e 94 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 319,
+      "hex": "62 82 4e 94 52 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 320,
+      "hex": "62 f2 66 a8 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 321,
+      "hex": "62 f2 66 38 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 322,
+      "hex": "62 fa 66 28 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 323,
+      "hex": "62 f2 66 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 324,
+      "hex": "62 f2 66 28 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 325,
+      "hex": "62 82 46 a0 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 326,
+      "hex": "62 82 46 30 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 327,
+      "hex": "62 8a 46 20 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 328,
+      "hex": "62 82 46 20",
+      "reason": "truncated"
+    },
+    {
+      "id": 329,
+      "hex": "62 82 46 20 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 330,
+      "hex": "62 f2 66 ba 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 331,
+      "hex": "62 fa 66 aa 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 332,
+      "hex": "62 f2 66 aa",
+      "reason": "truncated"
+    },
+    {
+      "id": 333,
+      "hex": "62 f2 66 aa 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 334,
+      "hex": "62 f2 66 68 52 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 335,
+      "hex": "62 f2 66 a8 52 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 336,
+      "hex": "62 fa 66 28 52 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 337,
+      "hex": "62 f2 66 28 52 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 338,
+      "hex": "67 62 f2 66 68 52 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 339,
+      "hex": "67 62 f2 66 a8 52 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 340,
+      "hex": "67 62 fa 66 28 52 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 341,
+      "hex": "67 62 f2 66 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 342,
+      "hex": "67 62 f2 66 28 52 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 343,
+      "hex": "62 f2 66 b8 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 344,
+      "hex": "62 fa 66 38 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 345,
+      "hex": "62 f2 66 38",
+      "reason": "truncated"
+    },
+    {
+      "id": 346,
+      "hex": "62 f2 66 38 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 347,
+      "hex": "62 f2 66 38 52 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 348,
+      "hex": "62 8a 4e b4 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 349,
+      "hex": "62 82 4e b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 350,
+      "hex": "62 82 4e b4 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 351,
+      "hex": "62 82 4e b4 52 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 352,
+      "hex": "62 f2 66 c8 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 353,
+      "hex": "62 f2 66 58 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 354,
+      "hex": "62 fa 66 48 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 355,
+      "hex": "62 f2 66 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 356,
+      "hex": "62 f2 66 48 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 357,
+      "hex": "62 82 46 c0 52 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 358,
+      "hex": "62 82 46 50 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 359,
+      "hex": "62 8a 46 40 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 360,
+      "hex": "62 82 46 40",
+      "reason": "truncated"
+    },
+    {
+      "id": 361,
+      "hex": "62 82 46 40 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 362,
+      "hex": "62 f2 66 da 52 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 363,
+      "hex": "62 fa 66 ca 52 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 364,
+      "hex": "62 f2 66 ca",
+      "reason": "truncated"
+    },
+    {
+      "id": 365,
+      "hex": "62 f2 66 ca 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 366,
+      "hex": "62 f2 66 68 52 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 367,
+      "hex": "62 f2 66 c8 52 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 368,
+      "hex": "62 fa 66 48 52 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 369,
+      "hex": "62 f2 66 48 52 88 20 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 370,
+      "hex": "67 62 f2 66 68 52 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 371,
+      "hex": "67 62 f2 66 c8 52 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 372,
+      "hex": "67 62 fa 66 48 52 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 373,
+      "hex": "67 62 f2 66 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 374,
+      "hex": "67 62 f2 66 48 52 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 375,
+      "hex": "62 f2 66 d8 52 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 376,
+      "hex": "62 fa 66 58 52 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 377,
+      "hex": "62 f2 66 58",
+      "reason": "truncated"
+    },
+    {
+      "id": 378,
+      "hex": "62 f2 66 58 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 379,
+      "hex": "62 f2 66 58 52 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 380,
+      "hex": "62 8a 4e d4 52 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 381,
+      "hex": "62 82 4e d4",
+      "reason": "truncated"
+    },
+    {
+      "id": 382,
+      "hex": "62 82 4e d4 52",
+      "reason": "truncated"
+    },
+    {
+      "id": 383,
+      "hex": "62 82 4e d4 52 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 384,
+      "hex": "62 f2 67 68 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 385,
+      "hex": "62 f2 67 88 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 386,
+      "hex": "62 f2 67 18 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 387,
+      "hex": "62 fa 67 08 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 388,
+      "hex": "62 82 47 60 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 389,
+      "hex": "62 82 47 80 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 390,
+      "hex": "62 82 47 10 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 391,
+      "hex": "62 8a 47 00 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 392,
+      "hex": "62 f2 67 ea 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 393,
+      "hex": "62 f2 67 9a 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 394,
+      "hex": "62 fa 67 8a 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 395,
+      "hex": "62 f2 67 68 72 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 396,
+      "hex": "62 f2 67 88 72 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 397,
+      "hex": "62 fa 67 08 72 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 398,
+      "hex": "67 62 f2 67 68 72 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 399,
+      "hex": "67 62 f2 67 88 72 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 400,
+      "hex": "67 62 fa 67 08 72 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 401,
+      "hex": "62 f2 67 78 72 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 402,
+      "hex": "62 f2 67 98 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 403,
+      "hex": "62 fa 67 18 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 404,
+      "hex": "62 82 4f f4 72 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 405,
+      "hex": "62 8a 4f 94 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 406,
+      "hex": "62 f2 67 a8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 407,
+      "hex": "62 f2 67 38 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 408,
+      "hex": "62 fa 67 28 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 409,
+      "hex": "62 82 47 a0 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 410,
+      "hex": "62 82 47 30 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 411,
+      "hex": "62 8a 47 20 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 412,
+      "hex": "62 f2 67 ba 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 413,
+      "hex": "62 fa 67 aa 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 414,
+      "hex": "62 f2 67 68 72 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 415,
+      "hex": "62 f2 67 a8 72 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 416,
+      "hex": "62 fa 67 28 72 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 417,
+      "hex": "67 62 f2 67 68 72 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 418,
+      "hex": "67 62 f2 67 a8 72 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 419,
+      "hex": "67 62 fa 67 28 72 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 420,
+      "hex": "62 f2 67 b8 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 421,
+      "hex": "62 fa 67 38 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 422,
+      "hex": "62 8a 4f b4 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 423,
+      "hex": "62 f2 67 c8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 424,
+      "hex": "62 f2 67 58 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 425,
+      "hex": "62 fa 67 48 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 426,
+      "hex": "62 82 47 c0 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 427,
+      "hex": "62 82 47 50 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 428,
+      "hex": "62 8a 47 40 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 429,
+      "hex": "62 f2 67 da 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 430,
+      "hex": "62 fa 67 ca 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 431,
+      "hex": "62 f2 67 68 72 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 432,
+      "hex": "62 f2 67 c8 72 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 433,
+      "hex": "62 fa 67 48 72 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 434,
+      "hex": "67 62 f2 67 68 72 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 435,
+      "hex": "67 62 f2 67 c8 72 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 436,
+      "hex": "67 62 fa 67 48 72 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 437,
+      "hex": "62 f2 67 d8 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 438,
+      "hex": "62 fa 67 58 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 439,
+      "hex": "62 8a 4f d4 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 440,
+      "hex": "62 f2 e5 68 b4 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 441,
+      "hex": "62 f2 e5 88 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 442,
+      "hex": "62 f2 e5 18 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 443,
+      "hex": "62 fa e5 08 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 444,
+      "hex": "62 f2 e5",
+      "reason": "truncated"
+    },
+    {
+      "id": 445,
+      "hex": "62 f2 e5 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 446,
+      "hex": "62 f2 e5 08 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 447,
+      "hex": "62 82 c5 60 b4 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 448,
+      "hex": "62 82 c5 80 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 449,
+      "hex": "62 82 c5 10 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 450,
+      "hex": "62 8a c5 00 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 451,
+      "hex": "62 82 c5",
+      "reason": "truncated"
+    },
+    {
+      "id": 452,
+      "hex": "62 82 c5 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 453,
+      "hex": "62 82 c5 00 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 454,
+      "hex": "62 f2 e5 ea b4 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 455,
+      "hex": "62 f2 e5 9a b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 456,
+      "hex": "62 fa e5 8a b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 457,
+      "hex": "62 f2 e5 8a",
+      "reason": "truncated"
+    },
+    {
+      "id": 458,
+      "hex": "62 f2 e5 8a b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 459,
+      "hex": "62 f2 e5 68 b4 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 460,
+      "hex": "62 f2 e5 88 b4 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 461,
+      "hex": "62 fa e5 08 b4 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 462,
+      "hex": "62 f2 e5 08 b4 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 463,
+      "hex": "67 62 f2 e5 68 b4 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 464,
+      "hex": "67 62 f2 e5 88 b4 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 465,
+      "hex": "67 62 fa e5 08 b4 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 466,
+      "hex": "67 62 f2 e5",
+      "reason": "truncated"
+    },
+    {
+      "id": 467,
+      "hex": "67 62 f2 e5 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 468,
+      "hex": "67 62 f2 e5 08 b4 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 469,
+      "hex": "62 f2 e5 78 b4 8b 04 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 470,
+      "hex": "62 f2 e5 98 b4 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 471,
+      "hex": "62 fa e5 18 b4 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 472,
+      "hex": "62 f2 e5 18",
+      "reason": "truncated"
+    },
+    {
+      "id": 473,
+      "hex": "62 f2 e5 18 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 474,
+      "hex": "62 f2 e5 18 b4 8b 04 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 475,
+      "hex": "62 82 cd f4 b4 4c 51 08",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 476,
+      "hex": "62 8a cd 94 b4 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 477,
+      "hex": "62 82 cd",
+      "reason": "truncated"
+    },
+    {
+      "id": 478,
+      "hex": "62 82 cd 94",
+      "reason": "truncated"
+    },
+    {
+      "id": 479,
+      "hex": "62 82 cd 94 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 480,
+      "hex": "62 82 cd 94 b4 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 481,
+      "hex": "62 f2 e5 a8 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 482,
+      "hex": "62 f2 e5 38 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 483,
+      "hex": "62 fa e5 28 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 484,
+      "hex": "62 f2 e5 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 485,
+      "hex": "62 f2 e5 28 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 486,
+      "hex": "62 82 c5 a0 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 487,
+      "hex": "62 82 c5 30 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 488,
+      "hex": "62 8a c5 20 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 489,
+      "hex": "62 82 c5 20",
+      "reason": "truncated"
+    },
+    {
+      "id": 490,
+      "hex": "62 82 c5 20 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 491,
+      "hex": "62 f2 e5 ba b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 492,
+      "hex": "62 fa e5 aa b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 493,
+      "hex": "62 f2 e5 aa",
+      "reason": "truncated"
+    },
+    {
+      "id": 494,
+      "hex": "62 f2 e5 aa b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 495,
+      "hex": "62 f2 e5 68 b4 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 496,
+      "hex": "62 f2 e5 a8 b4 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 497,
+      "hex": "62 fa e5 28 b4 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 498,
+      "hex": "62 f2 e5 28 b4 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 499,
+      "hex": "67 62 f2 e5 68 b4 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 500,
+      "hex": "67 62 f2 e5 a8 b4 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 501,
+      "hex": "67 62 fa e5 28 b4 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 502,
+      "hex": "67 62 f2 e5 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 503,
+      "hex": "67 62 f2 e5 28 b4 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 504,
+      "hex": "62 f2 e5 b8 b4 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 505,
+      "hex": "62 fa e5 38 b4 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 506,
+      "hex": "62 f2 e5 38",
+      "reason": "truncated"
+    },
+    {
+      "id": 507,
+      "hex": "62 f2 e5 38 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 508,
+      "hex": "62 f2 e5 38 b4 8b 04 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 509,
+      "hex": "62 8a cd b4 b4 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 510,
+      "hex": "62 82 cd b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 511,
+      "hex": "62 82 cd b4 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 512,
+      "hex": "62 82 cd b4 b4 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 513,
+      "hex": "62 f2 e5 c8 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 514,
+      "hex": "62 f2 e5 58 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 515,
+      "hex": "62 fa e5 48 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 516,
+      "hex": "62 f2 e5 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 517,
+      "hex": "62 f2 e5 48 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 518,
+      "hex": "62 82 c5 c0 b4 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 519,
+      "hex": "62 82 c5 50 b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 520,
+      "hex": "62 8a c5 40 b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 521,
+      "hex": "62 82 c5 40",
+      "reason": "truncated"
+    },
+    {
+      "id": 522,
+      "hex": "62 82 c5 40 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 523,
+      "hex": "62 f2 e5 da b4 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 524,
+      "hex": "62 fa e5 ca b4 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 525,
+      "hex": "62 f2 e5 ca",
+      "reason": "truncated"
+    },
+    {
+      "id": 526,
+      "hex": "62 f2 e5 ca b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 527,
+      "hex": "62 f2 e5 68 b4 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 528,
+      "hex": "62 f2 e5 c8 b4 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 529,
+      "hex": "62 fa e5 48 b4 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 530,
+      "hex": "62 f2 e5 48 b4 88 20 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 531,
+      "hex": "67 62 f2 e5 68 b4 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 532,
+      "hex": "67 62 f2 e5 c8 b4 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 533,
+      "hex": "67 62 fa e5 48 b4 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 534,
+      "hex": "67 62 f2 e5 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 535,
+      "hex": "67 62 f2 e5 48 b4 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 536,
+      "hex": "62 f2 e5 d8 b4 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 537,
+      "hex": "62 fa e5 58 b4 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 538,
+      "hex": "62 f2 e5 58",
+      "reason": "truncated"
+    },
+    {
+      "id": 539,
+      "hex": "62 f2 e5 58 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 540,
+      "hex": "62 f2 e5 58 b4 8b 04 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 541,
+      "hex": "62 8a cd d4 b4 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 542,
+      "hex": "62 82 cd d4",
+      "reason": "truncated"
+    },
+    {
+      "id": 543,
+      "hex": "62 82 cd d4 b4",
+      "reason": "truncated"
+    },
+    {
+      "id": 544,
+      "hex": "62 82 cd d4 b4 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 545,
+      "hex": "62 f2 e5 68 b5 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 546,
+      "hex": "62 f2 e5 88 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 547,
+      "hex": "62 f2 e5 18 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 548,
+      "hex": "62 fa e5 08 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 549,
+      "hex": "62 82 c5 60 b5 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 550,
+      "hex": "62 82 c5 80 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 551,
+      "hex": "62 82 c5 10 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 552,
+      "hex": "62 8a c5 00 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 553,
+      "hex": "62 f2 e5 ea b5 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 554,
+      "hex": "62 f2 e5 9a b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 555,
+      "hex": "62 fa e5 8a b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 556,
+      "hex": "62 f2 e5 68 b5 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 557,
+      "hex": "62 f2 e5 88 b5 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 558,
+      "hex": "62 fa e5 08 b5 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 559,
+      "hex": "67 62 f2 e5 68 b5 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 560,
+      "hex": "67 62 f2 e5 88 b5 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 561,
+      "hex": "67 62 fa e5 08 b5 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 562,
+      "hex": "62 f2 e5 78 b5 8b 04 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 563,
+      "hex": "62 f2 e5 98 b5 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 564,
+      "hex": "62 fa e5 18 b5 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 565,
+      "hex": "62 82 cd f4 b5 4c 51 08",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 566,
+      "hex": "62 8a cd 94 b5 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 567,
+      "hex": "62 f2 e5 a8 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 568,
+      "hex": "62 f2 e5 38 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 569,
+      "hex": "62 fa e5 28 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 570,
+      "hex": "62 82 c5 a0 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 571,
+      "hex": "62 82 c5 30 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 572,
+      "hex": "62 8a c5 20 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 573,
+      "hex": "62 f2 e5 ba b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 574,
+      "hex": "62 fa e5 aa b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 575,
+      "hex": "62 f2 e5 68 b5 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 576,
+      "hex": "62 f2 e5 a8 b5 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 577,
+      "hex": "62 fa e5 28 b5 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 578,
+      "hex": "67 62 f2 e5 68 b5 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 579,
+      "hex": "67 62 f2 e5 a8 b5 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 580,
+      "hex": "67 62 fa e5 28 b5 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 581,
+      "hex": "62 f2 e5 b8 b5 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 582,
+      "hex": "62 fa e5 38 b5 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 583,
+      "hex": "62 8a cd b4 b5 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 584,
+      "hex": "62 f2 e5 c8 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 585,
+      "hex": "62 f2 e5 58 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 586,
+      "hex": "62 fa e5 48 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 587,
+      "hex": "62 82 c5 c0 b5 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 588,
+      "hex": "62 82 c5 50 b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 589,
+      "hex": "62 8a c5 40 b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 590,
+      "hex": "62 f2 e5 da b5 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 591,
+      "hex": "62 fa e5 ca b5 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 592,
+      "hex": "62 f2 e5 68 b5 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 593,
+      "hex": "62 f2 e5 c8 b5 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 594,
+      "hex": "62 fa e5 48 b5 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 595,
+      "hex": "67 62 f2 e5 68 b5 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 596,
+      "hex": "67 62 f2 e5 c8 b5 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 597,
+      "hex": "67 62 fa e5 48 b5 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 598,
+      "hex": "62 f2 e5 d8 b5 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 599,
+      "hex": "62 fa e5 58 b5 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 600,
+      "hex": "62 8a cd d4 b5 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 601,
+      "hex": "62 f2 e5 68 83 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 602,
+      "hex": "62 f2 e5 88 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 603,
+      "hex": "62 f2 e5 18 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 604,
+      "hex": "62 fa e5 08 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 605,
+      "hex": "62 82 c5 60 83 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 606,
+      "hex": "62 82 c5 80 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 607,
+      "hex": "62 82 c5 10 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 608,
+      "hex": "62 8a c5 00 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 609,
+      "hex": "62 f2 e5 ea 83 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 610,
+      "hex": "62 f2 e5 9a 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 611,
+      "hex": "62 fa e5 8a 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 612,
+      "hex": "62 f2 e5 68 83 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 613,
+      "hex": "62 f2 e5 88 83 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 614,
+      "hex": "62 fa e5 08 83 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 615,
+      "hex": "67 62 f2 e5 68 83 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 616,
+      "hex": "67 62 f2 e5 88 83 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 617,
+      "hex": "67 62 fa e5 08 83 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 618,
+      "hex": "62 f2 e5 78 83 8b 04 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 619,
+      "hex": "62 f2 e5 98 83 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 620,
+      "hex": "62 fa e5 18 83 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 621,
+      "hex": "62 82 cd f4 83 4c 51 08",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 622,
+      "hex": "62 8a cd 94 83 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 623,
+      "hex": "62 f2 e5 a8 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 624,
+      "hex": "62 f2 e5 38 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 625,
+      "hex": "62 fa e5 28 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 626,
+      "hex": "62 82 c5 a0 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 627,
+      "hex": "62 82 c5 30 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 628,
+      "hex": "62 8a c5 20 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 629,
+      "hex": "62 f2 e5 ba 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 630,
+      "hex": "62 fa e5 aa 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 631,
+      "hex": "62 f2 e5 68 83 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 632,
+      "hex": "62 f2 e5 a8 83 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 633,
+      "hex": "62 fa e5 28 83 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 634,
+      "hex": "67 62 f2 e5 68 83 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 635,
+      "hex": "67 62 f2 e5 a8 83 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 636,
+      "hex": "67 62 fa e5 28 83 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 637,
+      "hex": "62 f2 e5 b8 83 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 638,
+      "hex": "62 fa e5 38 83 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 639,
+      "hex": "62 8a cd b4 83 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 640,
+      "hex": "62 f2 e5 c8 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 641,
+      "hex": "62 f2 e5 58 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 642,
+      "hex": "62 fa e5 48 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 643,
+      "hex": "62 82 c5 c0 83 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 644,
+      "hex": "62 82 c5 50 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 645,
+      "hex": "62 8a c5 40 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 646,
+      "hex": "62 f2 e5 da 83 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 647,
+      "hex": "62 fa e5 ca 83 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 648,
+      "hex": "62 f2 e5 68 83 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 649,
+      "hex": "62 f2 e5 c8 83 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 650,
+      "hex": "62 fa e5 48 83 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 651,
+      "hex": "67 62 f2 e5 68 83 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 652,
+      "hex": "67 62 f2 e5 c8 83 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 653,
+      "hex": "67 62 fa e5 48 83 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 654,
+      "hex": "62 f2 e5 d8 83 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 655,
+      "hex": "62 fa e5 58 83 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 656,
+      "hex": "62 8a cd d4 83 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 657,
+      "hex": "62 f2 7e 68 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 658,
+      "hex": "62 f2 7e 88 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 659,
+      "hex": "62 f2 7e 18 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 660,
+      "hex": "62 f2 06 08 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 661,
+      "hex": "62 fa 7e 08 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 662,
+      "hex": "62 f2 7e",
+      "reason": "truncated"
+    },
+    {
+      "id": 663,
+      "hex": "62 f2 7e 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 664,
+      "hex": "62 f2 7e 08 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 665,
+      "hex": "62 82 7e 68 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 666,
+      "hex": "62 82 7e 88 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 667,
+      "hex": "62 82 7e 18 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 668,
+      "hex": "62 82 06 08 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 669,
+      "hex": "62 8a 7e 08 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 670,
+      "hex": "62 82 7e",
+      "reason": "truncated"
+    },
+    {
+      "id": 671,
+      "hex": "62 82 7e 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 672,
+      "hex": "62 82 7e 08 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 673,
+      "hex": "62 f2 7e ea 72 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 674,
+      "hex": "62 f2 7e 9a 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 675,
+      "hex": "62 f2 06 8a 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 676,
+      "hex": "62 fa 7e 8a 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 677,
+      "hex": "62 f2 7e 8a",
+      "reason": "truncated"
+    },
+    {
+      "id": 678,
+      "hex": "62 f2 7e 8a 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 679,
+      "hex": "62 f2 7e 68 72 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 680,
+      "hex": "62 f2 7e 88 72 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 681,
+      "hex": "62 f2 06 08 72 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 682,
+      "hex": "62 fa 7e 08 72 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 683,
+      "hex": "62 f2 7e 08 72 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 684,
+      "hex": "67 62 f2 7e 68 72 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 685,
+      "hex": "67 62 f2 7e 88 72 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 686,
+      "hex": "67 62 f2 06 08 72 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 687,
+      "hex": "67 62 fa 7e 08 72 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 688,
+      "hex": "67 62 f2 7e",
+      "reason": "truncated"
+    },
+    {
+      "id": 689,
+      "hex": "67 62 f2 7e 08",
+      "reason": "truncated"
+    },
+    {
+      "id": 690,
+      "hex": "67 62 f2 7e 08 72 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 691,
+      "hex": "62 f2 7e 78 72 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 692,
+      "hex": "62 f2 7e 98 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 693,
+      "hex": "62 f2 06 18 72 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 694,
+      "hex": "62 fa 7e 18 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 695,
+      "hex": "62 f2 7e 18",
+      "reason": "truncated"
+    },
+    {
+      "id": 696,
+      "hex": "62 f2 7e 18 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 697,
+      "hex": "62 f2 7e 18 72 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 698,
+      "hex": "62 82 7e fc 72 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 699,
+      "hex": "62 82 06 9c 72 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 700,
+      "hex": "62 8a 7e 9c 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 701,
+      "hex": "62 82 7e 9c",
+      "reason": "truncated"
+    },
+    {
+      "id": 702,
+      "hex": "62 82 7e 9c 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 703,
+      "hex": "62 82 7e 9c 72 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 704,
+      "hex": "62 f2 7e a8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 705,
+      "hex": "62 f2 7e 38 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 706,
+      "hex": "62 f2 06 28 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 707,
+      "hex": "62 fa 7e 28 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 708,
+      "hex": "62 f2 7e 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 709,
+      "hex": "62 f2 7e 28 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 710,
+      "hex": "62 82 7e a8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 711,
+      "hex": "62 82 7e 38 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 712,
+      "hex": "62 82 06 28 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 713,
+      "hex": "62 8a 7e 28 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 714,
+      "hex": "62 82 7e 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 715,
+      "hex": "62 82 7e 28 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 716,
+      "hex": "62 f2 7e ba 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 717,
+      "hex": "62 f2 06 aa 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 718,
+      "hex": "62 fa 7e aa 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 719,
+      "hex": "62 f2 7e aa",
+      "reason": "truncated"
+    },
+    {
+      "id": 720,
+      "hex": "62 f2 7e aa 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 721,
+      "hex": "62 f2 7e 68 72 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 722,
+      "hex": "62 f2 7e a8 72 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 723,
+      "hex": "62 f2 06 28 72 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 724,
+      "hex": "62 fa 7e 28 72 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 725,
+      "hex": "62 f2 7e 28 72 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 726,
+      "hex": "67 62 f2 7e 68 72 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 727,
+      "hex": "67 62 f2 7e a8 72 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 728,
+      "hex": "67 62 f2 06 28 72 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 729,
+      "hex": "67 62 fa 7e 28 72 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 730,
+      "hex": "67 62 f2 7e 28",
+      "reason": "truncated"
+    },
+    {
+      "id": 731,
+      "hex": "67 62 f2 7e 28 72 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 732,
+      "hex": "62 f2 7e b8 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 733,
+      "hex": "62 f2 06 38 72 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 734,
+      "hex": "62 fa 7e 38 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 735,
+      "hex": "62 f2 7e 38",
+      "reason": "truncated"
+    },
+    {
+      "id": 736,
+      "hex": "62 f2 7e 38 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 737,
+      "hex": "62 f2 7e 38 72 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 738,
+      "hex": "62 82 06 bc 72 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 739,
+      "hex": "62 8a 7e bc 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 740,
+      "hex": "62 82 7e bc",
+      "reason": "truncated"
+    },
+    {
+      "id": 741,
+      "hex": "62 82 7e bc 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 742,
+      "hex": "62 82 7e bc 72 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 743,
+      "hex": "62 f2 7e c8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 744,
+      "hex": "62 f2 7e 58 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 745,
+      "hex": "62 f2 06 48 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 746,
+      "hex": "62 fa 7e 48 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 747,
+      "hex": "62 f2 7e 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 748,
+      "hex": "62 f2 7e 48 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 749,
+      "hex": "62 82 7e c8 72 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 750,
+      "hex": "62 82 7e 58 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 751,
+      "hex": "62 82 06 48 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 752,
+      "hex": "62 8a 7e 48 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 753,
+      "hex": "62 82 7e 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 754,
+      "hex": "62 82 7e 48 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 755,
+      "hex": "62 f2 7e da 72 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 756,
+      "hex": "62 f2 06 ca 72 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 757,
+      "hex": "62 fa 7e ca 72 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 758,
+      "hex": "62 f2 7e ca",
+      "reason": "truncated"
+    },
+    {
+      "id": 759,
+      "hex": "62 f2 7e ca 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 760,
+      "hex": "62 f2 7e 68 72 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 761,
+      "hex": "62 f2 7e c8 72 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 762,
+      "hex": "62 f2 06 48 72 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 763,
+      "hex": "62 fa 7e 48 72 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 764,
+      "hex": "62 f2 7e 48 72 88 20 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 765,
+      "hex": "67 62 f2 7e 68 72 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 766,
+      "hex": "67 62 f2 7e c8 72 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 767,
+      "hex": "67 62 f2 06 48 72 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 768,
+      "hex": "67 62 fa 7e 48 72 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 769,
+      "hex": "67 62 f2 7e 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 770,
+      "hex": "67 62 f2 7e 48 72 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 771,
+      "hex": "62 f2 7e d8 72 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 772,
+      "hex": "62 f2 06 58 72 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 773,
+      "hex": "62 fa 7e 58 72 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 774,
+      "hex": "62 f2 7e 58",
+      "reason": "truncated"
+    },
+    {
+      "id": 775,
+      "hex": "62 f2 7e 58 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 776,
+      "hex": "62 f2 7e 58 72 4b",
+      "reason": "truncated"
+    },
+    {
+      "id": 777,
+      "hex": "62 82 06 dc 72 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 778,
+      "hex": "62 8a 7e dc 72 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 779,
+      "hex": "62 82 7e dc",
+      "reason": "truncated"
+    },
+    {
+      "id": 780,
+      "hex": "62 82 7e dc 72",
+      "reason": "truncated"
+    },
+    {
+      "id": 781,
+      "hex": "62 82 7e dc 72 4c 51",
+      "reason": "truncated"
+    },
+    {
+      "id": 782,
+      "hex": "62 f2 7d 68 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 783,
+      "hex": "62 f2 7d 88 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 784,
+      "hex": "62 f2 7d 18 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 785,
+      "hex": "62 f2 05 08 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 786,
+      "hex": "62 fa 7d 08 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 787,
+      "hex": "62 82 7d 68 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 788,
+      "hex": "62 82 7d 88 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 789,
+      "hex": "62 82 7d 18 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 790,
+      "hex": "62 82 05 08 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 791,
+      "hex": "62 8a 7d 08 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 792,
+      "hex": "62 f2 7d ea 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 793,
+      "hex": "62 f2 7d 9a 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 794,
+      "hex": "62 f2 05 8a 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 795,
+      "hex": "62 fa 7d 8a 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 796,
+      "hex": "62 f2 7d 68 54 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 797,
+      "hex": "62 f2 7d 88 54 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 798,
+      "hex": "62 f2 05 08 54 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 799,
+      "hex": "62 f2 7d 18 54 48 02",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 800,
+      "hex": "62 fa 7d 08 54 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 801,
+      "hex": "67 62 f2 7d 68 54 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 802,
+      "hex": "67 62 f2 7d 88 54 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 803,
+      "hex": "67 62 f2 05 08 54 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 804,
+      "hex": "67 62 f2 7d 18 54 4c 48 04",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 805,
+      "hex": "67 62 fa 7d 08 54 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 806,
+      "hex": "62 f2 7d a8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 807,
+      "hex": "62 f2 7d 38 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 808,
+      "hex": "62 f2 05 28 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 809,
+      "hex": "62 fa 7d 28 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 810,
+      "hex": "62 82 7d a8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 811,
+      "hex": "62 82 7d 38 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 812,
+      "hex": "62 82 05 28 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 813,
+      "hex": "62 8a 7d 28 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 814,
+      "hex": "62 f2 7d ba 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 815,
+      "hex": "62 f2 05 aa 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 816,
+      "hex": "62 fa 7d aa 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 817,
+      "hex": "62 f2 7d 68 54 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 818,
+      "hex": "62 f2 7d a8 54 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 819,
+      "hex": "62 f2 05 28 54 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 820,
+      "hex": "62 f2 7d 38 54 48 01",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 821,
+      "hex": "62 fa 7d 28 54 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 822,
+      "hex": "67 62 f2 7d 68 54 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 823,
+      "hex": "67 62 f2 7d a8 54 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 824,
+      "hex": "67 62 f2 05 28 54 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 825,
+      "hex": "67 62 f2 7d 38 54 4c 48 02",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 826,
+      "hex": "67 62 fa 7d 28 54 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 827,
+      "hex": "62 f2 7d c8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 828,
+      "hex": "62 f2 7d 58 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 829,
+      "hex": "62 f2 05 48 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 830,
+      "hex": "62 fa 7d 48 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 831,
+      "hex": "62 82 7d c8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 832,
+      "hex": "62 82 7d 58 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 833,
+      "hex": "62 82 05 48 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 834,
+      "hex": "62 8a 7d 48 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 835,
+      "hex": "62 f2 7d da 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 836,
+      "hex": "62 f2 05 ca 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 837,
+      "hex": "62 fa 7d ca 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 838,
+      "hex": "62 f2 7d 68 54 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 839,
+      "hex": "62 f2 7d c8 54 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 840,
+      "hex": "62 f2 05 48 54 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 841,
+      "hex": "62 f2 7d 58 54 88 20 00 00 00",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 842,
+      "hex": "62 fa 7d 48 54 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 843,
+      "hex": "67 62 f2 7d 68 54 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 844,
+      "hex": "67 62 f2 7d c8 54 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 845,
+      "hex": "67 62 f2 05 48 54 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 846,
+      "hex": "67 62 f2 7d 58 54 4c 48 01",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 847,
+      "hex": "67 62 fa 7d 48 54 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 848,
+      "hex": "62 f2 fd 68 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 849,
+      "hex": "62 f2 fd 88 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 850,
+      "hex": "62 f2 fd 18 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 851,
+      "hex": "62 f2 85 08 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 852,
+      "hex": "62 fa fd 08 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 853,
+      "hex": "62 82 fd 68 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 854,
+      "hex": "62 82 fd 88 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 855,
+      "hex": "62 82 fd 18 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 856,
+      "hex": "62 82 85 08 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 857,
+      "hex": "62 8a fd 08 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 858,
+      "hex": "62 f2 fd ea 54 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 859,
+      "hex": "62 f2 fd 9a 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 860,
+      "hex": "62 f2 85 8a 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 861,
+      "hex": "62 fa fd 8a 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 862,
+      "hex": "62 f2 fd 68 54 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 863,
+      "hex": "62 f2 fd 88 54 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 864,
+      "hex": "62 f2 85 08 54 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 865,
+      "hex": "62 f2 fd 18 54 48 02",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 866,
+      "hex": "62 fa fd 08 54 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 867,
+      "hex": "67 62 f2 fd 68 54 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 868,
+      "hex": "67 62 f2 fd 88 54 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 869,
+      "hex": "67 62 f2 85 08 54 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 870,
+      "hex": "67 62 f2 fd 18 54 4c 48 04",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 871,
+      "hex": "67 62 fa fd 08 54 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 872,
+      "hex": "62 f2 fd a8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 873,
+      "hex": "62 f2 fd 38 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 874,
+      "hex": "62 f2 85 28 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 875,
+      "hex": "62 fa fd 28 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 876,
+      "hex": "62 82 fd a8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 877,
+      "hex": "62 82 fd 38 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 878,
+      "hex": "62 82 85 28 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 879,
+      "hex": "62 8a fd 28 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 880,
+      "hex": "62 f2 fd ba 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 881,
+      "hex": "62 f2 85 aa 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 882,
+      "hex": "62 fa fd aa 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 883,
+      "hex": "62 f2 fd 68 54 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 884,
+      "hex": "62 f2 fd a8 54 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 885,
+      "hex": "62 f2 85 28 54 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 886,
+      "hex": "62 f2 fd 38 54 48 01",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 887,
+      "hex": "62 fa fd 28 54 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 888,
+      "hex": "67 62 f2 fd 68 54 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 889,
+      "hex": "67 62 f2 fd a8 54 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 890,
+      "hex": "67 62 f2 85 28 54 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 891,
+      "hex": "67 62 f2 fd 38 54 4c 48 02",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 892,
+      "hex": "67 62 fa fd 28 54 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 893,
+      "hex": "62 f2 fd c8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 894,
+      "hex": "62 f2 fd 58 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 895,
+      "hex": "62 f2 85 48 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 896,
+      "hex": "62 fa fd 48 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 897,
+      "hex": "62 82 fd c8 54 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 898,
+      "hex": "62 82 fd 58 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 899,
+      "hex": "62 82 85 48 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 900,
+      "hex": "62 8a fd 48 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 901,
+      "hex": "62 f2 fd da 54 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 902,
+      "hex": "62 f2 85 ca 54 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 903,
+      "hex": "62 fa fd ca 54 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 904,
+      "hex": "62 f2 fd 68 54 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 905,
+      "hex": "62 f2 fd c8 54 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 906,
+      "hex": "62 f2 85 48 54 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 907,
+      "hex": "62 f2 fd 58 54 88 20 00 00 00",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 908,
+      "hex": "62 fa fd 48 54 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 909,
+      "hex": "67 62 f2 fd 68 54 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 910,
+      "hex": "67 62 f2 fd c8 54 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 911,
+      "hex": "67 62 f2 85 48 54 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 912,
+      "hex": "67 62 f2 fd 58 54 4c 48 01",
+      "reason": "bit-count-memory-broadcast-reserved"
+    },
+    {
+      "id": 913,
+      "hex": "67 62 fa fd 48 54 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 914,
+      "hex": "62 f2 7d 68 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 915,
+      "hex": "62 f2 7d 88 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 916,
+      "hex": "62 f2 7d 18 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 917,
+      "hex": "62 f2 05 08 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 918,
+      "hex": "62 fa 7d 08 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 919,
+      "hex": "62 82 7d 68 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 920,
+      "hex": "62 82 7d 88 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 921,
+      "hex": "62 82 7d 18 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 922,
+      "hex": "62 82 05 08 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 923,
+      "hex": "62 8a 7d 08 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 924,
+      "hex": "62 f2 7d ea 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 925,
+      "hex": "62 f2 7d 9a 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 926,
+      "hex": "62 f2 05 8a 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 927,
+      "hex": "62 fa 7d 8a 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 928,
+      "hex": "62 f2 7d 68 55 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 929,
+      "hex": "62 f2 7d 88 55 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 930,
+      "hex": "62 f2 05 08 55 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 931,
+      "hex": "62 fa 7d 08 55 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 932,
+      "hex": "67 62 f2 7d 68 55 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 933,
+      "hex": "67 62 f2 7d 88 55 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 934,
+      "hex": "67 62 f2 05 08 55 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 935,
+      "hex": "67 62 fa 7d 08 55 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 936,
+      "hex": "62 f2 7d 78 55 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 937,
+      "hex": "62 f2 7d 98 55 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 938,
+      "hex": "62 f2 05 18 55 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 939,
+      "hex": "62 fa 7d 18 55 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 940,
+      "hex": "62 82 7d fc 55 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 941,
+      "hex": "62 82 05 9c 55 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 942,
+      "hex": "62 8a 7d 9c 55 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 943,
+      "hex": "62 f2 7d a8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 944,
+      "hex": "62 f2 7d 38 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 945,
+      "hex": "62 f2 05 28 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 946,
+      "hex": "62 fa 7d 28 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 947,
+      "hex": "62 82 7d a8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 948,
+      "hex": "62 82 7d 38 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 949,
+      "hex": "62 82 05 28 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 950,
+      "hex": "62 8a 7d 28 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 951,
+      "hex": "62 f2 7d ba 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 952,
+      "hex": "62 f2 05 aa 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 953,
+      "hex": "62 fa 7d aa 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 954,
+      "hex": "62 f2 7d 68 55 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 955,
+      "hex": "62 f2 7d a8 55 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 956,
+      "hex": "62 f2 05 28 55 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 957,
+      "hex": "62 fa 7d 28 55 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 958,
+      "hex": "67 62 f2 7d 68 55 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 959,
+      "hex": "67 62 f2 7d a8 55 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 960,
+      "hex": "67 62 f2 05 28 55 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 961,
+      "hex": "67 62 fa 7d 28 55 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 962,
+      "hex": "62 f2 7d b8 55 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 963,
+      "hex": "62 f2 05 38 55 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 964,
+      "hex": "62 fa 7d 38 55 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 965,
+      "hex": "62 82 05 bc 55 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 966,
+      "hex": "62 8a 7d bc 55 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 967,
+      "hex": "62 f2 7d c8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 968,
+      "hex": "62 f2 7d 58 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 969,
+      "hex": "62 f2 05 48 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 970,
+      "hex": "62 fa 7d 48 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 971,
+      "hex": "62 82 7d c8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 972,
+      "hex": "62 82 7d 58 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 973,
+      "hex": "62 82 05 48 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 974,
+      "hex": "62 8a 7d 48 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 975,
+      "hex": "62 f2 7d da 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 976,
+      "hex": "62 f2 05 ca 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 977,
+      "hex": "62 fa 7d ca 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 978,
+      "hex": "62 f2 7d 68 55 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 979,
+      "hex": "62 f2 7d c8 55 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 980,
+      "hex": "62 f2 05 48 55 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 981,
+      "hex": "62 fa 7d 48 55 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 982,
+      "hex": "67 62 f2 7d 68 55 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 983,
+      "hex": "67 62 f2 7d c8 55 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 984,
+      "hex": "67 62 f2 05 48 55 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 985,
+      "hex": "67 62 fa 7d 48 55 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 986,
+      "hex": "62 f2 7d d8 55 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 987,
+      "hex": "62 f2 05 58 55 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 988,
+      "hex": "62 fa 7d 58 55 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 989,
+      "hex": "62 82 05 dc 55 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 990,
+      "hex": "62 8a 7d dc 55 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 991,
+      "hex": "62 f2 fd 68 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 992,
+      "hex": "62 f2 fd 88 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 993,
+      "hex": "62 f2 fd 18 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 994,
+      "hex": "62 f2 85 08 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 995,
+      "hex": "62 fa fd 08 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 996,
+      "hex": "62 82 fd 68 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 997,
+      "hex": "62 82 fd 88 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 998,
+      "hex": "62 82 fd 18 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 999,
+      "hex": "62 82 85 08 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1000,
+      "hex": "62 8a fd 08 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1001,
+      "hex": "62 f2 fd ea 55 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1002,
+      "hex": "62 f2 fd 9a 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1003,
+      "hex": "62 f2 85 8a 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1004,
+      "hex": "62 fa fd 8a 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1005,
+      "hex": "62 f2 fd 68 55 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1006,
+      "hex": "62 f2 fd 88 55 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1007,
+      "hex": "62 f2 85 08 55 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1008,
+      "hex": "62 fa fd 08 55 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1009,
+      "hex": "67 62 f2 fd 68 55 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1010,
+      "hex": "67 62 f2 fd 88 55 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1011,
+      "hex": "67 62 f2 85 08 55 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1012,
+      "hex": "67 62 fa fd 08 55 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1013,
+      "hex": "62 f2 fd 78 55 8b 04 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1014,
+      "hex": "62 f2 fd 98 55 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1015,
+      "hex": "62 f2 85 18 55 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1016,
+      "hex": "62 fa fd 18 55 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1017,
+      "hex": "62 82 fd fc 55 4c 51 08",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1018,
+      "hex": "62 82 85 9c 55 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1019,
+      "hex": "62 8a fd 9c 55 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1020,
+      "hex": "62 f2 fd a8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1021,
+      "hex": "62 f2 fd 38 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1022,
+      "hex": "62 f2 85 28 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1023,
+      "hex": "62 fa fd 28 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1024,
+      "hex": "62 82 fd a8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1025,
+      "hex": "62 82 fd 38 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1026,
+      "hex": "62 82 85 28 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1027,
+      "hex": "62 8a fd 28 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1028,
+      "hex": "62 f2 fd ba 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1029,
+      "hex": "62 f2 85 aa 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1030,
+      "hex": "62 fa fd aa 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1031,
+      "hex": "62 f2 fd 68 55 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1032,
+      "hex": "62 f2 fd a8 55 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1033,
+      "hex": "62 f2 85 28 55 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1034,
+      "hex": "62 fa fd 28 55 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1035,
+      "hex": "67 62 f2 fd 68 55 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1036,
+      "hex": "67 62 f2 fd a8 55 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1037,
+      "hex": "67 62 f2 85 28 55 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1038,
+      "hex": "67 62 fa fd 28 55 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1039,
+      "hex": "62 f2 fd b8 55 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1040,
+      "hex": "62 f2 85 38 55 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1041,
+      "hex": "62 fa fd 38 55 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1042,
+      "hex": "62 82 85 bc 55 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1043,
+      "hex": "62 8a fd bc 55 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1044,
+      "hex": "62 f2 fd c8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1045,
+      "hex": "62 f2 fd 58 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1046,
+      "hex": "62 f2 85 48 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1047,
+      "hex": "62 fa fd 48 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1048,
+      "hex": "62 82 fd c8 55 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1049,
+      "hex": "62 82 fd 58 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1050,
+      "hex": "62 82 85 48 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1051,
+      "hex": "62 8a fd 48 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1052,
+      "hex": "62 f2 fd da 55 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1053,
+      "hex": "62 f2 85 ca 55 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1054,
+      "hex": "62 fa fd ca 55 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1055,
+      "hex": "62 f2 fd 68 55 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1056,
+      "hex": "62 f2 fd c8 55 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1057,
+      "hex": "62 f2 85 48 55 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1058,
+      "hex": "62 fa fd 48 55 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1059,
+      "hex": "67 62 f2 fd 68 55 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1060,
+      "hex": "67 62 f2 fd c8 55 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1061,
+      "hex": "67 62 f2 85 48 55 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1062,
+      "hex": "67 62 fa fd 48 55 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1063,
+      "hex": "62 f2 fd d8 55 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1064,
+      "hex": "62 f2 85 58 55 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1065,
+      "hex": "62 fa fd 58 55 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1066,
+      "hex": "62 82 85 dc 55 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1067,
+      "hex": "62 8a fd dc 55 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1068,
+      "hex": "62 f2 7d 68 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1069,
+      "hex": "62 f2 7d 88 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1070,
+      "hex": "62 f2 7d 18 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1071,
+      "hex": "62 f2 05 08 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1072,
+      "hex": "62 fa 7d 08 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1073,
+      "hex": "62 82 7d 68 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1074,
+      "hex": "62 82 7d 88 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1075,
+      "hex": "62 82 7d 18 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1076,
+      "hex": "62 82 05 08 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1077,
+      "hex": "62 8a 7d 08 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1078,
+      "hex": "62 f2 7d ea 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1079,
+      "hex": "62 f2 7d 9a 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1080,
+      "hex": "62 f2 05 8a 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1081,
+      "hex": "62 fa 7d 8a 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1082,
+      "hex": "62 f2 7d 68 44 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1083,
+      "hex": "62 f2 7d 88 44 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1084,
+      "hex": "62 f2 05 08 44 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1085,
+      "hex": "62 fa 7d 08 44 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1086,
+      "hex": "67 62 f2 7d 68 44 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1087,
+      "hex": "67 62 f2 7d 88 44 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1088,
+      "hex": "67 62 f2 05 08 44 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1089,
+      "hex": "67 62 fa 7d 08 44 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1090,
+      "hex": "62 f2 7d 78 44 4b 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1091,
+      "hex": "62 f2 7d 98 44 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1092,
+      "hex": "62 f2 05 18 44 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1093,
+      "hex": "62 fa 7d 18 44 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1094,
+      "hex": "62 82 7d fc 44 4c 51 10",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1095,
+      "hex": "62 82 05 9c 44 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1096,
+      "hex": "62 8a 7d 9c 44 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1097,
+      "hex": "62 f2 7d a8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1098,
+      "hex": "62 f2 7d 38 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1099,
+      "hex": "62 f2 05 28 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1100,
+      "hex": "62 fa 7d 28 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1101,
+      "hex": "62 82 7d a8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1102,
+      "hex": "62 82 7d 38 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1103,
+      "hex": "62 82 05 28 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1104,
+      "hex": "62 8a 7d 28 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1105,
+      "hex": "62 f2 7d ba 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1106,
+      "hex": "62 f2 05 aa 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1107,
+      "hex": "62 fa 7d aa 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1108,
+      "hex": "62 f2 7d 68 44 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1109,
+      "hex": "62 f2 7d a8 44 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1110,
+      "hex": "62 f2 05 28 44 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1111,
+      "hex": "62 fa 7d 28 44 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1112,
+      "hex": "67 62 f2 7d 68 44 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1113,
+      "hex": "67 62 f2 7d a8 44 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1114,
+      "hex": "67 62 f2 05 28 44 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1115,
+      "hex": "67 62 fa 7d 28 44 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1116,
+      "hex": "62 f2 7d b8 44 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1117,
+      "hex": "62 f2 05 38 44 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1118,
+      "hex": "62 fa 7d 38 44 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1119,
+      "hex": "62 82 05 bc 44 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1120,
+      "hex": "62 8a 7d bc 44 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1121,
+      "hex": "62 f2 7d c8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1122,
+      "hex": "62 f2 7d 58 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1123,
+      "hex": "62 f2 05 48 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1124,
+      "hex": "62 fa 7d 48 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1125,
+      "hex": "62 82 7d c8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1126,
+      "hex": "62 82 7d 58 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1127,
+      "hex": "62 82 05 48 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1128,
+      "hex": "62 8a 7d 48 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1129,
+      "hex": "62 f2 7d da 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1130,
+      "hex": "62 f2 05 ca 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1131,
+      "hex": "62 fa 7d ca 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1132,
+      "hex": "62 f2 7d 68 44 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1133,
+      "hex": "62 f2 7d c8 44 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1134,
+      "hex": "62 f2 05 48 44 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1135,
+      "hex": "62 fa 7d 48 44 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1136,
+      "hex": "67 62 f2 7d 68 44 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1137,
+      "hex": "67 62 f2 7d c8 44 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1138,
+      "hex": "67 62 f2 05 48 44 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1139,
+      "hex": "67 62 fa 7d 48 44 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1140,
+      "hex": "62 f2 7d d8 44 4b 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1141,
+      "hex": "62 f2 05 58 44 4b 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1142,
+      "hex": "62 fa 7d 58 44 4b 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1143,
+      "hex": "62 82 05 dc 44 4c 51 10",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1144,
+      "hex": "62 8a 7d dc 44 4c 51 10",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1145,
+      "hex": "62 f2 fd 68 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1146,
+      "hex": "62 f2 fd 88 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1147,
+      "hex": "62 f2 fd 18 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1148,
+      "hex": "62 f2 85 08 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1149,
+      "hex": "62 fa fd 08 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1150,
+      "hex": "62 82 fd 68 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1151,
+      "hex": "62 82 fd 88 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1152,
+      "hex": "62 82 fd 18 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1153,
+      "hex": "62 82 85 08 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1154,
+      "hex": "62 8a fd 08 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1155,
+      "hex": "62 f2 fd ea 44 cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1156,
+      "hex": "62 f2 fd 9a 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1157,
+      "hex": "62 f2 85 8a 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1158,
+      "hex": "62 fa fd 8a 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1159,
+      "hex": "62 f2 fd 68 44 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1160,
+      "hex": "62 f2 fd 88 44 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1161,
+      "hex": "62 f2 85 08 44 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1162,
+      "hex": "62 fa fd 08 44 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1163,
+      "hex": "67 62 f2 fd 68 44 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1164,
+      "hex": "67 62 f2 fd 88 44 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1165,
+      "hex": "67 62 f2 85 08 44 4c 48 04",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1166,
+      "hex": "67 62 fa fd 08 44 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1167,
+      "hex": "62 f2 fd 78 44 8b 04 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1168,
+      "hex": "62 f2 fd 98 44 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1169,
+      "hex": "62 f2 85 18 44 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1170,
+      "hex": "62 fa fd 18 44 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1171,
+      "hex": "62 82 fd fc 44 4c 51 08",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1172,
+      "hex": "62 82 85 9c 44 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1173,
+      "hex": "62 8a fd 9c 44 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1174,
+      "hex": "62 f2 fd a8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1175,
+      "hex": "62 f2 fd 38 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1176,
+      "hex": "62 f2 85 28 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1177,
+      "hex": "62 fa fd 28 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1178,
+      "hex": "62 82 fd a8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1179,
+      "hex": "62 82 fd 38 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1180,
+      "hex": "62 82 85 28 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1181,
+      "hex": "62 8a fd 28 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1182,
+      "hex": "62 f2 fd ba 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1183,
+      "hex": "62 f2 85 aa 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1184,
+      "hex": "62 fa fd aa 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1185,
+      "hex": "62 f2 fd 68 44 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1186,
+      "hex": "62 f2 fd a8 44 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1187,
+      "hex": "62 f2 85 28 44 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1188,
+      "hex": "62 fa fd 28 44 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1189,
+      "hex": "67 62 f2 fd 68 44 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1190,
+      "hex": "67 62 f2 fd a8 44 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1191,
+      "hex": "67 62 f2 85 28 44 4c 48 02",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1192,
+      "hex": "67 62 fa fd 28 44 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1193,
+      "hex": "62 f2 fd b8 44 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1194,
+      "hex": "62 f2 85 38 44 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1195,
+      "hex": "62 fa fd 38 44 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1196,
+      "hex": "62 82 85 bc 44 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1197,
+      "hex": "62 8a fd bc 44 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1198,
+      "hex": "62 f2 fd c8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1199,
+      "hex": "62 f2 fd 58 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1200,
+      "hex": "62 f2 85 48 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1201,
+      "hex": "62 fa fd 48 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1202,
+      "hex": "62 82 fd c8 44 cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1203,
+      "hex": "62 82 fd 58 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1204,
+      "hex": "62 82 85 48 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1205,
+      "hex": "62 8a fd 48 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1206,
+      "hex": "62 f2 fd da 44 cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1207,
+      "hex": "62 f2 85 ca 44 cc",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1208,
+      "hex": "62 fa fd ca 44 cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1209,
+      "hex": "62 f2 fd 68 44 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1210,
+      "hex": "62 f2 fd c8 44 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1211,
+      "hex": "62 f2 85 48 44 88 20 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1212,
+      "hex": "62 fa fd 48 44 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1213,
+      "hex": "67 62 f2 fd 68 44 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1214,
+      "hex": "67 62 f2 fd c8 44 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1215,
+      "hex": "67 62 f2 85 48 44 4c 48 01",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1216,
+      "hex": "67 62 fa fd 48 44 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1217,
+      "hex": "62 f2 fd d8 44 8b 04 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1218,
+      "hex": "62 f2 85 58 44 8b 04 00 00 00",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1219,
+      "hex": "62 fa fd 58 44 8b 04 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1220,
+      "hex": "62 82 85 dc 44 4c 51 08",
+      "reason": "unary-reserved-vvvv"
+    },
+    {
+      "id": 1221,
+      "hex": "62 8a fd dc 44 4c 51 08",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1222,
+      "hex": "62 f2 65 68 8f cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1223,
+      "hex": "62 f2 65 88 8f cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1224,
+      "hex": "62 f2 65 18 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1225,
+      "hex": "62 fa 65 08 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1226,
+      "hex": "62 f2 65 08 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1227,
+      "hex": "62 92 45 60 8f ec",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1228,
+      "hex": "62 92 45 80 8f ec",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1229,
+      "hex": "62 92 45 10 8f ec",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1230,
+      "hex": "62 9a 45 00 8f ec",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1231,
+      "hex": "62 92",
+      "reason": "truncated"
+    },
+    {
+      "id": 1232,
+      "hex": "62 92 45",
+      "reason": "truncated"
+    },
+    {
+      "id": 1233,
+      "hex": "62 92 45 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 1234,
+      "hex": "62 92 45 00 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1235,
+      "hex": "62 f2 65 6a 8f cc",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1236,
+      "hex": "62 f2 65 1a 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1237,
+      "hex": "62 f2 65 8a 8f cc",
+      "reason": "k-result-zero-reserved"
+    },
+    {
+      "id": 1238,
+      "hex": "62 fa 65 0a 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1239,
+      "hex": "62 f2 65 0a",
+      "reason": "truncated"
+    },
+    {
+      "id": 1240,
+      "hex": "62 f2 65 0a 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1241,
+      "hex": "62 f2 65 68 8f 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1242,
+      "hex": "62 f2 65 88 8f 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1243,
+      "hex": "62 f2 65 18 8f 48 02",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1244,
+      "hex": "62 fa 65 08 8f 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1245,
+      "hex": "62 f2 65 08 8f 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1246,
+      "hex": "67 62 f2 65 68 8f 4c 48 04",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1247,
+      "hex": "67 62 f2 65 88 8f 4c 48 04",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1248,
+      "hex": "67 62 f2 65 18 8f 4c 48 04",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1249,
+      "hex": "67 62 fa 65 08 8f 4c 48 04",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1250,
+      "hex": "67 62 f2 65 08 8f 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1251,
+      "hex": "62 f2 65 a8 8f cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1252,
+      "hex": "62 f2 65 38 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1253,
+      "hex": "62 fa 65 28 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1254,
+      "hex": "62 f2 65 28 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1255,
+      "hex": "62 92 45 a0 8f ec",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1256,
+      "hex": "62 92 45 30 8f ec",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1257,
+      "hex": "62 9a 45 20 8f ec",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1258,
+      "hex": "62 92 45 20",
+      "reason": "truncated"
+    },
+    {
+      "id": 1259,
+      "hex": "62 92 45 20 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1260,
+      "hex": "62 f2 65 3a 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1261,
+      "hex": "62 f2 65 aa 8f cc",
+      "reason": "k-result-zero-reserved"
+    },
+    {
+      "id": 1262,
+      "hex": "62 fa 65 2a 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1263,
+      "hex": "62 f2 65 2a",
+      "reason": "truncated"
+    },
+    {
+      "id": 1264,
+      "hex": "62 f2 65 2a 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1265,
+      "hex": "62 f2 65 68 8f 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1266,
+      "hex": "62 f2 65 a8 8f 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1267,
+      "hex": "62 f2 65 38 8f 48 01",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1268,
+      "hex": "62 fa 65 28 8f 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1269,
+      "hex": "62 f2 65 28 8f 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1270,
+      "hex": "67 62 f2 65 68 8f 4c 48 02",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1271,
+      "hex": "67 62 f2 65 a8 8f 4c 48 02",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1272,
+      "hex": "67 62 f2 65 38 8f 4c 48 02",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1273,
+      "hex": "67 62 fa 65 28 8f 4c 48 02",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1274,
+      "hex": "67 62 f2 65 28 8f 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1275,
+      "hex": "62 f2 65 c8 8f cc",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1276,
+      "hex": "62 f2 65 58 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1277,
+      "hex": "62 fa 65 48 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1278,
+      "hex": "62 f2 65 48 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1279,
+      "hex": "62 92 45 c0 8f ec",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1280,
+      "hex": "62 92 45 50 8f ec",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1281,
+      "hex": "62 9a 45 40 8f ec",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1282,
+      "hex": "62 92 45 40",
+      "reason": "truncated"
+    },
+    {
+      "id": 1283,
+      "hex": "62 92 45 40 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1284,
+      "hex": "62 f2 65 5a 8f cc",
+      "reason": "register-bbit-reserved"
+    },
+    {
+      "id": 1285,
+      "hex": "62 f2 65 ca 8f cc",
+      "reason": "k-result-zero-reserved"
+    },
+    {
+      "id": 1286,
+      "hex": "62 fa 65 4a 8f cc",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1287,
+      "hex": "62 f2 65 4a",
+      "reason": "truncated"
+    },
+    {
+      "id": 1288,
+      "hex": "62 f2 65 4a 8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 1289,
+      "hex": "62 f2 65 68 8f 88 20 00 00 00",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1290,
+      "hex": "62 f2 65 c8 8f 88 20 00 00 00",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1291,
+      "hex": "62 f2 65 58 8f 88 20 00 00 00",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1292,
+      "hex": "62 fa 65 48 8f 88 20 00 00 00",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1293,
+      "hex": "62 f2 65 48 8f 88 20 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 1294,
+      "hex": "67 62 f2 65 68 8f 4c 48 01",
+      "reason": "evex-ll3-reserved"
+    },
+    {
+      "id": 1295,
+      "hex": "67 62 f2 65 c8 8f 4c 48 01",
+      "reason": "zero-without-mask"
+    },
+    {
+      "id": 1296,
+      "hex": "67 62 f2 65 58 8f 4c 48 01",
+      "reason": "k-result-memory-bbit-reserved"
+    },
+    {
+      "id": 1297,
+      "hex": "67 62 fa 65 48 8f 4c 48 01",
+      "reason": "evex-p0-bit3-reserved"
+    },
+    {
+      "id": 1298,
+      "hex": "67 62 f2 65 48 8f 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1299,
+      "hex": "c4 e2 63 50 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1300,
+      "hex": "c4 e3 61 50 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1301,
+      "hex": "c4",
+      "reason": "truncated"
+    },
+    {
+      "id": 1302,
+      "hex": "c4 e2",
+      "reason": "truncated"
+    },
+    {
+      "id": 1303,
+      "hex": "c4 e2 61",
+      "reason": "truncated"
+    },
+    {
+      "id": 1304,
+      "hex": "c4 e2 61 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1305,
+      "hex": "c4 42 2b 50 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1306,
+      "hex": "c4 43 29 50 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1307,
+      "hex": "c4 42",
+      "reason": "truncated"
+    },
+    {
+      "id": 1308,
+      "hex": "c4 42 29",
+      "reason": "truncated"
+    },
+    {
+      "id": 1309,
+      "hex": "c4 42 29 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1310,
+      "hex": "c4 e2 63 50 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1311,
+      "hex": "c4 e3 61 50 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1312,
+      "hex": "c4 e2 61 50 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1313,
+      "hex": "67 c4 e2 63 50 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1314,
+      "hex": "67 c4 e3 61 50 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1315,
+      "hex": "67 c4",
+      "reason": "truncated"
+    },
+    {
+      "id": 1316,
+      "hex": "67 c4 e2",
+      "reason": "truncated"
+    },
+    {
+      "id": 1317,
+      "hex": "67 c4 e2 61",
+      "reason": "truncated"
+    },
+    {
+      "id": 1318,
+      "hex": "67 c4 e2 61 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1319,
+      "hex": "67 c4 e2 61 50 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1320,
+      "hex": "c4 e2 67 50 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1321,
+      "hex": "c4 e3 65 50 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1322,
+      "hex": "c4 e2 65",
+      "reason": "truncated"
+    },
+    {
+      "id": 1323,
+      "hex": "c4 e2 65 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1324,
+      "hex": "c4 42 2f 50 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1325,
+      "hex": "c4 43 2d 50 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1326,
+      "hex": "c4 42 2d",
+      "reason": "truncated"
+    },
+    {
+      "id": 1327,
+      "hex": "c4 42 2d 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1328,
+      "hex": "c4 e2 67 50 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1329,
+      "hex": "c4 e3 65 50 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1330,
+      "hex": "c4 e2 65 50 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1331,
+      "hex": "67 c4 e2 67 50 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1332,
+      "hex": "67 c4 e3 65 50 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1333,
+      "hex": "67 c4 e2 65",
+      "reason": "truncated"
+    },
+    {
+      "id": 1334,
+      "hex": "67 c4 e2 65 50",
+      "reason": "truncated"
+    },
+    {
+      "id": 1335,
+      "hex": "67 c4 e2 65 50 4c 48",
+      "reason": "truncated"
+    },
+    {
+      "id": 1336,
+      "hex": "c4 e2 63 51 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1337,
+      "hex": "c4 e3 61 51 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1338,
+      "hex": "c4 42 2b 51 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1339,
+      "hex": "c4 43 29 51 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1340,
+      "hex": "c4 e2 63 51 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1341,
+      "hex": "c4 e3 61 51 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1342,
+      "hex": "67 c4 e2 63 51 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1343,
+      "hex": "67 c4 e3 61 51 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1344,
+      "hex": "c4 e2 67 51 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1345,
+      "hex": "c4 e3 65 51 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1346,
+      "hex": "c4 42 2f 51 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1347,
+      "hex": "c4 43 2d 51 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1348,
+      "hex": "c4 e2 67 51 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1349,
+      "hex": "c4 e3 65 51 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1350,
+      "hex": "67 c4 e2 67 51 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1351,
+      "hex": "67 c4 e3 65 51 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1352,
+      "hex": "c4 e2 63 52 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1353,
+      "hex": "c4 e3 61 52 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1354,
+      "hex": "c4 42 2b 52 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1355,
+      "hex": "c4 43 29 52 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1356,
+      "hex": "c4 e2 63 52 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1357,
+      "hex": "c4 e3 61 52 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1358,
+      "hex": "67 c4 e2 63 52 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1359,
+      "hex": "67 c4 e3 61 52 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1360,
+      "hex": "c4 e2 67 52 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1361,
+      "hex": "c4 e3 65 52 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1362,
+      "hex": "c4 42 2f 52 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1363,
+      "hex": "c4 43 2d 52 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1364,
+      "hex": "c4 e2 67 52 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1365,
+      "hex": "c4 e3 65 52 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1366,
+      "hex": "67 c4 e2 67 52 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1367,
+      "hex": "67 c4 e3 65 52 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1368,
+      "hex": "c4 e2 63 53 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1369,
+      "hex": "c4 e3 61 53 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1370,
+      "hex": "c4 42 2b 53 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1371,
+      "hex": "c4 43 29 53 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1372,
+      "hex": "c4 e2 63 53 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1373,
+      "hex": "c4 e3 61 53 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1374,
+      "hex": "67 c4 e2 63 53 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1375,
+      "hex": "67 c4 e3 61 53 4c 48 40",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1376,
+      "hex": "c4 e2 67 53 cc",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1377,
+      "hex": "c4 e3 65 53 cc",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1378,
+      "hex": "c4 42 2f 53 cb",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1379,
+      "hex": "c4 43 2d 53 cb",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1380,
+      "hex": "c4 e2 67 53 48 20",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1381,
+      "hex": "c4 e3 65 53 48 20",
+      "reason": "vex-wrong-map"
+    },
+    {
+      "id": 1382,
+      "hex": "67 c4 e2 67 53 4c 48 40",
+      "reason": "vex-wrong-pp"
+    },
+    {
+      "id": 1383,
+      "hex": "67 c4 e3 65 53 4c 48 40",
+      "reason": "vex-wrong-map"
+    }
+  ]
+}

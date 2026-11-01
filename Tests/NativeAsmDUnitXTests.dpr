@@ -38,7 +38,13 @@ uses
   NativeAsm.Tests.EvexByteAlgorithms in 'DUnitX\NativeAsm.Tests.EvexByteAlgorithms.pas',
   NativeAsm.Tests.EvexVbmi in 'DUnitX\NativeAsm.Tests.EvexVbmi.pas',
   NativeAsm.Tests.EvexVbmi2Shift in 'DUnitX\NativeAsm.Tests.EvexVbmi2Shift.pas',
-  NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
+  NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas',
+  NativeAsm.Tests.Disassembler.Extended in 'DUnitX\NativeAsm.Tests.Disassembler.Extended.pas',
+  NativeAsm.Tests.Disassembler.Isa in 'DUnitX\NativeAsm.Tests.Disassembler.Isa.pas',
+  NativeAsm.Tests.Disassembler.LegacyModern in 'DUnitX\NativeAsm.Tests.Disassembler.LegacyModern.pas',
+  NativeAsm.Tests.Disassembler.AmdLegacy in 'DUnitX\NativeAsm.Tests.Disassembler.AmdLegacy.pas',
+  NativeAsm.Tests.Disassembler.Neural in 'DUnitX\NativeAsm.Tests.Disassembler.Neural.pas',
+  NativeAsm.Tests.Disassembler.FP16 in 'DUnitX\NativeAsm.Tests.Disassembler.FP16.pas';
 
 var
   Runner: ITestRunner;

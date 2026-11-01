@@ -1,0 +1,185 @@
+{
+  "description": "Invalid or incomplete encodings requiring db fallback",
+  "cases": [
+    {
+      "name": "rdrand_memory",
+      "hex": "0f c7 30"
+    },
+    {
+      "name": "rdseed_memory",
+      "hex": "0f c7 38"
+    },
+    {
+      "name": "rdpid_memory",
+      "hex": "f3 0f c7 38"
+    },
+    {
+      "name": "rdrand_rep",
+      "hex": "f3 0f c7 f0"
+    },
+    {
+      "name": "rdfsbase_memory",
+      "hex": "f3 0f ae 00"
+    },
+    {
+      "name": "wrfsbase_memory",
+      "hex": "f3 0f ae 10"
+    },
+    {
+      "name": "fxsave_register",
+      "hex": "0f ae c0"
+    },
+    {
+      "name": "ldmxcsr_register",
+      "hex": "0f ae d0"
+    },
+    {
+      "name": "xsavec_register",
+      "hex": "0f c7 e0"
+    },
+    {
+      "name": "xsaves_register",
+      "hex": "0f c7 e8"
+    },
+    {
+      "name": "xrstors_register",
+      "hex": "0f c7 d8"
+    },
+    {
+      "name": "movbe_register_load",
+      "hex": "0f 38 f0 c0"
+    },
+    {
+      "name": "movbe_register_store",
+      "hex": "0f 38 f1 c0"
+    },
+    {
+      "name": "crc32_badprefix",
+      "hex": "66 f2 0f 38 f0 00"
+    },
+    {
+      "name": "crc32_wrongprefix",
+      "hex": "f3 0f 38 f1 00"
+    },
+    {
+      "name": "adcx_missingprefix",
+      "hex": "0f 38 f6 c1"
+    },
+    {
+      "name": "adcx_doubleprefix",
+      "hex": "66 f3 0f 38 f6 c1"
+    },
+    {
+      "name": "aesenc_missingprefix",
+      "hex": "0f 38 dc c2"
+    },
+    {
+      "name": "sha1msg1_wrongprefix",
+      "hex": "66 0f 38 c9 c2"
+    },
+    {
+      "name": "gfni_missingprefix",
+      "hex": "0f 38 cf c2"
+    },
+    {
+      "name": "pclmul_missingimm",
+      "hex": "66 0f 3a 44 c2"
+    },
+    {
+      "name": "sha1rnds4_missingimm",
+      "hex": "0f 3a cc c2"
+    },
+    {
+      "name": "gfni_missingimm",
+      "hex": "66 0f 3a ce c2"
+    },
+    {
+      "name": "aeskeygen_missingimm",
+      "hex": "66 0f 3a df c2"
+    },
+    {
+      "name": "sha1msg1_truncated",
+      "hex": "0f 38 c9"
+    },
+    {
+      "name": "aesenc_truncated",
+      "hex": "66 0f 38 dc"
+    },
+    {
+      "name": "rdrand_truncated",
+      "hex": "0f c7"
+    },
+    {
+      "name": "rdfsbase_truncated",
+      "hex": "f3 0f ae"
+    },
+    {
+      "name": "amx_tileload_badpp",
+      "hex": "c4 e2 78 4b 0c 08"
+    },
+    {
+      "name": "amx_tileload_register",
+      "hex": "c4 e2 7b 4b c8"
+    },
+    {
+      "name": "amx_tilestore_register",
+      "hex": "c4 e2 7a 4b d0"
+    },
+    {
+      "name": "amx_tileload_no_sib",
+      "hex": "c4 e2 7b 4b 08"
+    },
+    {
+      "name": "amx_tilezero_bad_rm",
+      "hex": "c4 e2 7b 49 c1"
+    },
+    {
+      "name": "amx_tilerelease_bad_rm",
+      "hex": "c4 e2 78 49 c1"
+    },
+    {
+      "name": "amx_tilezero_high_reg",
+      "hex": "c4 62 7b 49 c8"
+    },
+    {
+      "name": "amx_tilezero_w1",
+      "hex": "c4 e2 fb 49 c8"
+    },
+    {
+      "name": "vaesimc_wrong_l",
+      "hex": "c4 e2 7d db ca"
+    },
+    {
+      "name": "vaesimc_badvvvv",
+      "hex": "c4 e2 69 db ca"
+    },
+    {
+      "name": "vaesenc_wrong_pp",
+      "hex": "c4 e2 68 dc cb"
+    },
+    {
+      "name": "vaesenc_truncated",
+      "hex": "c4 e2 69 dc"
+    },
+    {
+      "name": "vgfni_affine_bad_w",
+      "hex": "c4 e3 69 ce cb 20"
+    },
+    {
+      "name": "vgfni_affine_missingimm",
+      "hex": "c4 e3 e9 ce cb"
+    },
+    {
+      "name": "vpclmul_missingimm",
+      "hex": "c4 e3 69 44 cb"
+    },
+    {
+      "name": "amx_tdp_memory",
+      "hex": "c4 e2 63 5e 0a"
+    },
+    {
+      "name": "amx_tdp_bad_high_tile",
+      "hex": "c4 62 63 5e ca"
+    }
+  ]
+}

@@ -153,9 +153,9 @@ def main() -> int:
     require("NativeAsm.CpuFeatures" in bmi_cpu and "TCpuFeatures.QueryBmi" in bmi_cpu and
             "System.GetCPUID" not in bmi_cpu,
             "BMI CPU compatibility facade still contains independent detection logic")
-    require("TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData)" in disasm and
-            "NativeAsm.Simd.Db" in disasm and "NativeAsm.Avx.Db" in disasm and "NativeAsm.Bmi.Db" in disasm,
-            "Disassembler is not unified across Core/SIMD/BMI/AVX databases")
+    require("TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData, ddbEvex, ddbDecodeOnly, ddbOpmask)" in disasm and
+            "NativeAsm.Simd.Db" in disasm and "NativeAsm.Avx.Db" in disasm and "NativeAsm.Bmi.Db" in disasm and "NativeAsm.Evex.Db" in disasm and "NativeAsm.Opmask.Db" in disasm,
+            "Disassembler is not unified across Core/SIMD/BMI/AVX/EVEX/Opmask databases")
     require("ImmediateOperandIdx2" in disasm and "ImmediateBytes2" in disasm and
             "DecodeVex" in disasm and "AvxVsibIndexPrefix" in disasm and
             "ncNativeMultiByteNop" in disasm,

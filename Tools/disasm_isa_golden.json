@@ -1,0 +1,1685 @@
+{
+  "description": "x86-64 Intel-syntax decoding reference cases",
+  "cases": [
+    {
+      "name": "vmcall",
+      "asm": "vmcall",
+      "hex": "0f 01 c1",
+      "mnemonic": "vmcall",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vmlaunch",
+      "asm": "vmlaunch",
+      "hex": "0f 01 c2",
+      "mnemonic": "vmlaunch",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vmresume",
+      "asm": "vmresume",
+      "hex": "0f 01 c3",
+      "mnemonic": "vmresume",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vmxoff",
+      "asm": "vmxoff",
+      "hex": "0f 01 c4",
+      "mnemonic": "vmxoff",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "monitor",
+      "asm": "monitor",
+      "hex": "0f 01 c8",
+      "mnemonic": "monitor",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "mwait",
+      "asm": "mwait",
+      "hex": "0f 01 c9",
+      "mnemonic": "mwait",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "clac",
+      "asm": "clac",
+      "hex": "0f 01 ca",
+      "mnemonic": "clac",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "stac",
+      "asm": "stac",
+      "hex": "0f 01 cb",
+      "mnemonic": "stac",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "xgetbv",
+      "asm": "xgetbv",
+      "hex": "0f 01 d0",
+      "mnemonic": "xgetbv",
+      "database": "Core"
+    },
+    {
+      "name": "xsetbv",
+      "asm": "xsetbv",
+      "hex": "0f 01 d1",
+      "mnemonic": "xsetbv",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "xend",
+      "asm": "xend",
+      "hex": "0f 01 d5",
+      "mnemonic": "xend",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "xtest",
+      "asm": "xtest",
+      "hex": "0f 01 d6",
+      "mnemonic": "xtest",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "serialize",
+      "asm": "serialize",
+      "hex": "0f 01 e8",
+      "mnemonic": "serialize",
+      "database": "Core"
+    },
+    {
+      "name": "rdpkru",
+      "asm": "rdpkru",
+      "hex": "0f 01 ee",
+      "mnemonic": "rdpkru",
+      "database": "Core"
+    },
+    {
+      "name": "wrpkru",
+      "asm": "wrpkru",
+      "hex": "0f 01 ef",
+      "mnemonic": "wrpkru",
+      "database": "Core"
+    },
+    {
+      "name": "swapgs",
+      "asm": "swapgs",
+      "hex": "0f 01 f8",
+      "mnemonic": "swapgs",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "rdtscp",
+      "asm": "rdtscp",
+      "hex": "0f 01 f9",
+      "mnemonic": "rdtscp",
+      "database": "Core"
+    },
+    {
+      "name": "clzero",
+      "asm": "clzero",
+      "hex": "0f 01 fc",
+      "mnemonic": "clzero",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "getsec",
+      "asm": "getsec",
+      "hex": "0f 37",
+      "mnemonic": "getsec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "wbnoinvd",
+      "asm": "wbnoinvd",
+      "hex": "f3 0f 09",
+      "mnemonic": "wbnoinvd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "rdrand_ax",
+      "asm": "rdrand ax",
+      "hex": "66 0f c7 f0",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdrand_eax",
+      "asm": "rdrand eax",
+      "hex": "0f c7 f0",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdrand_r9",
+      "asm": "rdrand r9",
+      "hex": "49 0f c7 f1",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdseed_eax",
+      "asm": "rdseed eax",
+      "hex": "0f c7 f8",
+      "mnemonic": "rdseed",
+      "database": "Core"
+    },
+    {
+      "name": "rdseed_r10",
+      "asm": "rdseed r10",
+      "hex": "49 0f c7 fa",
+      "mnemonic": "rdseed",
+      "database": "Core"
+    },
+    {
+      "name": "rdpid_rax",
+      "asm": "rdpid rax",
+      "hex": "f3 0f c7 f8",
+      "mnemonic": "rdpid",
+      "database": "Core"
+    },
+    {
+      "name": "rdpid_r12",
+      "asm": "rdpid r12",
+      "hex": "f3 41 0f c7 fc",
+      "mnemonic": "rdpid",
+      "database": "Core"
+    },
+    {
+      "name": "rdfsbase_eax",
+      "asm": "rdfsbase eax",
+      "hex": "f3 0f ae c0",
+      "mnemonic": "rdfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdfsbase_r8",
+      "asm": "rdfsbase r8",
+      "hex": "f3 49 0f ae c0",
+      "mnemonic": "rdfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdgsbase_r9",
+      "asm": "rdgsbase r9",
+      "hex": "f3 49 0f ae c9",
+      "mnemonic": "rdgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrfsbase_edx",
+      "asm": "wrfsbase edx",
+      "hex": "f3 0f ae d2",
+      "mnemonic": "wrfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrgsbase_r10",
+      "asm": "wrgsbase r10",
+      "hex": "f3 49 0f ae da",
+      "mnemonic": "wrgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "clflush",
+      "asm": "clflush byte ptr [rax]",
+      "hex": "0f ae 38",
+      "mnemonic": "clflush",
+      "database": "Core"
+    },
+    {
+      "name": "clflushopt",
+      "asm": "clflushopt byte ptr [r12+r9*4+0x20]",
+      "hex": "66 43 0f ae 7c 8c 20",
+      "mnemonic": "clflushopt",
+      "database": "Core"
+    },
+    {
+      "name": "clwb",
+      "asm": "clwb byte ptr [r15+0x20]",
+      "hex": "66 41 0f ae 77 20",
+      "mnemonic": "clwb",
+      "database": "Core"
+    },
+    {
+      "name": "fxsave",
+      "asm": "fxsave [rax]",
+      "hex": "0f ae 00",
+      "mnemonic": "fxsave",
+      "database": "Core"
+    },
+    {
+      "name": "fxrstor",
+      "asm": "fxrstor [r10]",
+      "hex": "41 0f ae 0a",
+      "mnemonic": "fxrstor",
+      "database": "Core"
+    },
+    {
+      "name": "ldmxcsr",
+      "asm": "ldmxcsr dword ptr [rbx]",
+      "hex": "0f ae 13",
+      "mnemonic": "ldmxcsr",
+      "database": "SIMD"
+    },
+    {
+      "name": "stmxcsr",
+      "asm": "stmxcsr dword ptr [rbx+0x20]",
+      "hex": "0f ae 5b 20",
+      "mnemonic": "stmxcsr",
+      "database": "SIMD"
+    },
+    {
+      "name": "xsave",
+      "asm": "xsave [rax]",
+      "hex": "0f ae 20",
+      "mnemonic": "xsave",
+      "database": "Core"
+    },
+    {
+      "name": "xrstor",
+      "asm": "xrstor [rdx]",
+      "hex": "0f ae 2a",
+      "mnemonic": "xrstor",
+      "database": "Core"
+    },
+    {
+      "name": "xsaveopt",
+      "asm": "xsaveopt [rbx]",
+      "hex": "0f ae 33",
+      "mnemonic": "xsaveopt",
+      "database": "Core"
+    },
+    {
+      "name": "xsavec",
+      "asm": "xsavec [r10]",
+      "hex": "41 0f c7 22",
+      "mnemonic": "xsavec",
+      "database": "Core"
+    },
+    {
+      "name": "xsaves",
+      "asm": "xsaves [r11]",
+      "hex": "41 0f c7 2b",
+      "mnemonic": "xsaves",
+      "database": "Core"
+    },
+    {
+      "name": "xrstors",
+      "asm": "xrstors [rax]",
+      "hex": "0f c7 18",
+      "mnemonic": "xrstors",
+      "database": "Core"
+    },
+    {
+      "name": "sha1nexte",
+      "asm": "sha1nexte xmm1, xmm2",
+      "hex": "0f 38 c8 ca",
+      "mnemonic": "sha1nexte",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg1",
+      "asm": "sha1msg1 xmm1, xmm2",
+      "hex": "0f 38 c9 ca",
+      "mnemonic": "sha1msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg2",
+      "asm": "sha1msg2 xmm1, xmm2",
+      "hex": "0f 38 ca ca",
+      "mnemonic": "sha1msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256rnds2",
+      "asm": "sha256rnds2 xmm1, xmm2",
+      "hex": "0f 38 cb ca",
+      "mnemonic": "sha256rnds2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg1",
+      "asm": "sha256msg1 xmm1, xmm2",
+      "hex": "0f 38 cc ca",
+      "mnemonic": "sha256msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg2",
+      "asm": "sha256msg2 xmm1, xmm2",
+      "hex": "0f 38 cd ca",
+      "mnemonic": "sha256msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1rnds4",
+      "asm": "sha1rnds4 xmm1, xmm2, 0x04",
+      "hex": "0f 3a cc ca 04",
+      "mnemonic": "sha1rnds4",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesimc",
+      "asm": "aesimc xmm1, xmm2",
+      "hex": "66 0f 38 db ca",
+      "mnemonic": "aesimc",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesenc",
+      "asm": "aesenc xmm1, xmm2",
+      "hex": "66 0f 38 dc ca",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesenclast",
+      "asm": "aesenclast xmm1, xmm2",
+      "hex": "66 0f 38 dd ca",
+      "mnemonic": "aesenclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdec",
+      "asm": "aesdec xmm1, xmm2",
+      "hex": "66 0f 38 de ca",
+      "mnemonic": "aesdec",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdeclast",
+      "asm": "aesdeclast xmm1, xmm2",
+      "hex": "66 0f 38 df ca",
+      "mnemonic": "aesdeclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aeskeygenassist",
+      "asm": "aeskeygenassist xmm1, xmm2, 0x37",
+      "hex": "66 0f 3a df ca 37",
+      "mnemonic": "aeskeygenassist",
+      "database": "SIMD"
+    },
+    {
+      "name": "pclmulqdq",
+      "asm": "pclmulqdq xmm1, xmm2, 0x11",
+      "hex": "66 0f 3a 44 ca 11",
+      "mnemonic": "pclmulqdq",
+      "database": "SIMD"
+    },
+    {
+      "name": "gf2p8mulb",
+      "asm": "gf2p8mulb xmm1, xmm2",
+      "hex": "66 0f 38 cf ca",
+      "mnemonic": "gf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8affineqb",
+      "asm": "gf2p8affineqb xmm1, xmm2, 0x42",
+      "hex": "66 0f 3a ce ca 42",
+      "mnemonic": "gf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8affineinvqb",
+      "asm": "gf2p8affineinvqb xmm1, xmm2, 0x32",
+      "hex": "66 0f 3a cf ca 32",
+      "mnemonic": "gf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_load32",
+      "asm": "movbe eax,dword ptr [r10+0x40]",
+      "hex": "41 0f 38 f0 42 40",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_load64",
+      "asm": "movbe r8,qword ptr [r9]",
+      "hex": "4d 0f 38 f0 01",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_store32",
+      "asm": "movbe dword ptr [r10],eax",
+      "hex": "41 0f 38 f1 02",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_store64",
+      "asm": "movbe qword ptr [r13+0x20],r8",
+      "hex": "4d 0f 38 f1 45 20",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "crc32_byte",
+      "asm": "crc32 eax,byte ptr [rax]",
+      "hex": "f2 0f 38 f0 00",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_byte64",
+      "asm": "crc32 r8,byte ptr [r9]",
+      "hex": "f2 4d 0f 38 f0 01",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_word",
+      "asm": "crc32 eax,word ptr [r8]",
+      "hex": "66 f2 41 0f 38 f1 00",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_dword",
+      "asm": "crc32 eax,dword ptr [r8]",
+      "hex": "f2 41 0f 38 f1 00",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_qword",
+      "asm": "crc32 r8,qword ptr [r9]",
+      "hex": "f2 4d 0f 38 f1 01",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "adcx32",
+      "asm": "adcx eax,ecx",
+      "hex": "66 0f 38 f6 c1",
+      "mnemonic": "adcx",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adcx64",
+      "asm": "adcx r8,r9",
+      "hex": "66 4d 0f 38 f6 c1",
+      "mnemonic": "adcx",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adox32",
+      "asm": "adox eax,ecx",
+      "hex": "f3 0f 38 f6 c1",
+      "mnemonic": "adox",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adox64",
+      "asm": "adox r8,r9",
+      "hex": "f3 4d 0f 38 f6 c1",
+      "mnemonic": "adox",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "aesenc_mem",
+      "asm": "aesenc xmm12,xmmword ptr [r15+0x40]",
+      "hex": "66 45 0f 38 dc 67 40",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg1_mem",
+      "asm": "sha1msg1 xmm10,xmmword ptr [r12+0x40]",
+      "hex": "45 0f 38 c9 54 24 40",
+      "mnemonic": "sha1msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "gf2p8mulb_mem",
+      "asm": "gf2p8mulb xmm3,xmmword ptr [rbx+r10*2+0x20]",
+      "hex": "66 42 0f 38 cf 5c 53 20",
+      "mnemonic": "gf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "ldtilecfg",
+      "asm": "ldtilecfg [rax]",
+      "hex": "c4 e2 78 49 00",
+      "mnemonic": "ldtilecfg",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "sttilecfg",
+      "asm": "sttilecfg [rbx]",
+      "hex": "c4 e2 79 49 03",
+      "mnemonic": "sttilecfg",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilezero",
+      "asm": "tilezero tmm1",
+      "hex": "c4 e2 7b 49 c8",
+      "mnemonic": "tilezero",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilerelease",
+      "asm": "tilerelease",
+      "hex": "c4 e2 78 49 c0",
+      "mnemonic": "tilerelease",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloadd",
+      "asm": "tileloadd tmm1, [rax+rcx*1]",
+      "hex": "c4 e2 7b 4b 0c 08",
+      "mnemonic": "tileloadd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloaddt1",
+      "asm": "tileloaddt1 tmm2, [r8+r9*1+0x20]",
+      "hex": "c4 82 79 4b 54 08 20",
+      "mnemonic": "tileloaddt1",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilestored",
+      "asm": "tilestored [r10+r11*1], tmm3",
+      "hex": "c4 82 7a 4b 1c 1a",
+      "mnemonic": "tilestored",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbf16ps",
+      "asm": "tdpbf16ps tmm1, tmm2, tmm3",
+      "hex": "c4 e2 62 5c ca",
+      "mnemonic": "tdpbf16ps",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbssd",
+      "asm": "tdpbssd tmm1, tmm2, tmm3",
+      "hex": "c4 e2 63 5e ca",
+      "mnemonic": "tdpbssd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbsud",
+      "asm": "tdpbsud tmm1, tmm2, tmm3",
+      "hex": "c4 e2 62 5e ca",
+      "mnemonic": "tdpbsud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbusd",
+      "asm": "tdpbusd tmm1, tmm2, tmm3",
+      "hex": "c4 e2 61 5e ca",
+      "mnemonic": "tdpbusd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbuud",
+      "asm": "tdpbuud tmm1, tmm2, tmm3",
+      "hex": "c4 e2 60 5e ca",
+      "mnemonic": "tdpbuud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesimc",
+      "asm": "vaesimc xmm1,xmm2",
+      "hex": "c4 e2 79 db ca",
+      "mnemonic": "vaesimc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenc",
+      "asm": "vaesenc xmm1,xmm2,xmm3",
+      "hex": "c4 e2 69 dc cb",
+      "mnemonic": "vaesenc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenclast",
+      "asm": "vaesenclast ymm1,ymm2,ymm3",
+      "hex": "c4 e2 6d dd cb",
+      "mnemonic": "vaesenclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdec",
+      "asm": "vaesdec xmm1,xmm2,xmm3",
+      "hex": "c4 e2 69 de cb",
+      "mnemonic": "vaesdec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdeclast",
+      "asm": "vaesdeclast ymm1,ymm2,ymm3",
+      "hex": "c4 e2 6d df cb",
+      "mnemonic": "vaesdeclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaeskeygenassist",
+      "asm": "vaeskeygenassist xmm1,xmm2,0x20",
+      "hex": "c4 e3 79 df ca 20",
+      "mnemonic": "vaeskeygenassist",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq128",
+      "asm": "vpclmulqdq xmm1,xmm2,xmm3,0x11",
+      "hex": "c4 e3 69 44 cb 11",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq256",
+      "asm": "vpclmulqdq ymm1,ymm2,ymm3,0x11",
+      "hex": "c4 e3 6d 44 cb 11",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb128",
+      "asm": "vgf2p8mulb xmm1,xmm2,xmm3",
+      "hex": "c4 e2 69 cf cb",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb256",
+      "asm": "vgf2p8mulb ymm1,ymm2,ymm3",
+      "hex": "c4 e2 6d cf cb",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineqb",
+      "asm": "vgf2p8affineqb xmm1,xmm2,xmm3,0x20",
+      "hex": "c4 e3 e9 ce cb 20",
+      "mnemonic": "vgf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineinvqb",
+      "asm": "vgf2p8affineinvqb ymm1,ymm2,ymm3,0x10",
+      "hex": "c4 e3 ed cf cb 10",
+      "mnemonic": "vgf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "aesenc_hi_reg",
+      "asm": "aesenc xmm13,xmm15",
+      "hex": "66 45 0f 38 dc ef",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesenc_hi_mem",
+      "asm": "aesenc xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 dc 64 8d 20",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesenclast_hi_reg",
+      "asm": "aesenclast xmm13,xmm15",
+      "hex": "66 45 0f 38 dd ef",
+      "mnemonic": "aesenclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesenclast_hi_mem",
+      "asm": "aesenclast xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 dd 64 8d 20",
+      "mnemonic": "aesenclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdec_hi_reg",
+      "asm": "aesdec xmm13,xmm15",
+      "hex": "66 45 0f 38 de ef",
+      "mnemonic": "aesdec",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdec_hi_mem",
+      "asm": "aesdec xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 de 64 8d 20",
+      "mnemonic": "aesdec",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdeclast_hi_reg",
+      "asm": "aesdeclast xmm13,xmm15",
+      "hex": "66 45 0f 38 df ef",
+      "mnemonic": "aesdeclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesdeclast_hi_mem",
+      "asm": "aesdeclast xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 df 64 8d 20",
+      "mnemonic": "aesdeclast",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesimc_hi_reg",
+      "asm": "aesimc xmm13,xmm15",
+      "hex": "66 45 0f 38 db ef",
+      "mnemonic": "aesimc",
+      "database": "SIMD"
+    },
+    {
+      "name": "aesimc_hi_mem",
+      "asm": "aesimc xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 db 64 8d 20",
+      "mnemonic": "aesimc",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1nexte_hi_reg",
+      "asm": "sha1nexte xmm13,xmm15",
+      "hex": "45 0f 38 c8 ef",
+      "mnemonic": "sha1nexte",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1nexte_hi_mem",
+      "asm": "sha1nexte xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 c8 64 8d 20",
+      "mnemonic": "sha1nexte",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg1_hi_reg",
+      "asm": "sha1msg1 xmm13,xmm15",
+      "hex": "45 0f 38 c9 ef",
+      "mnemonic": "sha1msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg1_hi_mem",
+      "asm": "sha1msg1 xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 c9 64 8d 20",
+      "mnemonic": "sha1msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg2_hi_reg",
+      "asm": "sha1msg2 xmm13,xmm15",
+      "hex": "45 0f 38 ca ef",
+      "mnemonic": "sha1msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1msg2_hi_mem",
+      "asm": "sha1msg2 xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 ca 64 8d 20",
+      "mnemonic": "sha1msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256rnds2_hi_reg",
+      "asm": "sha256rnds2 xmm13,xmm15",
+      "hex": "45 0f 38 cb ef",
+      "mnemonic": "sha256rnds2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256rnds2_hi_mem",
+      "asm": "sha256rnds2 xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 cb 64 8d 20",
+      "mnemonic": "sha256rnds2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg1_hi_reg",
+      "asm": "sha256msg1 xmm13,xmm15",
+      "hex": "45 0f 38 cc ef",
+      "mnemonic": "sha256msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg1_hi_mem",
+      "asm": "sha256msg1 xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 cc 64 8d 20",
+      "mnemonic": "sha256msg1",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg2_hi_reg",
+      "asm": "sha256msg2 xmm13,xmm15",
+      "hex": "45 0f 38 cd ef",
+      "mnemonic": "sha256msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha256msg2_hi_mem",
+      "asm": "sha256msg2 xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "47 0f 38 cd 64 8d 20",
+      "mnemonic": "sha256msg2",
+      "database": "SIMD"
+    },
+    {
+      "name": "gf2p8mulb_hi_reg",
+      "asm": "gf2p8mulb xmm13,xmm15",
+      "hex": "66 45 0f 38 cf ef",
+      "mnemonic": "gf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8mulb_hi_mem",
+      "asm": "gf2p8mulb xmm12,xmmword ptr [r13+r9*4+0x20]",
+      "hex": "66 47 0f 38 cf 64 8d 20",
+      "mnemonic": "gf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "sha1rnds4_imm_0",
+      "asm": "sha1rnds4 xmm13,xmmword ptr [r12+r10*2+0x20],0",
+      "hex": "47 0f 3a cc 6c 54 20 00",
+      "mnemonic": "sha1rnds4",
+      "database": "SIMD"
+    },
+    {
+      "name": "sha1rnds4_imm_255",
+      "asm": "sha1rnds4 xmm13,xmmword ptr [r12+r10*2+0x20],255",
+      "hex": "47 0f 3a cc 6c 54 20 ff",
+      "mnemonic": "sha1rnds4",
+      "database": "SIMD"
+    },
+    {
+      "name": "aeskeygenassist_imm_0",
+      "asm": "aeskeygenassist xmm13,xmmword ptr [r12+r10*2+0x20],0",
+      "hex": "66 47 0f 3a df 6c 54 20 00",
+      "mnemonic": "aeskeygenassist",
+      "database": "SIMD"
+    },
+    {
+      "name": "aeskeygenassist_imm_255",
+      "asm": "aeskeygenassist xmm13,xmmword ptr [r12+r10*2+0x20],255",
+      "hex": "66 47 0f 3a df 6c 54 20 ff",
+      "mnemonic": "aeskeygenassist",
+      "database": "SIMD"
+    },
+    {
+      "name": "pclmulqdq_imm_0",
+      "asm": "pclmulqdq xmm13,xmmword ptr [r12+r10*2+0x20],0",
+      "hex": "66 47 0f 3a 44 6c 54 20 00",
+      "mnemonic": "pclmulqdq",
+      "database": "SIMD"
+    },
+    {
+      "name": "pclmulqdq_imm_255",
+      "asm": "pclmulqdq xmm13,xmmword ptr [r12+r10*2+0x20],255",
+      "hex": "66 47 0f 3a 44 6c 54 20 ff",
+      "mnemonic": "pclmulqdq",
+      "database": "SIMD"
+    },
+    {
+      "name": "gf2p8affineqb_imm_0",
+      "asm": "gf2p8affineqb xmm13,xmmword ptr [r12+r10*2+0x20],0",
+      "hex": "66 47 0f 3a ce 6c 54 20 00",
+      "mnemonic": "gf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8affineqb_imm_255",
+      "asm": "gf2p8affineqb xmm13,xmmword ptr [r12+r10*2+0x20],255",
+      "hex": "66 47 0f 3a ce 6c 54 20 ff",
+      "mnemonic": "gf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8affineinvqb_imm_0",
+      "asm": "gf2p8affineinvqb xmm13,xmmword ptr [r12+r10*2+0x20],0",
+      "hex": "66 47 0f 3a cf 6c 54 20 00",
+      "mnemonic": "gf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "gf2p8affineinvqb_imm_255",
+      "asm": "gf2p8affineinvqb xmm13,xmmword ptr [r12+r10*2+0x20],255",
+      "hex": "66 47 0f 3a cf 6c 54 20 ff",
+      "mnemonic": "gf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenc_xmm_reg",
+      "asm": "vaesenc xmm13,xmm12,xmm15",
+      "hex": "c4 42 19 dc ef",
+      "mnemonic": "vaesenc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenc_xmm_mem",
+      "asm": "vaesenc xmm12,xmm13,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 11 dc 64 54 20",
+      "mnemonic": "vaesenc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenc_ymm_reg",
+      "asm": "vaesenc ymm13,ymm12,ymm15",
+      "hex": "c4 42 1d dc ef",
+      "mnemonic": "vaesenc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenc_ymm_mem",
+      "asm": "vaesenc ymm12,ymm13,ymmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 15 dc 64 54 20",
+      "mnemonic": "vaesenc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenclast_xmm_reg",
+      "asm": "vaesenclast xmm13,xmm12,xmm15",
+      "hex": "c4 42 19 dd ef",
+      "mnemonic": "vaesenclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenclast_xmm_mem",
+      "asm": "vaesenclast xmm12,xmm13,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 11 dd 64 54 20",
+      "mnemonic": "vaesenclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenclast_ymm_reg",
+      "asm": "vaesenclast ymm13,ymm12,ymm15",
+      "hex": "c4 42 1d dd ef",
+      "mnemonic": "vaesenclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesenclast_ymm_mem",
+      "asm": "vaesenclast ymm12,ymm13,ymmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 15 dd 64 54 20",
+      "mnemonic": "vaesenclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdec_xmm_reg",
+      "asm": "vaesdec xmm13,xmm12,xmm15",
+      "hex": "c4 42 19 de ef",
+      "mnemonic": "vaesdec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdec_xmm_mem",
+      "asm": "vaesdec xmm12,xmm13,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 11 de 64 54 20",
+      "mnemonic": "vaesdec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdec_ymm_reg",
+      "asm": "vaesdec ymm13,ymm12,ymm15",
+      "hex": "c4 42 1d de ef",
+      "mnemonic": "vaesdec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdec_ymm_mem",
+      "asm": "vaesdec ymm12,ymm13,ymmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 15 de 64 54 20",
+      "mnemonic": "vaesdec",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdeclast_xmm_reg",
+      "asm": "vaesdeclast xmm13,xmm12,xmm15",
+      "hex": "c4 42 19 df ef",
+      "mnemonic": "vaesdeclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdeclast_xmm_mem",
+      "asm": "vaesdeclast xmm12,xmm13,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 11 df 64 54 20",
+      "mnemonic": "vaesdeclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdeclast_ymm_reg",
+      "asm": "vaesdeclast ymm13,ymm12,ymm15",
+      "hex": "c4 42 1d df ef",
+      "mnemonic": "vaesdeclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesdeclast_ymm_mem",
+      "asm": "vaesdeclast ymm12,ymm13,ymmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 15 df 64 54 20",
+      "mnemonic": "vaesdeclast",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb_xmm_reg",
+      "asm": "vgf2p8mulb xmm13,xmm12,xmm15",
+      "hex": "c4 42 19 cf ef",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb_xmm_mem",
+      "asm": "vgf2p8mulb xmm12,xmm13,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 11 cf 64 54 20",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb_ymm_reg",
+      "asm": "vgf2p8mulb ymm13,ymm12,ymm15",
+      "hex": "c4 42 1d cf ef",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8mulb_ymm_mem",
+      "asm": "vgf2p8mulb ymm12,ymm13,ymmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 15 cf 64 54 20",
+      "mnemonic": "vgf2p8mulb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq_xmm_imm0",
+      "asm": "vpclmulqdq xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 11 44 64 56 20 00",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq_xmm_imm255",
+      "asm": "vpclmulqdq xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 11 44 64 56 20 ff",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq_ymm_imm0",
+      "asm": "vpclmulqdq ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 15 44 64 56 20 00",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vpclmulqdq_ymm_imm255",
+      "asm": "vpclmulqdq ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 15 44 64 56 20 ff",
+      "mnemonic": "vpclmulqdq",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineqb_xmm_imm0",
+      "asm": "vgf2p8affineqb xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 91 ce 64 56 20 00",
+      "mnemonic": "vgf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineqb_xmm_imm255",
+      "asm": "vgf2p8affineqb xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 91 ce 64 56 20 ff",
+      "mnemonic": "vgf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineqb_ymm_imm0",
+      "asm": "vgf2p8affineqb ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 95 ce 64 56 20 00",
+      "mnemonic": "vgf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineqb_ymm_imm255",
+      "asm": "vgf2p8affineqb ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 95 ce 64 56 20 ff",
+      "mnemonic": "vgf2p8affineqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineinvqb_xmm_imm0",
+      "asm": "vgf2p8affineinvqb xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 91 cf 64 56 20 00",
+      "mnemonic": "vgf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineinvqb_xmm_imm255",
+      "asm": "vgf2p8affineinvqb xmm12,xmm13,xmmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 91 cf 64 56 20 ff",
+      "mnemonic": "vgf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineinvqb_ymm_imm0",
+      "asm": "vgf2p8affineinvqb ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],0",
+      "hex": "c4 03 95 cf 64 56 20 00",
+      "mnemonic": "vgf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vgf2p8affineinvqb_ymm_imm255",
+      "asm": "vgf2p8affineinvqb ymm12,ymm13,ymmword ptr [r14+r10*2+0x20],255",
+      "hex": "c4 03 95 cf 64 56 20 ff",
+      "mnemonic": "vgf2p8affineinvqb",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloadd_tile0",
+      "asm": "tileloadd tmm0,[r13+r9*4+0x40]",
+      "hex": "c4 82 7b 4b 44 8d 40",
+      "mnemonic": "tileloadd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloadd_tile6",
+      "asm": "tileloadd tmm6,[r13+r9*4+0x40]",
+      "hex": "c4 82 7b 4b 74 8d 40",
+      "mnemonic": "tileloadd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloadd_tile7",
+      "asm": "tileloadd tmm7,[r13+r9*4+0x40]",
+      "hex": "c4 82 7b 4b 7c 8d 40",
+      "mnemonic": "tileloadd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloaddt1_tile0",
+      "asm": "tileloaddt1 tmm0,[r13+r9*4+0x40]",
+      "hex": "c4 82 79 4b 44 8d 40",
+      "mnemonic": "tileloaddt1",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloaddt1_tile6",
+      "asm": "tileloaddt1 tmm6,[r13+r9*4+0x40]",
+      "hex": "c4 82 79 4b 74 8d 40",
+      "mnemonic": "tileloaddt1",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tileloaddt1_tile7",
+      "asm": "tileloaddt1 tmm7,[r13+r9*4+0x40]",
+      "hex": "c4 82 79 4b 7c 8d 40",
+      "mnemonic": "tileloaddt1",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilestored_tile0",
+      "asm": "tilestored [r13+r9*4+0x40],tmm0",
+      "hex": "c4 82 7a 4b 44 8d 40",
+      "mnemonic": "tilestored",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilestored_tile6",
+      "asm": "tilestored [r13+r9*4+0x40],tmm6",
+      "hex": "c4 82 7a 4b 74 8d 40",
+      "mnemonic": "tilestored",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tilestored_tile7",
+      "asm": "tilestored [r13+r9*4+0x40],tmm7",
+      "hex": "c4 82 7a 4b 7c 8d 40",
+      "mnemonic": "tilestored",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbf16ps_012",
+      "asm": "tdpbf16ps tmm0,tmm1,tmm2",
+      "hex": "c4 e2 6a 5c c1",
+      "mnemonic": "tdpbf16ps",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbf16ps_765",
+      "asm": "tdpbf16ps tmm7,tmm6,tmm5",
+      "hex": "c4 e2 52 5c fe",
+      "mnemonic": "tdpbf16ps",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbf16ps_432",
+      "asm": "tdpbf16ps tmm4,tmm3,tmm2",
+      "hex": "c4 e2 6a 5c e3",
+      "mnemonic": "tdpbf16ps",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbssd_012",
+      "asm": "tdpbssd tmm0,tmm1,tmm2",
+      "hex": "c4 e2 6b 5e c1",
+      "mnemonic": "tdpbssd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbssd_765",
+      "asm": "tdpbssd tmm7,tmm6,tmm5",
+      "hex": "c4 e2 53 5e fe",
+      "mnemonic": "tdpbssd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbssd_432",
+      "asm": "tdpbssd tmm4,tmm3,tmm2",
+      "hex": "c4 e2 6b 5e e3",
+      "mnemonic": "tdpbssd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbsud_012",
+      "asm": "tdpbsud tmm0,tmm1,tmm2",
+      "hex": "c4 e2 6a 5e c1",
+      "mnemonic": "tdpbsud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbsud_765",
+      "asm": "tdpbsud tmm7,tmm6,tmm5",
+      "hex": "c4 e2 52 5e fe",
+      "mnemonic": "tdpbsud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbsud_432",
+      "asm": "tdpbsud tmm4,tmm3,tmm2",
+      "hex": "c4 e2 6a 5e e3",
+      "mnemonic": "tdpbsud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbusd_012",
+      "asm": "tdpbusd tmm0,tmm1,tmm2",
+      "hex": "c4 e2 69 5e c1",
+      "mnemonic": "tdpbusd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbusd_765",
+      "asm": "tdpbusd tmm7,tmm6,tmm5",
+      "hex": "c4 e2 51 5e fe",
+      "mnemonic": "tdpbusd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbusd_432",
+      "asm": "tdpbusd tmm4,tmm3,tmm2",
+      "hex": "c4 e2 69 5e e3",
+      "mnemonic": "tdpbusd",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbuud_012",
+      "asm": "tdpbuud tmm0,tmm1,tmm2",
+      "hex": "c4 e2 68 5e c1",
+      "mnemonic": "tdpbuud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbuud_765",
+      "asm": "tdpbuud tmm7,tmm6,tmm5",
+      "hex": "c4 e2 50 5e fe",
+      "mnemonic": "tdpbuud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "tdpbuud_432",
+      "asm": "tdpbuud tmm4,tmm3,tmm2",
+      "hex": "c4 e2 68 5e e3",
+      "mnemonic": "tdpbuud",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "rdrand_r9_extra",
+      "asm": "rdrand r9",
+      "hex": "49 0f c7 f1",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdrand_r12_extra",
+      "asm": "rdrand r12",
+      "hex": "49 0f c7 f4",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdrand_eax_extra",
+      "asm": "rdrand eax",
+      "hex": "0f c7 f0",
+      "mnemonic": "rdrand",
+      "database": "Core"
+    },
+    {
+      "name": "rdseed_r9_extra",
+      "asm": "rdseed r9",
+      "hex": "49 0f c7 f9",
+      "mnemonic": "rdseed",
+      "database": "Core"
+    },
+    {
+      "name": "rdseed_r12_extra",
+      "asm": "rdseed r12",
+      "hex": "49 0f c7 fc",
+      "mnemonic": "rdseed",
+      "database": "Core"
+    },
+    {
+      "name": "rdseed_eax_extra",
+      "asm": "rdseed eax",
+      "hex": "0f c7 f8",
+      "mnemonic": "rdseed",
+      "database": "Core"
+    },
+    {
+      "name": "rdfsbase_r9_extra",
+      "asm": "rdfsbase r9",
+      "hex": "f3 49 0f ae c1",
+      "mnemonic": "rdfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdfsbase_r12_extra",
+      "asm": "rdfsbase r12",
+      "hex": "f3 49 0f ae c4",
+      "mnemonic": "rdfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdfsbase_eax_extra",
+      "asm": "rdfsbase eax",
+      "hex": "f3 0f ae c0",
+      "mnemonic": "rdfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdgsbase_r9_extra",
+      "asm": "rdgsbase r9",
+      "hex": "f3 49 0f ae c9",
+      "mnemonic": "rdgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdgsbase_r12_extra",
+      "asm": "rdgsbase r12",
+      "hex": "f3 49 0f ae cc",
+      "mnemonic": "rdgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "rdgsbase_eax_extra",
+      "asm": "rdgsbase eax",
+      "hex": "f3 0f ae c8",
+      "mnemonic": "rdgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrfsbase_r9_extra",
+      "asm": "wrfsbase r9",
+      "hex": "f3 49 0f ae d1",
+      "mnemonic": "wrfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrfsbase_r12_extra",
+      "asm": "wrfsbase r12",
+      "hex": "f3 49 0f ae d4",
+      "mnemonic": "wrfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrfsbase_eax_extra",
+      "asm": "wrfsbase eax",
+      "hex": "f3 0f ae d0",
+      "mnemonic": "wrfsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrgsbase_r9_extra",
+      "asm": "wrgsbase r9",
+      "hex": "f3 49 0f ae d9",
+      "mnemonic": "wrgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrgsbase_r12_extra",
+      "asm": "wrgsbase r12",
+      "hex": "f3 49 0f ae dc",
+      "mnemonic": "wrgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "wrgsbase_eax_extra",
+      "asm": "wrgsbase eax",
+      "hex": "f3 0f ae d8",
+      "mnemonic": "wrgsbase",
+      "database": "Core"
+    },
+    {
+      "name": "adcx_r12_r9",
+      "asm": "adcx r12,r9",
+      "hex": "66 4d 0f 38 f6 e1",
+      "mnemonic": "adcx",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adcx_r8_qwordptr[r13+r10*4+0x20]",
+      "asm": "adcx r8,qword ptr [r13+r10*4+0x20]",
+      "hex": "66 4f 0f 38 f6 44 95 20",
+      "mnemonic": "adcx",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adcx_edx_dwordptr[r12]",
+      "asm": "adcx edx,dword ptr [r12]",
+      "hex": "66 41 0f 38 f6 14 24",
+      "mnemonic": "adcx",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adox_r12_r9",
+      "asm": "adox r12,r9",
+      "hex": "f3 4d 0f 38 f6 e1",
+      "mnemonic": "adox",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adox_r8_qwordptr[r13+r10*4+0x20]",
+      "asm": "adox r8,qword ptr [r13+r10*4+0x20]",
+      "hex": "f3 4f 0f 38 f6 44 95 20",
+      "mnemonic": "adox",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "adox_edx_dwordptr[r12]",
+      "asm": "adox edx,dword ptr [r12]",
+      "hex": "f3 41 0f 38 f6 14 24",
+      "mnemonic": "adox",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_edx_dwordptr[r12+r10*4+0x20]",
+      "asm": "movbe edx,dword ptr [r12+r10*4+0x20]",
+      "hex": "43 0f 38 f0 54 94 20",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_wordptr[r13]_ax",
+      "asm": "movbe word ptr [r13],ax",
+      "hex": "66 41 0f 38 f1 45 00",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_ax_wordptr[r12]",
+      "asm": "movbe ax,word ptr [r12]",
+      "hex": "66 41 0f 38 f0 04 24",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "movbe_qwordptr[r14+r9*8+0x7f]_r12",
+      "asm": "movbe qword ptr [r14+r9*8+0x7f],r12",
+      "hex": "4f 0f 38 f1 64 ce 7f",
+      "mnemonic": "movbe",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "crc32_eax_al",
+      "asm": "crc32 eax,al",
+      "hex": "f2 0f 38 f0 c0",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_r8_r9",
+      "asm": "crc32 r8,r9",
+      "hex": "f2 4d 0f 38 f1 c1",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_eax_wordptr[r10+0x20]",
+      "asm": "crc32 eax,word ptr [r10+0x20]",
+      "hex": "66 f2 41 0f 38 f1 42 20",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_r10_r12",
+      "asm": "crc32 r10,r12",
+      "hex": "f2 4d 0f 38 f1 d4",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "crc32_eax_byteptr[r10+r9*2+0x20]",
+      "asm": "crc32 eax,byte ptr [r10+r9*2+0x20]",
+      "hex": "f2 43 0f 38 f0 44 4a 20",
+      "mnemonic": "crc32",
+      "database": "SIMD"
+    },
+    {
+      "name": "clflush_sib",
+      "asm": "clflush [r12+r9*4+0x20]",
+      "hex": "43 0f ae 7c 8c 20",
+      "mnemonic": "clflush",
+      "database": "Core"
+    },
+    {
+      "name": "clflushopt_sib",
+      "asm": "clflushopt [r12+r9*4+0x20]",
+      "hex": "66 43 0f ae 7c 8c 20",
+      "mnemonic": "clflushopt",
+      "database": "Core"
+    },
+    {
+      "name": "clwb_sib",
+      "asm": "clwb [r12+r9*4+0x20]",
+      "hex": "66 43 0f ae 74 8c 20",
+      "mnemonic": "clwb",
+      "database": "Core"
+    },
+    {
+      "name": "fxsave_sib",
+      "asm": "fxsave [r12+r9*4+0x20]",
+      "hex": "43 0f ae 44 8c 20",
+      "mnemonic": "fxsave",
+      "database": "Core"
+    },
+    {
+      "name": "fxrstor_sib",
+      "asm": "fxrstor [r12+r9*4+0x20]",
+      "hex": "43 0f ae 4c 8c 20",
+      "mnemonic": "fxrstor",
+      "database": "Core"
+    },
+    {
+      "name": "xsave_sib",
+      "asm": "xsave [r12+r9*4+0x20]",
+      "hex": "43 0f ae 64 8c 20",
+      "mnemonic": "xsave",
+      "database": "Core"
+    },
+    {
+      "name": "xrstor_sib",
+      "asm": "xrstor [r12+r9*4+0x20]",
+      "hex": "43 0f ae 6c 8c 20",
+      "mnemonic": "xrstor",
+      "database": "Core"
+    },
+    {
+      "name": "xsaveopt_sib",
+      "asm": "xsaveopt [r12+r9*4+0x20]",
+      "hex": "43 0f ae 74 8c 20",
+      "mnemonic": "xsaveopt",
+      "database": "Core"
+    },
+    {
+      "name": "xsavec_sib",
+      "asm": "xsavec [r12+r9*4+0x20]",
+      "hex": "43 0f c7 64 8c 20",
+      "mnemonic": "xsavec",
+      "database": "Core"
+    },
+    {
+      "name": "xsaves_sib",
+      "asm": "xsaves [r12+r9*4+0x20]",
+      "hex": "43 0f c7 6c 8c 20",
+      "mnemonic": "xsaves",
+      "database": "Core"
+    },
+    {
+      "name": "xrstors_sib",
+      "asm": "xrstors [r12+r9*4+0x20]",
+      "hex": "43 0f c7 5c 8c 20",
+      "mnemonic": "xrstors",
+      "database": "Core"
+    },
+    {
+      "name": "vaesimc_0_mem",
+      "asm": "vaesimc xmm0,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 82 79 db 44 54 20",
+      "mnemonic": "vaesimc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaesimc_15_mem",
+      "asm": "vaesimc xmm15,xmmword ptr [r12+r10*2+0x20]",
+      "hex": "c4 02 79 db 7c 54 20",
+      "mnemonic": "vaesimc",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaeskeygenassist_0_mem",
+      "asm": "vaeskeygenassist xmm0,xmmword ptr [r12+r10*2+0x20],0x7f",
+      "hex": "c4 83 79 df 44 54 20 7f",
+      "mnemonic": "vaeskeygenassist",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vaeskeygenassist_15_mem",
+      "asm": "vaeskeygenassist xmm15,xmmword ptr [r12+r10*2+0x20],0x7f",
+      "hex": "c4 03 79 df 7c 54 20 7f",
+      "mnemonic": "vaeskeygenassist",
+      "database": "DecodeOnly"
+    }
+  ]
+}

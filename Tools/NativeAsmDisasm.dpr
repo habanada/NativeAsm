@@ -10,7 +10,9 @@ uses
   NativeAsm.InstructionDB in '..\Source\NativeAsm.InstructionDB.pas',
   NativeAsm.InstructionDB.Generated in '..\Source\NativeAsm.InstructionDB.Generated.pas',
   NativeAsm.Types in '..\Source\NativeAsm.Types.pas',
-  NativeAsm.Disassembler in '..\Source\NativeAsm.Disassembler.pas';
+  NativeAsm.Disassembler in '..\Source\NativeAsm.Disassembler.pas',
+  NativeAsm.Evex.Db in '..\Source\NativeAsm.Evex.Db.pas',
+  NativeAsm.Opmask.Db in '..\Source\NativeAsm.Opmask.Db.pas';
 
 function ParseBase(const S: string): NativeUInt;
 var V: UInt64; T: string;
@@ -60,15 +62,19 @@ begin
     Writeln('Size      : ', Length(Code), ' bytes');
     Writeln('Base      : $', IntToHex(BaseAddress, SizeOf(Pointer) * 2));
     Writeln('DB        : ', TInstructionDb.MnemonicCount, ' mnemonics / ', TInstructionDb.FormCount, ' forms');
+    Writeln('EVEX      : ', TEvexInstructionDb.MnemonicCount, ' mnemonics / ', TEvexInstructionDb.FormCount, ' forms');
+    Writeln('Opmask    : ', TOpmaskInstructionDb.MnemonicCount, ' mnemonics / ', TOpmaskInstructionDb.FormCount, ' forms');
     Writeln;
     for I := 0 to High(Items) do
     begin
       Writeln(TNativeAsmDisassembler.FormatInstruction(Items[I]));
-      if ShowMeta and (Items[I].FormIndex >= 0) then
+      if ShowMeta then
       begin
-        Writeln('          form=', Items[I].FormIndex, ' support=', SupportText(Items[I].NativeSupport), ' candidates=', Items[I].CandidateCount);
-        Writeln('          signature=', Items[I].SourceSignature);
-        Writeln('          encoding=', Items[I].SourceEncoding);
+        Writeln('          database=', TNativeAsmDisassembler.DatabaseName(Items[I].Database), ' form=', Items[I].FormIndex, ' candidates=', Items[I].CandidateCount);
+        if Items[I].HasNativeMetadata then Writeln('          support=', SupportText(Items[I].NativeSupport));
+        if Items[I].SourceSignature <> '' then Writeln('          signature=', Items[I].SourceSignature);
+        if Items[I].SourceEncoding <> '' then Writeln('          encoding=', Items[I].SourceEncoding);
+        if Items[I].Extension <> '' then Writeln('          extension=', Items[I].Extension);
       end;
     end;
   except
