@@ -25,6 +25,10 @@ type
     [Test] procedure FeatureAndFlagMetadata;
     [Test] procedure GoldenBytes;
     [Test] procedure ExpandedGoldenBytes;
+    [Test] procedure ShiftGoldenBytes;
+    [Test] procedure ShiftFeatureAndEncodingMetadata;
+    [Test] procedure ShiftRejectOperands;
+    [Test] procedure ShiftImmediateBoundaries;
     [Test] procedure ExpandedFeatureMetadata;
     [Test] procedure ExpandedRejectInvalidShapes;
     [Test] procedure AllMaskRegisterCombinations;
@@ -99,13 +103,91 @@ begin
   {$I NativeAsm.Tests.Opmask.Expanded.Golden.inc}
 end;
 
+procedure TOpmaskTests.ShiftGoldenBytes;
+begin
+  {$I NativeAsm.Tests.Opmask.Shift.Golden.inc}
+end;
+
+procedure TOpmaskTests.ShiftFeatureAndEncodingMetadata;
+var
+  I: Integer;
+  F: POpmaskDbForm;
+  Name: string;
+  Feature: TEvexExtension;
+begin
+  for I := 59 to 66 do
+  begin
+    F := TOpmaskInstructionDb.Form(I);
+    Name := TOpmaskInstructionDb.MnemonicName(F^.MnemonicIndex);
+    if Name[8] = 'b' then Feature := eeAVX512DQ
+    else if Name[8] = 'w' then Feature := eeAVX512F
+    else Feature := eeAVX512BW;
+    Assert.IsTrue(TOpmaskInstructionDb.RequiredExtensions(I) = [Feature]);
+    Assert.AreEqual(Integer(Ord(dbom3)), Integer(Ord(F^.OpcodeMap)));
+    Assert.AreEqual(Integer(Ord(mp66)), Integer(Ord(F^.MandatoryPrefix)));
+    if Name[8] in ['w','q'] then Assert.AreEqual(Integer(Ord(dbw1)), Integer(Ord(F^.W)))
+    else Assert.AreEqual(Integer(Ord(dbw0)), Integer(Ord(F^.W)));
+    Assert.IsFalse(F^.VexL);
+    Assert.AreEqual(Integer(3), Integer(F^.OperandCount));
+    Assert.AreEqual(Integer(Ord(ookImm8)), Integer(Ord(F^.Operands[2])));
+    Assert.AreEqual(Integer(0), Integer(F^.RegOperand));
+    Assert.AreEqual(Integer(1), Integer(F^.RmOperand));
+    Assert.AreEqual(Integer(-1), Integer(F^.VvvvOperand));
+    Assert.IsFalse(F^.WritesFlags);
+  end;
+end;
+
+procedure TOpmaskTests.ShiftRejectOperands;
+const
+  Names: array[0..7] of string = ('kshiftlb','kshiftlw','kshiftld','kshiftlq','kshiftrb','kshiftrw','kshiftrd','kshiftrq');
+var
+  I: Integer;
+  O: TX86Operand;
+begin
+  for I := 0 to High(Names) do
+  begin
+    Reject(Names[I], []);
+    Reject(Names[I], [K(1), K(2)]);
+    Reject(Names[I], [K(1), K(2), TX86Operand.ImmOp(1), K(3)]);
+    Reject(Names[I], [K(1), G(2), TX86Operand.ImmOp(1)]);
+    Reject(Names[I], [G(1), K(2), TX86Operand.ImmOp(1)]);
+    Reject(Names[I], [K(1), K(2), G(0)]);
+    Reject(Names[I], [K(1), K(2), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64)))]);
+    Reject(Names[I], [K(1), K(2), TX86Operand.ImmOp(256)]);
+    Reject(Names[I], [K(1), K(2), TX86Operand.ImmOp(-129)]);
+    O := K(1);
+    O.Reg.ID := 8;
+    Reject(Names[I], [O, K(2), TX86Operand.ImmOp(1)]);
+    Reject(Names[I], [K(1), O, TX86Operand.ImmOp(1)]);
+  end;
+end;
+
+procedure TOpmaskTests.ShiftImmediateBoundaries;
+const
+  Names: array[0..7] of string = ('kshiftlb','kshiftlw','kshiftld','kshiftlq','kshiftrb','kshiftrw','kshiftrd','kshiftrq');
+var
+  I: Integer;
+  A, B: TBytes;
+begin
+  for I := 0 to High(Names) do
+  begin
+    A := TOpmaskInstructionEncoder.Encode(Names[I], [K(7), K(0), TX86Operand.ImmOp(-1)]);
+    B := TOpmaskInstructionEncoder.Encode(Names[I], [K(7), K(0), TX86Operand.ImmOp(255)]);
+    CheckBytes(A, B);
+    A := TOpmaskInstructionEncoder.Encode(Names[I], [K(1), K(7), TX86Operand.ImmOp(-128)]);
+    B := TOpmaskInstructionEncoder.Encode(Names[I], [K(1), K(7), TX86Operand.ImmOp(128)]);
+    CheckBytes(A, B);
+    Assert.AreEqual(Integer(6), Integer(Length(B)));
+  end;
+end;
+
 procedure TOpmaskTests.ExpandedFeatureMetadata;
 var
   I: Integer;
   F: POpmaskDbForm;
   Ext: TEvexExtensions;
 begin
-  for I := 13 to TOpmaskInstructionDb.FormCount - 1 do
+  for I := 13 to 58 do
   begin
     F := TOpmaskInstructionDb.Form(I);
     Ext := TOpmaskInstructionDb.RequiredExtensions(I);
@@ -123,7 +205,7 @@ var
   Ops: TArray<TX86Operand>;
   J: Integer;
 begin
-  for I := 13 to TOpmaskInstructionDb.FormCount - 1 do
+  for I := 13 to 58 do
   begin
     F := TOpmaskInstructionDb.Form(I);
     SetLength(Ops, F^.OperandCount);
@@ -142,10 +224,10 @@ end;
 procedure TOpmaskTests.DatabaseInventory;
 var
   I, J, F, Count: Integer;
-  Seen: array[0..58] of Boolean;
+  Seen: array[0..66] of Boolean;
 begin
-  Assert.AreEqual(Integer(59), TOpmaskInstructionDb.FormCount);
-  Assert.AreEqual(Integer(43), TOpmaskInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(67), TOpmaskInstructionDb.FormCount);
+  Assert.AreEqual(Integer(51), TOpmaskInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(64), Length(TOpmaskInstructionDb.SourceSha256));
   FillChar(Seen, SizeOf(Seen), 0);
   Count := 0;
@@ -158,7 +240,7 @@ begin
       Inc(Count);
       Assert.AreEqual(I, Integer(TOpmaskInstructionDb.Form(F)^.MnemonicIndex));
     end;
-  Assert.AreEqual(Integer(59), Count);
+  Assert.AreEqual(Integer(67), Count);
 end;
 
 procedure TOpmaskTests.DatabaseLookup;
@@ -244,7 +326,7 @@ end;
 
 procedure TOpmaskTests.RejectUnknownAndUnsupportedMnemonics;
 const
-  Names: array[0..7] of string = ('', 'vaddps', 'kmovx', 'kmovz', 'kmovt', 'ktestx', 'kaddx', 'kshiftlw');
+  Names: array[0..7] of string = ('', 'vaddps', 'kmovx', 'kmovz', 'kmovt', 'ktestx', 'kaddx', 'kshiftxw');
 var
   I: Integer;
 begin

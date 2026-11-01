@@ -59,6 +59,7 @@ begin
     ookMemory8: Result := ValidMemory(Operand, xms8);
     ookMemory32: Result := ValidMemory(Operand, xms32);
     ookMemory64: Result := ValidMemory(Operand, xms64);
+    ookImm8: Result := (Operand.Kind = xokImmediate) and (Operand.Imm >= -128) and (Operand.Imm <= 255);
     ookGp64: Result := (Operand.Kind = xokRegister) and Operand.Reg.IsLegacyGp and (Operand.Reg.Width = xrw64);
   else
     Result := False;
@@ -107,6 +108,12 @@ begin
   D.Opcode := F^.Opcode;
   D.OperandCount := F^.OperandCount;
   D.ModRMKind := mkFromOperands;
+  if (F^.OperandCount = 3) and (F^.Operands[2] = ookImm8) then
+  begin
+    D.ImmediateOperandIdx := 2;
+    D.ImmKind := ikRaw8;
+    D.ImmediateBytes := 1;
+  end;
   D.ModRegOperandIdx := F^.RegOperand;
   D.ModRmOperandIdx := F^.RmOperand;
   if F^.VexL then L := dbvl256 else L := dbvl128;

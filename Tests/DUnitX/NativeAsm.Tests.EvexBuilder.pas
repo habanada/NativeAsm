@@ -53,6 +53,7 @@ type
     [Test] procedure BufferGrowthKeepsMixedBytes;
     [Test] procedure AllEvexFormsThroughBuilder;
     [Test] procedure AllOpmaskFormsThroughBuilder;
+    [Test] procedure KshiftBuilderPrefixAndFailure;
     [Test] procedure LegacyPrefixesStillWork;
     [Test] procedure UnresolvedLabelStillFails;
     [Test] procedure ShortBranchRangeCheckStillApplies;
@@ -724,6 +725,45 @@ begin
   end;
 end;
 
+procedure TEvexBuilderTests.KshiftBuilderPrefixAndFailure;
+var
+  B: TAsmBuilder;
+  I: Integer;
+  Raised: Boolean;
+  Ops: TArray<TX86Operand>;
+begin
+  B := TAsmBuilder.New;
+  try
+    SetLength(Ops, 3);
+    Ops[0] := K(1);
+    Ops[1] := K(2);
+    Ops[2] := TX86Operand.ImmOp(7);
+    for I := 0 to 3 do
+    begin
+      B.Reset.Nop;
+      case I of
+        0: B.Lock;
+        1: B.Rep;
+        2: B.Repe;
+        3: B.Repne;
+      end;
+      Raised := False;
+      try B.Opmask('kshiftlw', Ops); except on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0; end;
+      Assert.IsTrue(Raised);
+      CheckBytes([$90], B.Build);
+    end;
+    B.Reset.Nop;
+    Raised := False;
+    try B.Opmask('kshiftlw', [K(1), K(2), TX86Operand.ImmOp(256)]); except on EX86OpmaskError do Raised := True; end;
+    Assert.IsTrue(Raised);
+    CheckBytes([$90], B.Build);
+    B.Reset.Opmask('kshiftlw', Ops);
+    CheckBytes(TOpmaskInstructionEncoder.Encode('kshiftlw', Ops), B.Build);
+  finally
+    B.Free;
+  end;
+end;
+
 procedure TEvexBuilderTests.AllOpmaskFormsThroughBuilder;
 var
   B: TAsmBuilder;
@@ -740,6 +780,7 @@ begin
       for J := 0 to High(Ops) do
         case F^.Operands[J] of
           ookMask: Ops[J] := K(J);
+          ookImm8: Ops[J] := TX86Operand.ImmOp(127);
           ookGp32: Ops[J] := G(15);
           ookGp64: Ops[J] := G(15, xrw64);
           ookMemory8: Ops[J] := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 64), xms8);

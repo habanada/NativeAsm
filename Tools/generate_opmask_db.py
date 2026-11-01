@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'Tools/opmask_db.json'
 OUTPUT = ROOT / 'Source/NativeAsm.Opmask.Db.Generated.pas'
-KINDS = {'k': 'ookMask', 'r32': 'ookGp32', 'r64': 'ookGp64', 'm8': 'ookMemory8', 'm16': 'ookMemory16', 'm32': 'ookMemory32', 'm64': 'ookMemory64'}
+KINDS = {'k': 'ookMask', 'r32': 'ookGp32', 'r64': 'ookGp64', 'm8': 'ookMemory8', 'm16': 'ookMemory16', 'm32': 'ookMemory32', 'm64': 'ookMemory64', 'imm8': 'ookImm8'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2'}
 FIELDS = {'mnemonic', 'extension', 'map', 'pp', 'w', 'l', 'opcode', 'operands', 'reg', 'rm', 'vvvv', 'writes_flags'}
 
@@ -21,9 +21,9 @@ TWO = {'knot':('44',False),'kortest':('98',True),'ktest':('99',True)}
 
 def allowed_forms() -> dict:
     result = {}
-    def add(name, ops, extension, prefix, w, opcode, l=0, writes=False):
-        reg, rm, vvvv = (0,2,1) if len(ops)==3 else ((1,0,-1) if ops[0].startswith('m') else (0,1,-1))
-        result[name,tuple(ops)] = dict(mnemonic=name,extension=extension,map='0F',pp=prefix,w=w,l=l,opcode=opcode,operands=ops,reg=reg,rm=rm,vvvv=vvvv,writes_flags=writes)
+    def add(name, ops, extension, prefix, w, opcode, l=0, writes=False, opcode_map='0F'):
+        reg, rm, vvvv = (0,1,-1) if ops==['k','k','imm8'] else (0,2,1) if len(ops)==3 else ((1,0,-1) if ops[0].startswith('m') else (0,1,-1))
+        result[name,tuple(ops)] = dict(mnemonic=name,extension=extension,map=opcode_map,pp=prefix,w=w,l=l,opcode=opcode,operands=ops,reg=reg,rm=rm,vvvv=vvvv,writes_flags=writes)
     for suffix,(feature,pp,w,bits) in WIDTHS.items():
         for name,opcode in THREE.items():add(name+suffix,['k']*3,feature,pp,w,opcode,l=1)
         for name,(opcode,writes) in TWO.items():add(name+suffix,['k','k'],'AVX512DQ' if name=='ktest' and suffix=='w' else feature,pp,w,opcode,writes=writes)
@@ -34,6 +34,9 @@ def allowed_forms() -> dict:
     add('kunpckbw',['k']*3,'AVX512F','66',0,'4B',l=1)
     add('kunpckwd',['k']*3,'AVX512BW','none',0,'4B',l=1)
     add('kunpckdq',['k']*3,'AVX512BW','none',1,'4B',l=1)
+    for direction, opcodes in [('l',{'b':'32','w':'32','d':'33','q':'33'}),('r',{'b':'30','w':'30','d':'31','q':'31'})]:
+        for suffix,opcode in opcodes.items():
+            add('kshift'+direction+suffix,['k','k','imm8'],{'b':'AVX512DQ','w':'AVX512F','d':'AVX512BW','q':'AVX512BW'}[suffix],'66',int(suffix in 'wq'),opcode,opcode_map='0F3A')
     return result
 
 
@@ -42,7 +45,7 @@ ALLOWED = allowed_forms()
 
 def parse_source(data: bytes) -> list[dict]:
     source = json.loads(data.decode('utf-8'))
-    if not isinstance(source,dict) or set(source) != {'version','forms'} or type(source['version']) is not int or source['version'] != 2:
+    if not isinstance(source,dict) or set(source) != {'version','forms'} or type(source['version']) is not int or source['version'] != 3:
         raise ValueError('Unsupported opmask schema')
     forms = source['forms']
     if not isinstance(forms,list) or not forms or len(forms) > 65535:
@@ -87,7 +90,7 @@ def generate(data: bytes) -> bytes:
     records = []
     for f in forms:
         kinds = [KINDS[op] for op in f['operands']] + ['ookNone'] * (3 - len(f['operands']))
-        records.append(f"(MnemonicIndex: {names.index(f['mnemonic'])}; Extension: ee{f['extension']}; OpcodeMap: dbom1; MandatoryPrefix: {PREFIXES[f['pp']]}; W: dbw{f['w']}; VexL: {bool(f['l'])}; Opcode: ${f['opcode']}; OperandCount: {len(f['operands'])}; Operands: ({', '.join(kinds)}); RegOperand: {f['reg']}; RmOperand: {f['rm']}; VvvvOperand: {f['vvvv']}; WritesFlags: {f['writes_flags']})")
+        records.append(f"(MnemonicIndex: {names.index(f['mnemonic'])}; Extension: ee{f['extension']}; OpcodeMap: dbom{3 if f['map']=='0F3A' else 1}; MandatoryPrefix: {PREFIXES[f['pp']]}; W: dbw{f['w']}; VexL: {bool(f['l'])}; Opcode: ${f['opcode']}; OperandCount: {len(f['operands'])}; Operands: ({', '.join(kinds)}); RegOperand: {f['reg']}; RmOperand: {f['rm']}; VvvvOperand: {f['vvvv']}; WritesFlags: {f['writes_flags']})")
     array('COpmaskForms', 'TOpmaskDbForm', records)
     lines.extend(['implementation', '', 'end.', ''])
     return '\r\n'.join(lines).encode('utf-8')

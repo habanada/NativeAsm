@@ -17,7 +17,7 @@ FIRST = 13
 def cases():
     result=[]
     forms=db.parse_source(db.SOURCE.read_bytes())
-    for fid, f in enumerate(forms[FIRST:],FIRST):
+    for fid, f in enumerate(forms[FIRST:59],FIRST):
         name=f['mnemonic']; ops=f['operands']; values=[]
         if len(ops)==3:
             values=[f'{name} k{a}, k{b}, k{c}' for a,b,c in ((0,1,2),(7,7,7),(1,2,3),(6,5,4),(0,7,1),(7,0,6),(3,3,5),(5,1,5),(2,6,7),(4,4,4),(1,7,0),(0,0,0))]

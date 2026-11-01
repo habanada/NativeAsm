@@ -8,11 +8,11 @@ uses
   NativeAsm.Opmask.Db;
 
 const
-  COpmaskDbSourceSha256 = '70d24f6ef06d325340a8f1e8576cc8530537b8512f6196c025082f22c3d648e8';
-  COpmaskFormCount = 59;
-  COpmaskMnemonicCount = 43;
+  COpmaskDbSourceSha256 = '5331c28e7857f6f8843d3ac4e19b2c4ad7386396d8aadc38b1a5d96c9e2ae2aa';
+  COpmaskFormCount = 67;
+  COpmaskMnemonicCount = 51;
 
-  COpmaskMnemonicNames: array[0..42] of string = (
+  COpmaskMnemonicNames: array[0..50] of string = (
     'kandnw',
     'kandw',
     'kmovw',
@@ -55,10 +55,18 @@ const
     'kaddq',
     'kmovq',
     'kunpckwd',
-    'kunpckdq'
+    'kunpckdq',
+    'kshiftlb',
+    'kshiftlw',
+    'kshiftld',
+    'kshiftlq',
+    'kshiftrb',
+    'kshiftrw',
+    'kshiftrd',
+    'kshiftrq'
   );
 
-  COpmaskMnemonicLookupOrder: array[0..42] of Word = (
+  COpmaskMnemonicLookupOrder: array[0..50] of Word = (
     17,
     29,
     39,
@@ -87,6 +95,14 @@ const
     37,
     4,
     5,
+    43,
+    45,
+    46,
+    44,
+    47,
+    49,
+    50,
+    48,
     16,
     28,
     38,
@@ -104,7 +120,7 @@ const
     8
   );
 
-  COpmaskMnemonicFormStart: array[0..42] of Word = (
+  COpmaskMnemonicFormStart: array[0..50] of Word = (
     0,
     1,
     2,
@@ -147,10 +163,18 @@ const
     51,
     52,
     57,
-    58
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
   );
 
-  COpmaskMnemonicFormCount: array[0..42] of Word = (
+  COpmaskMnemonicFormCount: array[0..50] of Word = (
     1,
     1,
     5,
@@ -192,11 +216,19 @@ const
     1,
     1,
     5,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
     1,
     1
   );
 
-  COpmaskMnemonicFormIndices: array[0..58] of Word = (
+  COpmaskMnemonicFormIndices: array[0..66] of Word = (
     0,
     1,
     2,
@@ -255,10 +287,18 @@ const
     55,
     56,
     57,
-    58
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66
   );
 
-  COpmaskFormSignatures: array[0..58] of string = (
+  COpmaskFormSignatures: array[0..66] of string = (
     'kandnw k, k, k',
     'kandw k, k, k',
     'kmovw k, k',
@@ -317,10 +357,18 @@ const
     'kmovq k, r64',
     'kmovq r64, k',
     'kunpckwd k, k, k',
-    'kunpckdq k, k, k'
+    'kunpckdq k, k, k',
+    'kshiftlb k, k, imm8',
+    'kshiftlw k, k, imm8',
+    'kshiftld k, k, imm8',
+    'kshiftlq k, k, imm8',
+    'kshiftrb k, k, imm8',
+    'kshiftrw k, k, imm8',
+    'kshiftrd k, k, imm8',
+    'kshiftrq k, k, imm8'
   );
 
-  COpmaskForms: array[0..58] of TOpmaskDbForm = (
+  COpmaskForms: array[0..66] of TOpmaskDbForm = (
     (MnemonicIndex: 0; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VexL: True; Opcode: $42; OperandCount: 3; Operands: (ookMask, ookMask, ookMask); RegOperand: 0; RmOperand: 2; VvvvOperand: 1; WritesFlags: False),
     (MnemonicIndex: 1; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VexL: True; Opcode: $41; OperandCount: 3; Operands: (ookMask, ookMask, ookMask); RegOperand: 0; RmOperand: 2; VvvvOperand: 1; WritesFlags: False),
     (MnemonicIndex: 2; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VexL: False; Opcode: $90; OperandCount: 2; Operands: (ookMask, ookMask, ookNone); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
@@ -379,7 +427,15 @@ const
     (MnemonicIndex: 40; Extension: eeAVX512BW; OpcodeMap: dbom1; MandatoryPrefix: mpF2; W: dbw1; VexL: False; Opcode: $92; OperandCount: 2; Operands: (ookMask, ookGp64, ookNone); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
     (MnemonicIndex: 40; Extension: eeAVX512BW; OpcodeMap: dbom1; MandatoryPrefix: mpF2; W: dbw1; VexL: False; Opcode: $93; OperandCount: 2; Operands: (ookGp64, ookMask, ookNone); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
     (MnemonicIndex: 41; Extension: eeAVX512BW; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw0; VexL: True; Opcode: $4B; OperandCount: 3; Operands: (ookMask, ookMask, ookMask); RegOperand: 0; RmOperand: 2; VvvvOperand: 1; WritesFlags: False),
-    (MnemonicIndex: 42; Extension: eeAVX512BW; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw1; VexL: True; Opcode: $4B; OperandCount: 3; Operands: (ookMask, ookMask, ookMask); RegOperand: 0; RmOperand: 2; VvvvOperand: 1; WritesFlags: False)
+    (MnemonicIndex: 42; Extension: eeAVX512BW; OpcodeMap: dbom1; MandatoryPrefix: mpNone; W: dbw1; VexL: True; Opcode: $4B; OperandCount: 3; Operands: (ookMask, ookMask, ookMask); RegOperand: 0; RmOperand: 2; VvvvOperand: 1; WritesFlags: False),
+    (MnemonicIndex: 43; Extension: eeAVX512DQ; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw0; VexL: False; Opcode: $32; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 44; Extension: eeAVX512F; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw1; VexL: False; Opcode: $32; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 45; Extension: eeAVX512BW; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw0; VexL: False; Opcode: $33; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 46; Extension: eeAVX512BW; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw1; VexL: False; Opcode: $33; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 47; Extension: eeAVX512DQ; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw0; VexL: False; Opcode: $30; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 48; Extension: eeAVX512F; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw1; VexL: False; Opcode: $30; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 49; Extension: eeAVX512BW; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw0; VexL: False; Opcode: $31; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False),
+    (MnemonicIndex: 50; Extension: eeAVX512BW; OpcodeMap: dbom3; MandatoryPrefix: mp66; W: dbw1; VexL: False; Opcode: $31; OperandCount: 3; Operands: (ookMask, ookMask, ookImm8); RegOperand: 0; RmOperand: 1; VvvvOperand: -1; WritesFlags: False)
   );
 
 implementation

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "forms": [
     {
       "mnemonic": "kandnw",
@@ -1029,6 +1029,150 @@
       "reg": 0,
       "rm": 2,
       "vvvv": 1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftlb",
+      "extension": "AVX512DQ",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "l": 0,
+      "opcode": "32",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftlw",
+      "extension": "AVX512F",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "l": 0,
+      "opcode": "32",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftld",
+      "extension": "AVX512BW",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "l": 0,
+      "opcode": "33",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftlq",
+      "extension": "AVX512BW",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "l": 0,
+      "opcode": "33",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftrb",
+      "extension": "AVX512DQ",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "l": 0,
+      "opcode": "30",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftrw",
+      "extension": "AVX512F",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "l": 0,
+      "opcode": "30",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftrd",
+      "extension": "AVX512BW",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 0,
+      "l": 0,
+      "opcode": "31",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
+      "writes_flags": false
+    },
+    {
+      "mnemonic": "kshiftrq",
+      "extension": "AVX512BW",
+      "map": "0F3A",
+      "pp": "66",
+      "w": 1,
+      "l": 0,
+      "opcode": "31",
+      "operands": [
+        "k",
+        "k",
+        "imm8"
+      ],
+      "reg": 0,
+      "rm": 1,
+      "vvvv": -1,
       "writes_flags": false
     }
   ]
