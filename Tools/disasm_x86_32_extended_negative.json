@@ -2525,8 +2525,8 @@
     },
     {
       "id": 504,
-      "hex": "f3 0f bc 00",
-      "reason": "rep_unsupported"
+      "hex": "f3 0f bc",
+      "reason": "truncated_tzcnt"
     },
     {
       "id": 505,

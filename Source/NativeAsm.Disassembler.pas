@@ -4367,6 +4367,688 @@ begin
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, 'X86-32', Info);
 end;
 
+function TryDecodeOnly32ModernVex(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, B, Op, Map, PP, Bits, SourceBits, ImmBytes, Form: Integer;
+  Address16, Scalar: Boolean;
+  Segment, Name, Operands, Left, Right, Extra, SizeName, Extension: string;
+  Vex: TVexPrefix;
+  RM: TDecodedRM;
+  U: UInt64;
+  function MemSource: string;
+  begin
+    case SourceBits of
+      8: SizeName := 'byte ptr ';
+      16: SizeName := 'word ptr ';
+      32: SizeName := 'dword ptr ';
+      64: SizeName := 'qword ptr ';
+      128: SizeName := 'xmmword ptr ';
+      256: SizeName := 'ymmword ptr ';
+    else Exit('');
+    end;
+    Result := Format32Memory(RM, Address16, SizeName, Segment);
+  end;
+begin
+  Result := False;
+  Pos := Offset;
+  Address16 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    case B of
+      $67: Address16 := True;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else Break;
+    end;
+    Inc(Pos);
+  end;
+  if (Pos + 3 >= Length(Code)) or (Code[Pos] <> $C4) or ((Code[Pos + 1] and $C0) <> $C0) then Exit;
+  if not DecodeVex(Code, Pos, Vex) or Vex.R or Vex.X or Vex.B then Exit;
+  Map := Vex.Map;
+  PP := Vex.PP;
+  if not (Map in [2, 3]) then Exit;
+  Op := Code[Vex.OpcodePos];
+  Bits := 128 + 128 * Integer(Vex.L);
+  SourceBits := Bits;
+  Name := '';
+  Extension := '';
+  ImmBytes := 0;
+  Form := 0;
+  Scalar := False;
+  if (Map = 2) and (PP = 1) and (((Op >= $98) and (Op <= $9F)) or ((Op >= $A8) and (Op <= $AF)) or ((Op >= $B8) and (Op <= $BF))) then
+  begin
+    Extension := 'FMA3';
+    case Op and 7 of
+      0, 1: Name := 'vfmadd';
+      2, 3: Name := 'vfmsub';
+      4, 5: Name := 'vfnmadd';
+      6, 7: Name := 'vfnmsub';
+    end;
+    if (Op >= $98) and (Op <= $9F) then Name := Name + '132'
+    else if (Op >= $A8) and (Op <= $AF) then Name := Name + '213'
+    else Name := Name + '231';
+    Scalar := (Op and 1) <> 0;
+    if Scalar and (Vex.L <> 0) then Exit;
+    if Scalar then
+    begin
+      if Vex.W = 0 then begin Name := Name + 'ss'; SourceBits := 32; end
+      else begin Name := Name + 'sd'; SourceBits := 64; end;
+    end
+    else if Vex.W = 0 then Name := Name + 'ps' else Name := Name + 'pd';
+  end
+  else if (Map = 2) and (PP = 1) and (Op = $13) and (Vex.W = 0) and (Vex.EncodedVvvv = 15) then
+  begin
+    Name := 'vcvtph2ps';
+    Extension := 'F16C';
+    Form := 1;
+    SourceBits := Bits div 2;
+  end
+  else if (Map = 3) and (PP = 1) and (Op = $1D) and (Vex.W = 0) and (Vex.EncodedVvvv = 15) then
+  begin
+    Name := 'vcvtps2ph';
+    Extension := 'F16C';
+    Form := 2;
+    SourceBits := Bits div 2;
+    ImmBytes := 1;
+  end
+  else if (Vex.W = 0) and (Vex.L = 0) then
+  begin
+    if (Map = 2) and (PP = 0) then
+    begin
+      case Op of
+        $F2: begin Name := 'andn'; Form := 3; Extension := 'BMI1'; end;
+        $F7: begin Name := 'bextr'; Form := 3; Extension := 'BMI1'; end;
+        $F5: begin Name := 'bzhi'; Form := 3; Extension := 'BMI2'; end;
+        $F3: begin
+          Form := 4;
+          Extension := 'BMI1';
+        end;
+      end;
+    end
+    else if (Map = 2) and (Op = $F6) and (PP = 3) then begin Name := 'mulx'; Form := 3; Extension := 'BMI2'; end
+    else if (Map = 2) and (Op = $F5) and (PP in [2, 3]) then
+    begin
+      if PP = 2 then Name := 'pext' else Name := 'pdep';
+      Form := 3;
+      Extension := 'BMI2';
+    end
+    else if (Map = 2) and (Op = $F7) and (PP in [1, 2, 3]) then
+    begin
+      case PP of
+        1: Name := 'shlx';
+        2: Name := 'sarx';
+        3: Name := 'shrx';
+      end;
+      Form := 3;
+      Extension := 'BMI2';
+    end
+    else if (Map = 3) and (Op = $F0) and (PP = 3) and (Vex.EncodedVvvv = 15) then
+    begin
+      Name := 'rorx';
+      Form := 5;
+      ImmBytes := 1;
+      Extension := 'BMI2';
+    end;
+  end;
+  if (Name = '') and (Form <> 4) then Exit;
+  if (Form <> 1) and (Form <> 2) and (Form <> 5) and (Vex.Vvvv >= 8) then Exit;
+  if not Parse32RM(Code, Vex.OpcodePos + 1, Address16, RM) then Exit;
+  if Form = 4 then
+  begin
+    case RM.RegField of
+      1: Name := 'blsr';
+      2: Name := 'blsmsk';
+      3: Name := 'blsi';
+    else Exit;
+    end;
+    if Vex.Vvvv >= 8 then Exit;
+  end;
+  Pos := RM.EndPos;
+  if not ReadUnsigned(Code, Pos, ImmBytes, U) then Exit;
+  Inc(Pos, ImmBytes);
+  if Pos - Offset > 15 then Exit;
+  if Form in [3, 4, 5] then
+  begin
+    if Form = 4 then Left := GpRegName(Vex.Vvvv, 32, False)
+    else Left := GpRegName(RM.RegField, 32, False);
+    if RM.IsRegister then Right := GpRegName(RM.RmField, 32, False)
+    else begin SourceBits := 32; Right := MemSource; end;
+    if Form = 3 then
+    begin
+      if Name = 'mulx' then Operands := Left + ', ' + GpRegName(Vex.Vvvv, 32, False) + ', ' + Right
+      else if (Name = 'bextr') or (Name = 'andn') or (Name = 'bzhi') or (Name = 'pext') or (Name = 'pdep') or (Name = 'shlx') or (Name = 'shrx') or (Name = 'sarx') then
+      begin
+        if (Name = 'bextr') or (Name = 'bzhi') or (Name = 'shlx') or (Name = 'shrx') or (Name = 'sarx') then Operands := Left + ', ' + Right + ', ' + GpRegName(Vex.Vvvv, 32, False)
+        else Operands := Left + ', ' + GpRegName(Vex.Vvvv, 32, False) + ', ' + Right;
+      end;
+    end
+    else Operands := Left + ', ' + Right;
+  end
+  else if Form = 2 then
+  begin
+    Left := 'xmm' + IntToStr(RM.RmField);
+    if not RM.IsRegister then Left := MemSource;
+    if Vex.L = 0 then Right := 'xmm' + IntToStr(RM.RegField) else Right := 'ymm' + IntToStr(RM.RegField);
+    Operands := Left + ', ' + Right;
+  end
+  else
+  begin
+    if Scalar or (Bits = 128) then Left := 'xmm' + IntToStr(RM.RegField)
+    else Left := 'ymm' + IntToStr(RM.RegField);
+    if RM.IsRegister then
+    begin
+      if (Form = 1) or Scalar or (Bits = 128) then Right := 'xmm' + IntToStr(RM.RmField)
+      else Right := 'ymm' + IntToStr(RM.RmField);
+    end
+    else Right := MemSource;
+    if Form = 1 then Operands := Left + ', ' + Right
+    else if Scalar or (Bits = 128) then Operands := Left + ', xmm' + IntToStr(Vex.Vvvv) + ', ' + Right
+    else Operands := Left + ', ymm' + IntToStr(Vex.Vvvv) + ', ' + Right;
+  end;
+  if ImmBytes <> 0 then Operands := Operands + ', $' + IntToHex(U, 2);
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, Extension, Info);
+end;
+
+function TryDecodeOnly32ModernLegacy(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Op, PP, B, Map, ImmBytes, Form, SourceWidth: Integer;
+  Address16, Mm, MemoryOnly, XmmZero: Boolean;
+  Segment, Name, Left, Right, Operands, RegKind, MemKind, Extension: string;
+  RM: TDecodedRM;
+  U: UInt64;
+  function SourceName: string;
+  begin
+    if RM.IsRegister then
+    begin
+      Exit(RegKind + IntToStr(RM.RmField));
+    end;
+    case SourceWidth of
+      8: MemKind := 'byte ptr ';
+      16: MemKind := 'word ptr ';
+      32: MemKind := 'dword ptr ';
+      64: MemKind := 'qword ptr ';
+      128: MemKind := 'xmmword ptr ';
+    else Exit('');
+    end;
+    Result := Format32Memory(RM, Address16, MemKind, Segment);
+  end;
+begin
+  Result := False;
+  Pos := Offset;
+  PP := 0;
+  Address16 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    if B = $67 then Address16 := True
+    else if B in [$66, $F2, $F3] then
+    begin
+      if PP <> 0 then Exit;
+      if B = $66 then PP := 1 else if B = $F3 then PP := 2 else PP := 3;
+    end
+    else if B = $26 then Segment := 'es:'
+    else if B = $2E then Segment := 'cs:'
+    else if B = $36 then Segment := 'ss:'
+    else if B = $3E then Segment := 'ds:'
+    else if B = $64 then Segment := 'fs:'
+    else if B = $65 then Segment := 'gs:'
+    else Break;
+    Inc(Pos);
+  end;
+  if Pos + 1 >= Length(Code) then Exit;
+  if Code[Pos] <> $0F then Exit;
+  Op := Code[Pos + 1];
+  Inc(Pos, 2);
+  Map := 1;
+  if Op in [$38, $3A] then
+  begin
+    if Pos >= Length(Code) then Exit;
+    if Op = $38 then Map := 2 else Map := 3;
+    Op := Code[Pos];
+    Inc(Pos);
+  end;
+  Name := '';
+  Form := 0;
+  ImmBytes := 0;
+  SourceWidth := 128;
+  XmmZero := False;
+  MemoryOnly := False;
+  Mm := False;
+  Extension := 'SSE3';
+  if Map = 1 then
+  begin
+    case Op of
+      $12: if PP = 3 then begin Name := 'movddup'; SourceWidth := 64; end else if PP = 2 then Name := 'movsldup';
+      $16: if PP = 2 then Name := 'movshdup';
+      $F0: if PP = 3 then begin Name := 'lddqu'; MemoryOnly := True; end;
+      $D0: if PP in [1, 3] then begin if PP = 1 then Name := 'addsubpd' else Name := 'addsubps'; end;
+      $7C: if PP in [1, 3] then begin if PP = 1 then Name := 'haddpd' else Name := 'haddps'; end;
+      $7D: if PP in [1, 3] then begin if PP = 1 then Name := 'hsubpd' else Name := 'hsubps'; end;
+      $C5: if PP = 1 then begin Name := 'pextrw'; Form := 5; ImmBytes := 1; SourceWidth := 16; Extension := 'SSE2'; end;
+      $B8: if PP = 2 then begin Name := 'popcnt'; Form := 1; SourceWidth := 32; Extension := 'POPCNT'; end;
+      $BC: if PP = 2 then begin Name := 'tzcnt'; Form := 1; SourceWidth := 32; Extension := 'BMI1'; end;
+      $BD: if PP = 2 then begin Name := 'lzcnt'; Form := 1; SourceWidth := 32; Extension := 'ABM'; end;
+    end;
+  end
+  else if Map = 2 then
+  begin
+    if (Op in [$00..$0B, $1C..$1E]) and (PP in [0, 1]) then
+    begin
+      Extension := 'SSSE3';
+      Mm := PP = 0;
+      if Mm then SourceWidth := 64;
+      case Op of
+        $00: Name := 'pshufb';
+        $01: Name := 'phaddw';
+        $02: Name := 'phaddd';
+        $03: Name := 'phaddsw';
+        $04: Name := 'pmaddubsw';
+        $05: Name := 'phsubw';
+        $06: Name := 'phsubd';
+        $07: Name := 'phsubsw';
+        $08: Name := 'psignb';
+        $09: Name := 'psignw';
+        $0A: Name := 'psignd';
+        $0B: Name := 'pmulhrsw';
+        $1C: Name := 'pabsb';
+        $1D: Name := 'pabsw';
+        $1E: Name := 'pabsd';
+      end;
+    end
+    else if PP = 1 then
+    begin
+      Extension := 'SSE4.1';
+      case Op of
+        $10: begin Name := 'pblendvb'; XmmZero := True; end;
+        $14: begin Name := 'blendvps'; XmmZero := True; end;
+        $15: begin Name := 'blendvpd'; XmmZero := True; end;
+        $17: Name := 'ptest';
+        $20..$25: begin
+          case Op of
+            $20: begin Name := 'pmovsxbw'; SourceWidth := 64; end;
+            $21: begin Name := 'pmovsxbd'; SourceWidth := 32; end;
+            $22: begin Name := 'pmovsxbq'; SourceWidth := 16; end;
+            $23: begin Name := 'pmovsxwd'; SourceWidth := 64; end;
+            $24: begin Name := 'pmovsxwq'; SourceWidth := 32; end;
+            $25: begin Name := 'pmovsxdq'; SourceWidth := 64; end;
+          end;
+        end;
+        $28: Name := 'pmuldq';
+        $29: Name := 'pcmpeqq';
+        $2B: Name := 'packusdw';
+        $30..$35: begin
+          case Op of
+            $30: begin Name := 'pmovzxbw'; SourceWidth := 64; end;
+            $31: begin Name := 'pmovzxbd'; SourceWidth := 32; end;
+            $32: begin Name := 'pmovzxbq'; SourceWidth := 16; end;
+            $33: begin Name := 'pmovzxwd'; SourceWidth := 64; end;
+            $34: begin Name := 'pmovzxwq'; SourceWidth := 32; end;
+            $35: begin Name := 'pmovzxdq'; SourceWidth := 64; end;
+          end;
+        end;
+        $38: Name := 'pminsb';
+        $39: Name := 'pminsd';
+        $3A: Name := 'pminuw';
+        $3B: Name := 'pminud';
+        $3C: Name := 'pmaxsb';
+        $3D: Name := 'pmaxsd';
+        $3E: Name := 'pmaxuw';
+        $3F: Name := 'pmaxud';
+        $40: Name := 'pmulld';
+        $41: Name := 'phminposuw';
+        $37: begin Name := 'pcmpgtq'; Extension := 'SSE4.2'; end;
+      end;
+    end;
+    if (PP = 3) and (Op in [$F0, $F1]) then
+    begin
+      Name := 'crc32';
+      Form := 2;
+      Extension := 'SSE4.2';
+      SourceWidth := 8;
+      if Op = $F1 then SourceWidth := 32;
+    end;
+  end
+  else if Map = 3 then
+  begin
+    if Op = $0F then
+    begin
+      if not (PP in [0, 1]) then Exit;
+      Name := 'palignr';
+      Extension := 'SSSE3';
+      Mm := PP = 0;
+      if Mm then SourceWidth := 64;
+    end
+    else if PP = 1 then
+    begin
+      Extension := 'SSE4.1';
+      case Op of
+        $08: Name := 'roundps';
+        $09: Name := 'roundpd';
+        $0A: begin Name := 'roundss'; SourceWidth := 32; end;
+        $0B: begin Name := 'roundsd'; SourceWidth := 64; end;
+        $0C: Name := 'blendps';
+        $0D: Name := 'blendpd';
+        $0E: Name := 'pblendw';
+        $14: begin Name := 'pextrb'; Form := 3; SourceWidth := 8; end;
+        $15: begin Name := 'pextrw'; Form := 3; SourceWidth := 16; end;
+        $16: begin Name := 'pextrd'; Form := 3; SourceWidth := 32; end;
+        $20: begin Name := 'pinsrb'; Form := 4; SourceWidth := 8; end;
+        $21: begin Name := 'insertps'; SourceWidth := 32; end;
+        $22: begin Name := 'pinsrd'; Form := 4; SourceWidth := 32; end;
+        $40: Name := 'dpps';
+        $41: Name := 'dppd';
+        $42: Name := 'mpsadbw';
+        $60: begin Name := 'pcmpestrm'; Extension := 'SSE4.2'; end;
+        $61: begin Name := 'pcmpestri'; Extension := 'SSE4.2'; end;
+        $62: begin Name := 'pcmpistrm'; Extension := 'SSE4.2'; end;
+        $63: begin Name := 'pcmpistri'; Extension := 'SSE4.2'; end;
+      end;
+    end;
+    ImmBytes := 1;
+  end;
+  if Name = '' then Exit;
+  if Mm then RegKind := 'mm' else RegKind := 'xmm';
+  if (Form in [1, 2]) then RegKind := '';
+  if not Parse32RM(Code, Pos, Address16, RM) then Exit;
+  if MemoryOnly and RM.IsRegister then Exit;
+  if (Form = 5) and not RM.IsRegister then Exit;
+  Pos := RM.EndPos;
+  if not ReadUnsigned(Code, Pos, ImmBytes, U) then Exit;
+  Inc(Pos, ImmBytes);
+  if Pos - Offset > 15 then Exit;
+  if Form = 5 then
+  begin
+    Left := GpRegName(RM.RegField, 32, False);
+    Right := 'xmm' + IntToStr(RM.RmField);
+  end
+  else if Form in [1, 2] then
+  begin
+    Left := GpRegName(RM.RegField, 32, False);
+    if RM.IsRegister then begin if SourceWidth = 8 then Right := GpRegName(RM.RmField, 8, False) else Right := GpRegName(RM.RmField, 32, False); end else Right := SourceName;
+  end
+  else
+  begin
+    Left := RegKind + IntToStr(RM.RegField);
+    if Form = 3 then
+    begin
+      if RM.IsRegister then Left := GpRegName(RM.RmField, 32, False) else begin if SourceWidth = 8 then MemKind := 'byte ptr ' else if SourceWidth = 16 then MemKind := 'word ptr ' else MemKind := 'dword ptr '; Left := Format32Memory(RM, Address16, MemKind, Segment); end;
+      Right := RegKind + IntToStr(RM.RegField);
+    end
+    else if Form = 4 then
+    begin
+      Right := SourceName;
+      if RM.IsRegister then Right := GpRegName(RM.RmField, 32, False);
+    end
+    else Right := SourceName;
+  end;
+  Operands := Left + ', ' + Right;
+  if XmmZero then Operands := Operands + ', xmm0';
+  if ImmBytes <> 0 then Operands := Operands + ', $' + IntToHex(U, 2);
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, Extension, Info);
+end;
+
+function TryDecodeOnly32Avx(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Op, Map, PP, Bits, SourceBits, Kind, ImmBytes, B: Integer;
+  Address16, Scalar, Store, MemoryOnly: Boolean;
+  Segment, Name, Operands, Left, Right, SourceKind, SizeName, Extension: string;
+  Vex: TVexPrefix;
+  RM: TDecodedRM;
+  U: UInt64;
+  function VectorName(Index: Integer): string;
+  begin
+    if Scalar or (Bits = 128) then Result := 'xmm' + IntToStr(Index)
+    else Result := 'ymm' + IntToStr(Index);
+  end;
+  function SourceName: string;
+  begin
+    if RM.IsRegister then
+    begin
+      if SourceKind <> '' then Exit(SourceKind + IntToStr(RM.RmField));
+      Exit(VectorName(RM.RmField));
+    end;
+    case SourceBits of
+      8: SizeName := 'byte ptr ';
+      16: SizeName := 'word ptr ';
+      32: SizeName := 'dword ptr ';
+      64: SizeName := 'qword ptr ';
+      128: SizeName := 'xmmword ptr ';
+      256: SizeName := 'ymmword ptr ';
+    else Exit('');
+    end;
+    Result := Format32Memory(RM, Address16, SizeName, Segment);
+  end;
+begin
+  Result := False;
+  Pos := Offset;
+  Address16 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    case B of
+      $67: Address16 := True;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else Break;
+    end;
+    Inc(Pos);
+  end;
+  if Pos + 2 >= Length(Code) then Exit;
+  if not (Code[Pos] in [$C4, $C5]) or ((Code[Pos + 1] and $C0) <> $C0) then Exit;
+  if not DecodeVex(Code, Pos, Vex) or (Vex.Map > 3) or Vex.R or Vex.X or Vex.B or (Vex.W <> 0) then Exit;
+  if (Vex.OpcodePos - Offset > 13) then Exit;
+  Op := Code[Vex.OpcodePos];
+  Map := Vex.Map;
+  PP := Vex.PP;
+  Bits := 128 + 128 * Integer(Vex.L);
+  Scalar := False;
+  Store := False;
+  MemoryOnly := False;
+  SourceBits := Bits;
+  SourceKind := '';
+  Kind := 0;
+  Name := '';
+  ImmBytes := 0;
+  if Map = 1 then
+  begin
+    case Op of
+      $77:
+        begin
+          if (PP <> 0) or (Vex.EncodedVvvv <> 15) then Exit;
+          if Vex.L = 0 then Name := 'vzeroupper' else Name := 'vzeroall';
+          Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Vex.OpcodePos + 1, Name, '', 'AVX', Info));
+        end;
+      $10, $11, $28, $29, $6F, $7F:
+        begin
+          Kind := 1;
+          Store := Op in [$11, $29, $7F];
+          case Op of
+            $10, $11: case PP of 0: Name := 'vmovups'; 1: Name := 'vmovupd'; end;
+            $28, $29: case PP of 0: Name := 'vmovaps'; 1: Name := 'vmovapd'; end;
+            $6F, $7F: case PP of 1: Name := 'vmovdqa'; 2: Name := 'vmovdqu'; end;
+          end;
+        end;
+      $2B:
+        begin
+          Kind := 1;
+          Store := True;
+          MemoryOnly := True;
+          case PP of 0: Name := 'vmovntps'; 1: Name := 'vmovntpd'; end;
+        end;
+      $51..$59, $5C..$5F:
+        begin
+          Kind := 0;
+          case Op of
+            $51: Name := 'vsqrt';
+            $52: Name := 'vrsqrt';
+            $53: Name := 'vrcp';
+            $54: Name := 'vand';
+            $55: Name := 'vandn';
+            $56: Name := 'vor';
+            $57: Name := 'vxor';
+            $58: Name := 'vadd';
+            $59: Name := 'vmul';
+            $5C: Name := 'vsub';
+            $5D: Name := 'vmin';
+            $5E: Name := 'vdiv';
+            $5F: Name := 'vmax';
+          end;
+          if (Op in [$52..$53]) and (PP in [1, 3]) then Exit;
+          if (Op in [$54..$57]) and (PP > 1) then Exit;
+          if PP = 0 then Name := Name + 'ps'
+          else if PP = 1 then Name := Name + 'pd'
+          else if PP = 2 then Name := Name + 'ss'
+          else Name := Name + 'sd';
+          Scalar := PP >= 2;
+          if Scalar and (Vex.L <> 0) then Exit;
+          if Scalar then if PP = 2 then SourceBits := 32 else SourceBits := 64;
+          if (Op in [$51..$53]) and not Scalar then Kind := 1;
+        end;
+      $60..$6D, $74..$76, $D1..$D5, $D8..$DF, $E1..$E2, $E8..$EF, $F1..$F4, $F8..$FE:
+        begin
+          if PP <> 1 then Exit;
+          case Op of
+            $60: Name := 'vpunpcklbw';
+            $61: Name := 'vpunpcklwd';
+            $62: Name := 'vpunpckldq';
+            $63: Name := 'vpacksswb';
+            $64: Name := 'vpcmpgtb';
+            $65: Name := 'vpcmpgtw';
+            $66: Name := 'vpcmpgtd';
+            $67: Name := 'vpackuswb';
+            $68: Name := 'vpunpckhbw';
+            $69: Name := 'vpunpckhwd';
+            $6A: Name := 'vpunpckhdq';
+            $6B: Name := 'vpackssdw';
+            $6C: Name := 'vpunpcklqdq';
+            $6D: Name := 'vpunpckhqdq';
+            $74: Name := 'vpcmpeqb';
+            $75: Name := 'vpcmpeqw';
+            $76: Name := 'vpcmpeqd';
+            $D1: Name := 'vpsrlw';
+            $D2: Name := 'vpsrld';
+            $D3: Name := 'vpsrlq';
+            $D4: Name := 'vpaddq';
+            $D5: Name := 'vpmullw';
+            $D8: Name := 'vpsubusb';
+            $D9: Name := 'vpsubusw';
+            $DA: Name := 'vpminub';
+            $DB: Name := 'vpand';
+            $DC: Name := 'vpaddusb';
+            $DD: Name := 'vpaddusw';
+            $DE: Name := 'vpmaxub';
+            $DF: Name := 'vpandn';
+            $E1: Name := 'vpsraw';
+            $E2: Name := 'vpsrad';
+            $E8: Name := 'vpsubsb';
+            $E9: Name := 'vpsubsw';
+            $EA: Name := 'vpminsw';
+            $EB: Name := 'vpor';
+            $EC: Name := 'vpaddsb';
+            $ED: Name := 'vpaddsw';
+            $EE: Name := 'vpmaxsw';
+            $EF: Name := 'vpxor';
+            $F1: Name := 'vpsllw';
+            $F2: Name := 'vpslld';
+            $F3: Name := 'vpsllq';
+            $F4: Name := 'vpmuludq';
+            $F8: Name := 'vpsubb';
+            $F9: Name := 'vpsubw';
+            $FA: Name := 'vpsubd';
+            $FB: Name := 'vpsubq';
+            $FC: Name := 'vpaddb';
+            $FD: Name := 'vpaddw';
+            $FE: Name := 'vpaddd';
+          end;
+        end;
+      $C6:
+        begin
+          if PP = 0 then Name := 'vshufps' else if PP = 1 then Name := 'vshufpd';
+          Kind := 0;
+          ImmBytes := 1;
+        end;
+      $70:
+        begin
+          case PP of
+            1: Name := 'vpshufd';
+            2: Name := 'vpshufhw';
+            3: Name := 'vpshuflw';
+          end;
+          Kind := 1;
+          ImmBytes := 1;
+        end;
+    end;
+  end
+  else if Map = 2 then
+  begin
+    if PP <> 1 then Exit;
+    case Op of
+      $00: Name := 'vpshufb';
+      $16: Name := 'vpermps';
+      $36: Name := 'vpermd';
+      $40: Name := 'vpmulld';
+      $58, $78, $79:
+        begin
+          Kind := 1;
+          SourceKind := 'xmm';
+          case Op of
+            $58: begin Name := 'vpbroadcastd'; SourceBits := 32; end;
+            $78: begin Name := 'vpbroadcastb'; SourceBits := 8; end;
+            $79: begin Name := 'vpbroadcastw'; SourceBits := 16; end;
+          end;
+        end;
+    end;
+    if (Op in [$16, $36]) and (Vex.L = 0) then Exit;
+  end
+  else if Map = 3 then
+  begin
+    if PP <> 1 then Exit;
+    ImmBytes := 1;
+    case Op of
+      $06: begin Name := 'vperm2f128'; if Vex.L = 0 then Exit; end;
+      $46: begin Name := 'vperm2i128'; if Vex.L = 0 then Exit; end;
+      $0C: Name := 'vblendps';
+      $0D: Name := 'vblendpd';
+      $0F: Name := 'vpalignr';
+      $08: begin Name := 'vroundps'; Kind := 1; end;
+      $09: begin Name := 'vroundpd'; Kind := 1; end;
+      $0A: begin Name := 'vroundss'; Scalar := True; SourceBits := 32; if Vex.L <> 0 then Exit; end;
+      $0B: begin Name := 'vroundsd'; Scalar := True; SourceBits := 64; if Vex.L <> 0 then Exit; end;
+    end;
+  end;
+  if Name = '' then Exit;
+  if (Map = 1) and (Op in [$D1..$D3, $E1..$E2, $F1..$F3]) then begin SourceKind := 'xmm'; SourceBits := 128; end;
+  if (Kind = 1) and (Vex.EncodedVvvv <> 15) then Exit;
+  if (Kind = 0) and (Vex.Vvvv >= 8) then Exit;
+  if not Parse32RM(Code, Vex.OpcodePos + 1, Address16, RM) then Exit;
+  if MemoryOnly and RM.IsRegister then Exit;
+  Pos := RM.EndPos;
+  if not ReadUnsigned(Code, Pos, ImmBytes, U) then Exit;
+  Inc(Pos, ImmBytes);
+  if Pos - Offset > 15 then Exit;
+  Left := VectorName(RM.RegField);
+  Right := SourceName;
+  if Store then Operands := Right + ', ' + Left
+  else if Kind = 1 then Operands := Left + ', ' + Right
+  else Operands := Left + ', ' + VectorName(Vex.Vvvv) + ', ' + Right;
+  if ImmBytes <> 0 then Operands := Operands + ', $' + IntToHex(U, 2);
+  Extension := 'AVX';
+  if ((Map = 2) and ((Vex.L <> 0) or (Op in [$16, $36, $58, $78, $79]))) or ((Map = 1) and (Vex.L <> 0) and (Op in [$60..$6D, $74..$76, $D1..$D5, $D8..$DF, $E1..$E2, $E8..$EF, $F1..$F4, $F8..$FE])) or ((Map = 3) and (Vex.L <> 0) and (Op in [$0F, $46])) then Extension := 'AVX2';
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, Extension, Info);
+end;
+
 function TryDecodeOnly32(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 const
   Arithmetic: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', 'cmp');
@@ -4875,7 +5557,7 @@ begin
   if (Offset < 0) or (Offset >= Length(Code)) then Exit;
   if Mode = dm32 then
   begin
-    if not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
+    if not TryDecodeOnly32ModernVex(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32ModernLegacy(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
     Exit(True);
   end;
   Best := Default(TDecodeCandidate);

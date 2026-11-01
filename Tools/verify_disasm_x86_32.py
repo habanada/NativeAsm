@@ -41,7 +41,7 @@ def static_checks():
     shift_block = source.split('    $C0, $C1, $D0..$D3:', 1)[1].split('    $C2, $CA:', 1)[0]
     assert 'LockAllowed :=' not in shift_block
     assert 'not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback' in source
-    assert source.index('TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)') < source.index('not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback')
+    assert source.index('TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)') < source.index('not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback')
     assert 'RM.RipRelative := True;' in source
     assert 'Result := TryDecodeOnlyAMXRow(' in source
     assert "Info.Extension := 'AVX512F'" in source

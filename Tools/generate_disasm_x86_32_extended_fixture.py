@@ -47,7 +47,9 @@ for c in cases[::17]:
     if len(code)>1:neg(' '.join(code[:-1]),'truncated')
 for c in cases[::23]:
     if c['name']!='cmpxchg8b':neg('f0 '+c['hex'],'lock_unsupported')
-for c in cases[::31]:neg('f3 '+c['hex'],'rep_unsupported')
+for c in cases[::31]:
+    if c['hex'] == '0f bc 00': neg('f3 0f bc','truncated_tzcnt')
+    else: neg('f3 '+c['hex'],'rep_unsupported')
 for c in cases[::47]:
     if c['name'].startswith('f') and c['name'] not in ('fxsave','fxrstor'): neg('66 '+c['hex'],'unsupported_operand_prefix')
 for c in cases[::41]:neg(' '.join(['66']*14+c['hex'].split()),'instruction_overlong')

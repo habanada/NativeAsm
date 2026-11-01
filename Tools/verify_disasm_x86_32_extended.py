@@ -21,6 +21,8 @@ def check_static():
     assert len({c['hex'] for c in cases})==len(cases)
     assert not {c['hex'] for c in cases}.intersection(c['hex'] for c in negative)
     assert all(1<=len(bytes.fromhex(c['hex']))<=15 for c in cases)
+    assert not any(c['hex']=='f3 0f bc 00' for c in negative)
+    assert any(c['hex']=='f3 0f bc' and c['reason']=='truncated_tzcnt' for c in negative)
     fixture=FIXTURE.read_text(encoding='utf-8-sig')
     assert re.findall(r"  Check\('([0-9a-f ]+)', '([a-z0-9]+)'\);",fixture)==[(c['hex'],c['name']) for c in cases]
     assert re.findall(r"  CheckInvalid\('([0-9a-f ]+)'\);",fixture)==[c['hex'] for c in negative]
@@ -29,7 +31,7 @@ def check_static():
     assert fixture.count('TDUnitX.RegisterTestFixture(TDisassemblerX8632ExtendedTests)')==1
     source=(ROOT/'Source/NativeAsm.Disassembler.pas').read_text(encoding='utf-8-sig')
     assert source.count('function TryDecodeOnly32Extended(')==1
-    assert source.index('if not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)')
+    assert source.index('and not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)')
     assert "if Result and PrefixLock then Info.Text := 'lock ' + Info.Text;" in source
     assert "PrefixLock and (Name <> 'cmpxchg8b')" in source
     dpr=(ROOT/'Tests/NativeAsmDUnitXTests.dpr').read_text(encoding='utf-8-sig')

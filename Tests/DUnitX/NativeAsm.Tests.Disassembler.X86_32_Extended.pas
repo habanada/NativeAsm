@@ -2463,7 +2463,7 @@ end;
 
 procedure TDisassemblerX8632ExtendedTests.InvalidGroup22;
 begin
-  CheckInvalid('f3 0f bc 00');
+  CheckInvalid('f3 0f bc');
   CheckInvalid('f3 66 0f bd c3');
   CheckInvalid('f3 0f c7 08');
   CheckInvalid('f3 67 0f ae 53 f0');

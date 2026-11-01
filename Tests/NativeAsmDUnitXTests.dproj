@@ -115,6 +115,9 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_SIMD.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_Extended.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_AVX.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_Modern_Legacy.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_Modern_Vex.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

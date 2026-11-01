@@ -51,7 +51,10 @@ uses
   NativeAsm.Tests.Disassembler.AMXExpansion in 'DUnitX\NativeAsm.Tests.Disassembler.AMXExpansion.pas',
   NativeAsm.Tests.Disassembler.X86_32 in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32.pas',
   NativeAsm.Tests.Disassembler.X86_32_SIMD in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_SIMD.pas',
-  NativeAsm.Tests.Disassembler.X86_32_Extended in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_Extended.pas';
+  NativeAsm.Tests.Disassembler.X86_32_Extended in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_Extended.pas',
+  NativeAsm.Tests.Disassembler.X86_32_AVX in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_AVX.pas',
+  NativeAsm.Tests.Disassembler.X86_32_Modern_Legacy in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_Modern_Legacy.pas',
+  NativeAsm.Tests.Disassembler.X86_32_Modern_Vex in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_Modern_Vex.pas';
 
 var
   Runner: ITestRunner;
