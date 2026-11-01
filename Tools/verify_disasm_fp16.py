@@ -35,7 +35,7 @@ def static_checks():
     assert fixture.count('  CheckOperands(') == 23
     assert fixture.count('TNativeAsmDisassembler.DecodeAll(') == 1
     for path, count in [('Tests/NativeAsmDUnitXTests.dpr', 2),('Tests/NativeAsmDUnitXTests.dproj', 1)]:
-        assert (ROOT / path).read_text(encoding='utf-8-sig').count('NativeAsm.Tests.Disassembler.FP16') == count
+        assert len(re.findall(r'NativeAsm\.Tests\.Disassembler\.FP16(?![A-Za-z0-9_])', (ROOT / path).read_text(encoding='utf-8-sig'))) == count
     decoder = (ROOT / 'Source/NativeAsm.Disassembler.pas').read_text(encoding='utf-8-sig')
     assert decoder.count('function TryDecodeOnlyFP16(') == 1
     assert decoder.count('Result := TryDecodeOnlyFP16(Code, BaseAddress, Offset, Info)') == 1

@@ -2611,6 +2611,161 @@ begin
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'XOP', Info);
 end;
 
+function TryDecodeOnlyFP16Convert(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Prefix: TDecodePrefix;
+  Evex: TEvexPrefix;
+  RM: TDecodedRM;
+  Name, Kind, Vec, Dst, Src, SourceName, OperandText, MemSize: string;
+  Bits, SourceBits, Scale, ImmPos, ElemBits: Integer;
+  MaskTarget, HasImm, HasSecond: Boolean;
+begin
+  Result := False;
+  Prefix := DecodePrefixes(Code, Offset);
+  if (Prefix.Next - Offset > 1) or Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) then Exit;
+  if not DecodeEvex(Code, Prefix.Next, Evex) or not (Evex.Map in [3, 5]) then Exit;
+  if Evex.LL > 2 then Exit;
+  Name := '';
+  if (Evex.Map = 3) and (Evex.PP = 0) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $66: Name := 'vfpclassph';
+      $67: Name := 'vfpclasssh';
+      $C2: Name := 'vcmpph';
+    end;
+  if (Evex.Map = 3) and (Evex.PP = 2) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $C2: Name := 'vcmpsh';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 0) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $5A: Name := 'vcvtph2pd';
+      $5B: Name := 'vcvtdq2ph';
+      $78: Name := 'vcvttph2udq';
+      $79: Name := 'vcvtph2udq';
+      $7C: Name := 'vcvttph2uw';
+      $7D: Name := 'vcvtph2uw';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 0) and (Evex.W = 1) then
+    case Code[Evex.OpcodePos] of
+      $5B: Name := 'vcvtqq2ph';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 1) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $5B: Name := 'vcvtph2dq';
+      $78: Name := 'vcvttph2uqq';
+      $79: Name := 'vcvtph2uqq';
+      $7A: Name := 'vcvttph2qq';
+      $7B: Name := 'vcvtph2qq';
+      $7C: Name := 'vcvttph2w';
+      $7D: Name := 'vcvtph2w';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 1) and (Evex.W = 1) then
+    case Code[Evex.OpcodePos] of
+      $5A: Name := 'vcvtpd2ph';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 2) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $5B: Name := 'vcvttph2dq';
+      $7D: Name := 'vcvtw2ph';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 3) and (Evex.W = 0) then
+    case Code[Evex.OpcodePos] of
+      $7A: Name := 'vcvtudq2ph';
+      $7D: Name := 'vcvtuw2ph';
+    end;
+  if (Evex.Map = 5) and (Evex.PP = 3) and (Evex.W = 1) then
+    case Code[Evex.OpcodePos] of
+      $7A: Name := 'vcvtuqq2ph';
+    end;
+  if Name = '' then Exit;
+  Kind := '';
+  if (Name = 'vfpclassph') then Kind := 'class';
+  if (Name = 'vfpclasssh') then Kind := 'class_s';
+  if (Name = 'vcmpph') then Kind := 'compare';
+  if (Name = 'vcmpsh') then Kind := 'compare_s';
+  if (Name = 'vcvtdq2ph') or (Name = 'vcvtudq2ph') then Kind := 'from32';
+  if (Name = 'vcvtqq2ph') or (Name = 'vcvtuqq2ph') or (Name = 'vcvtpd2ph') then Kind := 'from64';
+  if (Name = 'vcvtph2w') or (Name = 'vcvtph2uw') or (Name = 'vcvttph2w') or (Name = 'vcvttph2uw') or (Name = 'vcvtw2ph') or (Name = 'vcvtuw2ph') then Kind := 'int16';
+  if (Name = 'vcvtph2dq') or (Name = 'vcvtph2udq') or (Name = 'vcvttph2dq') or (Name = 'vcvttph2udq') then Kind := 'to32';
+  if (Name = 'vcvtph2qq') or (Name = 'vcvtph2uqq') or (Name = 'vcvttph2qq') or (Name = 'vcvttph2uqq') or (Name = 'vcvtph2pd') then Kind := 'to64';
+  MaskTarget := (Kind = 'compare') or (Kind = 'compare_s') or (Kind = 'class') or (Kind = 'class_s');
+  HasImm := MaskTarget;
+  HasSecond := (Kind = 'compare') or (Kind = 'compare_s');
+  if ((Kind = 'class_s') or (Kind = 'compare_s')) and (Evex.LL <> 0) then Exit;
+  if (not HasSecond) and ((Evex.EncodedVvvv <> 15) or Evex.V4) then Exit;
+  if Evex.Zeroing and ((Evex.MaskID = 0) or MaskTarget) then Exit;
+  if not ParseRMEx(Code, Evex.OpcodePos + 1, Evex.R, Evex.X, Evex.B, False, RM) then Exit;
+  RM.RegField := RM.RegField or (Ord(Evex.R4) shl 4);
+  if RM.IsRegister then RM.RmField := RM.RmField or (Ord(Evex.X) shl 4);
+  RM.Address32 := Prefix.Has67;
+  if RM.Address32 then RM.RipRelative := False;
+  if MaskTarget and (RM.RegField > 7) then Exit;
+  if Evex.BBit and RM.IsRegister then Exit;
+  Bits := 128 shl Evex.LL;
+  SourceBits := Bits;
+  ElemBits := 16;
+  if (Kind = 'to32') then begin SourceBits := Bits div 2; ElemBits := 16; end
+  else if (Kind = 'to64') then begin SourceBits := Bits div 4; ElemBits := 16; end
+  else if (Kind = 'from32') then ElemBits := 32
+  else if (Kind = 'from64') then ElemBits := 64;
+  if (Kind = 'compare_s') or (Kind = 'class_s') then SourceBits := 16;
+  if RM.ModValue = 1 then
+  begin
+    if Evex.BBit then Scale := ElemBits div 8
+    else Scale := SourceBits div 8;
+    RM.Disp := RM.Disp * Scale;
+  end;
+  case Evex.LL of
+    0: Vec := 'xmm';
+    1: Vec := 'ymm';
+  else
+    Vec := 'zmm';
+  end;
+  Dst := Vec + IntToStr(RM.RegField);
+  if (Kind = 'from32') then begin if Bits = 512 then Dst := 'ymm' + IntToStr(RM.RegField) else Dst := 'xmm' + IntToStr(RM.RegField); end;
+  if Kind = 'from64' then Dst := 'xmm' + IntToStr(RM.RegField);
+  if MaskTarget then Dst := 'k' + IntToStr(RM.RegField);
+  if Evex.MaskID <> 0 then
+  begin
+    Dst := Dst + '{k' + IntToStr(Evex.MaskID) + '}';
+    if Evex.Zeroing then Dst := Dst + '{z}';
+  end;
+  SourceName := Vec;
+  if Kind = 'to32' then SourceName := 'xmm';
+  if (Kind = 'to32') and (Bits = 512) then SourceName := 'ymm';
+  if Kind = 'to64' then SourceName := 'xmm';
+  if RM.IsRegister then Src := SourceName + IntToStr(RM.RmField)
+  else
+  begin
+    if Evex.BBit then
+      case ElemBits of
+        16: MemSize := 'word ptr ';
+        32: MemSize := 'dword ptr ';
+      else
+        MemSize := 'qword ptr ';
+      end
+    else if (Kind = 'compare_s') or (Kind = 'class_s') then MemSize := 'word ptr '
+    else if SourceBits = 32 then MemSize := 'dword ptr '
+    else if SourceBits = 64 then MemSize := 'qword ptr '
+    else if SourceBits = 128 then MemSize := 'xmmword ptr '
+    else if SourceBits = 256 then MemSize := 'ymmword ptr '
+    else MemSize := 'zmmword ptr ';
+    Src := FormatMemoryEx(RM, MemSize, '');
+    if Evex.BBit then Src := Src + '{1to' + IntToStr(SourceBits div ElemBits) + '}';
+  end;
+  OperandText := Dst;
+  if HasSecond then OperandText := OperandText + ', ' + Vec + IntToStr(Evex.Vvvv);
+  OperandText := OperandText + ', ' + Src;
+  ImmPos := RM.EndPos;
+  if HasImm then
+  begin
+    if ImmPos >= Length(Code) then Exit;
+    OperandText := OperandText + ', $' + IntToHex(Code[ImmPos], 2);
+    Inc(ImmPos);
+  end;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, ImmPos, Name, OperandText, 'AVX512FP16', Info);
+end;
+
 function TryDecodeOnlyFP16(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var
   Prefix: TDecodePrefix;
@@ -2933,6 +3088,8 @@ end;
 function TryDecodeOnly(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var Prefix: TDecodePrefix; OpPos, Group, Bits: Integer; Map: TOpcodeMap; RM: TDecodedRM; Name, OperandText, Extension: string;
 begin
+  Result := TryDecodeOnlyFP16Convert(Code, BaseAddress, Offset, Info);
+  if Result then Exit;
   Result := TryDecodeOnlyFP16(Code, BaseAddress, Offset, Info);
   if Result then Exit;
   Result := TryDecodeOnlyNeural(Code, BaseAddress, Offset, Info);
