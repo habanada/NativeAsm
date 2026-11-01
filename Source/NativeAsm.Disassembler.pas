@@ -3672,6 +3672,356 @@ begin
   Result := SizeName + Segment + '[' + S + ']';
 end;
 
+function TryDecodeOnly32Extended(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+const
+  FloatOps: array[0..7] of string = ('fadd', 'fmul', 'fcom', 'fcomp', 'fsub', 'fsubr', 'fdiv', 'fdivr');
+  IntOps: array[0..7] of string = ('fiadd', 'fimul', 'ficom', 'ficomp', 'fisub', 'fisubr', 'fidiv', 'fidivr');
+  StackMath: array[0..7] of string = ('fadd', 'fmul', '', '', 'fsubr', 'fsub', 'fdivr', 'fdiv');
+  StackPop: array[0..7] of string = ('faddp', 'fmulp', '', '', 'fsubrp', 'fsubp', 'fdivrp', 'fdivp');
+  X87Singles: array[0..31] of string = ('fchs', 'fabs', '', '', 'ftst', 'fxam', '', '', 'fld1', 'fldl2t', 'fldl2e', 'fldpi', 'fldlg2', 'fldln2', 'fldz', '', 'f2xm1', 'fyl2x', 'fptan', 'fpatan', 'fxtract', 'fprem1', 'fdecstp', 'fincstp', 'fprem', 'fyl2xp1', 'fsqrt', 'fsincos', 'frndint', 'fscale', 'fsin', 'fcos');
+var
+  Pos, B, Op, Op2, Group, Width, Reg: Integer;
+  Prefix66, Prefix67, PrefixLock, PrefixF2, PrefixF3: Boolean;
+  Segment, Name, Operands, Left, Right, SizeName: string;
+  RM: TDecodedRM;
+  U: UInt64;
+  function TakeRM: Boolean;
+  begin
+    Result := Parse32RM(Code, Pos, Prefix67, RM);
+    if Result then Pos := RM.EndPos;
+  end;
+  function MemName(Bits: Integer): string;
+  begin
+    case Bits of
+      16: SizeName := 'word ptr ';
+      32: SizeName := 'dword ptr ';
+      48: SizeName := 'fword ptr ';
+      64: SizeName := 'qword ptr ';
+      80: SizeName := 'tbyte ptr ';
+      112: SizeName := 'm14byte ptr ';
+      224: SizeName := 'm28byte ptr ';
+      512: SizeName := 'm512byte ptr ';
+    else
+      SizeName := '';
+    end;
+    Result := Format32Memory(RM, Prefix67, SizeName, Segment);
+  end;
+  function GprRM(Bits: Integer): string;
+  begin
+    if RM.IsRegister then Result := GpRegName(RM.RmField, Bits, False) else Result := MemName(Bits);
+  end;
+  function StName(Index: Integer): string;
+  begin
+    Result := 'st(' + IntToStr(Index) + ')';
+  end;
+begin
+  Result := False;
+  Pos := Offset;
+  Prefix66 := False;
+  Prefix67 := False;
+  PrefixLock := False;
+  PrefixF2 := False;
+  PrefixF3 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    case B of
+      $66: Prefix66 := True;
+      $67: Prefix67 := True;
+      $F0: PrefixLock := True;
+      $F2: PrefixF2 := True;
+      $F3: PrefixF3 := True;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else
+      Break;
+    end;
+    Inc(Pos);
+  end;
+  if PrefixF2 or PrefixF3 or (Pos >= Length(Code)) then Exit;
+  Op := Code[Pos];
+  Inc(Pos);
+  Name := '';
+  Operands := '';
+  if Op in [$D8..$DF] then
+  begin
+    if Prefix66 or not TakeRM then Exit;
+    Group := RM.RegField;
+    Reg := RM.RmField;
+    if not RM.IsRegister then
+    begin
+      case Op of
+        $D8, $DC: Name := FloatOps[Group];
+        $DA, $DE: Name := IntOps[Group];
+        $D9: case Group of
+          0: Name := 'fld';
+          2: Name := 'fst';
+          3: Name := 'fstp';
+          5: Name := 'fldcw';
+          7: Name := 'fnstcw';
+        end;
+        $DB: case Group of
+          0: Name := 'fild';
+          1: Name := 'fisttp';
+          2: Name := 'fist';
+          3: Name := 'fistp';
+          5: Name := 'fld';
+          7: Name := 'fstp';
+        end;
+        $DD: case Group of
+          0: Name := 'fld';
+          1: Name := 'fisttp';
+          2: Name := 'fst';
+          3: Name := 'fstp';
+          7: Name := 'fnstsw';
+        end;
+        $DF: case Group of
+          0: Name := 'fild';
+          1: Name := 'fisttp';
+          2: Name := 'fist';
+          3: Name := 'fistp';
+          4: Name := 'fbld';
+          5: Name := 'fild';
+          6: Name := 'fbstp';
+          7: Name := 'fistp';
+        end;
+      end;
+      if Name = '' then Exit;
+      case Op of
+        $D8: Width := 32;
+        $DC: Width := 64;
+        $DA: Width := 32;
+        $DE: Width := 16;
+        $D9: if Group in [5, 7] then Width := 16 else Width := 32;
+        $DB: if Group in [5, 7] then Width := 80 else Width := 32;
+        $DD: if Group = 7 then Width := 16 else Width := 64;
+        $DF: if Group in [4, 6] then Width := 80 else if Group in [5, 7] then Width := 64 else Width := 16;
+      else
+        Exit;
+      end;
+      Operands := MemName(Width);
+    end
+    else
+    begin
+      case Op of
+        $D8:
+          begin
+            Name := FloatOps[Group];
+            if Group in [2, 3] then Operands := StName(Reg) else Operands := 'st(0), ' + StName(Reg);
+          end;
+        $D9:
+          begin
+            if Group = 0 then begin Name := 'fld'; Operands := StName(Reg); end
+            else if Group = 1 then begin Name := 'fxch'; Operands := StName(Reg); end
+            else if (RM.RegField = 2) and (Reg = 0) then Name := 'fnop'
+            else if Group = 2 then Exit;
+            if (Code[Pos - 1] >= $E0) and (Code[Pos - 1] <= $FF) then Name := X87Singles[Code[Pos - 1] - $E0];
+          end;
+        $DA:
+          begin
+            case Group of
+              0: Name := 'fcmovb';
+              1: Name := 'fcmove';
+              2: Name := 'fcmovbe';
+              3: Name := 'fcmovu';
+              5: if Reg = 1 then Name := 'fucompp';
+            end;
+            if Group <= 3 then Operands := 'st(0), ' + StName(Reg);
+          end;
+        $DB:
+          begin
+            case Group of
+              0: Name := 'fcmovnb';
+              1: Name := 'fcmovne';
+              2: Name := 'fcmovnbe';
+              3: Name := 'fcmovnu';
+              4: if Reg = 2 then Name := 'fnclex' else if Reg = 3 then Name := 'fninit';
+              5: Name := 'fucomi';
+              6: Name := 'fcomi';
+            end;
+            if Group in [0..3, 5, 6] then Operands := 'st(0), ' + StName(Reg);
+          end;
+        $DC:
+          begin
+            Name := StackMath[Group];
+            Operands := StName(Reg) + ', st(0)';
+          end;
+        $DD:
+          begin
+            case Group of
+              0: Name := 'ffree';
+              2: Name := 'fst';
+              3: Name := 'fstp';
+              4: Name := 'fucom';
+              5: Name := 'fucomp';
+            end;
+            Operands := StName(Reg);
+          end;
+        $DE:
+          begin
+            Name := StackPop[Group];
+            Operands := StName(Reg) + ', st(0)';
+            if (Group = 3) and (Reg = 1) then begin Name := 'fcompp'; Operands := ''; end;
+          end;
+        $DF:
+          begin
+            if (Group = 4) and (Reg = 0) then begin Name := 'fnstsw'; Operands := 'ax'; end
+            else if Group = 5 then begin Name := 'fucomip'; Operands := 'st(0), ' + StName(Reg); end
+            else if Group = 6 then begin Name := 'fcomip'; Operands := 'st(0), ' + StName(Reg); end;
+          end;
+      end;
+      if Name = '' then Exit;
+    end;
+  end
+  else if Op = $0F then
+  begin
+    if Pos >= Length(Code) then Exit;
+    Op2 := Code[Pos];
+    Inc(Pos);
+    case Op2 of
+      $06: Name := 'clts';
+      $08: Name := 'invd';
+      $09: Name := 'wbinvd';
+      $0B: Name := 'ud2';
+      $00, $01:
+        begin
+          if not TakeRM then Exit;
+          Group := RM.RegField;
+          if Op2 = $00 then
+          begin
+            case Group of
+              0: Name := 'sldt';
+              1: Name := 'str';
+              2: Name := 'lldt';
+              3: Name := 'ltr';
+              4: Name := 'verr';
+              5: Name := 'verw';
+            end;
+            Operands := GprRM(16);
+          end
+          else
+          begin
+            case Group of
+              0: Name := 'sgdt';
+              1: Name := 'sidt';
+              2: Name := 'lgdt';
+              3: Name := 'lidt';
+              4: Name := 'smsw';
+              6: Name := 'lmsw';
+              7: Name := 'invlpg';
+            end;
+            if (Group in [0..3, 7]) and RM.IsRegister then Exit;
+            if Group in [0..3] then Operands := MemName(48)
+            else if Group = 7 then Operands := Format32Memory(RM, Prefix67, '', Segment)
+            else Operands := GprRM(16);
+          end;
+        end;
+      $02, $03:
+        begin
+          if not TakeRM then Exit;
+          if Op2 = $02 then Name := 'lar' else Name := 'lsl';
+          if Prefix66 then Width := 16 else Width := 32;
+          Operands := GpRegName(RM.RegField, Width, False) + ', ' + GprRM(16);
+        end;
+      $18:
+        begin
+          if not TakeRM or RM.IsRegister then Exit;
+          case RM.RegField of
+            0: Name := 'prefetchnta';
+            1: Name := 'prefetcht0';
+            2: Name := 'prefetcht1';
+            3: Name := 'prefetcht2';
+          end;
+          Operands := Format32Memory(RM, Prefix67, '', Segment);
+        end;
+      $20..$23:
+        begin
+          if not TakeRM or not RM.IsRegister or Prefix66 then Exit;
+          if Op2 in [$20, $22] then
+          begin
+            if not (RM.RegField in [0, 2, 3, 4]) then Exit;
+            Right := 'cr' + IntToStr(RM.RegField);
+          end
+          else Right := 'dr' + IntToStr(RM.RegField);
+          Name := 'mov';
+          Left := GpRegName(RM.RmField, 32, False);
+          if Op2 in [$22, $23] then Operands := Right + ', ' + Left else Operands := Left + ', ' + Right;
+        end;
+      $A4, $A5, $AC, $AD:
+        begin
+          if not TakeRM then Exit;
+          if Op2 in [$A4, $A5] then Name := 'shld' else Name := 'shrd';
+          if Prefix66 then Width := 16 else Width := 32;
+          Operands := GprRM(Width) + ', ' + GpRegName(RM.RegField, Width, False) + ', ';
+          if Op2 in [$A4, $AC] then
+          begin
+            if not ReadUnsigned(Code, Pos, 1, U) then Exit;
+            Inc(Pos);
+            Operands := Operands + '$' + IntToHex(U, 2);
+          end
+          else Operands := Operands + 'cl';
+        end;
+      $B2, $B4, $B5:
+        begin
+          if not TakeRM or RM.IsRegister then Exit;
+          case Op2 of
+            $B2: Name := 'lss';
+            $B4: Name := 'lfs';
+            $B5: Name := 'lgs';
+          end;
+          if Prefix66 then Width := 16 else Width := 32;
+          if Width = 16 then Operands := GpRegName(RM.RegField, Width, False) + ', ' + MemName(32)
+          else Operands := GpRegName(RM.RegField, Width, False) + ', ' + MemName(48);
+        end;
+      $BC, $BD:
+        begin
+          if not TakeRM then Exit;
+          if Op2 = $BC then Name := 'bsf' else Name := 'bsr';
+          if Prefix66 then Width := 16 else Width := 32;
+          Operands := GpRegName(RM.RegField, Width, False) + ', ' + GprRM(Width);
+        end;
+      $C7:
+        begin
+          if not TakeRM or RM.IsRegister or (RM.RegField <> 1) or Prefix66 then Exit;
+          Name := 'cmpxchg8b';
+          Operands := MemName(64);
+        end;
+      $AE:
+        begin
+          if not TakeRM then Exit;
+          Group := RM.RegField;
+          if RM.IsRegister then
+          begin
+            if Code[Pos - 1] = $E8 then Name := 'lfence'
+            else if Code[Pos - 1] = $F0 then Name := 'mfence'
+            else if Code[Pos - 1] = $F8 then Name := 'sfence';
+          end
+          else
+          begin
+            case Group of
+              0: Name := 'fxsave';
+              1: Name := 'fxrstor';
+              2: Name := 'ldmxcsr';
+              3: Name := 'stmxcsr';
+              7: Name := 'clflush';
+            end;
+            if Group in [0, 1] then Operands := MemName(512)
+            else if Group in [2, 3] then Operands := MemName(32)
+            else Operands := Format32Memory(RM, Prefix67, '', Segment);
+          end;
+        end;
+    end;
+  end;
+  if (Name = '') or (Pos - Offset > 15) or (PrefixLock and (Name <> 'cmpxchg8b')) then Exit;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, 'X86-32', Info);
+  if Result and PrefixLock then Info.Text := 'lock ' + Info.Text;
+end;
+
 function TryDecodeOnly32Simd(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var
   Pos, Op, PP, B, SourceWidth, DestWidth, Group: Integer;
@@ -4525,7 +4875,7 @@ begin
   if (Offset < 0) or (Offset >= Length(Code)) then Exit;
   if Mode = dm32 then
   begin
-    if not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
+    if not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
     Exit(True);
   end;
   Best := Default(TDecodeCandidate);

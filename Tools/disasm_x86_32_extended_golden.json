@@ -1,0 +1,8852 @@
+{
+  "version": 1,
+  "mode": "x86-32",
+  "family": "x87/system/bit",
+  "assembler": "GNU as --32",
+  "cases": [
+    {
+      "asm": "fadd dword ptr [eax]",
+      "name": "fadd",
+      "id": 0,
+      "hex": "d8 00"
+    },
+    {
+      "asm": "fadd qword ptr [eax]",
+      "name": "fadd",
+      "id": 1,
+      "hex": "dc 00"
+    },
+    {
+      "asm": "fadd dword ptr [ebp+0x14]",
+      "name": "fadd",
+      "id": 2,
+      "hex": "d8 45 14"
+    },
+    {
+      "asm": "fadd qword ptr [ebp+0x14]",
+      "name": "fadd",
+      "id": 3,
+      "hex": "dc 45 14"
+    },
+    {
+      "asm": "fadd dword ptr [ebx+ecx*4+0x38]",
+      "name": "fadd",
+      "id": 4,
+      "hex": "d8 44 8b 38"
+    },
+    {
+      "asm": "fadd qword ptr [ebx+ecx*4+0x38]",
+      "name": "fadd",
+      "id": 5,
+      "hex": "dc 44 8b 38"
+    },
+    {
+      "asm": "fadd dword ptr [0x12345678]",
+      "name": "fadd",
+      "id": 6,
+      "hex": "d8 05 78 56 34 12"
+    },
+    {
+      "asm": "fadd qword ptr [0x12345678]",
+      "name": "fadd",
+      "id": 7,
+      "hex": "dc 05 78 56 34 12"
+    },
+    {
+      "asm": "fadd dword ptr [esi+edi*2-0x10]",
+      "name": "fadd",
+      "id": 8,
+      "hex": "d8 44 7e f0"
+    },
+    {
+      "asm": "fadd qword ptr [esi+edi*2-0x10]",
+      "name": "fadd",
+      "id": 9,
+      "hex": "dc 44 7e f0"
+    },
+    {
+      "asm": "fadd dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fadd",
+      "id": 10,
+      "hex": "64 d8 44 c2 24"
+    },
+    {
+      "asm": "fadd qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fadd",
+      "id": 11,
+      "hex": "64 dc 44 c2 24"
+    },
+    {
+      "asm": "fadd dword ptr [bx+si+0x20]",
+      "name": "fadd",
+      "id": 12,
+      "hex": "67 d8 40 20"
+    },
+    {
+      "asm": "fadd qword ptr [bx+si+0x20]",
+      "name": "fadd",
+      "id": 13,
+      "hex": "67 dc 40 20"
+    },
+    {
+      "asm": "fadd dword ptr [bp+di-0x10]",
+      "name": "fadd",
+      "id": 14,
+      "hex": "67 d8 43 f0"
+    },
+    {
+      "asm": "fadd qword ptr [bp+di-0x10]",
+      "name": "fadd",
+      "id": 15,
+      "hex": "67 dc 43 f0"
+    },
+    {
+      "asm": "fmul dword ptr [eax]",
+      "name": "fmul",
+      "id": 16,
+      "hex": "d8 08"
+    },
+    {
+      "asm": "fmul qword ptr [eax]",
+      "name": "fmul",
+      "id": 17,
+      "hex": "dc 08"
+    },
+    {
+      "asm": "fmul dword ptr [ebp+0x14]",
+      "name": "fmul",
+      "id": 18,
+      "hex": "d8 4d 14"
+    },
+    {
+      "asm": "fmul qword ptr [ebp+0x14]",
+      "name": "fmul",
+      "id": 19,
+      "hex": "dc 4d 14"
+    },
+    {
+      "asm": "fmul dword ptr [ebx+ecx*4+0x38]",
+      "name": "fmul",
+      "id": 20,
+      "hex": "d8 4c 8b 38"
+    },
+    {
+      "asm": "fmul qword ptr [ebx+ecx*4+0x38]",
+      "name": "fmul",
+      "id": 21,
+      "hex": "dc 4c 8b 38"
+    },
+    {
+      "asm": "fmul dword ptr [0x12345678]",
+      "name": "fmul",
+      "id": 22,
+      "hex": "d8 0d 78 56 34 12"
+    },
+    {
+      "asm": "fmul qword ptr [0x12345678]",
+      "name": "fmul",
+      "id": 23,
+      "hex": "dc 0d 78 56 34 12"
+    },
+    {
+      "asm": "fmul dword ptr [esi+edi*2-0x10]",
+      "name": "fmul",
+      "id": 24,
+      "hex": "d8 4c 7e f0"
+    },
+    {
+      "asm": "fmul qword ptr [esi+edi*2-0x10]",
+      "name": "fmul",
+      "id": 25,
+      "hex": "dc 4c 7e f0"
+    },
+    {
+      "asm": "fmul dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fmul",
+      "id": 26,
+      "hex": "64 d8 4c c2 24"
+    },
+    {
+      "asm": "fmul qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fmul",
+      "id": 27,
+      "hex": "64 dc 4c c2 24"
+    },
+    {
+      "asm": "fmul dword ptr [bx+si+0x20]",
+      "name": "fmul",
+      "id": 28,
+      "hex": "67 d8 48 20"
+    },
+    {
+      "asm": "fmul qword ptr [bx+si+0x20]",
+      "name": "fmul",
+      "id": 29,
+      "hex": "67 dc 48 20"
+    },
+    {
+      "asm": "fmul dword ptr [bp+di-0x10]",
+      "name": "fmul",
+      "id": 30,
+      "hex": "67 d8 4b f0"
+    },
+    {
+      "asm": "fmul qword ptr [bp+di-0x10]",
+      "name": "fmul",
+      "id": 31,
+      "hex": "67 dc 4b f0"
+    },
+    {
+      "asm": "fcom dword ptr [eax]",
+      "name": "fcom",
+      "id": 32,
+      "hex": "d8 10"
+    },
+    {
+      "asm": "fcom qword ptr [eax]",
+      "name": "fcom",
+      "id": 33,
+      "hex": "dc 10"
+    },
+    {
+      "asm": "fcom dword ptr [ebp+0x14]",
+      "name": "fcom",
+      "id": 34,
+      "hex": "d8 55 14"
+    },
+    {
+      "asm": "fcom qword ptr [ebp+0x14]",
+      "name": "fcom",
+      "id": 35,
+      "hex": "dc 55 14"
+    },
+    {
+      "asm": "fcom dword ptr [ebx+ecx*4+0x38]",
+      "name": "fcom",
+      "id": 36,
+      "hex": "d8 54 8b 38"
+    },
+    {
+      "asm": "fcom qword ptr [ebx+ecx*4+0x38]",
+      "name": "fcom",
+      "id": 37,
+      "hex": "dc 54 8b 38"
+    },
+    {
+      "asm": "fcom dword ptr [0x12345678]",
+      "name": "fcom",
+      "id": 38,
+      "hex": "d8 15 78 56 34 12"
+    },
+    {
+      "asm": "fcom qword ptr [0x12345678]",
+      "name": "fcom",
+      "id": 39,
+      "hex": "dc 15 78 56 34 12"
+    },
+    {
+      "asm": "fcom dword ptr [esi+edi*2-0x10]",
+      "name": "fcom",
+      "id": 40,
+      "hex": "d8 54 7e f0"
+    },
+    {
+      "asm": "fcom qword ptr [esi+edi*2-0x10]",
+      "name": "fcom",
+      "id": 41,
+      "hex": "dc 54 7e f0"
+    },
+    {
+      "asm": "fcom dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fcom",
+      "id": 42,
+      "hex": "64 d8 54 c2 24"
+    },
+    {
+      "asm": "fcom qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fcom",
+      "id": 43,
+      "hex": "64 dc 54 c2 24"
+    },
+    {
+      "asm": "fcom dword ptr [bx+si+0x20]",
+      "name": "fcom",
+      "id": 44,
+      "hex": "67 d8 50 20"
+    },
+    {
+      "asm": "fcom qword ptr [bx+si+0x20]",
+      "name": "fcom",
+      "id": 45,
+      "hex": "67 dc 50 20"
+    },
+    {
+      "asm": "fcom dword ptr [bp+di-0x10]",
+      "name": "fcom",
+      "id": 46,
+      "hex": "67 d8 53 f0"
+    },
+    {
+      "asm": "fcom qword ptr [bp+di-0x10]",
+      "name": "fcom",
+      "id": 47,
+      "hex": "67 dc 53 f0"
+    },
+    {
+      "asm": "fcomp dword ptr [eax]",
+      "name": "fcomp",
+      "id": 48,
+      "hex": "d8 18"
+    },
+    {
+      "asm": "fcomp qword ptr [eax]",
+      "name": "fcomp",
+      "id": 49,
+      "hex": "dc 18"
+    },
+    {
+      "asm": "fcomp dword ptr [ebp+0x14]",
+      "name": "fcomp",
+      "id": 50,
+      "hex": "d8 5d 14"
+    },
+    {
+      "asm": "fcomp qword ptr [ebp+0x14]",
+      "name": "fcomp",
+      "id": 51,
+      "hex": "dc 5d 14"
+    },
+    {
+      "asm": "fcomp dword ptr [ebx+ecx*4+0x38]",
+      "name": "fcomp",
+      "id": 52,
+      "hex": "d8 5c 8b 38"
+    },
+    {
+      "asm": "fcomp qword ptr [ebx+ecx*4+0x38]",
+      "name": "fcomp",
+      "id": 53,
+      "hex": "dc 5c 8b 38"
+    },
+    {
+      "asm": "fcomp dword ptr [0x12345678]",
+      "name": "fcomp",
+      "id": 54,
+      "hex": "d8 1d 78 56 34 12"
+    },
+    {
+      "asm": "fcomp qword ptr [0x12345678]",
+      "name": "fcomp",
+      "id": 55,
+      "hex": "dc 1d 78 56 34 12"
+    },
+    {
+      "asm": "fcomp dword ptr [esi+edi*2-0x10]",
+      "name": "fcomp",
+      "id": 56,
+      "hex": "d8 5c 7e f0"
+    },
+    {
+      "asm": "fcomp qword ptr [esi+edi*2-0x10]",
+      "name": "fcomp",
+      "id": 57,
+      "hex": "dc 5c 7e f0"
+    },
+    {
+      "asm": "fcomp dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fcomp",
+      "id": 58,
+      "hex": "64 d8 5c c2 24"
+    },
+    {
+      "asm": "fcomp qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fcomp",
+      "id": 59,
+      "hex": "64 dc 5c c2 24"
+    },
+    {
+      "asm": "fcomp dword ptr [bx+si+0x20]",
+      "name": "fcomp",
+      "id": 60,
+      "hex": "67 d8 58 20"
+    },
+    {
+      "asm": "fcomp qword ptr [bx+si+0x20]",
+      "name": "fcomp",
+      "id": 61,
+      "hex": "67 dc 58 20"
+    },
+    {
+      "asm": "fcomp dword ptr [bp+di-0x10]",
+      "name": "fcomp",
+      "id": 62,
+      "hex": "67 d8 5b f0"
+    },
+    {
+      "asm": "fcomp qword ptr [bp+di-0x10]",
+      "name": "fcomp",
+      "id": 63,
+      "hex": "67 dc 5b f0"
+    },
+    {
+      "asm": "fsub dword ptr [eax]",
+      "name": "fsub",
+      "id": 64,
+      "hex": "d8 20"
+    },
+    {
+      "asm": "fsub qword ptr [eax]",
+      "name": "fsub",
+      "id": 65,
+      "hex": "dc 20"
+    },
+    {
+      "asm": "fsub dword ptr [ebp+0x14]",
+      "name": "fsub",
+      "id": 66,
+      "hex": "d8 65 14"
+    },
+    {
+      "asm": "fsub qword ptr [ebp+0x14]",
+      "name": "fsub",
+      "id": 67,
+      "hex": "dc 65 14"
+    },
+    {
+      "asm": "fsub dword ptr [ebx+ecx*4+0x38]",
+      "name": "fsub",
+      "id": 68,
+      "hex": "d8 64 8b 38"
+    },
+    {
+      "asm": "fsub qword ptr [ebx+ecx*4+0x38]",
+      "name": "fsub",
+      "id": 69,
+      "hex": "dc 64 8b 38"
+    },
+    {
+      "asm": "fsub dword ptr [0x12345678]",
+      "name": "fsub",
+      "id": 70,
+      "hex": "d8 25 78 56 34 12"
+    },
+    {
+      "asm": "fsub qword ptr [0x12345678]",
+      "name": "fsub",
+      "id": 71,
+      "hex": "dc 25 78 56 34 12"
+    },
+    {
+      "asm": "fsub dword ptr [esi+edi*2-0x10]",
+      "name": "fsub",
+      "id": 72,
+      "hex": "d8 64 7e f0"
+    },
+    {
+      "asm": "fsub qword ptr [esi+edi*2-0x10]",
+      "name": "fsub",
+      "id": 73,
+      "hex": "dc 64 7e f0"
+    },
+    {
+      "asm": "fsub dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fsub",
+      "id": 74,
+      "hex": "64 d8 64 c2 24"
+    },
+    {
+      "asm": "fsub qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fsub",
+      "id": 75,
+      "hex": "64 dc 64 c2 24"
+    },
+    {
+      "asm": "fsub dword ptr [bx+si+0x20]",
+      "name": "fsub",
+      "id": 76,
+      "hex": "67 d8 60 20"
+    },
+    {
+      "asm": "fsub qword ptr [bx+si+0x20]",
+      "name": "fsub",
+      "id": 77,
+      "hex": "67 dc 60 20"
+    },
+    {
+      "asm": "fsub dword ptr [bp+di-0x10]",
+      "name": "fsub",
+      "id": 78,
+      "hex": "67 d8 63 f0"
+    },
+    {
+      "asm": "fsub qword ptr [bp+di-0x10]",
+      "name": "fsub",
+      "id": 79,
+      "hex": "67 dc 63 f0"
+    },
+    {
+      "asm": "fsubr dword ptr [eax]",
+      "name": "fsubr",
+      "id": 80,
+      "hex": "d8 28"
+    },
+    {
+      "asm": "fsubr qword ptr [eax]",
+      "name": "fsubr",
+      "id": 81,
+      "hex": "dc 28"
+    },
+    {
+      "asm": "fsubr dword ptr [ebp+0x14]",
+      "name": "fsubr",
+      "id": 82,
+      "hex": "d8 6d 14"
+    },
+    {
+      "asm": "fsubr qword ptr [ebp+0x14]",
+      "name": "fsubr",
+      "id": 83,
+      "hex": "dc 6d 14"
+    },
+    {
+      "asm": "fsubr dword ptr [ebx+ecx*4+0x38]",
+      "name": "fsubr",
+      "id": 84,
+      "hex": "d8 6c 8b 38"
+    },
+    {
+      "asm": "fsubr qword ptr [ebx+ecx*4+0x38]",
+      "name": "fsubr",
+      "id": 85,
+      "hex": "dc 6c 8b 38"
+    },
+    {
+      "asm": "fsubr dword ptr [0x12345678]",
+      "name": "fsubr",
+      "id": 86,
+      "hex": "d8 2d 78 56 34 12"
+    },
+    {
+      "asm": "fsubr qword ptr [0x12345678]",
+      "name": "fsubr",
+      "id": 87,
+      "hex": "dc 2d 78 56 34 12"
+    },
+    {
+      "asm": "fsubr dword ptr [esi+edi*2-0x10]",
+      "name": "fsubr",
+      "id": 88,
+      "hex": "d8 6c 7e f0"
+    },
+    {
+      "asm": "fsubr qword ptr [esi+edi*2-0x10]",
+      "name": "fsubr",
+      "id": 89,
+      "hex": "dc 6c 7e f0"
+    },
+    {
+      "asm": "fsubr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fsubr",
+      "id": 90,
+      "hex": "64 d8 6c c2 24"
+    },
+    {
+      "asm": "fsubr qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fsubr",
+      "id": 91,
+      "hex": "64 dc 6c c2 24"
+    },
+    {
+      "asm": "fsubr dword ptr [bx+si+0x20]",
+      "name": "fsubr",
+      "id": 92,
+      "hex": "67 d8 68 20"
+    },
+    {
+      "asm": "fsubr qword ptr [bx+si+0x20]",
+      "name": "fsubr",
+      "id": 93,
+      "hex": "67 dc 68 20"
+    },
+    {
+      "asm": "fsubr dword ptr [bp+di-0x10]",
+      "name": "fsubr",
+      "id": 94,
+      "hex": "67 d8 6b f0"
+    },
+    {
+      "asm": "fsubr qword ptr [bp+di-0x10]",
+      "name": "fsubr",
+      "id": 95,
+      "hex": "67 dc 6b f0"
+    },
+    {
+      "asm": "fdiv dword ptr [eax]",
+      "name": "fdiv",
+      "id": 96,
+      "hex": "d8 30"
+    },
+    {
+      "asm": "fdiv qword ptr [eax]",
+      "name": "fdiv",
+      "id": 97,
+      "hex": "dc 30"
+    },
+    {
+      "asm": "fdiv dword ptr [ebp+0x14]",
+      "name": "fdiv",
+      "id": 98,
+      "hex": "d8 75 14"
+    },
+    {
+      "asm": "fdiv qword ptr [ebp+0x14]",
+      "name": "fdiv",
+      "id": 99,
+      "hex": "dc 75 14"
+    },
+    {
+      "asm": "fdiv dword ptr [ebx+ecx*4+0x38]",
+      "name": "fdiv",
+      "id": 100,
+      "hex": "d8 74 8b 38"
+    },
+    {
+      "asm": "fdiv qword ptr [ebx+ecx*4+0x38]",
+      "name": "fdiv",
+      "id": 101,
+      "hex": "dc 74 8b 38"
+    },
+    {
+      "asm": "fdiv dword ptr [0x12345678]",
+      "name": "fdiv",
+      "id": 102,
+      "hex": "d8 35 78 56 34 12"
+    },
+    {
+      "asm": "fdiv qword ptr [0x12345678]",
+      "name": "fdiv",
+      "id": 103,
+      "hex": "dc 35 78 56 34 12"
+    },
+    {
+      "asm": "fdiv dword ptr [esi+edi*2-0x10]",
+      "name": "fdiv",
+      "id": 104,
+      "hex": "d8 74 7e f0"
+    },
+    {
+      "asm": "fdiv qword ptr [esi+edi*2-0x10]",
+      "name": "fdiv",
+      "id": 105,
+      "hex": "dc 74 7e f0"
+    },
+    {
+      "asm": "fdiv dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fdiv",
+      "id": 106,
+      "hex": "64 d8 74 c2 24"
+    },
+    {
+      "asm": "fdiv qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fdiv",
+      "id": 107,
+      "hex": "64 dc 74 c2 24"
+    },
+    {
+      "asm": "fdiv dword ptr [bx+si+0x20]",
+      "name": "fdiv",
+      "id": 108,
+      "hex": "67 d8 70 20"
+    },
+    {
+      "asm": "fdiv qword ptr [bx+si+0x20]",
+      "name": "fdiv",
+      "id": 109,
+      "hex": "67 dc 70 20"
+    },
+    {
+      "asm": "fdiv dword ptr [bp+di-0x10]",
+      "name": "fdiv",
+      "id": 110,
+      "hex": "67 d8 73 f0"
+    },
+    {
+      "asm": "fdiv qword ptr [bp+di-0x10]",
+      "name": "fdiv",
+      "id": 111,
+      "hex": "67 dc 73 f0"
+    },
+    {
+      "asm": "fdivr dword ptr [eax]",
+      "name": "fdivr",
+      "id": 112,
+      "hex": "d8 38"
+    },
+    {
+      "asm": "fdivr qword ptr [eax]",
+      "name": "fdivr",
+      "id": 113,
+      "hex": "dc 38"
+    },
+    {
+      "asm": "fdivr dword ptr [ebp+0x14]",
+      "name": "fdivr",
+      "id": 114,
+      "hex": "d8 7d 14"
+    },
+    {
+      "asm": "fdivr qword ptr [ebp+0x14]",
+      "name": "fdivr",
+      "id": 115,
+      "hex": "dc 7d 14"
+    },
+    {
+      "asm": "fdivr dword ptr [ebx+ecx*4+0x38]",
+      "name": "fdivr",
+      "id": 116,
+      "hex": "d8 7c 8b 38"
+    },
+    {
+      "asm": "fdivr qword ptr [ebx+ecx*4+0x38]",
+      "name": "fdivr",
+      "id": 117,
+      "hex": "dc 7c 8b 38"
+    },
+    {
+      "asm": "fdivr dword ptr [0x12345678]",
+      "name": "fdivr",
+      "id": 118,
+      "hex": "d8 3d 78 56 34 12"
+    },
+    {
+      "asm": "fdivr qword ptr [0x12345678]",
+      "name": "fdivr",
+      "id": 119,
+      "hex": "dc 3d 78 56 34 12"
+    },
+    {
+      "asm": "fdivr dword ptr [esi+edi*2-0x10]",
+      "name": "fdivr",
+      "id": 120,
+      "hex": "d8 7c 7e f0"
+    },
+    {
+      "asm": "fdivr qword ptr [esi+edi*2-0x10]",
+      "name": "fdivr",
+      "id": 121,
+      "hex": "dc 7c 7e f0"
+    },
+    {
+      "asm": "fdivr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fdivr",
+      "id": 122,
+      "hex": "64 d8 7c c2 24"
+    },
+    {
+      "asm": "fdivr qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fdivr",
+      "id": 123,
+      "hex": "64 dc 7c c2 24"
+    },
+    {
+      "asm": "fdivr dword ptr [bx+si+0x20]",
+      "name": "fdivr",
+      "id": 124,
+      "hex": "67 d8 78 20"
+    },
+    {
+      "asm": "fdivr qword ptr [bx+si+0x20]",
+      "name": "fdivr",
+      "id": 125,
+      "hex": "67 dc 78 20"
+    },
+    {
+      "asm": "fdivr dword ptr [bp+di-0x10]",
+      "name": "fdivr",
+      "id": 126,
+      "hex": "67 d8 7b f0"
+    },
+    {
+      "asm": "fdivr qword ptr [bp+di-0x10]",
+      "name": "fdivr",
+      "id": 127,
+      "hex": "67 dc 7b f0"
+    },
+    {
+      "asm": "fiadd word ptr [eax]",
+      "name": "fiadd",
+      "id": 128,
+      "hex": "de 00"
+    },
+    {
+      "asm": "fiadd dword ptr [eax]",
+      "name": "fiadd",
+      "id": 129,
+      "hex": "da 00"
+    },
+    {
+      "asm": "fiadd word ptr [ebp+0x14]",
+      "name": "fiadd",
+      "id": 130,
+      "hex": "de 45 14"
+    },
+    {
+      "asm": "fiadd dword ptr [ebp+0x14]",
+      "name": "fiadd",
+      "id": 131,
+      "hex": "da 45 14"
+    },
+    {
+      "asm": "fiadd word ptr [ebx+ecx*4+0x38]",
+      "name": "fiadd",
+      "id": 132,
+      "hex": "de 44 8b 38"
+    },
+    {
+      "asm": "fiadd dword ptr [ebx+ecx*4+0x38]",
+      "name": "fiadd",
+      "id": 133,
+      "hex": "da 44 8b 38"
+    },
+    {
+      "asm": "fiadd word ptr [0x12345678]",
+      "name": "fiadd",
+      "id": 134,
+      "hex": "de 05 78 56 34 12"
+    },
+    {
+      "asm": "fiadd dword ptr [0x12345678]",
+      "name": "fiadd",
+      "id": 135,
+      "hex": "da 05 78 56 34 12"
+    },
+    {
+      "asm": "fiadd word ptr [esi+edi*2-0x10]",
+      "name": "fiadd",
+      "id": 136,
+      "hex": "de 44 7e f0"
+    },
+    {
+      "asm": "fiadd dword ptr [esi+edi*2-0x10]",
+      "name": "fiadd",
+      "id": 137,
+      "hex": "da 44 7e f0"
+    },
+    {
+      "asm": "fiadd word ptr fs:[edx+eax*8+0x24]",
+      "name": "fiadd",
+      "id": 138,
+      "hex": "64 de 44 c2 24"
+    },
+    {
+      "asm": "fiadd dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fiadd",
+      "id": 139,
+      "hex": "64 da 44 c2 24"
+    },
+    {
+      "asm": "fiadd word ptr [bx+si+0x20]",
+      "name": "fiadd",
+      "id": 140,
+      "hex": "67 de 40 20"
+    },
+    {
+      "asm": "fiadd dword ptr [bx+si+0x20]",
+      "name": "fiadd",
+      "id": 141,
+      "hex": "67 da 40 20"
+    },
+    {
+      "asm": "fiadd word ptr [bp+di-0x10]",
+      "name": "fiadd",
+      "id": 142,
+      "hex": "67 de 43 f0"
+    },
+    {
+      "asm": "fiadd dword ptr [bp+di-0x10]",
+      "name": "fiadd",
+      "id": 143,
+      "hex": "67 da 43 f0"
+    },
+    {
+      "asm": "fimul word ptr [eax]",
+      "name": "fimul",
+      "id": 144,
+      "hex": "de 08"
+    },
+    {
+      "asm": "fimul dword ptr [eax]",
+      "name": "fimul",
+      "id": 145,
+      "hex": "da 08"
+    },
+    {
+      "asm": "fimul word ptr [ebp+0x14]",
+      "name": "fimul",
+      "id": 146,
+      "hex": "de 4d 14"
+    },
+    {
+      "asm": "fimul dword ptr [ebp+0x14]",
+      "name": "fimul",
+      "id": 147,
+      "hex": "da 4d 14"
+    },
+    {
+      "asm": "fimul word ptr [ebx+ecx*4+0x38]",
+      "name": "fimul",
+      "id": 148,
+      "hex": "de 4c 8b 38"
+    },
+    {
+      "asm": "fimul dword ptr [ebx+ecx*4+0x38]",
+      "name": "fimul",
+      "id": 149,
+      "hex": "da 4c 8b 38"
+    },
+    {
+      "asm": "fimul word ptr [0x12345678]",
+      "name": "fimul",
+      "id": 150,
+      "hex": "de 0d 78 56 34 12"
+    },
+    {
+      "asm": "fimul dword ptr [0x12345678]",
+      "name": "fimul",
+      "id": 151,
+      "hex": "da 0d 78 56 34 12"
+    },
+    {
+      "asm": "fimul word ptr [esi+edi*2-0x10]",
+      "name": "fimul",
+      "id": 152,
+      "hex": "de 4c 7e f0"
+    },
+    {
+      "asm": "fimul dword ptr [esi+edi*2-0x10]",
+      "name": "fimul",
+      "id": 153,
+      "hex": "da 4c 7e f0"
+    },
+    {
+      "asm": "fimul word ptr fs:[edx+eax*8+0x24]",
+      "name": "fimul",
+      "id": 154,
+      "hex": "64 de 4c c2 24"
+    },
+    {
+      "asm": "fimul dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fimul",
+      "id": 155,
+      "hex": "64 da 4c c2 24"
+    },
+    {
+      "asm": "fimul word ptr [bx+si+0x20]",
+      "name": "fimul",
+      "id": 156,
+      "hex": "67 de 48 20"
+    },
+    {
+      "asm": "fimul dword ptr [bx+si+0x20]",
+      "name": "fimul",
+      "id": 157,
+      "hex": "67 da 48 20"
+    },
+    {
+      "asm": "fimul word ptr [bp+di-0x10]",
+      "name": "fimul",
+      "id": 158,
+      "hex": "67 de 4b f0"
+    },
+    {
+      "asm": "fimul dword ptr [bp+di-0x10]",
+      "name": "fimul",
+      "id": 159,
+      "hex": "67 da 4b f0"
+    },
+    {
+      "asm": "ficom word ptr [eax]",
+      "name": "ficom",
+      "id": 160,
+      "hex": "de 10"
+    },
+    {
+      "asm": "ficom dword ptr [eax]",
+      "name": "ficom",
+      "id": 161,
+      "hex": "da 10"
+    },
+    {
+      "asm": "ficom word ptr [ebp+0x14]",
+      "name": "ficom",
+      "id": 162,
+      "hex": "de 55 14"
+    },
+    {
+      "asm": "ficom dword ptr [ebp+0x14]",
+      "name": "ficom",
+      "id": 163,
+      "hex": "da 55 14"
+    },
+    {
+      "asm": "ficom word ptr [ebx+ecx*4+0x38]",
+      "name": "ficom",
+      "id": 164,
+      "hex": "de 54 8b 38"
+    },
+    {
+      "asm": "ficom dword ptr [ebx+ecx*4+0x38]",
+      "name": "ficom",
+      "id": 165,
+      "hex": "da 54 8b 38"
+    },
+    {
+      "asm": "ficom word ptr [0x12345678]",
+      "name": "ficom",
+      "id": 166,
+      "hex": "de 15 78 56 34 12"
+    },
+    {
+      "asm": "ficom dword ptr [0x12345678]",
+      "name": "ficom",
+      "id": 167,
+      "hex": "da 15 78 56 34 12"
+    },
+    {
+      "asm": "ficom word ptr [esi+edi*2-0x10]",
+      "name": "ficom",
+      "id": 168,
+      "hex": "de 54 7e f0"
+    },
+    {
+      "asm": "ficom dword ptr [esi+edi*2-0x10]",
+      "name": "ficom",
+      "id": 169,
+      "hex": "da 54 7e f0"
+    },
+    {
+      "asm": "ficom word ptr fs:[edx+eax*8+0x24]",
+      "name": "ficom",
+      "id": 170,
+      "hex": "64 de 54 c2 24"
+    },
+    {
+      "asm": "ficom dword ptr fs:[edx+eax*8+0x24]",
+      "name": "ficom",
+      "id": 171,
+      "hex": "64 da 54 c2 24"
+    },
+    {
+      "asm": "ficom word ptr [bx+si+0x20]",
+      "name": "ficom",
+      "id": 172,
+      "hex": "67 de 50 20"
+    },
+    {
+      "asm": "ficom dword ptr [bx+si+0x20]",
+      "name": "ficom",
+      "id": 173,
+      "hex": "67 da 50 20"
+    },
+    {
+      "asm": "ficom word ptr [bp+di-0x10]",
+      "name": "ficom",
+      "id": 174,
+      "hex": "67 de 53 f0"
+    },
+    {
+      "asm": "ficom dword ptr [bp+di-0x10]",
+      "name": "ficom",
+      "id": 175,
+      "hex": "67 da 53 f0"
+    },
+    {
+      "asm": "ficomp word ptr [eax]",
+      "name": "ficomp",
+      "id": 176,
+      "hex": "de 18"
+    },
+    {
+      "asm": "ficomp dword ptr [eax]",
+      "name": "ficomp",
+      "id": 177,
+      "hex": "da 18"
+    },
+    {
+      "asm": "ficomp word ptr [ebp+0x14]",
+      "name": "ficomp",
+      "id": 178,
+      "hex": "de 5d 14"
+    },
+    {
+      "asm": "ficomp dword ptr [ebp+0x14]",
+      "name": "ficomp",
+      "id": 179,
+      "hex": "da 5d 14"
+    },
+    {
+      "asm": "ficomp word ptr [ebx+ecx*4+0x38]",
+      "name": "ficomp",
+      "id": 180,
+      "hex": "de 5c 8b 38"
+    },
+    {
+      "asm": "ficomp dword ptr [ebx+ecx*4+0x38]",
+      "name": "ficomp",
+      "id": 181,
+      "hex": "da 5c 8b 38"
+    },
+    {
+      "asm": "ficomp word ptr [0x12345678]",
+      "name": "ficomp",
+      "id": 182,
+      "hex": "de 1d 78 56 34 12"
+    },
+    {
+      "asm": "ficomp dword ptr [0x12345678]",
+      "name": "ficomp",
+      "id": 183,
+      "hex": "da 1d 78 56 34 12"
+    },
+    {
+      "asm": "ficomp word ptr [esi+edi*2-0x10]",
+      "name": "ficomp",
+      "id": 184,
+      "hex": "de 5c 7e f0"
+    },
+    {
+      "asm": "ficomp dword ptr [esi+edi*2-0x10]",
+      "name": "ficomp",
+      "id": 185,
+      "hex": "da 5c 7e f0"
+    },
+    {
+      "asm": "ficomp word ptr fs:[edx+eax*8+0x24]",
+      "name": "ficomp",
+      "id": 186,
+      "hex": "64 de 5c c2 24"
+    },
+    {
+      "asm": "ficomp dword ptr fs:[edx+eax*8+0x24]",
+      "name": "ficomp",
+      "id": 187,
+      "hex": "64 da 5c c2 24"
+    },
+    {
+      "asm": "ficomp word ptr [bx+si+0x20]",
+      "name": "ficomp",
+      "id": 188,
+      "hex": "67 de 58 20"
+    },
+    {
+      "asm": "ficomp dword ptr [bx+si+0x20]",
+      "name": "ficomp",
+      "id": 189,
+      "hex": "67 da 58 20"
+    },
+    {
+      "asm": "ficomp word ptr [bp+di-0x10]",
+      "name": "ficomp",
+      "id": 190,
+      "hex": "67 de 5b f0"
+    },
+    {
+      "asm": "ficomp dword ptr [bp+di-0x10]",
+      "name": "ficomp",
+      "id": 191,
+      "hex": "67 da 5b f0"
+    },
+    {
+      "asm": "fisub word ptr [eax]",
+      "name": "fisub",
+      "id": 192,
+      "hex": "de 20"
+    },
+    {
+      "asm": "fisub dword ptr [eax]",
+      "name": "fisub",
+      "id": 193,
+      "hex": "da 20"
+    },
+    {
+      "asm": "fisub word ptr [ebp+0x14]",
+      "name": "fisub",
+      "id": 194,
+      "hex": "de 65 14"
+    },
+    {
+      "asm": "fisub dword ptr [ebp+0x14]",
+      "name": "fisub",
+      "id": 195,
+      "hex": "da 65 14"
+    },
+    {
+      "asm": "fisub word ptr [ebx+ecx*4+0x38]",
+      "name": "fisub",
+      "id": 196,
+      "hex": "de 64 8b 38"
+    },
+    {
+      "asm": "fisub dword ptr [ebx+ecx*4+0x38]",
+      "name": "fisub",
+      "id": 197,
+      "hex": "da 64 8b 38"
+    },
+    {
+      "asm": "fisub word ptr [0x12345678]",
+      "name": "fisub",
+      "id": 198,
+      "hex": "de 25 78 56 34 12"
+    },
+    {
+      "asm": "fisub dword ptr [0x12345678]",
+      "name": "fisub",
+      "id": 199,
+      "hex": "da 25 78 56 34 12"
+    },
+    {
+      "asm": "fisub word ptr [esi+edi*2-0x10]",
+      "name": "fisub",
+      "id": 200,
+      "hex": "de 64 7e f0"
+    },
+    {
+      "asm": "fisub dword ptr [esi+edi*2-0x10]",
+      "name": "fisub",
+      "id": 201,
+      "hex": "da 64 7e f0"
+    },
+    {
+      "asm": "fisub word ptr fs:[edx+eax*8+0x24]",
+      "name": "fisub",
+      "id": 202,
+      "hex": "64 de 64 c2 24"
+    },
+    {
+      "asm": "fisub dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fisub",
+      "id": 203,
+      "hex": "64 da 64 c2 24"
+    },
+    {
+      "asm": "fisub word ptr [bx+si+0x20]",
+      "name": "fisub",
+      "id": 204,
+      "hex": "67 de 60 20"
+    },
+    {
+      "asm": "fisub dword ptr [bx+si+0x20]",
+      "name": "fisub",
+      "id": 205,
+      "hex": "67 da 60 20"
+    },
+    {
+      "asm": "fisub word ptr [bp+di-0x10]",
+      "name": "fisub",
+      "id": 206,
+      "hex": "67 de 63 f0"
+    },
+    {
+      "asm": "fisub dword ptr [bp+di-0x10]",
+      "name": "fisub",
+      "id": 207,
+      "hex": "67 da 63 f0"
+    },
+    {
+      "asm": "fisubr word ptr [eax]",
+      "name": "fisubr",
+      "id": 208,
+      "hex": "de 28"
+    },
+    {
+      "asm": "fisubr dword ptr [eax]",
+      "name": "fisubr",
+      "id": 209,
+      "hex": "da 28"
+    },
+    {
+      "asm": "fisubr word ptr [ebp+0x14]",
+      "name": "fisubr",
+      "id": 210,
+      "hex": "de 6d 14"
+    },
+    {
+      "asm": "fisubr dword ptr [ebp+0x14]",
+      "name": "fisubr",
+      "id": 211,
+      "hex": "da 6d 14"
+    },
+    {
+      "asm": "fisubr word ptr [ebx+ecx*4+0x38]",
+      "name": "fisubr",
+      "id": 212,
+      "hex": "de 6c 8b 38"
+    },
+    {
+      "asm": "fisubr dword ptr [ebx+ecx*4+0x38]",
+      "name": "fisubr",
+      "id": 213,
+      "hex": "da 6c 8b 38"
+    },
+    {
+      "asm": "fisubr word ptr [0x12345678]",
+      "name": "fisubr",
+      "id": 214,
+      "hex": "de 2d 78 56 34 12"
+    },
+    {
+      "asm": "fisubr dword ptr [0x12345678]",
+      "name": "fisubr",
+      "id": 215,
+      "hex": "da 2d 78 56 34 12"
+    },
+    {
+      "asm": "fisubr word ptr [esi+edi*2-0x10]",
+      "name": "fisubr",
+      "id": 216,
+      "hex": "de 6c 7e f0"
+    },
+    {
+      "asm": "fisubr dword ptr [esi+edi*2-0x10]",
+      "name": "fisubr",
+      "id": 217,
+      "hex": "da 6c 7e f0"
+    },
+    {
+      "asm": "fisubr word ptr fs:[edx+eax*8+0x24]",
+      "name": "fisubr",
+      "id": 218,
+      "hex": "64 de 6c c2 24"
+    },
+    {
+      "asm": "fisubr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fisubr",
+      "id": 219,
+      "hex": "64 da 6c c2 24"
+    },
+    {
+      "asm": "fisubr word ptr [bx+si+0x20]",
+      "name": "fisubr",
+      "id": 220,
+      "hex": "67 de 68 20"
+    },
+    {
+      "asm": "fisubr dword ptr [bx+si+0x20]",
+      "name": "fisubr",
+      "id": 221,
+      "hex": "67 da 68 20"
+    },
+    {
+      "asm": "fisubr word ptr [bp+di-0x10]",
+      "name": "fisubr",
+      "id": 222,
+      "hex": "67 de 6b f0"
+    },
+    {
+      "asm": "fisubr dword ptr [bp+di-0x10]",
+      "name": "fisubr",
+      "id": 223,
+      "hex": "67 da 6b f0"
+    },
+    {
+      "asm": "fidiv word ptr [eax]",
+      "name": "fidiv",
+      "id": 224,
+      "hex": "de 30"
+    },
+    {
+      "asm": "fidiv dword ptr [eax]",
+      "name": "fidiv",
+      "id": 225,
+      "hex": "da 30"
+    },
+    {
+      "asm": "fidiv word ptr [ebp+0x14]",
+      "name": "fidiv",
+      "id": 226,
+      "hex": "de 75 14"
+    },
+    {
+      "asm": "fidiv dword ptr [ebp+0x14]",
+      "name": "fidiv",
+      "id": 227,
+      "hex": "da 75 14"
+    },
+    {
+      "asm": "fidiv word ptr [ebx+ecx*4+0x38]",
+      "name": "fidiv",
+      "id": 228,
+      "hex": "de 74 8b 38"
+    },
+    {
+      "asm": "fidiv dword ptr [ebx+ecx*4+0x38]",
+      "name": "fidiv",
+      "id": 229,
+      "hex": "da 74 8b 38"
+    },
+    {
+      "asm": "fidiv word ptr [0x12345678]",
+      "name": "fidiv",
+      "id": 230,
+      "hex": "de 35 78 56 34 12"
+    },
+    {
+      "asm": "fidiv dword ptr [0x12345678]",
+      "name": "fidiv",
+      "id": 231,
+      "hex": "da 35 78 56 34 12"
+    },
+    {
+      "asm": "fidiv word ptr [esi+edi*2-0x10]",
+      "name": "fidiv",
+      "id": 232,
+      "hex": "de 74 7e f0"
+    },
+    {
+      "asm": "fidiv dword ptr [esi+edi*2-0x10]",
+      "name": "fidiv",
+      "id": 233,
+      "hex": "da 74 7e f0"
+    },
+    {
+      "asm": "fidiv word ptr fs:[edx+eax*8+0x24]",
+      "name": "fidiv",
+      "id": 234,
+      "hex": "64 de 74 c2 24"
+    },
+    {
+      "asm": "fidiv dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fidiv",
+      "id": 235,
+      "hex": "64 da 74 c2 24"
+    },
+    {
+      "asm": "fidiv word ptr [bx+si+0x20]",
+      "name": "fidiv",
+      "id": 236,
+      "hex": "67 de 70 20"
+    },
+    {
+      "asm": "fidiv dword ptr [bx+si+0x20]",
+      "name": "fidiv",
+      "id": 237,
+      "hex": "67 da 70 20"
+    },
+    {
+      "asm": "fidiv word ptr [bp+di-0x10]",
+      "name": "fidiv",
+      "id": 238,
+      "hex": "67 de 73 f0"
+    },
+    {
+      "asm": "fidiv dword ptr [bp+di-0x10]",
+      "name": "fidiv",
+      "id": 239,
+      "hex": "67 da 73 f0"
+    },
+    {
+      "asm": "fidivr word ptr [eax]",
+      "name": "fidivr",
+      "id": 240,
+      "hex": "de 38"
+    },
+    {
+      "asm": "fidivr dword ptr [eax]",
+      "name": "fidivr",
+      "id": 241,
+      "hex": "da 38"
+    },
+    {
+      "asm": "fidivr word ptr [ebp+0x14]",
+      "name": "fidivr",
+      "id": 242,
+      "hex": "de 7d 14"
+    },
+    {
+      "asm": "fidivr dword ptr [ebp+0x14]",
+      "name": "fidivr",
+      "id": 243,
+      "hex": "da 7d 14"
+    },
+    {
+      "asm": "fidivr word ptr [ebx+ecx*4+0x38]",
+      "name": "fidivr",
+      "id": 244,
+      "hex": "de 7c 8b 38"
+    },
+    {
+      "asm": "fidivr dword ptr [ebx+ecx*4+0x38]",
+      "name": "fidivr",
+      "id": 245,
+      "hex": "da 7c 8b 38"
+    },
+    {
+      "asm": "fidivr word ptr [0x12345678]",
+      "name": "fidivr",
+      "id": 246,
+      "hex": "de 3d 78 56 34 12"
+    },
+    {
+      "asm": "fidivr dword ptr [0x12345678]",
+      "name": "fidivr",
+      "id": 247,
+      "hex": "da 3d 78 56 34 12"
+    },
+    {
+      "asm": "fidivr word ptr [esi+edi*2-0x10]",
+      "name": "fidivr",
+      "id": 248,
+      "hex": "de 7c 7e f0"
+    },
+    {
+      "asm": "fidivr dword ptr [esi+edi*2-0x10]",
+      "name": "fidivr",
+      "id": 249,
+      "hex": "da 7c 7e f0"
+    },
+    {
+      "asm": "fidivr word ptr fs:[edx+eax*8+0x24]",
+      "name": "fidivr",
+      "id": 250,
+      "hex": "64 de 7c c2 24"
+    },
+    {
+      "asm": "fidivr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fidivr",
+      "id": 251,
+      "hex": "64 da 7c c2 24"
+    },
+    {
+      "asm": "fidivr word ptr [bx+si+0x20]",
+      "name": "fidivr",
+      "id": 252,
+      "hex": "67 de 78 20"
+    },
+    {
+      "asm": "fidivr dword ptr [bx+si+0x20]",
+      "name": "fidivr",
+      "id": 253,
+      "hex": "67 da 78 20"
+    },
+    {
+      "asm": "fidivr word ptr [bp+di-0x10]",
+      "name": "fidivr",
+      "id": 254,
+      "hex": "67 de 7b f0"
+    },
+    {
+      "asm": "fidivr dword ptr [bp+di-0x10]",
+      "name": "fidivr",
+      "id": 255,
+      "hex": "67 da 7b f0"
+    },
+    {
+      "asm": "fld dword ptr [eax]",
+      "name": "fld",
+      "id": 256,
+      "hex": "d9 00"
+    },
+    {
+      "asm": "fld dword ptr [ebp+0x14]",
+      "name": "fld",
+      "id": 257,
+      "hex": "d9 45 14"
+    },
+    {
+      "asm": "fld dword ptr [ebx+ecx*4+0x38]",
+      "name": "fld",
+      "id": 258,
+      "hex": "d9 44 8b 38"
+    },
+    {
+      "asm": "fld dword ptr [0x12345678]",
+      "name": "fld",
+      "id": 259,
+      "hex": "d9 05 78 56 34 12"
+    },
+    {
+      "asm": "fld dword ptr [esi+edi*2-0x10]",
+      "name": "fld",
+      "id": 260,
+      "hex": "d9 44 7e f0"
+    },
+    {
+      "asm": "fld dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fld",
+      "id": 261,
+      "hex": "64 d9 44 c2 24"
+    },
+    {
+      "asm": "fld dword ptr [bx+si+0x20]",
+      "name": "fld",
+      "id": 262,
+      "hex": "67 d9 40 20"
+    },
+    {
+      "asm": "fld dword ptr [bp+di-0x10]",
+      "name": "fld",
+      "id": 263,
+      "hex": "67 d9 43 f0"
+    },
+    {
+      "asm": "fld qword ptr [eax]",
+      "name": "fld",
+      "id": 264,
+      "hex": "dd 00"
+    },
+    {
+      "asm": "fld qword ptr [ebp+0x14]",
+      "name": "fld",
+      "id": 265,
+      "hex": "dd 45 14"
+    },
+    {
+      "asm": "fld qword ptr [ebx+ecx*4+0x38]",
+      "name": "fld",
+      "id": 266,
+      "hex": "dd 44 8b 38"
+    },
+    {
+      "asm": "fld qword ptr [0x12345678]",
+      "name": "fld",
+      "id": 267,
+      "hex": "dd 05 78 56 34 12"
+    },
+    {
+      "asm": "fld qword ptr [esi+edi*2-0x10]",
+      "name": "fld",
+      "id": 268,
+      "hex": "dd 44 7e f0"
+    },
+    {
+      "asm": "fld qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fld",
+      "id": 269,
+      "hex": "64 dd 44 c2 24"
+    },
+    {
+      "asm": "fld qword ptr [bx+si+0x20]",
+      "name": "fld",
+      "id": 270,
+      "hex": "67 dd 40 20"
+    },
+    {
+      "asm": "fld qword ptr [bp+di-0x10]",
+      "name": "fld",
+      "id": 271,
+      "hex": "67 dd 43 f0"
+    },
+    {
+      "asm": "fld tbyte ptr [eax]",
+      "name": "fld",
+      "id": 272,
+      "hex": "db 28"
+    },
+    {
+      "asm": "fld tbyte ptr [ebp+0x14]",
+      "name": "fld",
+      "id": 273,
+      "hex": "db 6d 14"
+    },
+    {
+      "asm": "fld tbyte ptr [ebx+ecx*4+0x38]",
+      "name": "fld",
+      "id": 274,
+      "hex": "db 6c 8b 38"
+    },
+    {
+      "asm": "fld tbyte ptr [0x12345678]",
+      "name": "fld",
+      "id": 275,
+      "hex": "db 2d 78 56 34 12"
+    },
+    {
+      "asm": "fld tbyte ptr [esi+edi*2-0x10]",
+      "name": "fld",
+      "id": 276,
+      "hex": "db 6c 7e f0"
+    },
+    {
+      "asm": "fld tbyte ptr fs:[edx+eax*8+0x24]",
+      "name": "fld",
+      "id": 277,
+      "hex": "64 db 6c c2 24"
+    },
+    {
+      "asm": "fld tbyte ptr [bx+si+0x20]",
+      "name": "fld",
+      "id": 278,
+      "hex": "67 db 68 20"
+    },
+    {
+      "asm": "fld tbyte ptr [bp+di-0x10]",
+      "name": "fld",
+      "id": 279,
+      "hex": "67 db 6b f0"
+    },
+    {
+      "asm": "fst dword ptr [eax]",
+      "name": "fst",
+      "id": 280,
+      "hex": "d9 10"
+    },
+    {
+      "asm": "fst dword ptr [ebp+0x14]",
+      "name": "fst",
+      "id": 281,
+      "hex": "d9 55 14"
+    },
+    {
+      "asm": "fst dword ptr [ebx+ecx*4+0x38]",
+      "name": "fst",
+      "id": 282,
+      "hex": "d9 54 8b 38"
+    },
+    {
+      "asm": "fst dword ptr [0x12345678]",
+      "name": "fst",
+      "id": 283,
+      "hex": "d9 15 78 56 34 12"
+    },
+    {
+      "asm": "fst dword ptr [esi+edi*2-0x10]",
+      "name": "fst",
+      "id": 284,
+      "hex": "d9 54 7e f0"
+    },
+    {
+      "asm": "fst dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fst",
+      "id": 285,
+      "hex": "64 d9 54 c2 24"
+    },
+    {
+      "asm": "fst dword ptr [bx+si+0x20]",
+      "name": "fst",
+      "id": 286,
+      "hex": "67 d9 50 20"
+    },
+    {
+      "asm": "fst dword ptr [bp+di-0x10]",
+      "name": "fst",
+      "id": 287,
+      "hex": "67 d9 53 f0"
+    },
+    {
+      "asm": "fst qword ptr [eax]",
+      "name": "fst",
+      "id": 288,
+      "hex": "dd 10"
+    },
+    {
+      "asm": "fst qword ptr [ebp+0x14]",
+      "name": "fst",
+      "id": 289,
+      "hex": "dd 55 14"
+    },
+    {
+      "asm": "fst qword ptr [ebx+ecx*4+0x38]",
+      "name": "fst",
+      "id": 290,
+      "hex": "dd 54 8b 38"
+    },
+    {
+      "asm": "fst qword ptr [0x12345678]",
+      "name": "fst",
+      "id": 291,
+      "hex": "dd 15 78 56 34 12"
+    },
+    {
+      "asm": "fst qword ptr [esi+edi*2-0x10]",
+      "name": "fst",
+      "id": 292,
+      "hex": "dd 54 7e f0"
+    },
+    {
+      "asm": "fst qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fst",
+      "id": 293,
+      "hex": "64 dd 54 c2 24"
+    },
+    {
+      "asm": "fst qword ptr [bx+si+0x20]",
+      "name": "fst",
+      "id": 294,
+      "hex": "67 dd 50 20"
+    },
+    {
+      "asm": "fst qword ptr [bp+di-0x10]",
+      "name": "fst",
+      "id": 295,
+      "hex": "67 dd 53 f0"
+    },
+    {
+      "asm": "fstp dword ptr [eax]",
+      "name": "fstp",
+      "id": 296,
+      "hex": "d9 18"
+    },
+    {
+      "asm": "fstp dword ptr [ebp+0x14]",
+      "name": "fstp",
+      "id": 297,
+      "hex": "d9 5d 14"
+    },
+    {
+      "asm": "fstp dword ptr [ebx+ecx*4+0x38]",
+      "name": "fstp",
+      "id": 298,
+      "hex": "d9 5c 8b 38"
+    },
+    {
+      "asm": "fstp dword ptr [0x12345678]",
+      "name": "fstp",
+      "id": 299,
+      "hex": "d9 1d 78 56 34 12"
+    },
+    {
+      "asm": "fstp dword ptr [esi+edi*2-0x10]",
+      "name": "fstp",
+      "id": 300,
+      "hex": "d9 5c 7e f0"
+    },
+    {
+      "asm": "fstp dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fstp",
+      "id": 301,
+      "hex": "64 d9 5c c2 24"
+    },
+    {
+      "asm": "fstp dword ptr [bx+si+0x20]",
+      "name": "fstp",
+      "id": 302,
+      "hex": "67 d9 58 20"
+    },
+    {
+      "asm": "fstp dword ptr [bp+di-0x10]",
+      "name": "fstp",
+      "id": 303,
+      "hex": "67 d9 5b f0"
+    },
+    {
+      "asm": "fstp qword ptr [eax]",
+      "name": "fstp",
+      "id": 304,
+      "hex": "dd 18"
+    },
+    {
+      "asm": "fstp qword ptr [ebp+0x14]",
+      "name": "fstp",
+      "id": 305,
+      "hex": "dd 5d 14"
+    },
+    {
+      "asm": "fstp qword ptr [ebx+ecx*4+0x38]",
+      "name": "fstp",
+      "id": 306,
+      "hex": "dd 5c 8b 38"
+    },
+    {
+      "asm": "fstp qword ptr [0x12345678]",
+      "name": "fstp",
+      "id": 307,
+      "hex": "dd 1d 78 56 34 12"
+    },
+    {
+      "asm": "fstp qword ptr [esi+edi*2-0x10]",
+      "name": "fstp",
+      "id": 308,
+      "hex": "dd 5c 7e f0"
+    },
+    {
+      "asm": "fstp qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fstp",
+      "id": 309,
+      "hex": "64 dd 5c c2 24"
+    },
+    {
+      "asm": "fstp qword ptr [bx+si+0x20]",
+      "name": "fstp",
+      "id": 310,
+      "hex": "67 dd 58 20"
+    },
+    {
+      "asm": "fstp qword ptr [bp+di-0x10]",
+      "name": "fstp",
+      "id": 311,
+      "hex": "67 dd 5b f0"
+    },
+    {
+      "asm": "fstp tbyte ptr [eax]",
+      "name": "fstp",
+      "id": 312,
+      "hex": "db 38"
+    },
+    {
+      "asm": "fstp tbyte ptr [ebp+0x14]",
+      "name": "fstp",
+      "id": 313,
+      "hex": "db 7d 14"
+    },
+    {
+      "asm": "fstp tbyte ptr [ebx+ecx*4+0x38]",
+      "name": "fstp",
+      "id": 314,
+      "hex": "db 7c 8b 38"
+    },
+    {
+      "asm": "fstp tbyte ptr [0x12345678]",
+      "name": "fstp",
+      "id": 315,
+      "hex": "db 3d 78 56 34 12"
+    },
+    {
+      "asm": "fstp tbyte ptr [esi+edi*2-0x10]",
+      "name": "fstp",
+      "id": 316,
+      "hex": "db 7c 7e f0"
+    },
+    {
+      "asm": "fstp tbyte ptr fs:[edx+eax*8+0x24]",
+      "name": "fstp",
+      "id": 317,
+      "hex": "64 db 7c c2 24"
+    },
+    {
+      "asm": "fstp tbyte ptr [bx+si+0x20]",
+      "name": "fstp",
+      "id": 318,
+      "hex": "67 db 78 20"
+    },
+    {
+      "asm": "fstp tbyte ptr [bp+di-0x10]",
+      "name": "fstp",
+      "id": 319,
+      "hex": "67 db 7b f0"
+    },
+    {
+      "asm": "fild word ptr [eax]",
+      "name": "fild",
+      "id": 320,
+      "hex": "df 00"
+    },
+    {
+      "asm": "fild word ptr [ebp+0x14]",
+      "name": "fild",
+      "id": 321,
+      "hex": "df 45 14"
+    },
+    {
+      "asm": "fild word ptr [ebx+ecx*4+0x38]",
+      "name": "fild",
+      "id": 322,
+      "hex": "df 44 8b 38"
+    },
+    {
+      "asm": "fild word ptr [0x12345678]",
+      "name": "fild",
+      "id": 323,
+      "hex": "df 05 78 56 34 12"
+    },
+    {
+      "asm": "fild word ptr [esi+edi*2-0x10]",
+      "name": "fild",
+      "id": 324,
+      "hex": "df 44 7e f0"
+    },
+    {
+      "asm": "fild word ptr fs:[edx+eax*8+0x24]",
+      "name": "fild",
+      "id": 325,
+      "hex": "64 df 44 c2 24"
+    },
+    {
+      "asm": "fild word ptr [bx+si+0x20]",
+      "name": "fild",
+      "id": 326,
+      "hex": "67 df 40 20"
+    },
+    {
+      "asm": "fild word ptr [bp+di-0x10]",
+      "name": "fild",
+      "id": 327,
+      "hex": "67 df 43 f0"
+    },
+    {
+      "asm": "fild dword ptr [eax]",
+      "name": "fild",
+      "id": 328,
+      "hex": "db 00"
+    },
+    {
+      "asm": "fild dword ptr [ebp+0x14]",
+      "name": "fild",
+      "id": 329,
+      "hex": "db 45 14"
+    },
+    {
+      "asm": "fild dword ptr [ebx+ecx*4+0x38]",
+      "name": "fild",
+      "id": 330,
+      "hex": "db 44 8b 38"
+    },
+    {
+      "asm": "fild dword ptr [0x12345678]",
+      "name": "fild",
+      "id": 331,
+      "hex": "db 05 78 56 34 12"
+    },
+    {
+      "asm": "fild dword ptr [esi+edi*2-0x10]",
+      "name": "fild",
+      "id": 332,
+      "hex": "db 44 7e f0"
+    },
+    {
+      "asm": "fild dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fild",
+      "id": 333,
+      "hex": "64 db 44 c2 24"
+    },
+    {
+      "asm": "fild dword ptr [bx+si+0x20]",
+      "name": "fild",
+      "id": 334,
+      "hex": "67 db 40 20"
+    },
+    {
+      "asm": "fild dword ptr [bp+di-0x10]",
+      "name": "fild",
+      "id": 335,
+      "hex": "67 db 43 f0"
+    },
+    {
+      "asm": "fild qword ptr [eax]",
+      "name": "fild",
+      "id": 336,
+      "hex": "df 28"
+    },
+    {
+      "asm": "fild qword ptr [ebp+0x14]",
+      "name": "fild",
+      "id": 337,
+      "hex": "df 6d 14"
+    },
+    {
+      "asm": "fild qword ptr [ebx+ecx*4+0x38]",
+      "name": "fild",
+      "id": 338,
+      "hex": "df 6c 8b 38"
+    },
+    {
+      "asm": "fild qword ptr [0x12345678]",
+      "name": "fild",
+      "id": 339,
+      "hex": "df 2d 78 56 34 12"
+    },
+    {
+      "asm": "fild qword ptr [esi+edi*2-0x10]",
+      "name": "fild",
+      "id": 340,
+      "hex": "df 6c 7e f0"
+    },
+    {
+      "asm": "fild qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fild",
+      "id": 341,
+      "hex": "64 df 6c c2 24"
+    },
+    {
+      "asm": "fild qword ptr [bx+si+0x20]",
+      "name": "fild",
+      "id": 342,
+      "hex": "67 df 68 20"
+    },
+    {
+      "asm": "fild qword ptr [bp+di-0x10]",
+      "name": "fild",
+      "id": 343,
+      "hex": "67 df 6b f0"
+    },
+    {
+      "asm": "fisttp word ptr [eax]",
+      "name": "fisttp",
+      "id": 344,
+      "hex": "df 08"
+    },
+    {
+      "asm": "fisttp word ptr [ebp+0x14]",
+      "name": "fisttp",
+      "id": 345,
+      "hex": "df 4d 14"
+    },
+    {
+      "asm": "fisttp word ptr [ebx+ecx*4+0x38]",
+      "name": "fisttp",
+      "id": 346,
+      "hex": "df 4c 8b 38"
+    },
+    {
+      "asm": "fisttp word ptr [0x12345678]",
+      "name": "fisttp",
+      "id": 347,
+      "hex": "df 0d 78 56 34 12"
+    },
+    {
+      "asm": "fisttp word ptr [esi+edi*2-0x10]",
+      "name": "fisttp",
+      "id": 348,
+      "hex": "df 4c 7e f0"
+    },
+    {
+      "asm": "fisttp word ptr fs:[edx+eax*8+0x24]",
+      "name": "fisttp",
+      "id": 349,
+      "hex": "64 df 4c c2 24"
+    },
+    {
+      "asm": "fisttp word ptr [bx+si+0x20]",
+      "name": "fisttp",
+      "id": 350,
+      "hex": "67 df 48 20"
+    },
+    {
+      "asm": "fisttp word ptr [bp+di-0x10]",
+      "name": "fisttp",
+      "id": 351,
+      "hex": "67 df 4b f0"
+    },
+    {
+      "asm": "fisttp dword ptr [eax]",
+      "name": "fisttp",
+      "id": 352,
+      "hex": "db 08"
+    },
+    {
+      "asm": "fisttp dword ptr [ebp+0x14]",
+      "name": "fisttp",
+      "id": 353,
+      "hex": "db 4d 14"
+    },
+    {
+      "asm": "fisttp dword ptr [ebx+ecx*4+0x38]",
+      "name": "fisttp",
+      "id": 354,
+      "hex": "db 4c 8b 38"
+    },
+    {
+      "asm": "fisttp dword ptr [0x12345678]",
+      "name": "fisttp",
+      "id": 355,
+      "hex": "db 0d 78 56 34 12"
+    },
+    {
+      "asm": "fisttp dword ptr [esi+edi*2-0x10]",
+      "name": "fisttp",
+      "id": 356,
+      "hex": "db 4c 7e f0"
+    },
+    {
+      "asm": "fisttp dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fisttp",
+      "id": 357,
+      "hex": "64 db 4c c2 24"
+    },
+    {
+      "asm": "fisttp dword ptr [bx+si+0x20]",
+      "name": "fisttp",
+      "id": 358,
+      "hex": "67 db 48 20"
+    },
+    {
+      "asm": "fisttp dword ptr [bp+di-0x10]",
+      "name": "fisttp",
+      "id": 359,
+      "hex": "67 db 4b f0"
+    },
+    {
+      "asm": "fisttp qword ptr [eax]",
+      "name": "fisttp",
+      "id": 360,
+      "hex": "dd 08"
+    },
+    {
+      "asm": "fisttp qword ptr [ebp+0x14]",
+      "name": "fisttp",
+      "id": 361,
+      "hex": "dd 4d 14"
+    },
+    {
+      "asm": "fisttp qword ptr [ebx+ecx*4+0x38]",
+      "name": "fisttp",
+      "id": 362,
+      "hex": "dd 4c 8b 38"
+    },
+    {
+      "asm": "fisttp qword ptr [0x12345678]",
+      "name": "fisttp",
+      "id": 363,
+      "hex": "dd 0d 78 56 34 12"
+    },
+    {
+      "asm": "fisttp qword ptr [esi+edi*2-0x10]",
+      "name": "fisttp",
+      "id": 364,
+      "hex": "dd 4c 7e f0"
+    },
+    {
+      "asm": "fisttp qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fisttp",
+      "id": 365,
+      "hex": "64 dd 4c c2 24"
+    },
+    {
+      "asm": "fisttp qword ptr [bx+si+0x20]",
+      "name": "fisttp",
+      "id": 366,
+      "hex": "67 dd 48 20"
+    },
+    {
+      "asm": "fisttp qword ptr [bp+di-0x10]",
+      "name": "fisttp",
+      "id": 367,
+      "hex": "67 dd 4b f0"
+    },
+    {
+      "asm": "fist word ptr [eax]",
+      "name": "fist",
+      "id": 368,
+      "hex": "df 10"
+    },
+    {
+      "asm": "fist word ptr [ebp+0x14]",
+      "name": "fist",
+      "id": 369,
+      "hex": "df 55 14"
+    },
+    {
+      "asm": "fist word ptr [ebx+ecx*4+0x38]",
+      "name": "fist",
+      "id": 370,
+      "hex": "df 54 8b 38"
+    },
+    {
+      "asm": "fist word ptr [0x12345678]",
+      "name": "fist",
+      "id": 371,
+      "hex": "df 15 78 56 34 12"
+    },
+    {
+      "asm": "fist word ptr [esi+edi*2-0x10]",
+      "name": "fist",
+      "id": 372,
+      "hex": "df 54 7e f0"
+    },
+    {
+      "asm": "fist word ptr fs:[edx+eax*8+0x24]",
+      "name": "fist",
+      "id": 373,
+      "hex": "64 df 54 c2 24"
+    },
+    {
+      "asm": "fist word ptr [bx+si+0x20]",
+      "name": "fist",
+      "id": 374,
+      "hex": "67 df 50 20"
+    },
+    {
+      "asm": "fist word ptr [bp+di-0x10]",
+      "name": "fist",
+      "id": 375,
+      "hex": "67 df 53 f0"
+    },
+    {
+      "asm": "fist dword ptr [eax]",
+      "name": "fist",
+      "id": 376,
+      "hex": "db 10"
+    },
+    {
+      "asm": "fist dword ptr [ebp+0x14]",
+      "name": "fist",
+      "id": 377,
+      "hex": "db 55 14"
+    },
+    {
+      "asm": "fist dword ptr [ebx+ecx*4+0x38]",
+      "name": "fist",
+      "id": 378,
+      "hex": "db 54 8b 38"
+    },
+    {
+      "asm": "fist dword ptr [0x12345678]",
+      "name": "fist",
+      "id": 379,
+      "hex": "db 15 78 56 34 12"
+    },
+    {
+      "asm": "fist dword ptr [esi+edi*2-0x10]",
+      "name": "fist",
+      "id": 380,
+      "hex": "db 54 7e f0"
+    },
+    {
+      "asm": "fist dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fist",
+      "id": 381,
+      "hex": "64 db 54 c2 24"
+    },
+    {
+      "asm": "fist dword ptr [bx+si+0x20]",
+      "name": "fist",
+      "id": 382,
+      "hex": "67 db 50 20"
+    },
+    {
+      "asm": "fist dword ptr [bp+di-0x10]",
+      "name": "fist",
+      "id": 383,
+      "hex": "67 db 53 f0"
+    },
+    {
+      "asm": "fistp word ptr [eax]",
+      "name": "fistp",
+      "id": 384,
+      "hex": "df 18"
+    },
+    {
+      "asm": "fistp word ptr [ebp+0x14]",
+      "name": "fistp",
+      "id": 385,
+      "hex": "df 5d 14"
+    },
+    {
+      "asm": "fistp word ptr [ebx+ecx*4+0x38]",
+      "name": "fistp",
+      "id": 386,
+      "hex": "df 5c 8b 38"
+    },
+    {
+      "asm": "fistp word ptr [0x12345678]",
+      "name": "fistp",
+      "id": 387,
+      "hex": "df 1d 78 56 34 12"
+    },
+    {
+      "asm": "fistp word ptr [esi+edi*2-0x10]",
+      "name": "fistp",
+      "id": 388,
+      "hex": "df 5c 7e f0"
+    },
+    {
+      "asm": "fistp word ptr fs:[edx+eax*8+0x24]",
+      "name": "fistp",
+      "id": 389,
+      "hex": "64 df 5c c2 24"
+    },
+    {
+      "asm": "fistp word ptr [bx+si+0x20]",
+      "name": "fistp",
+      "id": 390,
+      "hex": "67 df 58 20"
+    },
+    {
+      "asm": "fistp word ptr [bp+di-0x10]",
+      "name": "fistp",
+      "id": 391,
+      "hex": "67 df 5b f0"
+    },
+    {
+      "asm": "fistp dword ptr [eax]",
+      "name": "fistp",
+      "id": 392,
+      "hex": "db 18"
+    },
+    {
+      "asm": "fistp dword ptr [ebp+0x14]",
+      "name": "fistp",
+      "id": 393,
+      "hex": "db 5d 14"
+    },
+    {
+      "asm": "fistp dword ptr [ebx+ecx*4+0x38]",
+      "name": "fistp",
+      "id": 394,
+      "hex": "db 5c 8b 38"
+    },
+    {
+      "asm": "fistp dword ptr [0x12345678]",
+      "name": "fistp",
+      "id": 395,
+      "hex": "db 1d 78 56 34 12"
+    },
+    {
+      "asm": "fistp dword ptr [esi+edi*2-0x10]",
+      "name": "fistp",
+      "id": 396,
+      "hex": "db 5c 7e f0"
+    },
+    {
+      "asm": "fistp dword ptr fs:[edx+eax*8+0x24]",
+      "name": "fistp",
+      "id": 397,
+      "hex": "64 db 5c c2 24"
+    },
+    {
+      "asm": "fistp dword ptr [bx+si+0x20]",
+      "name": "fistp",
+      "id": 398,
+      "hex": "67 db 58 20"
+    },
+    {
+      "asm": "fistp dword ptr [bp+di-0x10]",
+      "name": "fistp",
+      "id": 399,
+      "hex": "67 db 5b f0"
+    },
+    {
+      "asm": "fistp qword ptr [eax]",
+      "name": "fistp",
+      "id": 400,
+      "hex": "df 38"
+    },
+    {
+      "asm": "fistp qword ptr [ebp+0x14]",
+      "name": "fistp",
+      "id": 401,
+      "hex": "df 7d 14"
+    },
+    {
+      "asm": "fistp qword ptr [ebx+ecx*4+0x38]",
+      "name": "fistp",
+      "id": 402,
+      "hex": "df 7c 8b 38"
+    },
+    {
+      "asm": "fistp qword ptr [0x12345678]",
+      "name": "fistp",
+      "id": 403,
+      "hex": "df 3d 78 56 34 12"
+    },
+    {
+      "asm": "fistp qword ptr [esi+edi*2-0x10]",
+      "name": "fistp",
+      "id": 404,
+      "hex": "df 7c 7e f0"
+    },
+    {
+      "asm": "fistp qword ptr fs:[edx+eax*8+0x24]",
+      "name": "fistp",
+      "id": 405,
+      "hex": "64 df 7c c2 24"
+    },
+    {
+      "asm": "fistp qword ptr [bx+si+0x20]",
+      "name": "fistp",
+      "id": 406,
+      "hex": "67 df 78 20"
+    },
+    {
+      "asm": "fistp qword ptr [bp+di-0x10]",
+      "name": "fistp",
+      "id": 407,
+      "hex": "67 df 7b f0"
+    },
+    {
+      "asm": "fbld tbyte ptr [eax]",
+      "name": "fbld",
+      "id": 408,
+      "hex": "df 20"
+    },
+    {
+      "asm": "fbld tbyte ptr [ebp+0x14]",
+      "name": "fbld",
+      "id": 409,
+      "hex": "df 65 14"
+    },
+    {
+      "asm": "fbld tbyte ptr [ebx+ecx*4+0x38]",
+      "name": "fbld",
+      "id": 410,
+      "hex": "df 64 8b 38"
+    },
+    {
+      "asm": "fbld tbyte ptr [0x12345678]",
+      "name": "fbld",
+      "id": 411,
+      "hex": "df 25 78 56 34 12"
+    },
+    {
+      "asm": "fbld tbyte ptr [esi+edi*2-0x10]",
+      "name": "fbld",
+      "id": 412,
+      "hex": "df 64 7e f0"
+    },
+    {
+      "asm": "fbld tbyte ptr fs:[edx+eax*8+0x24]",
+      "name": "fbld",
+      "id": 413,
+      "hex": "64 df 64 c2 24"
+    },
+    {
+      "asm": "fbld tbyte ptr [bx+si+0x20]",
+      "name": "fbld",
+      "id": 414,
+      "hex": "67 df 60 20"
+    },
+    {
+      "asm": "fbld tbyte ptr [bp+di-0x10]",
+      "name": "fbld",
+      "id": 415,
+      "hex": "67 df 63 f0"
+    },
+    {
+      "asm": "fbstp tbyte ptr [eax]",
+      "name": "fbstp",
+      "id": 416,
+      "hex": "df 30"
+    },
+    {
+      "asm": "fbstp tbyte ptr [ebp+0x14]",
+      "name": "fbstp",
+      "id": 417,
+      "hex": "df 75 14"
+    },
+    {
+      "asm": "fbstp tbyte ptr [ebx+ecx*4+0x38]",
+      "name": "fbstp",
+      "id": 418,
+      "hex": "df 74 8b 38"
+    },
+    {
+      "asm": "fbstp tbyte ptr [0x12345678]",
+      "name": "fbstp",
+      "id": 419,
+      "hex": "df 35 78 56 34 12"
+    },
+    {
+      "asm": "fbstp tbyte ptr [esi+edi*2-0x10]",
+      "name": "fbstp",
+      "id": 420,
+      "hex": "df 74 7e f0"
+    },
+    {
+      "asm": "fbstp tbyte ptr fs:[edx+eax*8+0x24]",
+      "name": "fbstp",
+      "id": 421,
+      "hex": "64 df 74 c2 24"
+    },
+    {
+      "asm": "fbstp tbyte ptr [bx+si+0x20]",
+      "name": "fbstp",
+      "id": 422,
+      "hex": "67 df 70 20"
+    },
+    {
+      "asm": "fbstp tbyte ptr [bp+di-0x10]",
+      "name": "fbstp",
+      "id": 423,
+      "hex": "67 df 73 f0"
+    },
+    {
+      "asm": "fldcw word ptr [eax]",
+      "name": "fldcw",
+      "id": 424,
+      "hex": "d9 28"
+    },
+    {
+      "asm": "fldcw word ptr [ebp+0x14]",
+      "name": "fldcw",
+      "id": 425,
+      "hex": "d9 6d 14"
+    },
+    {
+      "asm": "fldcw word ptr [ebx+ecx*4+0x38]",
+      "name": "fldcw",
+      "id": 426,
+      "hex": "d9 6c 8b 38"
+    },
+    {
+      "asm": "fldcw word ptr [0x12345678]",
+      "name": "fldcw",
+      "id": 427,
+      "hex": "d9 2d 78 56 34 12"
+    },
+    {
+      "asm": "fldcw word ptr [esi+edi*2-0x10]",
+      "name": "fldcw",
+      "id": 428,
+      "hex": "d9 6c 7e f0"
+    },
+    {
+      "asm": "fldcw word ptr fs:[edx+eax*8+0x24]",
+      "name": "fldcw",
+      "id": 429,
+      "hex": "64 d9 6c c2 24"
+    },
+    {
+      "asm": "fldcw word ptr [bx+si+0x20]",
+      "name": "fldcw",
+      "id": 430,
+      "hex": "67 d9 68 20"
+    },
+    {
+      "asm": "fldcw word ptr [bp+di-0x10]",
+      "name": "fldcw",
+      "id": 431,
+      "hex": "67 d9 6b f0"
+    },
+    {
+      "asm": "fnstcw word ptr [eax]",
+      "name": "fnstcw",
+      "id": 432,
+      "hex": "d9 38"
+    },
+    {
+      "asm": "fnstcw word ptr [ebp+0x14]",
+      "name": "fnstcw",
+      "id": 433,
+      "hex": "d9 7d 14"
+    },
+    {
+      "asm": "fnstcw word ptr [ebx+ecx*4+0x38]",
+      "name": "fnstcw",
+      "id": 434,
+      "hex": "d9 7c 8b 38"
+    },
+    {
+      "asm": "fnstcw word ptr [0x12345678]",
+      "name": "fnstcw",
+      "id": 435,
+      "hex": "d9 3d 78 56 34 12"
+    },
+    {
+      "asm": "fnstcw word ptr [esi+edi*2-0x10]",
+      "name": "fnstcw",
+      "id": 436,
+      "hex": "d9 7c 7e f0"
+    },
+    {
+      "asm": "fnstcw word ptr fs:[edx+eax*8+0x24]",
+      "name": "fnstcw",
+      "id": 437,
+      "hex": "64 d9 7c c2 24"
+    },
+    {
+      "asm": "fnstcw word ptr [bx+si+0x20]",
+      "name": "fnstcw",
+      "id": 438,
+      "hex": "67 d9 78 20"
+    },
+    {
+      "asm": "fnstcw word ptr [bp+di-0x10]",
+      "name": "fnstcw",
+      "id": 439,
+      "hex": "67 d9 7b f0"
+    },
+    {
+      "asm": "fnstsw word ptr [eax]",
+      "name": "fnstsw",
+      "id": 440,
+      "hex": "dd 38"
+    },
+    {
+      "asm": "fnstsw word ptr [ebp+0x14]",
+      "name": "fnstsw",
+      "id": 441,
+      "hex": "dd 7d 14"
+    },
+    {
+      "asm": "fnstsw word ptr [ebx+ecx*4+0x38]",
+      "name": "fnstsw",
+      "id": 442,
+      "hex": "dd 7c 8b 38"
+    },
+    {
+      "asm": "fnstsw word ptr [0x12345678]",
+      "name": "fnstsw",
+      "id": 443,
+      "hex": "dd 3d 78 56 34 12"
+    },
+    {
+      "asm": "fnstsw word ptr [esi+edi*2-0x10]",
+      "name": "fnstsw",
+      "id": 444,
+      "hex": "dd 7c 7e f0"
+    },
+    {
+      "asm": "fnstsw word ptr fs:[edx+eax*8+0x24]",
+      "name": "fnstsw",
+      "id": 445,
+      "hex": "64 dd 7c c2 24"
+    },
+    {
+      "asm": "fnstsw word ptr [bx+si+0x20]",
+      "name": "fnstsw",
+      "id": 446,
+      "hex": "67 dd 78 20"
+    },
+    {
+      "asm": "fnstsw word ptr [bp+di-0x10]",
+      "name": "fnstsw",
+      "id": 447,
+      "hex": "67 dd 7b f0"
+    },
+    {
+      "asm": "fld st(0)",
+      "name": "fld",
+      "id": 448,
+      "hex": "d9 c0"
+    },
+    {
+      "asm": "fld st(1)",
+      "name": "fld",
+      "id": 449,
+      "hex": "d9 c1"
+    },
+    {
+      "asm": "fld st(2)",
+      "name": "fld",
+      "id": 450,
+      "hex": "d9 c2"
+    },
+    {
+      "asm": "fld st(3)",
+      "name": "fld",
+      "id": 451,
+      "hex": "d9 c3"
+    },
+    {
+      "asm": "fld st(4)",
+      "name": "fld",
+      "id": 452,
+      "hex": "d9 c4"
+    },
+    {
+      "asm": "fld st(5)",
+      "name": "fld",
+      "id": 453,
+      "hex": "d9 c5"
+    },
+    {
+      "asm": "fld st(6)",
+      "name": "fld",
+      "id": 454,
+      "hex": "d9 c6"
+    },
+    {
+      "asm": "fld st(7)",
+      "name": "fld",
+      "id": 455,
+      "hex": "d9 c7"
+    },
+    {
+      "asm": "fxch st(0)",
+      "name": "fxch",
+      "id": 456,
+      "hex": "d9 c8"
+    },
+    {
+      "asm": "fxch st(1)",
+      "name": "fxch",
+      "id": 457,
+      "hex": "d9 c9"
+    },
+    {
+      "asm": "fxch st(2)",
+      "name": "fxch",
+      "id": 458,
+      "hex": "d9 ca"
+    },
+    {
+      "asm": "fxch st(3)",
+      "name": "fxch",
+      "id": 459,
+      "hex": "d9 cb"
+    },
+    {
+      "asm": "fxch st(4)",
+      "name": "fxch",
+      "id": 460,
+      "hex": "d9 cc"
+    },
+    {
+      "asm": "fxch st(5)",
+      "name": "fxch",
+      "id": 461,
+      "hex": "d9 cd"
+    },
+    {
+      "asm": "fxch st(6)",
+      "name": "fxch",
+      "id": 462,
+      "hex": "d9 ce"
+    },
+    {
+      "asm": "fxch st(7)",
+      "name": "fxch",
+      "id": 463,
+      "hex": "d9 cf"
+    },
+    {
+      "asm": "ffree st(0)",
+      "name": "ffree",
+      "id": 464,
+      "hex": "dd c0"
+    },
+    {
+      "asm": "ffree st(1)",
+      "name": "ffree",
+      "id": 465,
+      "hex": "dd c1"
+    },
+    {
+      "asm": "ffree st(2)",
+      "name": "ffree",
+      "id": 466,
+      "hex": "dd c2"
+    },
+    {
+      "asm": "ffree st(3)",
+      "name": "ffree",
+      "id": 467,
+      "hex": "dd c3"
+    },
+    {
+      "asm": "ffree st(4)",
+      "name": "ffree",
+      "id": 468,
+      "hex": "dd c4"
+    },
+    {
+      "asm": "ffree st(5)",
+      "name": "ffree",
+      "id": 469,
+      "hex": "dd c5"
+    },
+    {
+      "asm": "ffree st(6)",
+      "name": "ffree",
+      "id": 470,
+      "hex": "dd c6"
+    },
+    {
+      "asm": "ffree st(7)",
+      "name": "ffree",
+      "id": 471,
+      "hex": "dd c7"
+    },
+    {
+      "asm": "fst st(0)",
+      "name": "fst",
+      "id": 472,
+      "hex": "dd d0"
+    },
+    {
+      "asm": "fst st(1)",
+      "name": "fst",
+      "id": 473,
+      "hex": "dd d1"
+    },
+    {
+      "asm": "fst st(2)",
+      "name": "fst",
+      "id": 474,
+      "hex": "dd d2"
+    },
+    {
+      "asm": "fst st(3)",
+      "name": "fst",
+      "id": 475,
+      "hex": "dd d3"
+    },
+    {
+      "asm": "fst st(4)",
+      "name": "fst",
+      "id": 476,
+      "hex": "dd d4"
+    },
+    {
+      "asm": "fst st(5)",
+      "name": "fst",
+      "id": 477,
+      "hex": "dd d5"
+    },
+    {
+      "asm": "fst st(6)",
+      "name": "fst",
+      "id": 478,
+      "hex": "dd d6"
+    },
+    {
+      "asm": "fst st(7)",
+      "name": "fst",
+      "id": 479,
+      "hex": "dd d7"
+    },
+    {
+      "asm": "fstp st(0)",
+      "name": "fstp",
+      "id": 480,
+      "hex": "dd d8"
+    },
+    {
+      "asm": "fstp st(1)",
+      "name": "fstp",
+      "id": 481,
+      "hex": "dd d9"
+    },
+    {
+      "asm": "fstp st(2)",
+      "name": "fstp",
+      "id": 482,
+      "hex": "dd da"
+    },
+    {
+      "asm": "fstp st(3)",
+      "name": "fstp",
+      "id": 483,
+      "hex": "dd db"
+    },
+    {
+      "asm": "fstp st(4)",
+      "name": "fstp",
+      "id": 484,
+      "hex": "dd dc"
+    },
+    {
+      "asm": "fstp st(5)",
+      "name": "fstp",
+      "id": 485,
+      "hex": "dd dd"
+    },
+    {
+      "asm": "fstp st(6)",
+      "name": "fstp",
+      "id": 486,
+      "hex": "dd de"
+    },
+    {
+      "asm": "fstp st(7)",
+      "name": "fstp",
+      "id": 487,
+      "hex": "dd df"
+    },
+    {
+      "asm": "fucom st(0)",
+      "name": "fucom",
+      "id": 488,
+      "hex": "dd e0"
+    },
+    {
+      "asm": "fucom st(1)",
+      "name": "fucom",
+      "id": 489,
+      "hex": "dd e1"
+    },
+    {
+      "asm": "fucom st(2)",
+      "name": "fucom",
+      "id": 490,
+      "hex": "dd e2"
+    },
+    {
+      "asm": "fucom st(3)",
+      "name": "fucom",
+      "id": 491,
+      "hex": "dd e3"
+    },
+    {
+      "asm": "fucom st(4)",
+      "name": "fucom",
+      "id": 492,
+      "hex": "dd e4"
+    },
+    {
+      "asm": "fucom st(5)",
+      "name": "fucom",
+      "id": 493,
+      "hex": "dd e5"
+    },
+    {
+      "asm": "fucom st(6)",
+      "name": "fucom",
+      "id": 494,
+      "hex": "dd e6"
+    },
+    {
+      "asm": "fucom st(7)",
+      "name": "fucom",
+      "id": 495,
+      "hex": "dd e7"
+    },
+    {
+      "asm": "fucomp st(0)",
+      "name": "fucomp",
+      "id": 496,
+      "hex": "dd e8"
+    },
+    {
+      "asm": "fucomp st(1)",
+      "name": "fucomp",
+      "id": 497,
+      "hex": "dd e9"
+    },
+    {
+      "asm": "fucomp st(2)",
+      "name": "fucomp",
+      "id": 498,
+      "hex": "dd ea"
+    },
+    {
+      "asm": "fucomp st(3)",
+      "name": "fucomp",
+      "id": 499,
+      "hex": "dd eb"
+    },
+    {
+      "asm": "fucomp st(4)",
+      "name": "fucomp",
+      "id": 500,
+      "hex": "dd ec"
+    },
+    {
+      "asm": "fucomp st(5)",
+      "name": "fucomp",
+      "id": 501,
+      "hex": "dd ed"
+    },
+    {
+      "asm": "fucomp st(6)",
+      "name": "fucomp",
+      "id": 502,
+      "hex": "dd ee"
+    },
+    {
+      "asm": "fucomp st(7)",
+      "name": "fucomp",
+      "id": 503,
+      "hex": "dd ef"
+    },
+    {
+      "asm": "fcom st(0)",
+      "name": "fcom",
+      "id": 504,
+      "hex": "d8 d0"
+    },
+    {
+      "asm": "fcom st(1)",
+      "name": "fcom",
+      "id": 505,
+      "hex": "d8 d1"
+    },
+    {
+      "asm": "fcom st(2)",
+      "name": "fcom",
+      "id": 506,
+      "hex": "d8 d2"
+    },
+    {
+      "asm": "fcom st(3)",
+      "name": "fcom",
+      "id": 507,
+      "hex": "d8 d3"
+    },
+    {
+      "asm": "fcom st(4)",
+      "name": "fcom",
+      "id": 508,
+      "hex": "d8 d4"
+    },
+    {
+      "asm": "fcom st(5)",
+      "name": "fcom",
+      "id": 509,
+      "hex": "d8 d5"
+    },
+    {
+      "asm": "fcom st(6)",
+      "name": "fcom",
+      "id": 510,
+      "hex": "d8 d6"
+    },
+    {
+      "asm": "fcom st(7)",
+      "name": "fcom",
+      "id": 511,
+      "hex": "d8 d7"
+    },
+    {
+      "asm": "fcomp st(0)",
+      "name": "fcomp",
+      "id": 512,
+      "hex": "d8 d8"
+    },
+    {
+      "asm": "fcomp st(1)",
+      "name": "fcomp",
+      "id": 513,
+      "hex": "d8 d9"
+    },
+    {
+      "asm": "fcomp st(2)",
+      "name": "fcomp",
+      "id": 514,
+      "hex": "d8 da"
+    },
+    {
+      "asm": "fcomp st(3)",
+      "name": "fcomp",
+      "id": 515,
+      "hex": "d8 db"
+    },
+    {
+      "asm": "fcomp st(4)",
+      "name": "fcomp",
+      "id": 516,
+      "hex": "d8 dc"
+    },
+    {
+      "asm": "fcomp st(5)",
+      "name": "fcomp",
+      "id": 517,
+      "hex": "d8 dd"
+    },
+    {
+      "asm": "fcomp st(6)",
+      "name": "fcomp",
+      "id": 518,
+      "hex": "d8 de"
+    },
+    {
+      "asm": "fcomp st(7)",
+      "name": "fcomp",
+      "id": 519,
+      "hex": "d8 df"
+    },
+    {
+      "asm": "fadd st(0), st(0)",
+      "name": "fadd",
+      "id": 520,
+      "hex": "d8 c0"
+    },
+    {
+      "asm": "fadd st(0), st(1)",
+      "name": "fadd",
+      "id": 521,
+      "hex": "d8 c1"
+    },
+    {
+      "asm": "fadd st(1), st(0)",
+      "name": "fadd",
+      "id": 522,
+      "hex": "dc c1"
+    },
+    {
+      "asm": "fadd st(0), st(2)",
+      "name": "fadd",
+      "id": 523,
+      "hex": "d8 c2"
+    },
+    {
+      "asm": "fadd st(2), st(0)",
+      "name": "fadd",
+      "id": 524,
+      "hex": "dc c2"
+    },
+    {
+      "asm": "fadd st(0), st(3)",
+      "name": "fadd",
+      "id": 525,
+      "hex": "d8 c3"
+    },
+    {
+      "asm": "fadd st(3), st(0)",
+      "name": "fadd",
+      "id": 526,
+      "hex": "dc c3"
+    },
+    {
+      "asm": "fadd st(0), st(4)",
+      "name": "fadd",
+      "id": 527,
+      "hex": "d8 c4"
+    },
+    {
+      "asm": "fadd st(4), st(0)",
+      "name": "fadd",
+      "id": 528,
+      "hex": "dc c4"
+    },
+    {
+      "asm": "fadd st(0), st(5)",
+      "name": "fadd",
+      "id": 529,
+      "hex": "d8 c5"
+    },
+    {
+      "asm": "fadd st(5), st(0)",
+      "name": "fadd",
+      "id": 530,
+      "hex": "dc c5"
+    },
+    {
+      "asm": "fadd st(0), st(6)",
+      "name": "fadd",
+      "id": 531,
+      "hex": "d8 c6"
+    },
+    {
+      "asm": "fadd st(6), st(0)",
+      "name": "fadd",
+      "id": 532,
+      "hex": "dc c6"
+    },
+    {
+      "asm": "fadd st(0), st(7)",
+      "name": "fadd",
+      "id": 533,
+      "hex": "d8 c7"
+    },
+    {
+      "asm": "fadd st(7), st(0)",
+      "name": "fadd",
+      "id": 534,
+      "hex": "dc c7"
+    },
+    {
+      "asm": "fmul st(0), st(0)",
+      "name": "fmul",
+      "id": 535,
+      "hex": "d8 c8"
+    },
+    {
+      "asm": "fmul st(0), st(1)",
+      "name": "fmul",
+      "id": 536,
+      "hex": "d8 c9"
+    },
+    {
+      "asm": "fmul st(1), st(0)",
+      "name": "fmul",
+      "id": 537,
+      "hex": "dc c9"
+    },
+    {
+      "asm": "fmul st(0), st(2)",
+      "name": "fmul",
+      "id": 538,
+      "hex": "d8 ca"
+    },
+    {
+      "asm": "fmul st(2), st(0)",
+      "name": "fmul",
+      "id": 539,
+      "hex": "dc ca"
+    },
+    {
+      "asm": "fmul st(0), st(3)",
+      "name": "fmul",
+      "id": 540,
+      "hex": "d8 cb"
+    },
+    {
+      "asm": "fmul st(3), st(0)",
+      "name": "fmul",
+      "id": 541,
+      "hex": "dc cb"
+    },
+    {
+      "asm": "fmul st(0), st(4)",
+      "name": "fmul",
+      "id": 542,
+      "hex": "d8 cc"
+    },
+    {
+      "asm": "fmul st(4), st(0)",
+      "name": "fmul",
+      "id": 543,
+      "hex": "dc cc"
+    },
+    {
+      "asm": "fmul st(0), st(5)",
+      "name": "fmul",
+      "id": 544,
+      "hex": "d8 cd"
+    },
+    {
+      "asm": "fmul st(5), st(0)",
+      "name": "fmul",
+      "id": 545,
+      "hex": "dc cd"
+    },
+    {
+      "asm": "fmul st(0), st(6)",
+      "name": "fmul",
+      "id": 546,
+      "hex": "d8 ce"
+    },
+    {
+      "asm": "fmul st(6), st(0)",
+      "name": "fmul",
+      "id": 547,
+      "hex": "dc ce"
+    },
+    {
+      "asm": "fmul st(0), st(7)",
+      "name": "fmul",
+      "id": 548,
+      "hex": "d8 cf"
+    },
+    {
+      "asm": "fmul st(7), st(0)",
+      "name": "fmul",
+      "id": 549,
+      "hex": "dc cf"
+    },
+    {
+      "asm": "fsub st(0), st(0)",
+      "name": "fsub",
+      "id": 550,
+      "hex": "d8 e0"
+    },
+    {
+      "asm": "fsub st(0), st(1)",
+      "name": "fsub",
+      "id": 551,
+      "hex": "d8 e1"
+    },
+    {
+      "asm": "fsub st(1), st(0)",
+      "name": "fsub",
+      "id": 552,
+      "hex": "dc e9"
+    },
+    {
+      "asm": "fsub st(0), st(2)",
+      "name": "fsub",
+      "id": 553,
+      "hex": "d8 e2"
+    },
+    {
+      "asm": "fsub st(2), st(0)",
+      "name": "fsub",
+      "id": 554,
+      "hex": "dc ea"
+    },
+    {
+      "asm": "fsub st(0), st(3)",
+      "name": "fsub",
+      "id": 555,
+      "hex": "d8 e3"
+    },
+    {
+      "asm": "fsub st(3), st(0)",
+      "name": "fsub",
+      "id": 556,
+      "hex": "dc eb"
+    },
+    {
+      "asm": "fsub st(0), st(4)",
+      "name": "fsub",
+      "id": 557,
+      "hex": "d8 e4"
+    },
+    {
+      "asm": "fsub st(4), st(0)",
+      "name": "fsub",
+      "id": 558,
+      "hex": "dc ec"
+    },
+    {
+      "asm": "fsub st(0), st(5)",
+      "name": "fsub",
+      "id": 559,
+      "hex": "d8 e5"
+    },
+    {
+      "asm": "fsub st(5), st(0)",
+      "name": "fsub",
+      "id": 560,
+      "hex": "dc ed"
+    },
+    {
+      "asm": "fsub st(0), st(6)",
+      "name": "fsub",
+      "id": 561,
+      "hex": "d8 e6"
+    },
+    {
+      "asm": "fsub st(6), st(0)",
+      "name": "fsub",
+      "id": 562,
+      "hex": "dc ee"
+    },
+    {
+      "asm": "fsub st(0), st(7)",
+      "name": "fsub",
+      "id": 563,
+      "hex": "d8 e7"
+    },
+    {
+      "asm": "fsub st(7), st(0)",
+      "name": "fsub",
+      "id": 564,
+      "hex": "dc ef"
+    },
+    {
+      "asm": "fsubr st(0), st(0)",
+      "name": "fsubr",
+      "id": 565,
+      "hex": "d8 e8"
+    },
+    {
+      "asm": "fsubr st(0), st(1)",
+      "name": "fsubr",
+      "id": 566,
+      "hex": "d8 e9"
+    },
+    {
+      "asm": "fsubr st(1), st(0)",
+      "name": "fsubr",
+      "id": 567,
+      "hex": "dc e1"
+    },
+    {
+      "asm": "fsubr st(0), st(2)",
+      "name": "fsubr",
+      "id": 568,
+      "hex": "d8 ea"
+    },
+    {
+      "asm": "fsubr st(2), st(0)",
+      "name": "fsubr",
+      "id": 569,
+      "hex": "dc e2"
+    },
+    {
+      "asm": "fsubr st(0), st(3)",
+      "name": "fsubr",
+      "id": 570,
+      "hex": "d8 eb"
+    },
+    {
+      "asm": "fsubr st(3), st(0)",
+      "name": "fsubr",
+      "id": 571,
+      "hex": "dc e3"
+    },
+    {
+      "asm": "fsubr st(0), st(4)",
+      "name": "fsubr",
+      "id": 572,
+      "hex": "d8 ec"
+    },
+    {
+      "asm": "fsubr st(4), st(0)",
+      "name": "fsubr",
+      "id": 573,
+      "hex": "dc e4"
+    },
+    {
+      "asm": "fsubr st(0), st(5)",
+      "name": "fsubr",
+      "id": 574,
+      "hex": "d8 ed"
+    },
+    {
+      "asm": "fsubr st(5), st(0)",
+      "name": "fsubr",
+      "id": 575,
+      "hex": "dc e5"
+    },
+    {
+      "asm": "fsubr st(0), st(6)",
+      "name": "fsubr",
+      "id": 576,
+      "hex": "d8 ee"
+    },
+    {
+      "asm": "fsubr st(6), st(0)",
+      "name": "fsubr",
+      "id": 577,
+      "hex": "dc e6"
+    },
+    {
+      "asm": "fsubr st(0), st(7)",
+      "name": "fsubr",
+      "id": 578,
+      "hex": "d8 ef"
+    },
+    {
+      "asm": "fsubr st(7), st(0)",
+      "name": "fsubr",
+      "id": 579,
+      "hex": "dc e7"
+    },
+    {
+      "asm": "fdiv st(0), st(0)",
+      "name": "fdiv",
+      "id": 580,
+      "hex": "d8 f0"
+    },
+    {
+      "asm": "fdiv st(0), st(1)",
+      "name": "fdiv",
+      "id": 581,
+      "hex": "d8 f1"
+    },
+    {
+      "asm": "fdiv st(1), st(0)",
+      "name": "fdiv",
+      "id": 582,
+      "hex": "dc f9"
+    },
+    {
+      "asm": "fdiv st(0), st(2)",
+      "name": "fdiv",
+      "id": 583,
+      "hex": "d8 f2"
+    },
+    {
+      "asm": "fdiv st(2), st(0)",
+      "name": "fdiv",
+      "id": 584,
+      "hex": "dc fa"
+    },
+    {
+      "asm": "fdiv st(0), st(3)",
+      "name": "fdiv",
+      "id": 585,
+      "hex": "d8 f3"
+    },
+    {
+      "asm": "fdiv st(3), st(0)",
+      "name": "fdiv",
+      "id": 586,
+      "hex": "dc fb"
+    },
+    {
+      "asm": "fdiv st(0), st(4)",
+      "name": "fdiv",
+      "id": 587,
+      "hex": "d8 f4"
+    },
+    {
+      "asm": "fdiv st(4), st(0)",
+      "name": "fdiv",
+      "id": 588,
+      "hex": "dc fc"
+    },
+    {
+      "asm": "fdiv st(0), st(5)",
+      "name": "fdiv",
+      "id": 589,
+      "hex": "d8 f5"
+    },
+    {
+      "asm": "fdiv st(5), st(0)",
+      "name": "fdiv",
+      "id": 590,
+      "hex": "dc fd"
+    },
+    {
+      "asm": "fdiv st(0), st(6)",
+      "name": "fdiv",
+      "id": 591,
+      "hex": "d8 f6"
+    },
+    {
+      "asm": "fdiv st(6), st(0)",
+      "name": "fdiv",
+      "id": 592,
+      "hex": "dc fe"
+    },
+    {
+      "asm": "fdiv st(0), st(7)",
+      "name": "fdiv",
+      "id": 593,
+      "hex": "d8 f7"
+    },
+    {
+      "asm": "fdiv st(7), st(0)",
+      "name": "fdiv",
+      "id": 594,
+      "hex": "dc ff"
+    },
+    {
+      "asm": "fdivr st(0), st(0)",
+      "name": "fdivr",
+      "id": 595,
+      "hex": "d8 f8"
+    },
+    {
+      "asm": "fdivr st(0), st(1)",
+      "name": "fdivr",
+      "id": 596,
+      "hex": "d8 f9"
+    },
+    {
+      "asm": "fdivr st(1), st(0)",
+      "name": "fdivr",
+      "id": 597,
+      "hex": "dc f1"
+    },
+    {
+      "asm": "fdivr st(0), st(2)",
+      "name": "fdivr",
+      "id": 598,
+      "hex": "d8 fa"
+    },
+    {
+      "asm": "fdivr st(2), st(0)",
+      "name": "fdivr",
+      "id": 599,
+      "hex": "dc f2"
+    },
+    {
+      "asm": "fdivr st(0), st(3)",
+      "name": "fdivr",
+      "id": 600,
+      "hex": "d8 fb"
+    },
+    {
+      "asm": "fdivr st(3), st(0)",
+      "name": "fdivr",
+      "id": 601,
+      "hex": "dc f3"
+    },
+    {
+      "asm": "fdivr st(0), st(4)",
+      "name": "fdivr",
+      "id": 602,
+      "hex": "d8 fc"
+    },
+    {
+      "asm": "fdivr st(4), st(0)",
+      "name": "fdivr",
+      "id": 603,
+      "hex": "dc f4"
+    },
+    {
+      "asm": "fdivr st(0), st(5)",
+      "name": "fdivr",
+      "id": 604,
+      "hex": "d8 fd"
+    },
+    {
+      "asm": "fdivr st(5), st(0)",
+      "name": "fdivr",
+      "id": 605,
+      "hex": "dc f5"
+    },
+    {
+      "asm": "fdivr st(0), st(6)",
+      "name": "fdivr",
+      "id": 606,
+      "hex": "d8 fe"
+    },
+    {
+      "asm": "fdivr st(6), st(0)",
+      "name": "fdivr",
+      "id": 607,
+      "hex": "dc f6"
+    },
+    {
+      "asm": "fdivr st(0), st(7)",
+      "name": "fdivr",
+      "id": 608,
+      "hex": "d8 ff"
+    },
+    {
+      "asm": "fdivr st(7), st(0)",
+      "name": "fdivr",
+      "id": 609,
+      "hex": "dc f7"
+    },
+    {
+      "asm": "faddp st(0), st(0)",
+      "name": "faddp",
+      "id": 610,
+      "hex": "de c0"
+    },
+    {
+      "asm": "faddp st(1), st(0)",
+      "name": "faddp",
+      "id": 611,
+      "hex": "de c1"
+    },
+    {
+      "asm": "faddp st(2), st(0)",
+      "name": "faddp",
+      "id": 612,
+      "hex": "de c2"
+    },
+    {
+      "asm": "faddp st(3), st(0)",
+      "name": "faddp",
+      "id": 613,
+      "hex": "de c3"
+    },
+    {
+      "asm": "faddp st(4), st(0)",
+      "name": "faddp",
+      "id": 614,
+      "hex": "de c4"
+    },
+    {
+      "asm": "faddp st(5), st(0)",
+      "name": "faddp",
+      "id": 615,
+      "hex": "de c5"
+    },
+    {
+      "asm": "faddp st(6), st(0)",
+      "name": "faddp",
+      "id": 616,
+      "hex": "de c6"
+    },
+    {
+      "asm": "faddp st(7), st(0)",
+      "name": "faddp",
+      "id": 617,
+      "hex": "de c7"
+    },
+    {
+      "asm": "fmulp st(0), st(0)",
+      "name": "fmulp",
+      "id": 618,
+      "hex": "de c8"
+    },
+    {
+      "asm": "fmulp st(1), st(0)",
+      "name": "fmulp",
+      "id": 619,
+      "hex": "de c9"
+    },
+    {
+      "asm": "fmulp st(2), st(0)",
+      "name": "fmulp",
+      "id": 620,
+      "hex": "de ca"
+    },
+    {
+      "asm": "fmulp st(3), st(0)",
+      "name": "fmulp",
+      "id": 621,
+      "hex": "de cb"
+    },
+    {
+      "asm": "fmulp st(4), st(0)",
+      "name": "fmulp",
+      "id": 622,
+      "hex": "de cc"
+    },
+    {
+      "asm": "fmulp st(5), st(0)",
+      "name": "fmulp",
+      "id": 623,
+      "hex": "de cd"
+    },
+    {
+      "asm": "fmulp st(6), st(0)",
+      "name": "fmulp",
+      "id": 624,
+      "hex": "de ce"
+    },
+    {
+      "asm": "fmulp st(7), st(0)",
+      "name": "fmulp",
+      "id": 625,
+      "hex": "de cf"
+    },
+    {
+      "asm": "fsubp st(0), st(0)",
+      "name": "fsubp",
+      "id": 626,
+      "hex": "de e8"
+    },
+    {
+      "asm": "fsubp st(1), st(0)",
+      "name": "fsubp",
+      "id": 627,
+      "hex": "de e9"
+    },
+    {
+      "asm": "fsubp st(2), st(0)",
+      "name": "fsubp",
+      "id": 628,
+      "hex": "de ea"
+    },
+    {
+      "asm": "fsubp st(3), st(0)",
+      "name": "fsubp",
+      "id": 629,
+      "hex": "de eb"
+    },
+    {
+      "asm": "fsubp st(4), st(0)",
+      "name": "fsubp",
+      "id": 630,
+      "hex": "de ec"
+    },
+    {
+      "asm": "fsubp st(5), st(0)",
+      "name": "fsubp",
+      "id": 631,
+      "hex": "de ed"
+    },
+    {
+      "asm": "fsubp st(6), st(0)",
+      "name": "fsubp",
+      "id": 632,
+      "hex": "de ee"
+    },
+    {
+      "asm": "fsubp st(7), st(0)",
+      "name": "fsubp",
+      "id": 633,
+      "hex": "de ef"
+    },
+    {
+      "asm": "fsubrp st(0), st(0)",
+      "name": "fsubrp",
+      "id": 634,
+      "hex": "de e0"
+    },
+    {
+      "asm": "fsubrp st(1), st(0)",
+      "name": "fsubrp",
+      "id": 635,
+      "hex": "de e1"
+    },
+    {
+      "asm": "fsubrp st(2), st(0)",
+      "name": "fsubrp",
+      "id": 636,
+      "hex": "de e2"
+    },
+    {
+      "asm": "fsubrp st(3), st(0)",
+      "name": "fsubrp",
+      "id": 637,
+      "hex": "de e3"
+    },
+    {
+      "asm": "fsubrp st(4), st(0)",
+      "name": "fsubrp",
+      "id": 638,
+      "hex": "de e4"
+    },
+    {
+      "asm": "fsubrp st(5), st(0)",
+      "name": "fsubrp",
+      "id": 639,
+      "hex": "de e5"
+    },
+    {
+      "asm": "fsubrp st(6), st(0)",
+      "name": "fsubrp",
+      "id": 640,
+      "hex": "de e6"
+    },
+    {
+      "asm": "fsubrp st(7), st(0)",
+      "name": "fsubrp",
+      "id": 641,
+      "hex": "de e7"
+    },
+    {
+      "asm": "fdivp st(0), st(0)",
+      "name": "fdivp",
+      "id": 642,
+      "hex": "de f8"
+    },
+    {
+      "asm": "fdivp st(1), st(0)",
+      "name": "fdivp",
+      "id": 643,
+      "hex": "de f9"
+    },
+    {
+      "asm": "fdivp st(2), st(0)",
+      "name": "fdivp",
+      "id": 644,
+      "hex": "de fa"
+    },
+    {
+      "asm": "fdivp st(3), st(0)",
+      "name": "fdivp",
+      "id": 645,
+      "hex": "de fb"
+    },
+    {
+      "asm": "fdivp st(4), st(0)",
+      "name": "fdivp",
+      "id": 646,
+      "hex": "de fc"
+    },
+    {
+      "asm": "fdivp st(5), st(0)",
+      "name": "fdivp",
+      "id": 647,
+      "hex": "de fd"
+    },
+    {
+      "asm": "fdivp st(6), st(0)",
+      "name": "fdivp",
+      "id": 648,
+      "hex": "de fe"
+    },
+    {
+      "asm": "fdivp st(7), st(0)",
+      "name": "fdivp",
+      "id": 649,
+      "hex": "de ff"
+    },
+    {
+      "asm": "fdivrp st(0), st(0)",
+      "name": "fdivrp",
+      "id": 650,
+      "hex": "de f0"
+    },
+    {
+      "asm": "fdivrp st(1), st(0)",
+      "name": "fdivrp",
+      "id": 651,
+      "hex": "de f1"
+    },
+    {
+      "asm": "fdivrp st(2), st(0)",
+      "name": "fdivrp",
+      "id": 652,
+      "hex": "de f2"
+    },
+    {
+      "asm": "fdivrp st(3), st(0)",
+      "name": "fdivrp",
+      "id": 653,
+      "hex": "de f3"
+    },
+    {
+      "asm": "fdivrp st(4), st(0)",
+      "name": "fdivrp",
+      "id": 654,
+      "hex": "de f4"
+    },
+    {
+      "asm": "fdivrp st(5), st(0)",
+      "name": "fdivrp",
+      "id": 655,
+      "hex": "de f5"
+    },
+    {
+      "asm": "fdivrp st(6), st(0)",
+      "name": "fdivrp",
+      "id": 656,
+      "hex": "de f6"
+    },
+    {
+      "asm": "fdivrp st(7), st(0)",
+      "name": "fdivrp",
+      "id": 657,
+      "hex": "de f7"
+    },
+    {
+      "asm": "fcmovb st(0), st(0)",
+      "name": "fcmovb",
+      "id": 658,
+      "hex": "da c0"
+    },
+    {
+      "asm": "fcmovb st(0), st(1)",
+      "name": "fcmovb",
+      "id": 659,
+      "hex": "da c1"
+    },
+    {
+      "asm": "fcmovb st(0), st(2)",
+      "name": "fcmovb",
+      "id": 660,
+      "hex": "da c2"
+    },
+    {
+      "asm": "fcmovb st(0), st(3)",
+      "name": "fcmovb",
+      "id": 661,
+      "hex": "da c3"
+    },
+    {
+      "asm": "fcmovb st(0), st(4)",
+      "name": "fcmovb",
+      "id": 662,
+      "hex": "da c4"
+    },
+    {
+      "asm": "fcmovb st(0), st(5)",
+      "name": "fcmovb",
+      "id": 663,
+      "hex": "da c5"
+    },
+    {
+      "asm": "fcmovb st(0), st(6)",
+      "name": "fcmovb",
+      "id": 664,
+      "hex": "da c6"
+    },
+    {
+      "asm": "fcmovb st(0), st(7)",
+      "name": "fcmovb",
+      "id": 665,
+      "hex": "da c7"
+    },
+    {
+      "asm": "fcmove st(0), st(0)",
+      "name": "fcmove",
+      "id": 666,
+      "hex": "da c8"
+    },
+    {
+      "asm": "fcmove st(0), st(1)",
+      "name": "fcmove",
+      "id": 667,
+      "hex": "da c9"
+    },
+    {
+      "asm": "fcmove st(0), st(2)",
+      "name": "fcmove",
+      "id": 668,
+      "hex": "da ca"
+    },
+    {
+      "asm": "fcmove st(0), st(3)",
+      "name": "fcmove",
+      "id": 669,
+      "hex": "da cb"
+    },
+    {
+      "asm": "fcmove st(0), st(4)",
+      "name": "fcmove",
+      "id": 670,
+      "hex": "da cc"
+    },
+    {
+      "asm": "fcmove st(0), st(5)",
+      "name": "fcmove",
+      "id": 671,
+      "hex": "da cd"
+    },
+    {
+      "asm": "fcmove st(0), st(6)",
+      "name": "fcmove",
+      "id": 672,
+      "hex": "da ce"
+    },
+    {
+      "asm": "fcmove st(0), st(7)",
+      "name": "fcmove",
+      "id": 673,
+      "hex": "da cf"
+    },
+    {
+      "asm": "fcmovbe st(0), st(0)",
+      "name": "fcmovbe",
+      "id": 674,
+      "hex": "da d0"
+    },
+    {
+      "asm": "fcmovbe st(0), st(1)",
+      "name": "fcmovbe",
+      "id": 675,
+      "hex": "da d1"
+    },
+    {
+      "asm": "fcmovbe st(0), st(2)",
+      "name": "fcmovbe",
+      "id": 676,
+      "hex": "da d2"
+    },
+    {
+      "asm": "fcmovbe st(0), st(3)",
+      "name": "fcmovbe",
+      "id": 677,
+      "hex": "da d3"
+    },
+    {
+      "asm": "fcmovbe st(0), st(4)",
+      "name": "fcmovbe",
+      "id": 678,
+      "hex": "da d4"
+    },
+    {
+      "asm": "fcmovbe st(0), st(5)",
+      "name": "fcmovbe",
+      "id": 679,
+      "hex": "da d5"
+    },
+    {
+      "asm": "fcmovbe st(0), st(6)",
+      "name": "fcmovbe",
+      "id": 680,
+      "hex": "da d6"
+    },
+    {
+      "asm": "fcmovbe st(0), st(7)",
+      "name": "fcmovbe",
+      "id": 681,
+      "hex": "da d7"
+    },
+    {
+      "asm": "fcmovu st(0), st(0)",
+      "name": "fcmovu",
+      "id": 682,
+      "hex": "da d8"
+    },
+    {
+      "asm": "fcmovu st(0), st(1)",
+      "name": "fcmovu",
+      "id": 683,
+      "hex": "da d9"
+    },
+    {
+      "asm": "fcmovu st(0), st(2)",
+      "name": "fcmovu",
+      "id": 684,
+      "hex": "da da"
+    },
+    {
+      "asm": "fcmovu st(0), st(3)",
+      "name": "fcmovu",
+      "id": 685,
+      "hex": "da db"
+    },
+    {
+      "asm": "fcmovu st(0), st(4)",
+      "name": "fcmovu",
+      "id": 686,
+      "hex": "da dc"
+    },
+    {
+      "asm": "fcmovu st(0), st(5)",
+      "name": "fcmovu",
+      "id": 687,
+      "hex": "da dd"
+    },
+    {
+      "asm": "fcmovu st(0), st(6)",
+      "name": "fcmovu",
+      "id": 688,
+      "hex": "da de"
+    },
+    {
+      "asm": "fcmovu st(0), st(7)",
+      "name": "fcmovu",
+      "id": 689,
+      "hex": "da df"
+    },
+    {
+      "asm": "fcmovnb st(0), st(0)",
+      "name": "fcmovnb",
+      "id": 690,
+      "hex": "db c0"
+    },
+    {
+      "asm": "fcmovnb st(0), st(1)",
+      "name": "fcmovnb",
+      "id": 691,
+      "hex": "db c1"
+    },
+    {
+      "asm": "fcmovnb st(0), st(2)",
+      "name": "fcmovnb",
+      "id": 692,
+      "hex": "db c2"
+    },
+    {
+      "asm": "fcmovnb st(0), st(3)",
+      "name": "fcmovnb",
+      "id": 693,
+      "hex": "db c3"
+    },
+    {
+      "asm": "fcmovnb st(0), st(4)",
+      "name": "fcmovnb",
+      "id": 694,
+      "hex": "db c4"
+    },
+    {
+      "asm": "fcmovnb st(0), st(5)",
+      "name": "fcmovnb",
+      "id": 695,
+      "hex": "db c5"
+    },
+    {
+      "asm": "fcmovnb st(0), st(6)",
+      "name": "fcmovnb",
+      "id": 696,
+      "hex": "db c6"
+    },
+    {
+      "asm": "fcmovnb st(0), st(7)",
+      "name": "fcmovnb",
+      "id": 697,
+      "hex": "db c7"
+    },
+    {
+      "asm": "fcmovne st(0), st(0)",
+      "name": "fcmovne",
+      "id": 698,
+      "hex": "db c8"
+    },
+    {
+      "asm": "fcmovne st(0), st(1)",
+      "name": "fcmovne",
+      "id": 699,
+      "hex": "db c9"
+    },
+    {
+      "asm": "fcmovne st(0), st(2)",
+      "name": "fcmovne",
+      "id": 700,
+      "hex": "db ca"
+    },
+    {
+      "asm": "fcmovne st(0), st(3)",
+      "name": "fcmovne",
+      "id": 701,
+      "hex": "db cb"
+    },
+    {
+      "asm": "fcmovne st(0), st(4)",
+      "name": "fcmovne",
+      "id": 702,
+      "hex": "db cc"
+    },
+    {
+      "asm": "fcmovne st(0), st(5)",
+      "name": "fcmovne",
+      "id": 703,
+      "hex": "db cd"
+    },
+    {
+      "asm": "fcmovne st(0), st(6)",
+      "name": "fcmovne",
+      "id": 704,
+      "hex": "db ce"
+    },
+    {
+      "asm": "fcmovne st(0), st(7)",
+      "name": "fcmovne",
+      "id": 705,
+      "hex": "db cf"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(0)",
+      "name": "fcmovnbe",
+      "id": 706,
+      "hex": "db d0"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(1)",
+      "name": "fcmovnbe",
+      "id": 707,
+      "hex": "db d1"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(2)",
+      "name": "fcmovnbe",
+      "id": 708,
+      "hex": "db d2"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(3)",
+      "name": "fcmovnbe",
+      "id": 709,
+      "hex": "db d3"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(4)",
+      "name": "fcmovnbe",
+      "id": 710,
+      "hex": "db d4"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(5)",
+      "name": "fcmovnbe",
+      "id": 711,
+      "hex": "db d5"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(6)",
+      "name": "fcmovnbe",
+      "id": 712,
+      "hex": "db d6"
+    },
+    {
+      "asm": "fcmovnbe st(0), st(7)",
+      "name": "fcmovnbe",
+      "id": 713,
+      "hex": "db d7"
+    },
+    {
+      "asm": "fcmovnu st(0), st(0)",
+      "name": "fcmovnu",
+      "id": 714,
+      "hex": "db d8"
+    },
+    {
+      "asm": "fcmovnu st(0), st(1)",
+      "name": "fcmovnu",
+      "id": 715,
+      "hex": "db d9"
+    },
+    {
+      "asm": "fcmovnu st(0), st(2)",
+      "name": "fcmovnu",
+      "id": 716,
+      "hex": "db da"
+    },
+    {
+      "asm": "fcmovnu st(0), st(3)",
+      "name": "fcmovnu",
+      "id": 717,
+      "hex": "db db"
+    },
+    {
+      "asm": "fcmovnu st(0), st(4)",
+      "name": "fcmovnu",
+      "id": 718,
+      "hex": "db dc"
+    },
+    {
+      "asm": "fcmovnu st(0), st(5)",
+      "name": "fcmovnu",
+      "id": 719,
+      "hex": "db dd"
+    },
+    {
+      "asm": "fcmovnu st(0), st(6)",
+      "name": "fcmovnu",
+      "id": 720,
+      "hex": "db de"
+    },
+    {
+      "asm": "fcmovnu st(0), st(7)",
+      "name": "fcmovnu",
+      "id": 721,
+      "hex": "db df"
+    },
+    {
+      "asm": "fucomi st(0), st(0)",
+      "name": "fucomi",
+      "id": 722,
+      "hex": "db e8"
+    },
+    {
+      "asm": "fucomi st(0), st(1)",
+      "name": "fucomi",
+      "id": 723,
+      "hex": "db e9"
+    },
+    {
+      "asm": "fucomi st(0), st(2)",
+      "name": "fucomi",
+      "id": 724,
+      "hex": "db ea"
+    },
+    {
+      "asm": "fucomi st(0), st(3)",
+      "name": "fucomi",
+      "id": 725,
+      "hex": "db eb"
+    },
+    {
+      "asm": "fucomi st(0), st(4)",
+      "name": "fucomi",
+      "id": 726,
+      "hex": "db ec"
+    },
+    {
+      "asm": "fucomi st(0), st(5)",
+      "name": "fucomi",
+      "id": 727,
+      "hex": "db ed"
+    },
+    {
+      "asm": "fucomi st(0), st(6)",
+      "name": "fucomi",
+      "id": 728,
+      "hex": "db ee"
+    },
+    {
+      "asm": "fucomi st(0), st(7)",
+      "name": "fucomi",
+      "id": 729,
+      "hex": "db ef"
+    },
+    {
+      "asm": "fcomi st(0), st(0)",
+      "name": "fcomi",
+      "id": 730,
+      "hex": "db f0"
+    },
+    {
+      "asm": "fcomi st(0), st(1)",
+      "name": "fcomi",
+      "id": 731,
+      "hex": "db f1"
+    },
+    {
+      "asm": "fcomi st(0), st(2)",
+      "name": "fcomi",
+      "id": 732,
+      "hex": "db f2"
+    },
+    {
+      "asm": "fcomi st(0), st(3)",
+      "name": "fcomi",
+      "id": 733,
+      "hex": "db f3"
+    },
+    {
+      "asm": "fcomi st(0), st(4)",
+      "name": "fcomi",
+      "id": 734,
+      "hex": "db f4"
+    },
+    {
+      "asm": "fcomi st(0), st(5)",
+      "name": "fcomi",
+      "id": 735,
+      "hex": "db f5"
+    },
+    {
+      "asm": "fcomi st(0), st(6)",
+      "name": "fcomi",
+      "id": 736,
+      "hex": "db f6"
+    },
+    {
+      "asm": "fcomi st(0), st(7)",
+      "name": "fcomi",
+      "id": 737,
+      "hex": "db f7"
+    },
+    {
+      "asm": "fucomip st(0), st(0)",
+      "name": "fucomip",
+      "id": 738,
+      "hex": "df e8"
+    },
+    {
+      "asm": "fucomip st(0), st(1)",
+      "name": "fucomip",
+      "id": 739,
+      "hex": "df e9"
+    },
+    {
+      "asm": "fucomip st(0), st(2)",
+      "name": "fucomip",
+      "id": 740,
+      "hex": "df ea"
+    },
+    {
+      "asm": "fucomip st(0), st(3)",
+      "name": "fucomip",
+      "id": 741,
+      "hex": "df eb"
+    },
+    {
+      "asm": "fucomip st(0), st(4)",
+      "name": "fucomip",
+      "id": 742,
+      "hex": "df ec"
+    },
+    {
+      "asm": "fucomip st(0), st(5)",
+      "name": "fucomip",
+      "id": 743,
+      "hex": "df ed"
+    },
+    {
+      "asm": "fucomip st(0), st(6)",
+      "name": "fucomip",
+      "id": 744,
+      "hex": "df ee"
+    },
+    {
+      "asm": "fucomip st(0), st(7)",
+      "name": "fucomip",
+      "id": 745,
+      "hex": "df ef"
+    },
+    {
+      "asm": "fcomip st(0), st(0)",
+      "name": "fcomip",
+      "id": 746,
+      "hex": "df f0"
+    },
+    {
+      "asm": "fcomip st(0), st(1)",
+      "name": "fcomip",
+      "id": 747,
+      "hex": "df f1"
+    },
+    {
+      "asm": "fcomip st(0), st(2)",
+      "name": "fcomip",
+      "id": 748,
+      "hex": "df f2"
+    },
+    {
+      "asm": "fcomip st(0), st(3)",
+      "name": "fcomip",
+      "id": 749,
+      "hex": "df f3"
+    },
+    {
+      "asm": "fcomip st(0), st(4)",
+      "name": "fcomip",
+      "id": 750,
+      "hex": "df f4"
+    },
+    {
+      "asm": "fcomip st(0), st(5)",
+      "name": "fcomip",
+      "id": 751,
+      "hex": "df f5"
+    },
+    {
+      "asm": "fcomip st(0), st(6)",
+      "name": "fcomip",
+      "id": 752,
+      "hex": "df f6"
+    },
+    {
+      "asm": "fcomip st(0), st(7)",
+      "name": "fcomip",
+      "id": 753,
+      "hex": "df f7"
+    },
+    {
+      "asm": "fchs",
+      "name": "fchs",
+      "id": 754,
+      "hex": "d9 e0"
+    },
+    {
+      "asm": "fabs",
+      "name": "fabs",
+      "id": 755,
+      "hex": "d9 e1"
+    },
+    {
+      "asm": "ftst",
+      "name": "ftst",
+      "id": 756,
+      "hex": "d9 e4"
+    },
+    {
+      "asm": "fxam",
+      "name": "fxam",
+      "id": 757,
+      "hex": "d9 e5"
+    },
+    {
+      "asm": "fld1",
+      "name": "fld1",
+      "id": 758,
+      "hex": "d9 e8"
+    },
+    {
+      "asm": "fldl2t",
+      "name": "fldl2t",
+      "id": 759,
+      "hex": "d9 e9"
+    },
+    {
+      "asm": "fldl2e",
+      "name": "fldl2e",
+      "id": 760,
+      "hex": "d9 ea"
+    },
+    {
+      "asm": "fldpi",
+      "name": "fldpi",
+      "id": 761,
+      "hex": "d9 eb"
+    },
+    {
+      "asm": "fldlg2",
+      "name": "fldlg2",
+      "id": 762,
+      "hex": "d9 ec"
+    },
+    {
+      "asm": "fldln2",
+      "name": "fldln2",
+      "id": 763,
+      "hex": "d9 ed"
+    },
+    {
+      "asm": "fldz",
+      "name": "fldz",
+      "id": 764,
+      "hex": "d9 ee"
+    },
+    {
+      "asm": "f2xm1",
+      "name": "f2xm1",
+      "id": 765,
+      "hex": "d9 f0"
+    },
+    {
+      "asm": "fyl2x",
+      "name": "fyl2x",
+      "id": 766,
+      "hex": "d9 f1"
+    },
+    {
+      "asm": "fptan",
+      "name": "fptan",
+      "id": 767,
+      "hex": "d9 f2"
+    },
+    {
+      "asm": "fpatan",
+      "name": "fpatan",
+      "id": 768,
+      "hex": "d9 f3"
+    },
+    {
+      "asm": "fxtract",
+      "name": "fxtract",
+      "id": 769,
+      "hex": "d9 f4"
+    },
+    {
+      "asm": "fprem1",
+      "name": "fprem1",
+      "id": 770,
+      "hex": "d9 f5"
+    },
+    {
+      "asm": "fdecstp",
+      "name": "fdecstp",
+      "id": 771,
+      "hex": "d9 f6"
+    },
+    {
+      "asm": "fincstp",
+      "name": "fincstp",
+      "id": 772,
+      "hex": "d9 f7"
+    },
+    {
+      "asm": "fprem",
+      "name": "fprem",
+      "id": 773,
+      "hex": "d9 f8"
+    },
+    {
+      "asm": "fyl2xp1",
+      "name": "fyl2xp1",
+      "id": 774,
+      "hex": "d9 f9"
+    },
+    {
+      "asm": "fsqrt",
+      "name": "fsqrt",
+      "id": 775,
+      "hex": "d9 fa"
+    },
+    {
+      "asm": "fsincos",
+      "name": "fsincos",
+      "id": 776,
+      "hex": "d9 fb"
+    },
+    {
+      "asm": "frndint",
+      "name": "frndint",
+      "id": 777,
+      "hex": "d9 fc"
+    },
+    {
+      "asm": "fscale",
+      "name": "fscale",
+      "id": 778,
+      "hex": "d9 fd"
+    },
+    {
+      "asm": "fsin",
+      "name": "fsin",
+      "id": 779,
+      "hex": "d9 fe"
+    },
+    {
+      "asm": "fcos",
+      "name": "fcos",
+      "id": 780,
+      "hex": "d9 ff"
+    },
+    {
+      "asm": "fnop",
+      "name": "fnop",
+      "id": 781,
+      "hex": "d9 d0"
+    },
+    {
+      "asm": "fnclex",
+      "name": "fnclex",
+      "id": 782,
+      "hex": "db e2"
+    },
+    {
+      "asm": "fninit",
+      "name": "fninit",
+      "id": 783,
+      "hex": "db e3"
+    },
+    {
+      "asm": "fucompp",
+      "name": "fucompp",
+      "id": 784,
+      "hex": "da e9"
+    },
+    {
+      "asm": "fcompp",
+      "name": "fcompp",
+      "id": 785,
+      "hex": "de d9"
+    },
+    {
+      "asm": "fnstsw ax",
+      "name": "fnstsw",
+      "id": 786,
+      "hex": "df e0"
+    },
+    {
+      "asm": "clts",
+      "name": "clts",
+      "id": 787,
+      "hex": "0f 06"
+    },
+    {
+      "asm": "invd",
+      "name": "invd",
+      "id": 788,
+      "hex": "0f 08"
+    },
+    {
+      "asm": "wbinvd",
+      "name": "wbinvd",
+      "id": 789,
+      "hex": "0f 09"
+    },
+    {
+      "asm": "ud2",
+      "name": "ud2",
+      "id": 790,
+      "hex": "0f 0b"
+    },
+    {
+      "asm": "lfence",
+      "name": "lfence",
+      "id": 791,
+      "hex": "0f ae e8"
+    },
+    {
+      "asm": "mfence",
+      "name": "mfence",
+      "id": 792,
+      "hex": "0f ae f0"
+    },
+    {
+      "asm": "sfence",
+      "name": "sfence",
+      "id": 793,
+      "hex": "0f ae f8"
+    },
+    {
+      "asm": "sldt ax",
+      "name": "sldt",
+      "id": 794,
+      "hex": "66 0f 00 c0"
+    },
+    {
+      "asm": "sldt cx",
+      "name": "sldt",
+      "id": 795,
+      "hex": "66 0f 00 c1"
+    },
+    {
+      "asm": "sldt dx",
+      "name": "sldt",
+      "id": 796,
+      "hex": "66 0f 00 c2"
+    },
+    {
+      "asm": "sldt bx",
+      "name": "sldt",
+      "id": 797,
+      "hex": "66 0f 00 c3"
+    },
+    {
+      "asm": "sldt sp",
+      "name": "sldt",
+      "id": 798,
+      "hex": "66 0f 00 c4"
+    },
+    {
+      "asm": "sldt bp",
+      "name": "sldt",
+      "id": 799,
+      "hex": "66 0f 00 c5"
+    },
+    {
+      "asm": "sldt si",
+      "name": "sldt",
+      "id": 800,
+      "hex": "66 0f 00 c6"
+    },
+    {
+      "asm": "sldt di",
+      "name": "sldt",
+      "id": 801,
+      "hex": "66 0f 00 c7"
+    },
+    {
+      "asm": "sldt word ptr [eax]",
+      "name": "sldt",
+      "id": 802,
+      "hex": "0f 00 00"
+    },
+    {
+      "asm": "sldt word ptr [ebp+0x14]",
+      "name": "sldt",
+      "id": 803,
+      "hex": "0f 00 45 14"
+    },
+    {
+      "asm": "sldt word ptr [ebx+ecx*4+0x38]",
+      "name": "sldt",
+      "id": 804,
+      "hex": "0f 00 44 8b 38"
+    },
+    {
+      "asm": "sldt word ptr [0x12345678]",
+      "name": "sldt",
+      "id": 805,
+      "hex": "0f 00 05 78 56 34 12"
+    },
+    {
+      "asm": "sldt word ptr [esi+edi*2-0x10]",
+      "name": "sldt",
+      "id": 806,
+      "hex": "0f 00 44 7e f0"
+    },
+    {
+      "asm": "sldt word ptr fs:[edx+eax*8+0x24]",
+      "name": "sldt",
+      "id": 807,
+      "hex": "64 0f 00 44 c2 24"
+    },
+    {
+      "asm": "sldt word ptr [bx+si+0x20]",
+      "name": "sldt",
+      "id": 808,
+      "hex": "67 0f 00 40 20"
+    },
+    {
+      "asm": "sldt word ptr [bp+di-0x10]",
+      "name": "sldt",
+      "id": 809,
+      "hex": "67 0f 00 43 f0"
+    },
+    {
+      "asm": "str ax",
+      "name": "str",
+      "id": 810,
+      "hex": "66 0f 00 c8"
+    },
+    {
+      "asm": "str cx",
+      "name": "str",
+      "id": 811,
+      "hex": "66 0f 00 c9"
+    },
+    {
+      "asm": "str dx",
+      "name": "str",
+      "id": 812,
+      "hex": "66 0f 00 ca"
+    },
+    {
+      "asm": "str bx",
+      "name": "str",
+      "id": 813,
+      "hex": "66 0f 00 cb"
+    },
+    {
+      "asm": "str sp",
+      "name": "str",
+      "id": 814,
+      "hex": "66 0f 00 cc"
+    },
+    {
+      "asm": "str bp",
+      "name": "str",
+      "id": 815,
+      "hex": "66 0f 00 cd"
+    },
+    {
+      "asm": "str si",
+      "name": "str",
+      "id": 816,
+      "hex": "66 0f 00 ce"
+    },
+    {
+      "asm": "str di",
+      "name": "str",
+      "id": 817,
+      "hex": "66 0f 00 cf"
+    },
+    {
+      "asm": "str word ptr [eax]",
+      "name": "str",
+      "id": 818,
+      "hex": "0f 00 08"
+    },
+    {
+      "asm": "str word ptr [ebp+0x14]",
+      "name": "str",
+      "id": 819,
+      "hex": "0f 00 4d 14"
+    },
+    {
+      "asm": "str word ptr [ebx+ecx*4+0x38]",
+      "name": "str",
+      "id": 820,
+      "hex": "0f 00 4c 8b 38"
+    },
+    {
+      "asm": "str word ptr [0x12345678]",
+      "name": "str",
+      "id": 821,
+      "hex": "0f 00 0d 78 56 34 12"
+    },
+    {
+      "asm": "str word ptr [esi+edi*2-0x10]",
+      "name": "str",
+      "id": 822,
+      "hex": "0f 00 4c 7e f0"
+    },
+    {
+      "asm": "str word ptr fs:[edx+eax*8+0x24]",
+      "name": "str",
+      "id": 823,
+      "hex": "64 0f 00 4c c2 24"
+    },
+    {
+      "asm": "str word ptr [bx+si+0x20]",
+      "name": "str",
+      "id": 824,
+      "hex": "67 0f 00 48 20"
+    },
+    {
+      "asm": "str word ptr [bp+di-0x10]",
+      "name": "str",
+      "id": 825,
+      "hex": "67 0f 00 4b f0"
+    },
+    {
+      "asm": "lldt ax",
+      "name": "lldt",
+      "id": 826,
+      "hex": "0f 00 d0"
+    },
+    {
+      "asm": "lldt cx",
+      "name": "lldt",
+      "id": 827,
+      "hex": "0f 00 d1"
+    },
+    {
+      "asm": "lldt dx",
+      "name": "lldt",
+      "id": 828,
+      "hex": "0f 00 d2"
+    },
+    {
+      "asm": "lldt bx",
+      "name": "lldt",
+      "id": 829,
+      "hex": "0f 00 d3"
+    },
+    {
+      "asm": "lldt sp",
+      "name": "lldt",
+      "id": 830,
+      "hex": "0f 00 d4"
+    },
+    {
+      "asm": "lldt bp",
+      "name": "lldt",
+      "id": 831,
+      "hex": "0f 00 d5"
+    },
+    {
+      "asm": "lldt si",
+      "name": "lldt",
+      "id": 832,
+      "hex": "0f 00 d6"
+    },
+    {
+      "asm": "lldt di",
+      "name": "lldt",
+      "id": 833,
+      "hex": "0f 00 d7"
+    },
+    {
+      "asm": "lldt word ptr [eax]",
+      "name": "lldt",
+      "id": 834,
+      "hex": "0f 00 10"
+    },
+    {
+      "asm": "lldt word ptr [ebp+0x14]",
+      "name": "lldt",
+      "id": 835,
+      "hex": "0f 00 55 14"
+    },
+    {
+      "asm": "lldt word ptr [ebx+ecx*4+0x38]",
+      "name": "lldt",
+      "id": 836,
+      "hex": "0f 00 54 8b 38"
+    },
+    {
+      "asm": "lldt word ptr [0x12345678]",
+      "name": "lldt",
+      "id": 837,
+      "hex": "0f 00 15 78 56 34 12"
+    },
+    {
+      "asm": "lldt word ptr [esi+edi*2-0x10]",
+      "name": "lldt",
+      "id": 838,
+      "hex": "0f 00 54 7e f0"
+    },
+    {
+      "asm": "lldt word ptr fs:[edx+eax*8+0x24]",
+      "name": "lldt",
+      "id": 839,
+      "hex": "64 0f 00 54 c2 24"
+    },
+    {
+      "asm": "lldt word ptr [bx+si+0x20]",
+      "name": "lldt",
+      "id": 840,
+      "hex": "67 0f 00 50 20"
+    },
+    {
+      "asm": "lldt word ptr [bp+di-0x10]",
+      "name": "lldt",
+      "id": 841,
+      "hex": "67 0f 00 53 f0"
+    },
+    {
+      "asm": "ltr ax",
+      "name": "ltr",
+      "id": 842,
+      "hex": "0f 00 d8"
+    },
+    {
+      "asm": "ltr cx",
+      "name": "ltr",
+      "id": 843,
+      "hex": "0f 00 d9"
+    },
+    {
+      "asm": "ltr dx",
+      "name": "ltr",
+      "id": 844,
+      "hex": "0f 00 da"
+    },
+    {
+      "asm": "ltr bx",
+      "name": "ltr",
+      "id": 845,
+      "hex": "0f 00 db"
+    },
+    {
+      "asm": "ltr sp",
+      "name": "ltr",
+      "id": 846,
+      "hex": "0f 00 dc"
+    },
+    {
+      "asm": "ltr bp",
+      "name": "ltr",
+      "id": 847,
+      "hex": "0f 00 dd"
+    },
+    {
+      "asm": "ltr si",
+      "name": "ltr",
+      "id": 848,
+      "hex": "0f 00 de"
+    },
+    {
+      "asm": "ltr di",
+      "name": "ltr",
+      "id": 849,
+      "hex": "0f 00 df"
+    },
+    {
+      "asm": "ltr word ptr [eax]",
+      "name": "ltr",
+      "id": 850,
+      "hex": "0f 00 18"
+    },
+    {
+      "asm": "ltr word ptr [ebp+0x14]",
+      "name": "ltr",
+      "id": 851,
+      "hex": "0f 00 5d 14"
+    },
+    {
+      "asm": "ltr word ptr [ebx+ecx*4+0x38]",
+      "name": "ltr",
+      "id": 852,
+      "hex": "0f 00 5c 8b 38"
+    },
+    {
+      "asm": "ltr word ptr [0x12345678]",
+      "name": "ltr",
+      "id": 853,
+      "hex": "0f 00 1d 78 56 34 12"
+    },
+    {
+      "asm": "ltr word ptr [esi+edi*2-0x10]",
+      "name": "ltr",
+      "id": 854,
+      "hex": "0f 00 5c 7e f0"
+    },
+    {
+      "asm": "ltr word ptr fs:[edx+eax*8+0x24]",
+      "name": "ltr",
+      "id": 855,
+      "hex": "64 0f 00 5c c2 24"
+    },
+    {
+      "asm": "ltr word ptr [bx+si+0x20]",
+      "name": "ltr",
+      "id": 856,
+      "hex": "67 0f 00 58 20"
+    },
+    {
+      "asm": "ltr word ptr [bp+di-0x10]",
+      "name": "ltr",
+      "id": 857,
+      "hex": "67 0f 00 5b f0"
+    },
+    {
+      "asm": "verr ax",
+      "name": "verr",
+      "id": 858,
+      "hex": "0f 00 e0"
+    },
+    {
+      "asm": "verr cx",
+      "name": "verr",
+      "id": 859,
+      "hex": "0f 00 e1"
+    },
+    {
+      "asm": "verr dx",
+      "name": "verr",
+      "id": 860,
+      "hex": "0f 00 e2"
+    },
+    {
+      "asm": "verr bx",
+      "name": "verr",
+      "id": 861,
+      "hex": "0f 00 e3"
+    },
+    {
+      "asm": "verr sp",
+      "name": "verr",
+      "id": 862,
+      "hex": "0f 00 e4"
+    },
+    {
+      "asm": "verr bp",
+      "name": "verr",
+      "id": 863,
+      "hex": "0f 00 e5"
+    },
+    {
+      "asm": "verr si",
+      "name": "verr",
+      "id": 864,
+      "hex": "0f 00 e6"
+    },
+    {
+      "asm": "verr di",
+      "name": "verr",
+      "id": 865,
+      "hex": "0f 00 e7"
+    },
+    {
+      "asm": "verr word ptr [eax]",
+      "name": "verr",
+      "id": 866,
+      "hex": "0f 00 20"
+    },
+    {
+      "asm": "verr word ptr [ebp+0x14]",
+      "name": "verr",
+      "id": 867,
+      "hex": "0f 00 65 14"
+    },
+    {
+      "asm": "verr word ptr [ebx+ecx*4+0x38]",
+      "name": "verr",
+      "id": 868,
+      "hex": "0f 00 64 8b 38"
+    },
+    {
+      "asm": "verr word ptr [0x12345678]",
+      "name": "verr",
+      "id": 869,
+      "hex": "0f 00 25 78 56 34 12"
+    },
+    {
+      "asm": "verr word ptr [esi+edi*2-0x10]",
+      "name": "verr",
+      "id": 870,
+      "hex": "0f 00 64 7e f0"
+    },
+    {
+      "asm": "verr word ptr fs:[edx+eax*8+0x24]",
+      "name": "verr",
+      "id": 871,
+      "hex": "64 0f 00 64 c2 24"
+    },
+    {
+      "asm": "verr word ptr [bx+si+0x20]",
+      "name": "verr",
+      "id": 872,
+      "hex": "67 0f 00 60 20"
+    },
+    {
+      "asm": "verr word ptr [bp+di-0x10]",
+      "name": "verr",
+      "id": 873,
+      "hex": "67 0f 00 63 f0"
+    },
+    {
+      "asm": "verw ax",
+      "name": "verw",
+      "id": 874,
+      "hex": "0f 00 e8"
+    },
+    {
+      "asm": "verw cx",
+      "name": "verw",
+      "id": 875,
+      "hex": "0f 00 e9"
+    },
+    {
+      "asm": "verw dx",
+      "name": "verw",
+      "id": 876,
+      "hex": "0f 00 ea"
+    },
+    {
+      "asm": "verw bx",
+      "name": "verw",
+      "id": 877,
+      "hex": "0f 00 eb"
+    },
+    {
+      "asm": "verw sp",
+      "name": "verw",
+      "id": 878,
+      "hex": "0f 00 ec"
+    },
+    {
+      "asm": "verw bp",
+      "name": "verw",
+      "id": 879,
+      "hex": "0f 00 ed"
+    },
+    {
+      "asm": "verw si",
+      "name": "verw",
+      "id": 880,
+      "hex": "0f 00 ee"
+    },
+    {
+      "asm": "verw di",
+      "name": "verw",
+      "id": 881,
+      "hex": "0f 00 ef"
+    },
+    {
+      "asm": "verw word ptr [eax]",
+      "name": "verw",
+      "id": 882,
+      "hex": "0f 00 28"
+    },
+    {
+      "asm": "verw word ptr [ebp+0x14]",
+      "name": "verw",
+      "id": 883,
+      "hex": "0f 00 6d 14"
+    },
+    {
+      "asm": "verw word ptr [ebx+ecx*4+0x38]",
+      "name": "verw",
+      "id": 884,
+      "hex": "0f 00 6c 8b 38"
+    },
+    {
+      "asm": "verw word ptr [0x12345678]",
+      "name": "verw",
+      "id": 885,
+      "hex": "0f 00 2d 78 56 34 12"
+    },
+    {
+      "asm": "verw word ptr [esi+edi*2-0x10]",
+      "name": "verw",
+      "id": 886,
+      "hex": "0f 00 6c 7e f0"
+    },
+    {
+      "asm": "verw word ptr fs:[edx+eax*8+0x24]",
+      "name": "verw",
+      "id": 887,
+      "hex": "64 0f 00 6c c2 24"
+    },
+    {
+      "asm": "verw word ptr [bx+si+0x20]",
+      "name": "verw",
+      "id": 888,
+      "hex": "67 0f 00 68 20"
+    },
+    {
+      "asm": "verw word ptr [bp+di-0x10]",
+      "name": "verw",
+      "id": 889,
+      "hex": "67 0f 00 6b f0"
+    },
+    {
+      "asm": "smsw ax",
+      "name": "smsw",
+      "id": 890,
+      "hex": "66 0f 01 e0"
+    },
+    {
+      "asm": "smsw cx",
+      "name": "smsw",
+      "id": 891,
+      "hex": "66 0f 01 e1"
+    },
+    {
+      "asm": "smsw dx",
+      "name": "smsw",
+      "id": 892,
+      "hex": "66 0f 01 e2"
+    },
+    {
+      "asm": "smsw bx",
+      "name": "smsw",
+      "id": 893,
+      "hex": "66 0f 01 e3"
+    },
+    {
+      "asm": "smsw sp",
+      "name": "smsw",
+      "id": 894,
+      "hex": "66 0f 01 e4"
+    },
+    {
+      "asm": "smsw bp",
+      "name": "smsw",
+      "id": 895,
+      "hex": "66 0f 01 e5"
+    },
+    {
+      "asm": "smsw si",
+      "name": "smsw",
+      "id": 896,
+      "hex": "66 0f 01 e6"
+    },
+    {
+      "asm": "smsw di",
+      "name": "smsw",
+      "id": 897,
+      "hex": "66 0f 01 e7"
+    },
+    {
+      "asm": "smsw word ptr [eax]",
+      "name": "smsw",
+      "id": 898,
+      "hex": "0f 01 20"
+    },
+    {
+      "asm": "smsw word ptr [ebp+0x14]",
+      "name": "smsw",
+      "id": 899,
+      "hex": "0f 01 65 14"
+    },
+    {
+      "asm": "smsw word ptr [ebx+ecx*4+0x38]",
+      "name": "smsw",
+      "id": 900,
+      "hex": "0f 01 64 8b 38"
+    },
+    {
+      "asm": "smsw word ptr [0x12345678]",
+      "name": "smsw",
+      "id": 901,
+      "hex": "0f 01 25 78 56 34 12"
+    },
+    {
+      "asm": "smsw word ptr [esi+edi*2-0x10]",
+      "name": "smsw",
+      "id": 902,
+      "hex": "0f 01 64 7e f0"
+    },
+    {
+      "asm": "smsw word ptr fs:[edx+eax*8+0x24]",
+      "name": "smsw",
+      "id": 903,
+      "hex": "64 0f 01 64 c2 24"
+    },
+    {
+      "asm": "smsw word ptr [bx+si+0x20]",
+      "name": "smsw",
+      "id": 904,
+      "hex": "67 0f 01 60 20"
+    },
+    {
+      "asm": "smsw word ptr [bp+di-0x10]",
+      "name": "smsw",
+      "id": 905,
+      "hex": "67 0f 01 63 f0"
+    },
+    {
+      "asm": "lmsw ax",
+      "name": "lmsw",
+      "id": 906,
+      "hex": "0f 01 f0"
+    },
+    {
+      "asm": "lmsw cx",
+      "name": "lmsw",
+      "id": 907,
+      "hex": "0f 01 f1"
+    },
+    {
+      "asm": "lmsw dx",
+      "name": "lmsw",
+      "id": 908,
+      "hex": "0f 01 f2"
+    },
+    {
+      "asm": "lmsw bx",
+      "name": "lmsw",
+      "id": 909,
+      "hex": "0f 01 f3"
+    },
+    {
+      "asm": "lmsw sp",
+      "name": "lmsw",
+      "id": 910,
+      "hex": "0f 01 f4"
+    },
+    {
+      "asm": "lmsw bp",
+      "name": "lmsw",
+      "id": 911,
+      "hex": "0f 01 f5"
+    },
+    {
+      "asm": "lmsw si",
+      "name": "lmsw",
+      "id": 912,
+      "hex": "0f 01 f6"
+    },
+    {
+      "asm": "lmsw di",
+      "name": "lmsw",
+      "id": 913,
+      "hex": "0f 01 f7"
+    },
+    {
+      "asm": "lmsw word ptr [eax]",
+      "name": "lmsw",
+      "id": 914,
+      "hex": "0f 01 30"
+    },
+    {
+      "asm": "lmsw word ptr [ebp+0x14]",
+      "name": "lmsw",
+      "id": 915,
+      "hex": "0f 01 75 14"
+    },
+    {
+      "asm": "lmsw word ptr [ebx+ecx*4+0x38]",
+      "name": "lmsw",
+      "id": 916,
+      "hex": "0f 01 74 8b 38"
+    },
+    {
+      "asm": "lmsw word ptr [0x12345678]",
+      "name": "lmsw",
+      "id": 917,
+      "hex": "0f 01 35 78 56 34 12"
+    },
+    {
+      "asm": "lmsw word ptr [esi+edi*2-0x10]",
+      "name": "lmsw",
+      "id": 918,
+      "hex": "0f 01 74 7e f0"
+    },
+    {
+      "asm": "lmsw word ptr fs:[edx+eax*8+0x24]",
+      "name": "lmsw",
+      "id": 919,
+      "hex": "64 0f 01 74 c2 24"
+    },
+    {
+      "asm": "lmsw word ptr [bx+si+0x20]",
+      "name": "lmsw",
+      "id": 920,
+      "hex": "67 0f 01 70 20"
+    },
+    {
+      "asm": "lmsw word ptr [bp+di-0x10]",
+      "name": "lmsw",
+      "id": 921,
+      "hex": "67 0f 01 73 f0"
+    },
+    {
+      "asm": "sgdt fword ptr [eax]",
+      "name": "sgdt",
+      "id": 922,
+      "hex": "0f 01 00"
+    },
+    {
+      "asm": "sgdt fword ptr [ebp+0x14]",
+      "name": "sgdt",
+      "id": 923,
+      "hex": "0f 01 45 14"
+    },
+    {
+      "asm": "sgdt fword ptr [ebx+ecx*4+0x38]",
+      "name": "sgdt",
+      "id": 924,
+      "hex": "0f 01 44 8b 38"
+    },
+    {
+      "asm": "sgdt fword ptr [0x12345678]",
+      "name": "sgdt",
+      "id": 925,
+      "hex": "0f 01 05 78 56 34 12"
+    },
+    {
+      "asm": "sgdt fword ptr [esi+edi*2-0x10]",
+      "name": "sgdt",
+      "id": 926,
+      "hex": "0f 01 44 7e f0"
+    },
+    {
+      "asm": "sgdt fword ptr fs:[edx+eax*8+0x24]",
+      "name": "sgdt",
+      "id": 927,
+      "hex": "64 0f 01 44 c2 24"
+    },
+    {
+      "asm": "sgdt fword ptr [bx+si+0x20]",
+      "name": "sgdt",
+      "id": 928,
+      "hex": "67 0f 01 40 20"
+    },
+    {
+      "asm": "sgdt fword ptr [bp+di-0x10]",
+      "name": "sgdt",
+      "id": 929,
+      "hex": "67 0f 01 43 f0"
+    },
+    {
+      "asm": "sidt fword ptr [eax]",
+      "name": "sidt",
+      "id": 930,
+      "hex": "0f 01 08"
+    },
+    {
+      "asm": "sidt fword ptr [ebp+0x14]",
+      "name": "sidt",
+      "id": 931,
+      "hex": "0f 01 4d 14"
+    },
+    {
+      "asm": "sidt fword ptr [ebx+ecx*4+0x38]",
+      "name": "sidt",
+      "id": 932,
+      "hex": "0f 01 4c 8b 38"
+    },
+    {
+      "asm": "sidt fword ptr [0x12345678]",
+      "name": "sidt",
+      "id": 933,
+      "hex": "0f 01 0d 78 56 34 12"
+    },
+    {
+      "asm": "sidt fword ptr [esi+edi*2-0x10]",
+      "name": "sidt",
+      "id": 934,
+      "hex": "0f 01 4c 7e f0"
+    },
+    {
+      "asm": "sidt fword ptr fs:[edx+eax*8+0x24]",
+      "name": "sidt",
+      "id": 935,
+      "hex": "64 0f 01 4c c2 24"
+    },
+    {
+      "asm": "sidt fword ptr [bx+si+0x20]",
+      "name": "sidt",
+      "id": 936,
+      "hex": "67 0f 01 48 20"
+    },
+    {
+      "asm": "sidt fword ptr [bp+di-0x10]",
+      "name": "sidt",
+      "id": 937,
+      "hex": "67 0f 01 4b f0"
+    },
+    {
+      "asm": "lgdt fword ptr [eax]",
+      "name": "lgdt",
+      "id": 938,
+      "hex": "0f 01 10"
+    },
+    {
+      "asm": "lgdt fword ptr [ebp+0x14]",
+      "name": "lgdt",
+      "id": 939,
+      "hex": "0f 01 55 14"
+    },
+    {
+      "asm": "lgdt fword ptr [ebx+ecx*4+0x38]",
+      "name": "lgdt",
+      "id": 940,
+      "hex": "0f 01 54 8b 38"
+    },
+    {
+      "asm": "lgdt fword ptr [0x12345678]",
+      "name": "lgdt",
+      "id": 941,
+      "hex": "0f 01 15 78 56 34 12"
+    },
+    {
+      "asm": "lgdt fword ptr [esi+edi*2-0x10]",
+      "name": "lgdt",
+      "id": 942,
+      "hex": "0f 01 54 7e f0"
+    },
+    {
+      "asm": "lgdt fword ptr fs:[edx+eax*8+0x24]",
+      "name": "lgdt",
+      "id": 943,
+      "hex": "64 0f 01 54 c2 24"
+    },
+    {
+      "asm": "lgdt fword ptr [bx+si+0x20]",
+      "name": "lgdt",
+      "id": 944,
+      "hex": "67 0f 01 50 20"
+    },
+    {
+      "asm": "lgdt fword ptr [bp+di-0x10]",
+      "name": "lgdt",
+      "id": 945,
+      "hex": "67 0f 01 53 f0"
+    },
+    {
+      "asm": "lidt fword ptr [eax]",
+      "name": "lidt",
+      "id": 946,
+      "hex": "0f 01 18"
+    },
+    {
+      "asm": "lidt fword ptr [ebp+0x14]",
+      "name": "lidt",
+      "id": 947,
+      "hex": "0f 01 5d 14"
+    },
+    {
+      "asm": "lidt fword ptr [ebx+ecx*4+0x38]",
+      "name": "lidt",
+      "id": 948,
+      "hex": "0f 01 5c 8b 38"
+    },
+    {
+      "asm": "lidt fword ptr [0x12345678]",
+      "name": "lidt",
+      "id": 949,
+      "hex": "0f 01 1d 78 56 34 12"
+    },
+    {
+      "asm": "lidt fword ptr [esi+edi*2-0x10]",
+      "name": "lidt",
+      "id": 950,
+      "hex": "0f 01 5c 7e f0"
+    },
+    {
+      "asm": "lidt fword ptr fs:[edx+eax*8+0x24]",
+      "name": "lidt",
+      "id": 951,
+      "hex": "64 0f 01 5c c2 24"
+    },
+    {
+      "asm": "lidt fword ptr [bx+si+0x20]",
+      "name": "lidt",
+      "id": 952,
+      "hex": "67 0f 01 58 20"
+    },
+    {
+      "asm": "lidt fword ptr [bp+di-0x10]",
+      "name": "lidt",
+      "id": 953,
+      "hex": "67 0f 01 5b f0"
+    },
+    {
+      "asm": "invlpg [eax]",
+      "name": "invlpg",
+      "id": 954,
+      "hex": "0f 01 38"
+    },
+    {
+      "asm": "invlpg [ebp+0x14]",
+      "name": "invlpg",
+      "id": 955,
+      "hex": "0f 01 7d 14"
+    },
+    {
+      "asm": "invlpg [ebx+ecx*4+0x38]",
+      "name": "invlpg",
+      "id": 956,
+      "hex": "0f 01 7c 8b 38"
+    },
+    {
+      "asm": "invlpg [0x12345678]",
+      "name": "invlpg",
+      "id": 957,
+      "hex": "0f 01 3d 78 56 34 12"
+    },
+    {
+      "asm": "invlpg [esi+edi*2-0x10]",
+      "name": "invlpg",
+      "id": 958,
+      "hex": "0f 01 7c 7e f0"
+    },
+    {
+      "asm": "invlpg fs:[edx+eax*8+0x24]",
+      "name": "invlpg",
+      "id": 959,
+      "hex": "64 0f 01 7c c2 24"
+    },
+    {
+      "asm": "invlpg [bx+si+0x20]",
+      "name": "invlpg",
+      "id": 960,
+      "hex": "67 0f 01 78 20"
+    },
+    {
+      "asm": "invlpg [bp+di-0x10]",
+      "name": "invlpg",
+      "id": 961,
+      "hex": "67 0f 01 7b f0"
+    },
+    {
+      "asm": "lar eax, bx",
+      "name": "lar",
+      "id": 962,
+      "hex": "0f 02 c3"
+    },
+    {
+      "asm": "lar ax, sp",
+      "name": "lar",
+      "id": 963,
+      "hex": "66 0f 02 c4"
+    },
+    {
+      "asm": "lar eax, word ptr [eax]",
+      "name": "lar",
+      "id": 964,
+      "hex": "0f 02 00"
+    },
+    {
+      "asm": "lar ecx, sp",
+      "name": "lar",
+      "id": 965,
+      "hex": "0f 02 cc"
+    },
+    {
+      "asm": "lar cx, bp",
+      "name": "lar",
+      "id": 966,
+      "hex": "66 0f 02 cd"
+    },
+    {
+      "asm": "lar ecx, word ptr [ebp+0x14]",
+      "name": "lar",
+      "id": 967,
+      "hex": "0f 02 4d 14"
+    },
+    {
+      "asm": "lar edx, bp",
+      "name": "lar",
+      "id": 968,
+      "hex": "0f 02 d5"
+    },
+    {
+      "asm": "lar dx, si",
+      "name": "lar",
+      "id": 969,
+      "hex": "66 0f 02 d6"
+    },
+    {
+      "asm": "lar edx, word ptr [ebx+ecx*4+0x38]",
+      "name": "lar",
+      "id": 970,
+      "hex": "0f 02 54 8b 38"
+    },
+    {
+      "asm": "lar ebx, si",
+      "name": "lar",
+      "id": 971,
+      "hex": "0f 02 de"
+    },
+    {
+      "asm": "lar bx, di",
+      "name": "lar",
+      "id": 972,
+      "hex": "66 0f 02 df"
+    },
+    {
+      "asm": "lar ebx, word ptr [0x12345678]",
+      "name": "lar",
+      "id": 973,
+      "hex": "0f 02 1d 78 56 34 12"
+    },
+    {
+      "asm": "lar esp, di",
+      "name": "lar",
+      "id": 974,
+      "hex": "0f 02 e7"
+    },
+    {
+      "asm": "lar sp, ax",
+      "name": "lar",
+      "id": 975,
+      "hex": "66 0f 02 e0"
+    },
+    {
+      "asm": "lar esp, word ptr [esi+edi*2-0x10]",
+      "name": "lar",
+      "id": 976,
+      "hex": "0f 02 64 7e f0"
+    },
+    {
+      "asm": "lar ebp, ax",
+      "name": "lar",
+      "id": 977,
+      "hex": "0f 02 e8"
+    },
+    {
+      "asm": "lar bp, cx",
+      "name": "lar",
+      "id": 978,
+      "hex": "66 0f 02 e9"
+    },
+    {
+      "asm": "lar ebp, word ptr fs:[edx+eax*8+0x24]",
+      "name": "lar",
+      "id": 979,
+      "hex": "64 0f 02 6c c2 24"
+    },
+    {
+      "asm": "lar esi, cx",
+      "name": "lar",
+      "id": 980,
+      "hex": "0f 02 f1"
+    },
+    {
+      "asm": "lar si, dx",
+      "name": "lar",
+      "id": 981,
+      "hex": "66 0f 02 f2"
+    },
+    {
+      "asm": "lar esi, word ptr [bx+si+0x20]",
+      "name": "lar",
+      "id": 982,
+      "hex": "67 0f 02 70 20"
+    },
+    {
+      "asm": "lar edi, dx",
+      "name": "lar",
+      "id": 983,
+      "hex": "0f 02 fa"
+    },
+    {
+      "asm": "lar di, bx",
+      "name": "lar",
+      "id": 984,
+      "hex": "66 0f 02 fb"
+    },
+    {
+      "asm": "lar edi, word ptr [bp+di-0x10]",
+      "name": "lar",
+      "id": 985,
+      "hex": "67 0f 02 7b f0"
+    },
+    {
+      "asm": "lsl eax, bx",
+      "name": "lsl",
+      "id": 986,
+      "hex": "0f 03 c3"
+    },
+    {
+      "asm": "lsl ax, sp",
+      "name": "lsl",
+      "id": 987,
+      "hex": "66 0f 03 c4"
+    },
+    {
+      "asm": "lsl eax, word ptr [eax]",
+      "name": "lsl",
+      "id": 988,
+      "hex": "0f 03 00"
+    },
+    {
+      "asm": "lsl ecx, sp",
+      "name": "lsl",
+      "id": 989,
+      "hex": "0f 03 cc"
+    },
+    {
+      "asm": "lsl cx, bp",
+      "name": "lsl",
+      "id": 990,
+      "hex": "66 0f 03 cd"
+    },
+    {
+      "asm": "lsl ecx, word ptr [ebp+0x14]",
+      "name": "lsl",
+      "id": 991,
+      "hex": "0f 03 4d 14"
+    },
+    {
+      "asm": "lsl edx, bp",
+      "name": "lsl",
+      "id": 992,
+      "hex": "0f 03 d5"
+    },
+    {
+      "asm": "lsl dx, si",
+      "name": "lsl",
+      "id": 993,
+      "hex": "66 0f 03 d6"
+    },
+    {
+      "asm": "lsl edx, word ptr [ebx+ecx*4+0x38]",
+      "name": "lsl",
+      "id": 994,
+      "hex": "0f 03 54 8b 38"
+    },
+    {
+      "asm": "lsl ebx, si",
+      "name": "lsl",
+      "id": 995,
+      "hex": "0f 03 de"
+    },
+    {
+      "asm": "lsl bx, di",
+      "name": "lsl",
+      "id": 996,
+      "hex": "66 0f 03 df"
+    },
+    {
+      "asm": "lsl ebx, word ptr [0x12345678]",
+      "name": "lsl",
+      "id": 997,
+      "hex": "0f 03 1d 78 56 34 12"
+    },
+    {
+      "asm": "lsl esp, di",
+      "name": "lsl",
+      "id": 998,
+      "hex": "0f 03 e7"
+    },
+    {
+      "asm": "lsl sp, ax",
+      "name": "lsl",
+      "id": 999,
+      "hex": "66 0f 03 e0"
+    },
+    {
+      "asm": "lsl esp, word ptr [esi+edi*2-0x10]",
+      "name": "lsl",
+      "id": 1000,
+      "hex": "0f 03 64 7e f0"
+    },
+    {
+      "asm": "lsl ebp, ax",
+      "name": "lsl",
+      "id": 1001,
+      "hex": "0f 03 e8"
+    },
+    {
+      "asm": "lsl bp, cx",
+      "name": "lsl",
+      "id": 1002,
+      "hex": "66 0f 03 e9"
+    },
+    {
+      "asm": "lsl ebp, word ptr fs:[edx+eax*8+0x24]",
+      "name": "lsl",
+      "id": 1003,
+      "hex": "64 0f 03 6c c2 24"
+    },
+    {
+      "asm": "lsl esi, cx",
+      "name": "lsl",
+      "id": 1004,
+      "hex": "0f 03 f1"
+    },
+    {
+      "asm": "lsl si, dx",
+      "name": "lsl",
+      "id": 1005,
+      "hex": "66 0f 03 f2"
+    },
+    {
+      "asm": "lsl esi, word ptr [bx+si+0x20]",
+      "name": "lsl",
+      "id": 1006,
+      "hex": "67 0f 03 70 20"
+    },
+    {
+      "asm": "lsl edi, dx",
+      "name": "lsl",
+      "id": 1007,
+      "hex": "0f 03 fa"
+    },
+    {
+      "asm": "lsl di, bx",
+      "name": "lsl",
+      "id": 1008,
+      "hex": "66 0f 03 fb"
+    },
+    {
+      "asm": "lsl edi, word ptr [bp+di-0x10]",
+      "name": "lsl",
+      "id": 1009,
+      "hex": "67 0f 03 7b f0"
+    },
+    {
+      "asm": "prefetchnta [eax]",
+      "name": "prefetchnta",
+      "id": 1010,
+      "hex": "0f 18 00"
+    },
+    {
+      "asm": "prefetchnta [ebp+0x14]",
+      "name": "prefetchnta",
+      "id": 1011,
+      "hex": "0f 18 45 14"
+    },
+    {
+      "asm": "prefetchnta [ebx+ecx*4+0x38]",
+      "name": "prefetchnta",
+      "id": 1012,
+      "hex": "0f 18 44 8b 38"
+    },
+    {
+      "asm": "prefetchnta [0x12345678]",
+      "name": "prefetchnta",
+      "id": 1013,
+      "hex": "0f 18 05 78 56 34 12"
+    },
+    {
+      "asm": "prefetchnta [esi+edi*2-0x10]",
+      "name": "prefetchnta",
+      "id": 1014,
+      "hex": "0f 18 44 7e f0"
+    },
+    {
+      "asm": "prefetchnta fs:[edx+eax*8+0x24]",
+      "name": "prefetchnta",
+      "id": 1015,
+      "hex": "64 0f 18 44 c2 24"
+    },
+    {
+      "asm": "prefetchnta [bx+si+0x20]",
+      "name": "prefetchnta",
+      "id": 1016,
+      "hex": "67 0f 18 40 20"
+    },
+    {
+      "asm": "prefetchnta [bp+di-0x10]",
+      "name": "prefetchnta",
+      "id": 1017,
+      "hex": "67 0f 18 43 f0"
+    },
+    {
+      "asm": "prefetcht0 [eax]",
+      "name": "prefetcht0",
+      "id": 1018,
+      "hex": "0f 18 08"
+    },
+    {
+      "asm": "prefetcht0 [ebp+0x14]",
+      "name": "prefetcht0",
+      "id": 1019,
+      "hex": "0f 18 4d 14"
+    },
+    {
+      "asm": "prefetcht0 [ebx+ecx*4+0x38]",
+      "name": "prefetcht0",
+      "id": 1020,
+      "hex": "0f 18 4c 8b 38"
+    },
+    {
+      "asm": "prefetcht0 [0x12345678]",
+      "name": "prefetcht0",
+      "id": 1021,
+      "hex": "0f 18 0d 78 56 34 12"
+    },
+    {
+      "asm": "prefetcht0 [esi+edi*2-0x10]",
+      "name": "prefetcht0",
+      "id": 1022,
+      "hex": "0f 18 4c 7e f0"
+    },
+    {
+      "asm": "prefetcht0 fs:[edx+eax*8+0x24]",
+      "name": "prefetcht0",
+      "id": 1023,
+      "hex": "64 0f 18 4c c2 24"
+    },
+    {
+      "asm": "prefetcht0 [bx+si+0x20]",
+      "name": "prefetcht0",
+      "id": 1024,
+      "hex": "67 0f 18 48 20"
+    },
+    {
+      "asm": "prefetcht0 [bp+di-0x10]",
+      "name": "prefetcht0",
+      "id": 1025,
+      "hex": "67 0f 18 4b f0"
+    },
+    {
+      "asm": "prefetcht1 [eax]",
+      "name": "prefetcht1",
+      "id": 1026,
+      "hex": "0f 18 10"
+    },
+    {
+      "asm": "prefetcht1 [ebp+0x14]",
+      "name": "prefetcht1",
+      "id": 1027,
+      "hex": "0f 18 55 14"
+    },
+    {
+      "asm": "prefetcht1 [ebx+ecx*4+0x38]",
+      "name": "prefetcht1",
+      "id": 1028,
+      "hex": "0f 18 54 8b 38"
+    },
+    {
+      "asm": "prefetcht1 [0x12345678]",
+      "name": "prefetcht1",
+      "id": 1029,
+      "hex": "0f 18 15 78 56 34 12"
+    },
+    {
+      "asm": "prefetcht1 [esi+edi*2-0x10]",
+      "name": "prefetcht1",
+      "id": 1030,
+      "hex": "0f 18 54 7e f0"
+    },
+    {
+      "asm": "prefetcht1 fs:[edx+eax*8+0x24]",
+      "name": "prefetcht1",
+      "id": 1031,
+      "hex": "64 0f 18 54 c2 24"
+    },
+    {
+      "asm": "prefetcht1 [bx+si+0x20]",
+      "name": "prefetcht1",
+      "id": 1032,
+      "hex": "67 0f 18 50 20"
+    },
+    {
+      "asm": "prefetcht1 [bp+di-0x10]",
+      "name": "prefetcht1",
+      "id": 1033,
+      "hex": "67 0f 18 53 f0"
+    },
+    {
+      "asm": "prefetcht2 [eax]",
+      "name": "prefetcht2",
+      "id": 1034,
+      "hex": "0f 18 18"
+    },
+    {
+      "asm": "prefetcht2 [ebp+0x14]",
+      "name": "prefetcht2",
+      "id": 1035,
+      "hex": "0f 18 5d 14"
+    },
+    {
+      "asm": "prefetcht2 [ebx+ecx*4+0x38]",
+      "name": "prefetcht2",
+      "id": 1036,
+      "hex": "0f 18 5c 8b 38"
+    },
+    {
+      "asm": "prefetcht2 [0x12345678]",
+      "name": "prefetcht2",
+      "id": 1037,
+      "hex": "0f 18 1d 78 56 34 12"
+    },
+    {
+      "asm": "prefetcht2 [esi+edi*2-0x10]",
+      "name": "prefetcht2",
+      "id": 1038,
+      "hex": "0f 18 5c 7e f0"
+    },
+    {
+      "asm": "prefetcht2 fs:[edx+eax*8+0x24]",
+      "name": "prefetcht2",
+      "id": 1039,
+      "hex": "64 0f 18 5c c2 24"
+    },
+    {
+      "asm": "prefetcht2 [bx+si+0x20]",
+      "name": "prefetcht2",
+      "id": 1040,
+      "hex": "67 0f 18 58 20"
+    },
+    {
+      "asm": "prefetcht2 [bp+di-0x10]",
+      "name": "prefetcht2",
+      "id": 1041,
+      "hex": "67 0f 18 5b f0"
+    },
+    {
+      "asm": "mov eax, cr0",
+      "name": "mov",
+      "id": 1042,
+      "hex": "0f 20 c0"
+    },
+    {
+      "asm": "mov cr0, eax",
+      "name": "mov",
+      "id": 1043,
+      "hex": "0f 22 c0"
+    },
+    {
+      "asm": "mov ecx, cr0",
+      "name": "mov",
+      "id": 1044,
+      "hex": "0f 20 c1"
+    },
+    {
+      "asm": "mov cr0, ecx",
+      "name": "mov",
+      "id": 1045,
+      "hex": "0f 22 c1"
+    },
+    {
+      "asm": "mov edx, cr0",
+      "name": "mov",
+      "id": 1046,
+      "hex": "0f 20 c2"
+    },
+    {
+      "asm": "mov cr0, edx",
+      "name": "mov",
+      "id": 1047,
+      "hex": "0f 22 c2"
+    },
+    {
+      "asm": "mov ebx, cr0",
+      "name": "mov",
+      "id": 1048,
+      "hex": "0f 20 c3"
+    },
+    {
+      "asm": "mov cr0, ebx",
+      "name": "mov",
+      "id": 1049,
+      "hex": "0f 22 c3"
+    },
+    {
+      "asm": "mov esp, cr0",
+      "name": "mov",
+      "id": 1050,
+      "hex": "0f 20 c4"
+    },
+    {
+      "asm": "mov cr0, esp",
+      "name": "mov",
+      "id": 1051,
+      "hex": "0f 22 c4"
+    },
+    {
+      "asm": "mov ebp, cr0",
+      "name": "mov",
+      "id": 1052,
+      "hex": "0f 20 c5"
+    },
+    {
+      "asm": "mov cr0, ebp",
+      "name": "mov",
+      "id": 1053,
+      "hex": "0f 22 c5"
+    },
+    {
+      "asm": "mov esi, cr0",
+      "name": "mov",
+      "id": 1054,
+      "hex": "0f 20 c6"
+    },
+    {
+      "asm": "mov cr0, esi",
+      "name": "mov",
+      "id": 1055,
+      "hex": "0f 22 c6"
+    },
+    {
+      "asm": "mov edi, cr0",
+      "name": "mov",
+      "id": 1056,
+      "hex": "0f 20 c7"
+    },
+    {
+      "asm": "mov cr0, edi",
+      "name": "mov",
+      "id": 1057,
+      "hex": "0f 22 c7"
+    },
+    {
+      "asm": "mov eax, cr2",
+      "name": "mov",
+      "id": 1058,
+      "hex": "0f 20 d0"
+    },
+    {
+      "asm": "mov cr2, eax",
+      "name": "mov",
+      "id": 1059,
+      "hex": "0f 22 d0"
+    },
+    {
+      "asm": "mov ecx, cr2",
+      "name": "mov",
+      "id": 1060,
+      "hex": "0f 20 d1"
+    },
+    {
+      "asm": "mov cr2, ecx",
+      "name": "mov",
+      "id": 1061,
+      "hex": "0f 22 d1"
+    },
+    {
+      "asm": "mov edx, cr2",
+      "name": "mov",
+      "id": 1062,
+      "hex": "0f 20 d2"
+    },
+    {
+      "asm": "mov cr2, edx",
+      "name": "mov",
+      "id": 1063,
+      "hex": "0f 22 d2"
+    },
+    {
+      "asm": "mov ebx, cr2",
+      "name": "mov",
+      "id": 1064,
+      "hex": "0f 20 d3"
+    },
+    {
+      "asm": "mov cr2, ebx",
+      "name": "mov",
+      "id": 1065,
+      "hex": "0f 22 d3"
+    },
+    {
+      "asm": "mov esp, cr2",
+      "name": "mov",
+      "id": 1066,
+      "hex": "0f 20 d4"
+    },
+    {
+      "asm": "mov cr2, esp",
+      "name": "mov",
+      "id": 1067,
+      "hex": "0f 22 d4"
+    },
+    {
+      "asm": "mov ebp, cr2",
+      "name": "mov",
+      "id": 1068,
+      "hex": "0f 20 d5"
+    },
+    {
+      "asm": "mov cr2, ebp",
+      "name": "mov",
+      "id": 1069,
+      "hex": "0f 22 d5"
+    },
+    {
+      "asm": "mov esi, cr2",
+      "name": "mov",
+      "id": 1070,
+      "hex": "0f 20 d6"
+    },
+    {
+      "asm": "mov cr2, esi",
+      "name": "mov",
+      "id": 1071,
+      "hex": "0f 22 d6"
+    },
+    {
+      "asm": "mov edi, cr2",
+      "name": "mov",
+      "id": 1072,
+      "hex": "0f 20 d7"
+    },
+    {
+      "asm": "mov cr2, edi",
+      "name": "mov",
+      "id": 1073,
+      "hex": "0f 22 d7"
+    },
+    {
+      "asm": "mov eax, cr3",
+      "name": "mov",
+      "id": 1074,
+      "hex": "0f 20 d8"
+    },
+    {
+      "asm": "mov cr3, eax",
+      "name": "mov",
+      "id": 1075,
+      "hex": "0f 22 d8"
+    },
+    {
+      "asm": "mov ecx, cr3",
+      "name": "mov",
+      "id": 1076,
+      "hex": "0f 20 d9"
+    },
+    {
+      "asm": "mov cr3, ecx",
+      "name": "mov",
+      "id": 1077,
+      "hex": "0f 22 d9"
+    },
+    {
+      "asm": "mov edx, cr3",
+      "name": "mov",
+      "id": 1078,
+      "hex": "0f 20 da"
+    },
+    {
+      "asm": "mov cr3, edx",
+      "name": "mov",
+      "id": 1079,
+      "hex": "0f 22 da"
+    },
+    {
+      "asm": "mov ebx, cr3",
+      "name": "mov",
+      "id": 1080,
+      "hex": "0f 20 db"
+    },
+    {
+      "asm": "mov cr3, ebx",
+      "name": "mov",
+      "id": 1081,
+      "hex": "0f 22 db"
+    },
+    {
+      "asm": "mov esp, cr3",
+      "name": "mov",
+      "id": 1082,
+      "hex": "0f 20 dc"
+    },
+    {
+      "asm": "mov cr3, esp",
+      "name": "mov",
+      "id": 1083,
+      "hex": "0f 22 dc"
+    },
+    {
+      "asm": "mov ebp, cr3",
+      "name": "mov",
+      "id": 1084,
+      "hex": "0f 20 dd"
+    },
+    {
+      "asm": "mov cr3, ebp",
+      "name": "mov",
+      "id": 1085,
+      "hex": "0f 22 dd"
+    },
+    {
+      "asm": "mov esi, cr3",
+      "name": "mov",
+      "id": 1086,
+      "hex": "0f 20 de"
+    },
+    {
+      "asm": "mov cr3, esi",
+      "name": "mov",
+      "id": 1087,
+      "hex": "0f 22 de"
+    },
+    {
+      "asm": "mov edi, cr3",
+      "name": "mov",
+      "id": 1088,
+      "hex": "0f 20 df"
+    },
+    {
+      "asm": "mov cr3, edi",
+      "name": "mov",
+      "id": 1089,
+      "hex": "0f 22 df"
+    },
+    {
+      "asm": "mov eax, cr4",
+      "name": "mov",
+      "id": 1090,
+      "hex": "0f 20 e0"
+    },
+    {
+      "asm": "mov cr4, eax",
+      "name": "mov",
+      "id": 1091,
+      "hex": "0f 22 e0"
+    },
+    {
+      "asm": "mov ecx, cr4",
+      "name": "mov",
+      "id": 1092,
+      "hex": "0f 20 e1"
+    },
+    {
+      "asm": "mov cr4, ecx",
+      "name": "mov",
+      "id": 1093,
+      "hex": "0f 22 e1"
+    },
+    {
+      "asm": "mov edx, cr4",
+      "name": "mov",
+      "id": 1094,
+      "hex": "0f 20 e2"
+    },
+    {
+      "asm": "mov cr4, edx",
+      "name": "mov",
+      "id": 1095,
+      "hex": "0f 22 e2"
+    },
+    {
+      "asm": "mov ebx, cr4",
+      "name": "mov",
+      "id": 1096,
+      "hex": "0f 20 e3"
+    },
+    {
+      "asm": "mov cr4, ebx",
+      "name": "mov",
+      "id": 1097,
+      "hex": "0f 22 e3"
+    },
+    {
+      "asm": "mov esp, cr4",
+      "name": "mov",
+      "id": 1098,
+      "hex": "0f 20 e4"
+    },
+    {
+      "asm": "mov cr4, esp",
+      "name": "mov",
+      "id": 1099,
+      "hex": "0f 22 e4"
+    },
+    {
+      "asm": "mov ebp, cr4",
+      "name": "mov",
+      "id": 1100,
+      "hex": "0f 20 e5"
+    },
+    {
+      "asm": "mov cr4, ebp",
+      "name": "mov",
+      "id": 1101,
+      "hex": "0f 22 e5"
+    },
+    {
+      "asm": "mov esi, cr4",
+      "name": "mov",
+      "id": 1102,
+      "hex": "0f 20 e6"
+    },
+    {
+      "asm": "mov cr4, esi",
+      "name": "mov",
+      "id": 1103,
+      "hex": "0f 22 e6"
+    },
+    {
+      "asm": "mov edi, cr4",
+      "name": "mov",
+      "id": 1104,
+      "hex": "0f 20 e7"
+    },
+    {
+      "asm": "mov cr4, edi",
+      "name": "mov",
+      "id": 1105,
+      "hex": "0f 22 e7"
+    },
+    {
+      "asm": "mov eax, dr0",
+      "name": "mov",
+      "id": 1106,
+      "hex": "0f 21 c0"
+    },
+    {
+      "asm": "mov dr0, eax",
+      "name": "mov",
+      "id": 1107,
+      "hex": "0f 23 c0"
+    },
+    {
+      "asm": "mov ecx, dr0",
+      "name": "mov",
+      "id": 1108,
+      "hex": "0f 21 c1"
+    },
+    {
+      "asm": "mov dr0, ecx",
+      "name": "mov",
+      "id": 1109,
+      "hex": "0f 23 c1"
+    },
+    {
+      "asm": "mov edx, dr0",
+      "name": "mov",
+      "id": 1110,
+      "hex": "0f 21 c2"
+    },
+    {
+      "asm": "mov dr0, edx",
+      "name": "mov",
+      "id": 1111,
+      "hex": "0f 23 c2"
+    },
+    {
+      "asm": "mov ebx, dr0",
+      "name": "mov",
+      "id": 1112,
+      "hex": "0f 21 c3"
+    },
+    {
+      "asm": "mov dr0, ebx",
+      "name": "mov",
+      "id": 1113,
+      "hex": "0f 23 c3"
+    },
+    {
+      "asm": "mov esp, dr0",
+      "name": "mov",
+      "id": 1114,
+      "hex": "0f 21 c4"
+    },
+    {
+      "asm": "mov dr0, esp",
+      "name": "mov",
+      "id": 1115,
+      "hex": "0f 23 c4"
+    },
+    {
+      "asm": "mov ebp, dr0",
+      "name": "mov",
+      "id": 1116,
+      "hex": "0f 21 c5"
+    },
+    {
+      "asm": "mov dr0, ebp",
+      "name": "mov",
+      "id": 1117,
+      "hex": "0f 23 c5"
+    },
+    {
+      "asm": "mov esi, dr0",
+      "name": "mov",
+      "id": 1118,
+      "hex": "0f 21 c6"
+    },
+    {
+      "asm": "mov dr0, esi",
+      "name": "mov",
+      "id": 1119,
+      "hex": "0f 23 c6"
+    },
+    {
+      "asm": "mov edi, dr0",
+      "name": "mov",
+      "id": 1120,
+      "hex": "0f 21 c7"
+    },
+    {
+      "asm": "mov dr0, edi",
+      "name": "mov",
+      "id": 1121,
+      "hex": "0f 23 c7"
+    },
+    {
+      "asm": "mov eax, dr1",
+      "name": "mov",
+      "id": 1122,
+      "hex": "0f 21 c8"
+    },
+    {
+      "asm": "mov dr1, eax",
+      "name": "mov",
+      "id": 1123,
+      "hex": "0f 23 c8"
+    },
+    {
+      "asm": "mov ecx, dr1",
+      "name": "mov",
+      "id": 1124,
+      "hex": "0f 21 c9"
+    },
+    {
+      "asm": "mov dr1, ecx",
+      "name": "mov",
+      "id": 1125,
+      "hex": "0f 23 c9"
+    },
+    {
+      "asm": "mov edx, dr1",
+      "name": "mov",
+      "id": 1126,
+      "hex": "0f 21 ca"
+    },
+    {
+      "asm": "mov dr1, edx",
+      "name": "mov",
+      "id": 1127,
+      "hex": "0f 23 ca"
+    },
+    {
+      "asm": "mov ebx, dr1",
+      "name": "mov",
+      "id": 1128,
+      "hex": "0f 21 cb"
+    },
+    {
+      "asm": "mov dr1, ebx",
+      "name": "mov",
+      "id": 1129,
+      "hex": "0f 23 cb"
+    },
+    {
+      "asm": "mov esp, dr1",
+      "name": "mov",
+      "id": 1130,
+      "hex": "0f 21 cc"
+    },
+    {
+      "asm": "mov dr1, esp",
+      "name": "mov",
+      "id": 1131,
+      "hex": "0f 23 cc"
+    },
+    {
+      "asm": "mov ebp, dr1",
+      "name": "mov",
+      "id": 1132,
+      "hex": "0f 21 cd"
+    },
+    {
+      "asm": "mov dr1, ebp",
+      "name": "mov",
+      "id": 1133,
+      "hex": "0f 23 cd"
+    },
+    {
+      "asm": "mov esi, dr1",
+      "name": "mov",
+      "id": 1134,
+      "hex": "0f 21 ce"
+    },
+    {
+      "asm": "mov dr1, esi",
+      "name": "mov",
+      "id": 1135,
+      "hex": "0f 23 ce"
+    },
+    {
+      "asm": "mov edi, dr1",
+      "name": "mov",
+      "id": 1136,
+      "hex": "0f 21 cf"
+    },
+    {
+      "asm": "mov dr1, edi",
+      "name": "mov",
+      "id": 1137,
+      "hex": "0f 23 cf"
+    },
+    {
+      "asm": "mov eax, dr2",
+      "name": "mov",
+      "id": 1138,
+      "hex": "0f 21 d0"
+    },
+    {
+      "asm": "mov dr2, eax",
+      "name": "mov",
+      "id": 1139,
+      "hex": "0f 23 d0"
+    },
+    {
+      "asm": "mov ecx, dr2",
+      "name": "mov",
+      "id": 1140,
+      "hex": "0f 21 d1"
+    },
+    {
+      "asm": "mov dr2, ecx",
+      "name": "mov",
+      "id": 1141,
+      "hex": "0f 23 d1"
+    },
+    {
+      "asm": "mov edx, dr2",
+      "name": "mov",
+      "id": 1142,
+      "hex": "0f 21 d2"
+    },
+    {
+      "asm": "mov dr2, edx",
+      "name": "mov",
+      "id": 1143,
+      "hex": "0f 23 d2"
+    },
+    {
+      "asm": "mov ebx, dr2",
+      "name": "mov",
+      "id": 1144,
+      "hex": "0f 21 d3"
+    },
+    {
+      "asm": "mov dr2, ebx",
+      "name": "mov",
+      "id": 1145,
+      "hex": "0f 23 d3"
+    },
+    {
+      "asm": "mov esp, dr2",
+      "name": "mov",
+      "id": 1146,
+      "hex": "0f 21 d4"
+    },
+    {
+      "asm": "mov dr2, esp",
+      "name": "mov",
+      "id": 1147,
+      "hex": "0f 23 d4"
+    },
+    {
+      "asm": "mov ebp, dr2",
+      "name": "mov",
+      "id": 1148,
+      "hex": "0f 21 d5"
+    },
+    {
+      "asm": "mov dr2, ebp",
+      "name": "mov",
+      "id": 1149,
+      "hex": "0f 23 d5"
+    },
+    {
+      "asm": "mov esi, dr2",
+      "name": "mov",
+      "id": 1150,
+      "hex": "0f 21 d6"
+    },
+    {
+      "asm": "mov dr2, esi",
+      "name": "mov",
+      "id": 1151,
+      "hex": "0f 23 d6"
+    },
+    {
+      "asm": "mov edi, dr2",
+      "name": "mov",
+      "id": 1152,
+      "hex": "0f 21 d7"
+    },
+    {
+      "asm": "mov dr2, edi",
+      "name": "mov",
+      "id": 1153,
+      "hex": "0f 23 d7"
+    },
+    {
+      "asm": "mov eax, dr3",
+      "name": "mov",
+      "id": 1154,
+      "hex": "0f 21 d8"
+    },
+    {
+      "asm": "mov dr3, eax",
+      "name": "mov",
+      "id": 1155,
+      "hex": "0f 23 d8"
+    },
+    {
+      "asm": "mov ecx, dr3",
+      "name": "mov",
+      "id": 1156,
+      "hex": "0f 21 d9"
+    },
+    {
+      "asm": "mov dr3, ecx",
+      "name": "mov",
+      "id": 1157,
+      "hex": "0f 23 d9"
+    },
+    {
+      "asm": "mov edx, dr3",
+      "name": "mov",
+      "id": 1158,
+      "hex": "0f 21 da"
+    },
+    {
+      "asm": "mov dr3, edx",
+      "name": "mov",
+      "id": 1159,
+      "hex": "0f 23 da"
+    },
+    {
+      "asm": "mov ebx, dr3",
+      "name": "mov",
+      "id": 1160,
+      "hex": "0f 21 db"
+    },
+    {
+      "asm": "mov dr3, ebx",
+      "name": "mov",
+      "id": 1161,
+      "hex": "0f 23 db"
+    },
+    {
+      "asm": "mov esp, dr3",
+      "name": "mov",
+      "id": 1162,
+      "hex": "0f 21 dc"
+    },
+    {
+      "asm": "mov dr3, esp",
+      "name": "mov",
+      "id": 1163,
+      "hex": "0f 23 dc"
+    },
+    {
+      "asm": "mov ebp, dr3",
+      "name": "mov",
+      "id": 1164,
+      "hex": "0f 21 dd"
+    },
+    {
+      "asm": "mov dr3, ebp",
+      "name": "mov",
+      "id": 1165,
+      "hex": "0f 23 dd"
+    },
+    {
+      "asm": "mov esi, dr3",
+      "name": "mov",
+      "id": 1166,
+      "hex": "0f 21 de"
+    },
+    {
+      "asm": "mov dr3, esi",
+      "name": "mov",
+      "id": 1167,
+      "hex": "0f 23 de"
+    },
+    {
+      "asm": "mov edi, dr3",
+      "name": "mov",
+      "id": 1168,
+      "hex": "0f 21 df"
+    },
+    {
+      "asm": "mov dr3, edi",
+      "name": "mov",
+      "id": 1169,
+      "hex": "0f 23 df"
+    },
+    {
+      "asm": "mov eax, dr4",
+      "name": "mov",
+      "id": 1170,
+      "hex": "0f 21 e0"
+    },
+    {
+      "asm": "mov dr4, eax",
+      "name": "mov",
+      "id": 1171,
+      "hex": "0f 23 e0"
+    },
+    {
+      "asm": "mov ecx, dr4",
+      "name": "mov",
+      "id": 1172,
+      "hex": "0f 21 e1"
+    },
+    {
+      "asm": "mov dr4, ecx",
+      "name": "mov",
+      "id": 1173,
+      "hex": "0f 23 e1"
+    },
+    {
+      "asm": "mov edx, dr4",
+      "name": "mov",
+      "id": 1174,
+      "hex": "0f 21 e2"
+    },
+    {
+      "asm": "mov dr4, edx",
+      "name": "mov",
+      "id": 1175,
+      "hex": "0f 23 e2"
+    },
+    {
+      "asm": "mov ebx, dr4",
+      "name": "mov",
+      "id": 1176,
+      "hex": "0f 21 e3"
+    },
+    {
+      "asm": "mov dr4, ebx",
+      "name": "mov",
+      "id": 1177,
+      "hex": "0f 23 e3"
+    },
+    {
+      "asm": "mov esp, dr4",
+      "name": "mov",
+      "id": 1178,
+      "hex": "0f 21 e4"
+    },
+    {
+      "asm": "mov dr4, esp",
+      "name": "mov",
+      "id": 1179,
+      "hex": "0f 23 e4"
+    },
+    {
+      "asm": "mov ebp, dr4",
+      "name": "mov",
+      "id": 1180,
+      "hex": "0f 21 e5"
+    },
+    {
+      "asm": "mov dr4, ebp",
+      "name": "mov",
+      "id": 1181,
+      "hex": "0f 23 e5"
+    },
+    {
+      "asm": "mov esi, dr4",
+      "name": "mov",
+      "id": 1182,
+      "hex": "0f 21 e6"
+    },
+    {
+      "asm": "mov dr4, esi",
+      "name": "mov",
+      "id": 1183,
+      "hex": "0f 23 e6"
+    },
+    {
+      "asm": "mov edi, dr4",
+      "name": "mov",
+      "id": 1184,
+      "hex": "0f 21 e7"
+    },
+    {
+      "asm": "mov dr4, edi",
+      "name": "mov",
+      "id": 1185,
+      "hex": "0f 23 e7"
+    },
+    {
+      "asm": "mov eax, dr5",
+      "name": "mov",
+      "id": 1186,
+      "hex": "0f 21 e8"
+    },
+    {
+      "asm": "mov dr5, eax",
+      "name": "mov",
+      "id": 1187,
+      "hex": "0f 23 e8"
+    },
+    {
+      "asm": "mov ecx, dr5",
+      "name": "mov",
+      "id": 1188,
+      "hex": "0f 21 e9"
+    },
+    {
+      "asm": "mov dr5, ecx",
+      "name": "mov",
+      "id": 1189,
+      "hex": "0f 23 e9"
+    },
+    {
+      "asm": "mov edx, dr5",
+      "name": "mov",
+      "id": 1190,
+      "hex": "0f 21 ea"
+    },
+    {
+      "asm": "mov dr5, edx",
+      "name": "mov",
+      "id": 1191,
+      "hex": "0f 23 ea"
+    },
+    {
+      "asm": "mov ebx, dr5",
+      "name": "mov",
+      "id": 1192,
+      "hex": "0f 21 eb"
+    },
+    {
+      "asm": "mov dr5, ebx",
+      "name": "mov",
+      "id": 1193,
+      "hex": "0f 23 eb"
+    },
+    {
+      "asm": "mov esp, dr5",
+      "name": "mov",
+      "id": 1194,
+      "hex": "0f 21 ec"
+    },
+    {
+      "asm": "mov dr5, esp",
+      "name": "mov",
+      "id": 1195,
+      "hex": "0f 23 ec"
+    },
+    {
+      "asm": "mov ebp, dr5",
+      "name": "mov",
+      "id": 1196,
+      "hex": "0f 21 ed"
+    },
+    {
+      "asm": "mov dr5, ebp",
+      "name": "mov",
+      "id": 1197,
+      "hex": "0f 23 ed"
+    },
+    {
+      "asm": "mov esi, dr5",
+      "name": "mov",
+      "id": 1198,
+      "hex": "0f 21 ee"
+    },
+    {
+      "asm": "mov dr5, esi",
+      "name": "mov",
+      "id": 1199,
+      "hex": "0f 23 ee"
+    },
+    {
+      "asm": "mov edi, dr5",
+      "name": "mov",
+      "id": 1200,
+      "hex": "0f 21 ef"
+    },
+    {
+      "asm": "mov dr5, edi",
+      "name": "mov",
+      "id": 1201,
+      "hex": "0f 23 ef"
+    },
+    {
+      "asm": "mov eax, dr6",
+      "name": "mov",
+      "id": 1202,
+      "hex": "0f 21 f0"
+    },
+    {
+      "asm": "mov dr6, eax",
+      "name": "mov",
+      "id": 1203,
+      "hex": "0f 23 f0"
+    },
+    {
+      "asm": "mov ecx, dr6",
+      "name": "mov",
+      "id": 1204,
+      "hex": "0f 21 f1"
+    },
+    {
+      "asm": "mov dr6, ecx",
+      "name": "mov",
+      "id": 1205,
+      "hex": "0f 23 f1"
+    },
+    {
+      "asm": "mov edx, dr6",
+      "name": "mov",
+      "id": 1206,
+      "hex": "0f 21 f2"
+    },
+    {
+      "asm": "mov dr6, edx",
+      "name": "mov",
+      "id": 1207,
+      "hex": "0f 23 f2"
+    },
+    {
+      "asm": "mov ebx, dr6",
+      "name": "mov",
+      "id": 1208,
+      "hex": "0f 21 f3"
+    },
+    {
+      "asm": "mov dr6, ebx",
+      "name": "mov",
+      "id": 1209,
+      "hex": "0f 23 f3"
+    },
+    {
+      "asm": "mov esp, dr6",
+      "name": "mov",
+      "id": 1210,
+      "hex": "0f 21 f4"
+    },
+    {
+      "asm": "mov dr6, esp",
+      "name": "mov",
+      "id": 1211,
+      "hex": "0f 23 f4"
+    },
+    {
+      "asm": "mov ebp, dr6",
+      "name": "mov",
+      "id": 1212,
+      "hex": "0f 21 f5"
+    },
+    {
+      "asm": "mov dr6, ebp",
+      "name": "mov",
+      "id": 1213,
+      "hex": "0f 23 f5"
+    },
+    {
+      "asm": "mov esi, dr6",
+      "name": "mov",
+      "id": 1214,
+      "hex": "0f 21 f6"
+    },
+    {
+      "asm": "mov dr6, esi",
+      "name": "mov",
+      "id": 1215,
+      "hex": "0f 23 f6"
+    },
+    {
+      "asm": "mov edi, dr6",
+      "name": "mov",
+      "id": 1216,
+      "hex": "0f 21 f7"
+    },
+    {
+      "asm": "mov dr6, edi",
+      "name": "mov",
+      "id": 1217,
+      "hex": "0f 23 f7"
+    },
+    {
+      "asm": "mov eax, dr7",
+      "name": "mov",
+      "id": 1218,
+      "hex": "0f 21 f8"
+    },
+    {
+      "asm": "mov dr7, eax",
+      "name": "mov",
+      "id": 1219,
+      "hex": "0f 23 f8"
+    },
+    {
+      "asm": "mov ecx, dr7",
+      "name": "mov",
+      "id": 1220,
+      "hex": "0f 21 f9"
+    },
+    {
+      "asm": "mov dr7, ecx",
+      "name": "mov",
+      "id": 1221,
+      "hex": "0f 23 f9"
+    },
+    {
+      "asm": "mov edx, dr7",
+      "name": "mov",
+      "id": 1222,
+      "hex": "0f 21 fa"
+    },
+    {
+      "asm": "mov dr7, edx",
+      "name": "mov",
+      "id": 1223,
+      "hex": "0f 23 fa"
+    },
+    {
+      "asm": "mov ebx, dr7",
+      "name": "mov",
+      "id": 1224,
+      "hex": "0f 21 fb"
+    },
+    {
+      "asm": "mov dr7, ebx",
+      "name": "mov",
+      "id": 1225,
+      "hex": "0f 23 fb"
+    },
+    {
+      "asm": "mov esp, dr7",
+      "name": "mov",
+      "id": 1226,
+      "hex": "0f 21 fc"
+    },
+    {
+      "asm": "mov dr7, esp",
+      "name": "mov",
+      "id": 1227,
+      "hex": "0f 23 fc"
+    },
+    {
+      "asm": "mov ebp, dr7",
+      "name": "mov",
+      "id": 1228,
+      "hex": "0f 21 fd"
+    },
+    {
+      "asm": "mov dr7, ebp",
+      "name": "mov",
+      "id": 1229,
+      "hex": "0f 23 fd"
+    },
+    {
+      "asm": "mov esi, dr7",
+      "name": "mov",
+      "id": 1230,
+      "hex": "0f 21 fe"
+    },
+    {
+      "asm": "mov dr7, esi",
+      "name": "mov",
+      "id": 1231,
+      "hex": "0f 23 fe"
+    },
+    {
+      "asm": "mov edi, dr7",
+      "name": "mov",
+      "id": 1232,
+      "hex": "0f 21 ff"
+    },
+    {
+      "asm": "mov dr7, edi",
+      "name": "mov",
+      "id": 1233,
+      "hex": "0f 23 ff"
+    },
+    {
+      "asm": "shld eax, edx, 0",
+      "name": "shld",
+      "id": 1234,
+      "hex": "0f a4 d0 00"
+    },
+    {
+      "asm": "shld ax, bx, cl",
+      "name": "shld",
+      "id": 1235,
+      "hex": "66 0f a5 d8"
+    },
+    {
+      "asm": "shld eax, ecx, cl",
+      "name": "shld",
+      "id": 1236,
+      "hex": "0f a5 c8"
+    },
+    {
+      "asm": "shld dword ptr [eax], eax, 0",
+      "name": "shld",
+      "id": 1237,
+      "hex": "0f a4 00 00"
+    },
+    {
+      "asm": "shld word ptr [eax], ax, cl",
+      "name": "shld",
+      "id": 1238,
+      "hex": "66 0f a5 00"
+    },
+    {
+      "asm": "shld ecx, ebx, 17",
+      "name": "shld",
+      "id": 1239,
+      "hex": "0f a4 d9 11"
+    },
+    {
+      "asm": "shld cx, sp, cl",
+      "name": "shld",
+      "id": 1240,
+      "hex": "66 0f a5 e1"
+    },
+    {
+      "asm": "shld ecx, edx, cl",
+      "name": "shld",
+      "id": 1241,
+      "hex": "0f a5 d1"
+    },
+    {
+      "asm": "shld dword ptr [ebp+0x14], ecx, 13",
+      "name": "shld",
+      "id": 1242,
+      "hex": "0f a4 4d 14 0d"
+    },
+    {
+      "asm": "shld word ptr [ebp+0x14], cx, cl",
+      "name": "shld",
+      "id": 1243,
+      "hex": "66 0f a5 4d 14"
+    },
+    {
+      "asm": "shld edx, esp, 34",
+      "name": "shld",
+      "id": 1244,
+      "hex": "0f a4 e2 22"
+    },
+    {
+      "asm": "shld dx, bp, cl",
+      "name": "shld",
+      "id": 1245,
+      "hex": "66 0f a5 ea"
+    },
+    {
+      "asm": "shld edx, ebx, cl",
+      "name": "shld",
+      "id": 1246,
+      "hex": "0f a5 da"
+    },
+    {
+      "asm": "shld dword ptr [ebx+ecx*4+0x38], edx, 26",
+      "name": "shld",
+      "id": 1247,
+      "hex": "0f a4 54 8b 38 1a"
+    },
+    {
+      "asm": "shld word ptr [ebx+ecx*4+0x38], dx, cl",
+      "name": "shld",
+      "id": 1248,
+      "hex": "66 0f a5 54 8b 38"
+    },
+    {
+      "asm": "shld ebx, ebp, 51",
+      "name": "shld",
+      "id": 1249,
+      "hex": "0f a4 eb 33"
+    },
+    {
+      "asm": "shld bx, si, cl",
+      "name": "shld",
+      "id": 1250,
+      "hex": "66 0f a5 f3"
+    },
+    {
+      "asm": "shld ebx, esp, cl",
+      "name": "shld",
+      "id": 1251,
+      "hex": "0f a5 e3"
+    },
+    {
+      "asm": "shld dword ptr [0x12345678], ebx, 39",
+      "name": "shld",
+      "id": 1252,
+      "hex": "0f a4 1d 78 56 34 12 27"
+    },
+    {
+      "asm": "shld word ptr [0x12345678], bx, cl",
+      "name": "shld",
+      "id": 1253,
+      "hex": "66 0f a5 1d 78 56 34 12"
+    },
+    {
+      "asm": "shld esp, esi, 68",
+      "name": "shld",
+      "id": 1254,
+      "hex": "0f a4 f4 44"
+    },
+    {
+      "asm": "shld sp, di, cl",
+      "name": "shld",
+      "id": 1255,
+      "hex": "66 0f a5 fc"
+    },
+    {
+      "asm": "shld esp, ebp, cl",
+      "name": "shld",
+      "id": 1256,
+      "hex": "0f a5 ec"
+    },
+    {
+      "asm": "shld dword ptr [esi+edi*2-0x10], esp, 52",
+      "name": "shld",
+      "id": 1257,
+      "hex": "0f a4 64 7e f0 34"
+    },
+    {
+      "asm": "shld word ptr [esi+edi*2-0x10], sp, cl",
+      "name": "shld",
+      "id": 1258,
+      "hex": "66 0f a5 64 7e f0"
+    },
+    {
+      "asm": "shld ebp, edi, 85",
+      "name": "shld",
+      "id": 1259,
+      "hex": "0f a4 fd 55"
+    },
+    {
+      "asm": "shld bp, ax, cl",
+      "name": "shld",
+      "id": 1260,
+      "hex": "66 0f a5 c5"
+    },
+    {
+      "asm": "shld ebp, esi, cl",
+      "name": "shld",
+      "id": 1261,
+      "hex": "0f a5 f5"
+    },
+    {
+      "asm": "shld dword ptr fs:[edx+eax*8+0x24], ebp, 65",
+      "name": "shld",
+      "id": 1262,
+      "hex": "64 0f a4 6c c2 24 41"
+    },
+    {
+      "asm": "shld word ptr fs:[edx+eax*8+0x24], bp, cl",
+      "name": "shld",
+      "id": 1263,
+      "hex": "64 66 0f a5 6c c2 24"
+    },
+    {
+      "asm": "shld esi, eax, 102",
+      "name": "shld",
+      "id": 1264,
+      "hex": "0f a4 c6 66"
+    },
+    {
+      "asm": "shld si, cx, cl",
+      "name": "shld",
+      "id": 1265,
+      "hex": "66 0f a5 ce"
+    },
+    {
+      "asm": "shld esi, edi, cl",
+      "name": "shld",
+      "id": 1266,
+      "hex": "0f a5 fe"
+    },
+    {
+      "asm": "shld dword ptr [bx+si+0x20], esi, 78",
+      "name": "shld",
+      "id": 1267,
+      "hex": "67 0f a4 70 20 4e"
+    },
+    {
+      "asm": "shld word ptr [bx+si+0x20], si, cl",
+      "name": "shld",
+      "id": 1268,
+      "hex": "67 66 0f a5 70 20"
+    },
+    {
+      "asm": "shld edi, ecx, 119",
+      "name": "shld",
+      "id": 1269,
+      "hex": "0f a4 cf 77"
+    },
+    {
+      "asm": "shld di, dx, cl",
+      "name": "shld",
+      "id": 1270,
+      "hex": "66 0f a5 d7"
+    },
+    {
+      "asm": "shld edi, eax, cl",
+      "name": "shld",
+      "id": 1271,
+      "hex": "0f a5 c7"
+    },
+    {
+      "asm": "shld dword ptr [bp+di-0x10], edi, 91",
+      "name": "shld",
+      "id": 1272,
+      "hex": "67 0f a4 7b f0 5b"
+    },
+    {
+      "asm": "shld word ptr [bp+di-0x10], di, cl",
+      "name": "shld",
+      "id": 1273,
+      "hex": "67 66 0f a5 7b f0"
+    },
+    {
+      "asm": "shrd eax, edx, 0",
+      "name": "shrd",
+      "id": 1274,
+      "hex": "0f ac d0 00"
+    },
+    {
+      "asm": "shrd ax, bx, cl",
+      "name": "shrd",
+      "id": 1275,
+      "hex": "66 0f ad d8"
+    },
+    {
+      "asm": "shrd eax, ecx, cl",
+      "name": "shrd",
+      "id": 1276,
+      "hex": "0f ad c8"
+    },
+    {
+      "asm": "shrd dword ptr [eax], eax, 0",
+      "name": "shrd",
+      "id": 1277,
+      "hex": "0f ac 00 00"
+    },
+    {
+      "asm": "shrd word ptr [eax], ax, cl",
+      "name": "shrd",
+      "id": 1278,
+      "hex": "66 0f ad 00"
+    },
+    {
+      "asm": "shrd ecx, ebx, 17",
+      "name": "shrd",
+      "id": 1279,
+      "hex": "0f ac d9 11"
+    },
+    {
+      "asm": "shrd cx, sp, cl",
+      "name": "shrd",
+      "id": 1280,
+      "hex": "66 0f ad e1"
+    },
+    {
+      "asm": "shrd ecx, edx, cl",
+      "name": "shrd",
+      "id": 1281,
+      "hex": "0f ad d1"
+    },
+    {
+      "asm": "shrd dword ptr [ebp+0x14], ecx, 13",
+      "name": "shrd",
+      "id": 1282,
+      "hex": "0f ac 4d 14 0d"
+    },
+    {
+      "asm": "shrd word ptr [ebp+0x14], cx, cl",
+      "name": "shrd",
+      "id": 1283,
+      "hex": "66 0f ad 4d 14"
+    },
+    {
+      "asm": "shrd edx, esp, 34",
+      "name": "shrd",
+      "id": 1284,
+      "hex": "0f ac e2 22"
+    },
+    {
+      "asm": "shrd dx, bp, cl",
+      "name": "shrd",
+      "id": 1285,
+      "hex": "66 0f ad ea"
+    },
+    {
+      "asm": "shrd edx, ebx, cl",
+      "name": "shrd",
+      "id": 1286,
+      "hex": "0f ad da"
+    },
+    {
+      "asm": "shrd dword ptr [ebx+ecx*4+0x38], edx, 26",
+      "name": "shrd",
+      "id": 1287,
+      "hex": "0f ac 54 8b 38 1a"
+    },
+    {
+      "asm": "shrd word ptr [ebx+ecx*4+0x38], dx, cl",
+      "name": "shrd",
+      "id": 1288,
+      "hex": "66 0f ad 54 8b 38"
+    },
+    {
+      "asm": "shrd ebx, ebp, 51",
+      "name": "shrd",
+      "id": 1289,
+      "hex": "0f ac eb 33"
+    },
+    {
+      "asm": "shrd bx, si, cl",
+      "name": "shrd",
+      "id": 1290,
+      "hex": "66 0f ad f3"
+    },
+    {
+      "asm": "shrd ebx, esp, cl",
+      "name": "shrd",
+      "id": 1291,
+      "hex": "0f ad e3"
+    },
+    {
+      "asm": "shrd dword ptr [0x12345678], ebx, 39",
+      "name": "shrd",
+      "id": 1292,
+      "hex": "0f ac 1d 78 56 34 12 27"
+    },
+    {
+      "asm": "shrd word ptr [0x12345678], bx, cl",
+      "name": "shrd",
+      "id": 1293,
+      "hex": "66 0f ad 1d 78 56 34 12"
+    },
+    {
+      "asm": "shrd esp, esi, 68",
+      "name": "shrd",
+      "id": 1294,
+      "hex": "0f ac f4 44"
+    },
+    {
+      "asm": "shrd sp, di, cl",
+      "name": "shrd",
+      "id": 1295,
+      "hex": "66 0f ad fc"
+    },
+    {
+      "asm": "shrd esp, ebp, cl",
+      "name": "shrd",
+      "id": 1296,
+      "hex": "0f ad ec"
+    },
+    {
+      "asm": "shrd dword ptr [esi+edi*2-0x10], esp, 52",
+      "name": "shrd",
+      "id": 1297,
+      "hex": "0f ac 64 7e f0 34"
+    },
+    {
+      "asm": "shrd word ptr [esi+edi*2-0x10], sp, cl",
+      "name": "shrd",
+      "id": 1298,
+      "hex": "66 0f ad 64 7e f0"
+    },
+    {
+      "asm": "shrd ebp, edi, 85",
+      "name": "shrd",
+      "id": 1299,
+      "hex": "0f ac fd 55"
+    },
+    {
+      "asm": "shrd bp, ax, cl",
+      "name": "shrd",
+      "id": 1300,
+      "hex": "66 0f ad c5"
+    },
+    {
+      "asm": "shrd ebp, esi, cl",
+      "name": "shrd",
+      "id": 1301,
+      "hex": "0f ad f5"
+    },
+    {
+      "asm": "shrd dword ptr fs:[edx+eax*8+0x24], ebp, 65",
+      "name": "shrd",
+      "id": 1302,
+      "hex": "64 0f ac 6c c2 24 41"
+    },
+    {
+      "asm": "shrd word ptr fs:[edx+eax*8+0x24], bp, cl",
+      "name": "shrd",
+      "id": 1303,
+      "hex": "64 66 0f ad 6c c2 24"
+    },
+    {
+      "asm": "shrd esi, eax, 102",
+      "name": "shrd",
+      "id": 1304,
+      "hex": "0f ac c6 66"
+    },
+    {
+      "asm": "shrd si, cx, cl",
+      "name": "shrd",
+      "id": 1305,
+      "hex": "66 0f ad ce"
+    },
+    {
+      "asm": "shrd esi, edi, cl",
+      "name": "shrd",
+      "id": 1306,
+      "hex": "0f ad fe"
+    },
+    {
+      "asm": "shrd dword ptr [bx+si+0x20], esi, 78",
+      "name": "shrd",
+      "id": 1307,
+      "hex": "67 0f ac 70 20 4e"
+    },
+    {
+      "asm": "shrd word ptr [bx+si+0x20], si, cl",
+      "name": "shrd",
+      "id": 1308,
+      "hex": "67 66 0f ad 70 20"
+    },
+    {
+      "asm": "shrd edi, ecx, 119",
+      "name": "shrd",
+      "id": 1309,
+      "hex": "0f ac cf 77"
+    },
+    {
+      "asm": "shrd di, dx, cl",
+      "name": "shrd",
+      "id": 1310,
+      "hex": "66 0f ad d7"
+    },
+    {
+      "asm": "shrd edi, eax, cl",
+      "name": "shrd",
+      "id": 1311,
+      "hex": "0f ad c7"
+    },
+    {
+      "asm": "shrd dword ptr [bp+di-0x10], edi, 91",
+      "name": "shrd",
+      "id": 1312,
+      "hex": "67 0f ac 7b f0 5b"
+    },
+    {
+      "asm": "shrd word ptr [bp+di-0x10], di, cl",
+      "name": "shrd",
+      "id": 1313,
+      "hex": "67 66 0f ad 7b f0"
+    },
+    {
+      "asm": "lss eax, fword ptr [eax]",
+      "name": "lss",
+      "id": 1314,
+      "hex": "0f b2 00"
+    },
+    {
+      "asm": "lss ax, dword ptr [eax]",
+      "name": "lss",
+      "id": 1315,
+      "hex": "66 0f b2 00"
+    },
+    {
+      "asm": "lss ecx, fword ptr [ebp+0x14]",
+      "name": "lss",
+      "id": 1316,
+      "hex": "0f b2 4d 14"
+    },
+    {
+      "asm": "lss cx, dword ptr [ebp+0x14]",
+      "name": "lss",
+      "id": 1317,
+      "hex": "66 0f b2 4d 14"
+    },
+    {
+      "asm": "lss edx, fword ptr [ebx+ecx*4+0x38]",
+      "name": "lss",
+      "id": 1318,
+      "hex": "0f b2 54 8b 38"
+    },
+    {
+      "asm": "lss dx, dword ptr [ebx+ecx*4+0x38]",
+      "name": "lss",
+      "id": 1319,
+      "hex": "66 0f b2 54 8b 38"
+    },
+    {
+      "asm": "lss ebx, fword ptr [0x12345678]",
+      "name": "lss",
+      "id": 1320,
+      "hex": "0f b2 1d 78 56 34 12"
+    },
+    {
+      "asm": "lss bx, dword ptr [0x12345678]",
+      "name": "lss",
+      "id": 1321,
+      "hex": "66 0f b2 1d 78 56 34 12"
+    },
+    {
+      "asm": "lss esp, fword ptr [esi+edi*2-0x10]",
+      "name": "lss",
+      "id": 1322,
+      "hex": "0f b2 64 7e f0"
+    },
+    {
+      "asm": "lss sp, dword ptr [esi+edi*2-0x10]",
+      "name": "lss",
+      "id": 1323,
+      "hex": "66 0f b2 64 7e f0"
+    },
+    {
+      "asm": "lss ebp, fword ptr fs:[edx+eax*8+0x24]",
+      "name": "lss",
+      "id": 1324,
+      "hex": "64 0f b2 6c c2 24"
+    },
+    {
+      "asm": "lss bp, dword ptr fs:[edx+eax*8+0x24]",
+      "name": "lss",
+      "id": 1325,
+      "hex": "64 66 0f b2 6c c2 24"
+    },
+    {
+      "asm": "lss esi, fword ptr [bx+si+0x20]",
+      "name": "lss",
+      "id": 1326,
+      "hex": "67 0f b2 70 20"
+    },
+    {
+      "asm": "lss si, dword ptr [bx+si+0x20]",
+      "name": "lss",
+      "id": 1327,
+      "hex": "67 66 0f b2 70 20"
+    },
+    {
+      "asm": "lss edi, fword ptr [bp+di-0x10]",
+      "name": "lss",
+      "id": 1328,
+      "hex": "67 0f b2 7b f0"
+    },
+    {
+      "asm": "lss di, dword ptr [bp+di-0x10]",
+      "name": "lss",
+      "id": 1329,
+      "hex": "67 66 0f b2 7b f0"
+    },
+    {
+      "asm": "lfs eax, fword ptr [eax]",
+      "name": "lfs",
+      "id": 1330,
+      "hex": "0f b4 00"
+    },
+    {
+      "asm": "lfs ax, dword ptr [eax]",
+      "name": "lfs",
+      "id": 1331,
+      "hex": "66 0f b4 00"
+    },
+    {
+      "asm": "lfs ecx, fword ptr [ebp+0x14]",
+      "name": "lfs",
+      "id": 1332,
+      "hex": "0f b4 4d 14"
+    },
+    {
+      "asm": "lfs cx, dword ptr [ebp+0x14]",
+      "name": "lfs",
+      "id": 1333,
+      "hex": "66 0f b4 4d 14"
+    },
+    {
+      "asm": "lfs edx, fword ptr [ebx+ecx*4+0x38]",
+      "name": "lfs",
+      "id": 1334,
+      "hex": "0f b4 54 8b 38"
+    },
+    {
+      "asm": "lfs dx, dword ptr [ebx+ecx*4+0x38]",
+      "name": "lfs",
+      "id": 1335,
+      "hex": "66 0f b4 54 8b 38"
+    },
+    {
+      "asm": "lfs ebx, fword ptr [0x12345678]",
+      "name": "lfs",
+      "id": 1336,
+      "hex": "0f b4 1d 78 56 34 12"
+    },
+    {
+      "asm": "lfs bx, dword ptr [0x12345678]",
+      "name": "lfs",
+      "id": 1337,
+      "hex": "66 0f b4 1d 78 56 34 12"
+    },
+    {
+      "asm": "lfs esp, fword ptr [esi+edi*2-0x10]",
+      "name": "lfs",
+      "id": 1338,
+      "hex": "0f b4 64 7e f0"
+    },
+    {
+      "asm": "lfs sp, dword ptr [esi+edi*2-0x10]",
+      "name": "lfs",
+      "id": 1339,
+      "hex": "66 0f b4 64 7e f0"
+    },
+    {
+      "asm": "lfs ebp, fword ptr fs:[edx+eax*8+0x24]",
+      "name": "lfs",
+      "id": 1340,
+      "hex": "64 0f b4 6c c2 24"
+    },
+    {
+      "asm": "lfs bp, dword ptr fs:[edx+eax*8+0x24]",
+      "name": "lfs",
+      "id": 1341,
+      "hex": "64 66 0f b4 6c c2 24"
+    },
+    {
+      "asm": "lfs esi, fword ptr [bx+si+0x20]",
+      "name": "lfs",
+      "id": 1342,
+      "hex": "67 0f b4 70 20"
+    },
+    {
+      "asm": "lfs si, dword ptr [bx+si+0x20]",
+      "name": "lfs",
+      "id": 1343,
+      "hex": "67 66 0f b4 70 20"
+    },
+    {
+      "asm": "lfs edi, fword ptr [bp+di-0x10]",
+      "name": "lfs",
+      "id": 1344,
+      "hex": "67 0f b4 7b f0"
+    },
+    {
+      "asm": "lfs di, dword ptr [bp+di-0x10]",
+      "name": "lfs",
+      "id": 1345,
+      "hex": "67 66 0f b4 7b f0"
+    },
+    {
+      "asm": "lgs eax, fword ptr [eax]",
+      "name": "lgs",
+      "id": 1346,
+      "hex": "0f b5 00"
+    },
+    {
+      "asm": "lgs ax, dword ptr [eax]",
+      "name": "lgs",
+      "id": 1347,
+      "hex": "66 0f b5 00"
+    },
+    {
+      "asm": "lgs ecx, fword ptr [ebp+0x14]",
+      "name": "lgs",
+      "id": 1348,
+      "hex": "0f b5 4d 14"
+    },
+    {
+      "asm": "lgs cx, dword ptr [ebp+0x14]",
+      "name": "lgs",
+      "id": 1349,
+      "hex": "66 0f b5 4d 14"
+    },
+    {
+      "asm": "lgs edx, fword ptr [ebx+ecx*4+0x38]",
+      "name": "lgs",
+      "id": 1350,
+      "hex": "0f b5 54 8b 38"
+    },
+    {
+      "asm": "lgs dx, dword ptr [ebx+ecx*4+0x38]",
+      "name": "lgs",
+      "id": 1351,
+      "hex": "66 0f b5 54 8b 38"
+    },
+    {
+      "asm": "lgs ebx, fword ptr [0x12345678]",
+      "name": "lgs",
+      "id": 1352,
+      "hex": "0f b5 1d 78 56 34 12"
+    },
+    {
+      "asm": "lgs bx, dword ptr [0x12345678]",
+      "name": "lgs",
+      "id": 1353,
+      "hex": "66 0f b5 1d 78 56 34 12"
+    },
+    {
+      "asm": "lgs esp, fword ptr [esi+edi*2-0x10]",
+      "name": "lgs",
+      "id": 1354,
+      "hex": "0f b5 64 7e f0"
+    },
+    {
+      "asm": "lgs sp, dword ptr [esi+edi*2-0x10]",
+      "name": "lgs",
+      "id": 1355,
+      "hex": "66 0f b5 64 7e f0"
+    },
+    {
+      "asm": "lgs ebp, fword ptr fs:[edx+eax*8+0x24]",
+      "name": "lgs",
+      "id": 1356,
+      "hex": "64 0f b5 6c c2 24"
+    },
+    {
+      "asm": "lgs bp, dword ptr fs:[edx+eax*8+0x24]",
+      "name": "lgs",
+      "id": 1357,
+      "hex": "64 66 0f b5 6c c2 24"
+    },
+    {
+      "asm": "lgs esi, fword ptr [bx+si+0x20]",
+      "name": "lgs",
+      "id": 1358,
+      "hex": "67 0f b5 70 20"
+    },
+    {
+      "asm": "lgs si, dword ptr [bx+si+0x20]",
+      "name": "lgs",
+      "id": 1359,
+      "hex": "67 66 0f b5 70 20"
+    },
+    {
+      "asm": "lgs edi, fword ptr [bp+di-0x10]",
+      "name": "lgs",
+      "id": 1360,
+      "hex": "67 0f b5 7b f0"
+    },
+    {
+      "asm": "lgs di, dword ptr [bp+di-0x10]",
+      "name": "lgs",
+      "id": 1361,
+      "hex": "67 66 0f b5 7b f0"
+    },
+    {
+      "asm": "bsf eax, edx",
+      "name": "bsf",
+      "id": 1362,
+      "hex": "0f bc c2"
+    },
+    {
+      "asm": "bsf ax, bx",
+      "name": "bsf",
+      "id": 1363,
+      "hex": "66 0f bc c3"
+    },
+    {
+      "asm": "bsf eax, dword ptr [eax]",
+      "name": "bsf",
+      "id": 1364,
+      "hex": "0f bc 00"
+    },
+    {
+      "asm": "bsf ax, word ptr [eax]",
+      "name": "bsf",
+      "id": 1365,
+      "hex": "66 0f bc 00"
+    },
+    {
+      "asm": "bsf ecx, ebx",
+      "name": "bsf",
+      "id": 1366,
+      "hex": "0f bc cb"
+    },
+    {
+      "asm": "bsf cx, sp",
+      "name": "bsf",
+      "id": 1367,
+      "hex": "66 0f bc cc"
+    },
+    {
+      "asm": "bsf ecx, dword ptr [ebp+0x14]",
+      "name": "bsf",
+      "id": 1368,
+      "hex": "0f bc 4d 14"
+    },
+    {
+      "asm": "bsf cx, word ptr [ebp+0x14]",
+      "name": "bsf",
+      "id": 1369,
+      "hex": "66 0f bc 4d 14"
+    },
+    {
+      "asm": "bsf edx, esp",
+      "name": "bsf",
+      "id": 1370,
+      "hex": "0f bc d4"
+    },
+    {
+      "asm": "bsf dx, bp",
+      "name": "bsf",
+      "id": 1371,
+      "hex": "66 0f bc d5"
+    },
+    {
+      "asm": "bsf edx, dword ptr [ebx+ecx*4+0x38]",
+      "name": "bsf",
+      "id": 1372,
+      "hex": "0f bc 54 8b 38"
+    },
+    {
+      "asm": "bsf dx, word ptr [ebx+ecx*4+0x38]",
+      "name": "bsf",
+      "id": 1373,
+      "hex": "66 0f bc 54 8b 38"
+    },
+    {
+      "asm": "bsf ebx, ebp",
+      "name": "bsf",
+      "id": 1374,
+      "hex": "0f bc dd"
+    },
+    {
+      "asm": "bsf bx, si",
+      "name": "bsf",
+      "id": 1375,
+      "hex": "66 0f bc de"
+    },
+    {
+      "asm": "bsf ebx, dword ptr [0x12345678]",
+      "name": "bsf",
+      "id": 1376,
+      "hex": "0f bc 1d 78 56 34 12"
+    },
+    {
+      "asm": "bsf bx, word ptr [0x12345678]",
+      "name": "bsf",
+      "id": 1377,
+      "hex": "66 0f bc 1d 78 56 34 12"
+    },
+    {
+      "asm": "bsf esp, esi",
+      "name": "bsf",
+      "id": 1378,
+      "hex": "0f bc e6"
+    },
+    {
+      "asm": "bsf sp, di",
+      "name": "bsf",
+      "id": 1379,
+      "hex": "66 0f bc e7"
+    },
+    {
+      "asm": "bsf esp, dword ptr [esi+edi*2-0x10]",
+      "name": "bsf",
+      "id": 1380,
+      "hex": "0f bc 64 7e f0"
+    },
+    {
+      "asm": "bsf sp, word ptr [esi+edi*2-0x10]",
+      "name": "bsf",
+      "id": 1381,
+      "hex": "66 0f bc 64 7e f0"
+    },
+    {
+      "asm": "bsf ebp, edi",
+      "name": "bsf",
+      "id": 1382,
+      "hex": "0f bc ef"
+    },
+    {
+      "asm": "bsf bp, ax",
+      "name": "bsf",
+      "id": 1383,
+      "hex": "66 0f bc e8"
+    },
+    {
+      "asm": "bsf ebp, dword ptr fs:[edx+eax*8+0x24]",
+      "name": "bsf",
+      "id": 1384,
+      "hex": "64 0f bc 6c c2 24"
+    },
+    {
+      "asm": "bsf bp, word ptr fs:[edx+eax*8+0x24]",
+      "name": "bsf",
+      "id": 1385,
+      "hex": "64 66 0f bc 6c c2 24"
+    },
+    {
+      "asm": "bsf esi, eax",
+      "name": "bsf",
+      "id": 1386,
+      "hex": "0f bc f0"
+    },
+    {
+      "asm": "bsf si, cx",
+      "name": "bsf",
+      "id": 1387,
+      "hex": "66 0f bc f1"
+    },
+    {
+      "asm": "bsf esi, dword ptr [bx+si+0x20]",
+      "name": "bsf",
+      "id": 1388,
+      "hex": "67 0f bc 70 20"
+    },
+    {
+      "asm": "bsf si, word ptr [bx+si+0x20]",
+      "name": "bsf",
+      "id": 1389,
+      "hex": "67 66 0f bc 70 20"
+    },
+    {
+      "asm": "bsf edi, ecx",
+      "name": "bsf",
+      "id": 1390,
+      "hex": "0f bc f9"
+    },
+    {
+      "asm": "bsf di, dx",
+      "name": "bsf",
+      "id": 1391,
+      "hex": "66 0f bc fa"
+    },
+    {
+      "asm": "bsf edi, dword ptr [bp+di-0x10]",
+      "name": "bsf",
+      "id": 1392,
+      "hex": "67 0f bc 7b f0"
+    },
+    {
+      "asm": "bsf di, word ptr [bp+di-0x10]",
+      "name": "bsf",
+      "id": 1393,
+      "hex": "67 66 0f bc 7b f0"
+    },
+    {
+      "asm": "bsr eax, edx",
+      "name": "bsr",
+      "id": 1394,
+      "hex": "0f bd c2"
+    },
+    {
+      "asm": "bsr ax, bx",
+      "name": "bsr",
+      "id": 1395,
+      "hex": "66 0f bd c3"
+    },
+    {
+      "asm": "bsr eax, dword ptr [eax]",
+      "name": "bsr",
+      "id": 1396,
+      "hex": "0f bd 00"
+    },
+    {
+      "asm": "bsr ax, word ptr [eax]",
+      "name": "bsr",
+      "id": 1397,
+      "hex": "66 0f bd 00"
+    },
+    {
+      "asm": "bsr ecx, ebx",
+      "name": "bsr",
+      "id": 1398,
+      "hex": "0f bd cb"
+    },
+    {
+      "asm": "bsr cx, sp",
+      "name": "bsr",
+      "id": 1399,
+      "hex": "66 0f bd cc"
+    },
+    {
+      "asm": "bsr ecx, dword ptr [ebp+0x14]",
+      "name": "bsr",
+      "id": 1400,
+      "hex": "0f bd 4d 14"
+    },
+    {
+      "asm": "bsr cx, word ptr [ebp+0x14]",
+      "name": "bsr",
+      "id": 1401,
+      "hex": "66 0f bd 4d 14"
+    },
+    {
+      "asm": "bsr edx, esp",
+      "name": "bsr",
+      "id": 1402,
+      "hex": "0f bd d4"
+    },
+    {
+      "asm": "bsr dx, bp",
+      "name": "bsr",
+      "id": 1403,
+      "hex": "66 0f bd d5"
+    },
+    {
+      "asm": "bsr edx, dword ptr [ebx+ecx*4+0x38]",
+      "name": "bsr",
+      "id": 1404,
+      "hex": "0f bd 54 8b 38"
+    },
+    {
+      "asm": "bsr dx, word ptr [ebx+ecx*4+0x38]",
+      "name": "bsr",
+      "id": 1405,
+      "hex": "66 0f bd 54 8b 38"
+    },
+    {
+      "asm": "bsr ebx, ebp",
+      "name": "bsr",
+      "id": 1406,
+      "hex": "0f bd dd"
+    },
+    {
+      "asm": "bsr bx, si",
+      "name": "bsr",
+      "id": 1407,
+      "hex": "66 0f bd de"
+    },
+    {
+      "asm": "bsr ebx, dword ptr [0x12345678]",
+      "name": "bsr",
+      "id": 1408,
+      "hex": "0f bd 1d 78 56 34 12"
+    },
+    {
+      "asm": "bsr bx, word ptr [0x12345678]",
+      "name": "bsr",
+      "id": 1409,
+      "hex": "66 0f bd 1d 78 56 34 12"
+    },
+    {
+      "asm": "bsr esp, esi",
+      "name": "bsr",
+      "id": 1410,
+      "hex": "0f bd e6"
+    },
+    {
+      "asm": "bsr sp, di",
+      "name": "bsr",
+      "id": 1411,
+      "hex": "66 0f bd e7"
+    },
+    {
+      "asm": "bsr esp, dword ptr [esi+edi*2-0x10]",
+      "name": "bsr",
+      "id": 1412,
+      "hex": "0f bd 64 7e f0"
+    },
+    {
+      "asm": "bsr sp, word ptr [esi+edi*2-0x10]",
+      "name": "bsr",
+      "id": 1413,
+      "hex": "66 0f bd 64 7e f0"
+    },
+    {
+      "asm": "bsr ebp, edi",
+      "name": "bsr",
+      "id": 1414,
+      "hex": "0f bd ef"
+    },
+    {
+      "asm": "bsr bp, ax",
+      "name": "bsr",
+      "id": 1415,
+      "hex": "66 0f bd e8"
+    },
+    {
+      "asm": "bsr ebp, dword ptr fs:[edx+eax*8+0x24]",
+      "name": "bsr",
+      "id": 1416,
+      "hex": "64 0f bd 6c c2 24"
+    },
+    {
+      "asm": "bsr bp, word ptr fs:[edx+eax*8+0x24]",
+      "name": "bsr",
+      "id": 1417,
+      "hex": "64 66 0f bd 6c c2 24"
+    },
+    {
+      "asm": "bsr esi, eax",
+      "name": "bsr",
+      "id": 1418,
+      "hex": "0f bd f0"
+    },
+    {
+      "asm": "bsr si, cx",
+      "name": "bsr",
+      "id": 1419,
+      "hex": "66 0f bd f1"
+    },
+    {
+      "asm": "bsr esi, dword ptr [bx+si+0x20]",
+      "name": "bsr",
+      "id": 1420,
+      "hex": "67 0f bd 70 20"
+    },
+    {
+      "asm": "bsr si, word ptr [bx+si+0x20]",
+      "name": "bsr",
+      "id": 1421,
+      "hex": "67 66 0f bd 70 20"
+    },
+    {
+      "asm": "bsr edi, ecx",
+      "name": "bsr",
+      "id": 1422,
+      "hex": "0f bd f9"
+    },
+    {
+      "asm": "bsr di, dx",
+      "name": "bsr",
+      "id": 1423,
+      "hex": "66 0f bd fa"
+    },
+    {
+      "asm": "bsr edi, dword ptr [bp+di-0x10]",
+      "name": "bsr",
+      "id": 1424,
+      "hex": "67 0f bd 7b f0"
+    },
+    {
+      "asm": "bsr di, word ptr [bp+di-0x10]",
+      "name": "bsr",
+      "id": 1425,
+      "hex": "67 66 0f bd 7b f0"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [eax]",
+      "name": "cmpxchg8b",
+      "id": 1426,
+      "hex": "0f c7 08"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [ebp+0x14]",
+      "name": "cmpxchg8b",
+      "id": 1427,
+      "hex": "0f c7 4d 14"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [ebx+ecx*4+0x38]",
+      "name": "cmpxchg8b",
+      "id": 1428,
+      "hex": "0f c7 4c 8b 38"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [0x12345678]",
+      "name": "cmpxchg8b",
+      "id": 1429,
+      "hex": "0f c7 0d 78 56 34 12"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [esi+edi*2-0x10]",
+      "name": "cmpxchg8b",
+      "id": 1430,
+      "hex": "0f c7 4c 7e f0"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr fs:[edx+eax*8+0x24]",
+      "name": "cmpxchg8b",
+      "id": 1431,
+      "hex": "64 0f c7 4c c2 24"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [bx+si+0x20]",
+      "name": "cmpxchg8b",
+      "id": 1432,
+      "hex": "67 0f c7 48 20"
+    },
+    {
+      "asm": "cmpxchg8b qword ptr [bp+di-0x10]",
+      "name": "cmpxchg8b",
+      "id": 1433,
+      "hex": "67 0f c7 4b f0"
+    },
+    {
+      "asm": "fxsave [eax]",
+      "name": "fxsave",
+      "id": 1434,
+      "hex": "0f ae 00"
+    },
+    {
+      "asm": "fxsave [ebp+0x14]",
+      "name": "fxsave",
+      "id": 1435,
+      "hex": "0f ae 45 14"
+    },
+    {
+      "asm": "fxsave [ebx+ecx*4+0x38]",
+      "name": "fxsave",
+      "id": 1436,
+      "hex": "0f ae 44 8b 38"
+    },
+    {
+      "asm": "fxsave [0x12345678]",
+      "name": "fxsave",
+      "id": 1437,
+      "hex": "0f ae 05 78 56 34 12"
+    },
+    {
+      "asm": "fxsave [esi+edi*2-0x10]",
+      "name": "fxsave",
+      "id": 1438,
+      "hex": "0f ae 44 7e f0"
+    },
+    {
+      "asm": "fxsave fs:[edx+eax*8+0x24]",
+      "name": "fxsave",
+      "id": 1439,
+      "hex": "64 0f ae 44 c2 24"
+    },
+    {
+      "asm": "fxsave [bx+si+0x20]",
+      "name": "fxsave",
+      "id": 1440,
+      "hex": "67 0f ae 40 20"
+    },
+    {
+      "asm": "fxsave [bp+di-0x10]",
+      "name": "fxsave",
+      "id": 1441,
+      "hex": "67 0f ae 43 f0"
+    },
+    {
+      "asm": "fxrstor [eax]",
+      "name": "fxrstor",
+      "id": 1442,
+      "hex": "0f ae 08"
+    },
+    {
+      "asm": "fxrstor [ebp+0x14]",
+      "name": "fxrstor",
+      "id": 1443,
+      "hex": "0f ae 4d 14"
+    },
+    {
+      "asm": "fxrstor [ebx+ecx*4+0x38]",
+      "name": "fxrstor",
+      "id": 1444,
+      "hex": "0f ae 4c 8b 38"
+    },
+    {
+      "asm": "fxrstor [0x12345678]",
+      "name": "fxrstor",
+      "id": 1445,
+      "hex": "0f ae 0d 78 56 34 12"
+    },
+    {
+      "asm": "fxrstor [esi+edi*2-0x10]",
+      "name": "fxrstor",
+      "id": 1446,
+      "hex": "0f ae 4c 7e f0"
+    },
+    {
+      "asm": "fxrstor fs:[edx+eax*8+0x24]",
+      "name": "fxrstor",
+      "id": 1447,
+      "hex": "64 0f ae 4c c2 24"
+    },
+    {
+      "asm": "fxrstor [bx+si+0x20]",
+      "name": "fxrstor",
+      "id": 1448,
+      "hex": "67 0f ae 48 20"
+    },
+    {
+      "asm": "fxrstor [bp+di-0x10]",
+      "name": "fxrstor",
+      "id": 1449,
+      "hex": "67 0f ae 4b f0"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [eax]",
+      "name": "ldmxcsr",
+      "id": 1450,
+      "hex": "0f ae 10"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [ebp+0x14]",
+      "name": "ldmxcsr",
+      "id": 1451,
+      "hex": "0f ae 55 14"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [ebx+ecx*4+0x38]",
+      "name": "ldmxcsr",
+      "id": 1452,
+      "hex": "0f ae 54 8b 38"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [0x12345678]",
+      "name": "ldmxcsr",
+      "id": 1453,
+      "hex": "0f ae 15 78 56 34 12"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [esi+edi*2-0x10]",
+      "name": "ldmxcsr",
+      "id": 1454,
+      "hex": "0f ae 54 7e f0"
+    },
+    {
+      "asm": "ldmxcsr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "ldmxcsr",
+      "id": 1455,
+      "hex": "64 0f ae 54 c2 24"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [bx+si+0x20]",
+      "name": "ldmxcsr",
+      "id": 1456,
+      "hex": "67 0f ae 50 20"
+    },
+    {
+      "asm": "ldmxcsr dword ptr [bp+di-0x10]",
+      "name": "ldmxcsr",
+      "id": 1457,
+      "hex": "67 0f ae 53 f0"
+    },
+    {
+      "asm": "stmxcsr dword ptr [eax]",
+      "name": "stmxcsr",
+      "id": 1458,
+      "hex": "0f ae 18"
+    },
+    {
+      "asm": "stmxcsr dword ptr [ebp+0x14]",
+      "name": "stmxcsr",
+      "id": 1459,
+      "hex": "0f ae 5d 14"
+    },
+    {
+      "asm": "stmxcsr dword ptr [ebx+ecx*4+0x38]",
+      "name": "stmxcsr",
+      "id": 1460,
+      "hex": "0f ae 5c 8b 38"
+    },
+    {
+      "asm": "stmxcsr dword ptr [0x12345678]",
+      "name": "stmxcsr",
+      "id": 1461,
+      "hex": "0f ae 1d 78 56 34 12"
+    },
+    {
+      "asm": "stmxcsr dword ptr [esi+edi*2-0x10]",
+      "name": "stmxcsr",
+      "id": 1462,
+      "hex": "0f ae 5c 7e f0"
+    },
+    {
+      "asm": "stmxcsr dword ptr fs:[edx+eax*8+0x24]",
+      "name": "stmxcsr",
+      "id": 1463,
+      "hex": "64 0f ae 5c c2 24"
+    },
+    {
+      "asm": "stmxcsr dword ptr [bx+si+0x20]",
+      "name": "stmxcsr",
+      "id": 1464,
+      "hex": "67 0f ae 58 20"
+    },
+    {
+      "asm": "stmxcsr dword ptr [bp+di-0x10]",
+      "name": "stmxcsr",
+      "id": 1465,
+      "hex": "67 0f ae 5b f0"
+    },
+    {
+      "asm": "clflush [eax]",
+      "name": "clflush",
+      "id": 1466,
+      "hex": "0f ae 38"
+    },
+    {
+      "asm": "clflush [ebp+0x14]",
+      "name": "clflush",
+      "id": 1467,
+      "hex": "0f ae 7d 14"
+    },
+    {
+      "asm": "clflush [ebx+ecx*4+0x38]",
+      "name": "clflush",
+      "id": 1468,
+      "hex": "0f ae 7c 8b 38"
+    },
+    {
+      "asm": "clflush [0x12345678]",
+      "name": "clflush",
+      "id": 1469,
+      "hex": "0f ae 3d 78 56 34 12"
+    },
+    {
+      "asm": "clflush [esi+edi*2-0x10]",
+      "name": "clflush",
+      "id": 1470,
+      "hex": "0f ae 7c 7e f0"
+    },
+    {
+      "asm": "clflush fs:[edx+eax*8+0x24]",
+      "name": "clflush",
+      "id": 1471,
+      "hex": "64 0f ae 7c c2 24"
+    },
+    {
+      "asm": "clflush [bx+si+0x20]",
+      "name": "clflush",
+      "id": 1472,
+      "hex": "67 0f ae 78 20"
+    },
+    {
+      "asm": "clflush [bp+di-0x10]",
+      "name": "clflush",
+      "id": 1473,
+      "hex": "67 0f ae 7b f0"
+    }
+  ]
+}

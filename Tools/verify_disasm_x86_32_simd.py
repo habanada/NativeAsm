@@ -33,7 +33,7 @@ def static_checks():
         assert needle in fixture
     source=(ROOT/'Source/NativeAsm.Disassembler.pas').read_text(encoding='utf-8-sig')
     assert source.count('function TryDecodeOnly32Simd(')==1
-    assert 'if not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info)' in source
+    assert 'if not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info)' in source
     assert source.count('function TryDecodeOnly32(')==1
     assert 'if Mode = dm32 then' in source
     assert 'case PP of' in source
