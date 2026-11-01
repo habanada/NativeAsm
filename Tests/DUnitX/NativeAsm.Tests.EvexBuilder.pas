@@ -741,6 +741,10 @@ begin
         case F^.Operands[J] of
           ookMask: Ops[J] := K(J);
           ookGp32: Ops[J] := G(15);
+          ookGp64: Ops[J] := G(15, xrw64);
+          ookMemory8: Ops[J] := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 64), xms8);
+          ookMemory32: Ops[J] := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 64), xms32);
+          ookMemory64: Ops[J] := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 64), xms64);
           ookMemory16: Ops[J] := M(TX86Address.BaseDisp(TX86RegisterRef.Gp(12, xrw64), 64), xms16);
         else
           raise Exception.Create('Unsupported opmask test operand');

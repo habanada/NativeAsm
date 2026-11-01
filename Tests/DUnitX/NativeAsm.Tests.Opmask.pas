@@ -24,6 +24,9 @@ type
     [Test] procedure DatabaseLookup;
     [Test] procedure FeatureAndFlagMetadata;
     [Test] procedure GoldenBytes;
+    [Test] procedure ExpandedGoldenBytes;
+    [Test] procedure ExpandedFeatureMetadata;
+    [Test] procedure ExpandedRejectInvalidShapes;
     [Test] procedure AllMaskRegisterCombinations;
     [Test] procedure ExplicitFormsRejectCrossShapes;
     [Test] procedure RejectUnknownAndUnsupportedMnemonics;
@@ -91,13 +94,58 @@ begin
   Assert.IsTrue(Raised, 'Expected EX86OpmaskError');
 end;
 
+procedure TOpmaskTests.ExpandedGoldenBytes;
+begin
+  {$I NativeAsm.Tests.Opmask.Expanded.Golden.inc}
+end;
+
+procedure TOpmaskTests.ExpandedFeatureMetadata;
+var
+  I: Integer;
+  F: POpmaskDbForm;
+  Ext: TEvexExtensions;
+begin
+  for I := 13 to TOpmaskInstructionDb.FormCount - 1 do
+  begin
+    F := TOpmaskInstructionDb.Form(I);
+    Ext := TOpmaskInstructionDb.RequiredExtensions(I);
+    Assert.IsTrue(F^.Extension in [eeAVX512F, eeAVX512BW, eeAVX512DQ]);
+    Assert.IsTrue(F^.Extension in Ext);
+    Assert.AreEqual(Integer(1), Integer(Ord(F^.Extension = eeAVX512F) + Ord(F^.Extension = eeAVX512DQ) + Ord(F^.Extension = eeAVX512BW)));
+    Assert.IsTrue(F^.OperandCount in [2, 3]);
+  end;
+end;
+
+procedure TOpmaskTests.ExpandedRejectInvalidShapes;
+var
+  I: Integer;
+  F: POpmaskDbForm;
+  Ops: TArray<TX86Operand>;
+  J: Integer;
+begin
+  for I := 13 to TOpmaskInstructionDb.FormCount - 1 do
+  begin
+    F := TOpmaskInstructionDb.Form(I);
+    SetLength(Ops, F^.OperandCount);
+    for J := 0 to High(Ops) do Ops[J] := K(J + 1);
+    Ops[0] := TX86Operand.ImmOp(1);
+    Reject(TOpmaskInstructionDb.MnemonicName(F^.MnemonicIndex), Ops);
+  end;
+  Reject('kmovb', [K(1), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 0), xms16)]);
+  Reject('kmovd', [K(1), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 0), xms16)]);
+  Reject('kmovq', [K(1), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 0), xms32)]);
+  Reject('kmovb', [K(1), G(0, xrw64)]);
+  Reject('kmovq', [K(1), G(0, xrw32)]);
+  Reject('kandd', [K(1), K(2), M(TX86Address.BaseDisp(TX86RegisterRef.Gp(0, xrw64), 0), xms32)]);
+end;
+
 procedure TOpmaskTests.DatabaseInventory;
 var
   I, J, F, Count: Integer;
-  Seen: array[0..12] of Boolean;
+  Seen: array[0..58] of Boolean;
 begin
-  Assert.AreEqual(Integer(13), TOpmaskInstructionDb.FormCount);
-  Assert.AreEqual(Integer(9), TOpmaskInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(59), TOpmaskInstructionDb.FormCount);
+  Assert.AreEqual(Integer(43), TOpmaskInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(64), Length(TOpmaskInstructionDb.SourceSha256));
   FillChar(Seen, SizeOf(Seen), 0);
   Count := 0;
@@ -110,7 +158,7 @@ begin
       Inc(Count);
       Assert.AreEqual(I, Integer(TOpmaskInstructionDb.Form(F)^.MnemonicIndex));
     end;
-  Assert.AreEqual(Integer(13), Count);
+  Assert.AreEqual(Integer(59), Count);
 end;
 
 procedure TOpmaskTests.DatabaseLookup;
@@ -135,7 +183,7 @@ var
   I: Integer;
   F: POpmaskDbForm;
 begin
-  for I := 0 to TOpmaskInstructionDb.FormCount - 1 do
+  for I := 0 to 12 do
   begin
     F := TOpmaskInstructionDb.Form(I);
     Assert.IsTrue(TOpmaskInstructionDb.RequiredExtensions(I) = [eeAVX512F]);
@@ -196,7 +244,7 @@ end;
 
 procedure TOpmaskTests.RejectUnknownAndUnsupportedMnemonics;
 const
-  Names: array[0..7] of string = ('', 'vaddps', 'kmovb', 'kmovd', 'kmovq', 'ktestw', 'kaddw', 'kshiftlw');
+  Names: array[0..7] of string = ('', 'vaddps', 'kmovx', 'kmovz', 'kmovt', 'ktestx', 'kaddx', 'kshiftlw');
 var
   I: Integer;
 begin
@@ -341,7 +389,7 @@ begin
   begin
     Raised := False;
     try
-      TOpmaskInstructionEncoder.EncodeForm(I * 14 - 1, [K(0), K(1)]);
+      TOpmaskInstructionEncoder.EncodeForm(I * (TOpmaskInstructionDb.FormCount + 1) - 1, [K(0), K(1)]);
     except
       on EArgumentOutOfRangeException do Raised := True;
     end;

@@ -340,7 +340,8 @@ def main() -> int:
     sizes = pascal.memory_widths(db)
     golden, statements = verify_evex_db.golden_bytes()
     refs = verify_opmask.references()
-    statements = statements + [c['asm'] for c in refs] + verify_opmask.exhaustive()
+    expanded = verify_opmask.expanded_references()
+    statements = statements + [c['asm'] for c in refs] + [c['asm'] for c in expanded] + verify_opmask.exhaustive()
     requests = [pascal.request_for(s, sizes) for s in statements]
     with tempfile.TemporaryDirectory(prefix='nativeasm-builder-') as temp:
         folder = Path(temp)
@@ -348,6 +349,7 @@ def main() -> int:
         reference = assemble(statements, folder)
         require(reference[:len(golden)] == golden, 'EVEX Golden mismatch')
         require(reference[len(golden):len(golden)+len(refs)] == [bytes.fromhex(c['hex']) for c in refs], 'Opmask Golden mismatch')
+        require(reference[len(golden)+len(refs):len(golden)+len(refs)+len(expanded)] == [bytes.fromhex(c['hex']) for c in expanded], 'Expanded Opmask Golden mismatch')
         outputs = []
         mutations = []
         profiles = (True, False) if args.profile == 'both' else (True,) if args.profile == 'checked' else (False,)
@@ -359,6 +361,8 @@ def main() -> int:
                 require(value == expected, f'Builder byte mismatch at {i}: {statements[i]}')
                 if len(golden) <= i < len(golden)+len(refs):
                     require(form == refs[i-len(golden)]['form'], 'Opmask form ID mismatch')
+                if len(golden)+len(refs) <= i < len(golden)+len(refs)+len(expanded):
+                    require(form == expanded[i-len(golden)-len(refs)]['form'], 'Expanded opmask form ID mismatch')
             require({f for f,_ in actual[:len(golden)]} == set(range(1929)), 'Builder EVEX coverage incomplete')
             outputs.append(actual)
             if checked and args.mutations:
@@ -366,7 +370,7 @@ def main() -> int:
             print(f'Builder {"checked" if checked else "optimized"}: {len(actual)} encodings / {sum(len(b) for _,b in actual)} bytes match direct Pascal, GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'Checked/optimized Builder mismatch')
         report = {'encodings_per_profile': len(requests), 'bytes_per_profile': sum(map(len, reference)),
-                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'dq_convert_methods_per_profile': 15, 'bw_methods_per_profile': 12, 'bw_pack_methods_per_profile': 12, 'bw_compare_methods_per_profile': 14, 'bw_shift_methods_per_profile': 14, 'evex_forms': 1929, 'opmask_forms': 13,
+                  'builder_methods_per_profile': len(methods), 'arithmetic_methods_per_profile': 30, 'integer_methods_per_profile': 28, 'permutation_methods_per_profile': 20, 'immediate_methods_per_profile': 19, 'fixed_immediate_methods_per_profile': 16, 'compare_methods_per_profile': 21, 'insert_extract_methods_per_profile': 18, 'dq_methods_per_profile': 25, 'dq_convert_methods_per_profile': 15, 'bw_methods_per_profile': 12, 'bw_pack_methods_per_profile': 12, 'bw_compare_methods_per_profile': 14, 'bw_shift_methods_per_profile': 14, 'evex_forms': 1929, 'opmask_forms': 59,
                   'legacy_standalone_per_profile': {'static_db_regression': 'passed', 'encoding_passed': 277, 'encoding_failed': 0},
                   'sha256': hashlib.sha256(b''.join(reference)).hexdigest(), 'fragments': fragments, 'detected_mutations': mutations,
                   'runtime_fixture_per_profile': {'offline_passed': 7, 'runtime_prerequisite_failures': 58, 'windows_apis_executed': False}}

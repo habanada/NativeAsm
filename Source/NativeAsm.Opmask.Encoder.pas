@@ -26,13 +26,13 @@ uses
   NativeAsm.InstructionDB,
   NativeAsm.Opmask.Db;
 
-function ValidMemory(const Operand: TX86Operand): Boolean;
+function ValidMemory(const Operand: TX86Operand; Size: TX86MemorySize): Boolean;
 var
   A: TX86Address;
   Width: TX86RegisterWidth;
 begin
   Result := False;
-  if (Operand.Kind <> xokMemory) or not Operand.Mem.IsValid or (Operand.Mem.Size <> xms16) then Exit;
+  if (Operand.Kind <> xokMemory) or not Operand.Mem.IsValid or (Operand.Mem.Size <> Size) then Exit;
   A := Operand.Mem.Address;
   if not A.IsValid or A.IsVsib then Exit;
   if (Ord(A.Scale) < Ord(xs1)) or (Ord(A.Scale) > Ord(xs8)) then Exit;
@@ -55,7 +55,11 @@ begin
   case Kind of
     ookMask: Result := (Operand.Kind = xokRegister) and Operand.Reg.IsValid and (Operand.Reg.Kind = xrkMask);
     ookGp32: Result := (Operand.Kind = xokRegister) and Operand.Reg.IsLegacyGp and (Operand.Reg.Width = xrw32);
-    ookMemory16: Result := ValidMemory(Operand);
+    ookMemory16: Result := ValidMemory(Operand, xms16);
+    ookMemory8: Result := ValidMemory(Operand, xms8);
+    ookMemory32: Result := ValidMemory(Operand, xms32);
+    ookMemory64: Result := ValidMemory(Operand, xms64);
+    ookGp64: Result := (Operand.Kind = xokRegister) and Operand.Reg.IsLegacyGp and (Operand.Reg.Width = xrw64);
   else
     Result := False;
   end;

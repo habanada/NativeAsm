@@ -10,7 +10,7 @@ uses
   NativeAsm.Evex.Db;
 
 type
-  TOpmaskOperandKind = (ookNone, ookMask, ookGp32, ookMemory16);
+  TOpmaskOperandKind = (ookNone, ookMask, ookGp32, ookMemory16, ookGp64, ookMemory8, ookMemory32, ookMemory64);
 
   TOpmaskDbForm = record
     MnemonicIndex: Word;

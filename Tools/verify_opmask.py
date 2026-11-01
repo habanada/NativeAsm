@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import generate_opmask_expanded_tests as expanded
 import hashlib
 import json
 import re
@@ -35,9 +36,25 @@ def references() -> list[dict]:
     require(GOLDEN.read_bytes() == expected, 'Pascal Golden include does not match independent reference JSON')
     text = UNIT.read_text(encoding='utf-8-sig')
     methods = re.findall(r'\[Test\]\s+procedure\s+(\w+);', text)
-    require(len(methods) == 22 and len(set(methods)) == 22, 'Opmask test method count')
+    require(len(methods) == 25 and len(set(methods)) == 25, 'Opmask test method count')
     require(all(text.count('procedure TOpmaskTests.' + name + ';') == 1 for name in methods), 'Missing test implementation')
-    print(f'Opmask Golden: {len(cases)} sequences / {sum(len(bytes.fromhex(c["hex"])) for c in cases)} bytes, all 13 forms; 22 test methods')
+    print(f'Opmask Golden: {len(cases)} sequences / {sum(len(bytes.fromhex(c["hex"])) for c in cases)} bytes, original 13 forms; 25 total test methods')
+    return cases
+
+
+
+def expanded_references() -> list[dict]:
+    doc = json.loads(expanded.OUTPUT.read_bytes())
+    require(set(doc) == {'version', 'cases'} and type(doc['version']) is int and doc['version'] == 1, 'Invalid expanded opmask reference schema')
+    cases = doc['cases']
+    require(len(cases) == 516 and {c['form'] for c in cases} == set(range(13, 59)), 'Expanded opmask form coverage changed')
+    for case in cases:
+        require(set(case) == {'form', 'asm', 'hex'} and type(case['form']) is int and 13 <= case['form'] < 59, 'Invalid expanded reference form')
+        require(isinstance(case['asm'], str) and '\n' not in case['asm'] and isinstance(case['hex'], str) and re.fullmatch(r'(?:[0-9a-f]{2})+', case['hex']) is not None, 'Invalid expanded assembly/hex reference')
+    require([(c['form'], c['asm']) for c in cases] == expanded.cases(), 'Expanded reference inputs differ from generator')
+    _, include, _ = expanded.outputs(expanded.cases(), [bytes.fromhex(c['hex']) for c in cases])
+    require(expanded.INCLUDE.read_bytes() == include, 'Expanded Pascal Golden include differs from reference JSON')
+    print(f'Expanded opmask Golden: {len(cases)} sequences / {sum(len(bytes.fromhex(c["hex"])) for c in cases)} bytes, all 46 new forms')
     return cases
 
 
@@ -46,11 +63,9 @@ def verify_generator() -> None:
     generated = gen.generate(raw)
     require(generated == gen.OUTPUT.read_bytes(), 'Opmask generator not reproducible')
     source = json.loads(raw)
-    require(len(gen.parse_source(raw)) == 13, 'Form inventory changed')
+    require(len(gen.parse_source(raw)) == 59, 'Form inventory changed')
     original_records = re.findall(r'\(MnemonicIndex:[^\n]+\)', generated.decode())
-    extended = copy.deepcopy(source)
-    extended['forms'].append(dict(extended['forms'][0], mnemonic='aappendtest'))
-    require(re.findall(r'\(MnemonicIndex:[^\n]+\)', gen.generate(json.dumps(extended).encode()).decode())[:-1] == original_records, 'Append-only records changed')
+    require(hashlib.sha256('\n'.join(original_records[:13]).encode()).hexdigest() == '302674a297645feb42368eb9a52342951627732af4cf29fdd362137006ffcfbb', 'Original 13 opmask form records changed')
     bad = [b'null', b'[]', b'{']
     for field, value in [('version', 0), ('version', True), ('forms', []), ('forms', None), ('extra', 1)]:
         item = copy.deepcopy(source); item[field] = value; bad.append(json.dumps(item).encode())
@@ -59,6 +74,9 @@ def verify_generator() -> None:
         item = copy.deepcopy(source); item['forms'][0][field] = value; bad.append(json.dumps(item).encode())
     for field, value in [('l',1),('vvvv',0),('pp','66'),('reg',1),('operands',['m16','m16']),('opcode','98'),('writes_flags',True)]:
         item = copy.deepcopy(source); item['forms'][2][field] = value; bad.append(json.dumps(item).encode())
+    for index in range(13, len(source['forms'])):
+        for field, value in (('extension','AVX512F' if source['forms'][index]['extension'] != 'AVX512F' else 'AVX512BW'), ('w',1-source['forms'][index]['w']), ('opcode','00'), ('pp','F3'), ('vvvv',5), ('writes_flags',not source['forms'][index]['writes_flags'])):
+            item=copy.deepcopy(source);item['forms'][index][field]=value;bad.append(json.dumps(item).encode())
     item = copy.deepcopy(source); item['forms'].append(dict(item['forms'][0])); bad.append(json.dumps(item).encode())
     item = copy.deepcopy(source); del item['forms'][0]['reg']; bad.append(json.dumps(item).encode())
     for i, data in enumerate(bad):
@@ -67,7 +85,7 @@ def verify_generator() -> None:
         except (ValueError, UnicodeError):
             continue
         raise ValueError(f'Invalid opmask schema accepted: {i}')
-    print(f'Opmask generation: 13 forms / 9 mnemonics, append-only check; {len(bad)} invalid schemas rejected')
+    print(f'Opmask generation: 59 forms / 43 mnemonics, old records hash-stable; {len(bad)} invalid schemas rejected')
 
 
 def exhaustive() -> list[str]:
@@ -115,12 +133,16 @@ def main() -> None:
     args = parser.parse_args()
     verify_generator()
     cases = references()
+    expanded_cases = expanded_references()
     if args.assemblers:
         with tempfile.TemporaryDirectory(prefix='nativeasm-opmask-') as temp:
             folder = Path(temp)
             values = assemble([c['asm'] for c in cases], folder)
             require(values == [bytes.fromhex(c['hex']) for c in cases], 'Independent opmask reference differs')
             invalid_assembly(folder)
+            expanded.check_negative()
+            newbytes = assemble([c["asm"] for c in expanded_cases],folder,"expanded")
+            require(newbytes == [bytes.fromhex(c["hex"]) for c in expanded_cases], "Expanded Opmask Goldens mismatch")
         print('GNU as, GCC assembler driver and Clang match all Golden bytes; GCC uses GNU as, not a third encoding engine')
         print('SHA-256:', hashlib.sha256(b''.join(values)).hexdigest())
 

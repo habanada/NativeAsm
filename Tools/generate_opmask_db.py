@@ -9,59 +9,58 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'Tools/opmask_db.json'
 OUTPUT = ROOT / 'Source/NativeAsm.Opmask.Db.Generated.pas'
-KINDS = {'k': 'ookMask', 'r32': 'ookGp32', 'm16': 'ookMemory16'}
-PREFIXES = {'none': 'mpNone', '66': 'mp66'}
+KINDS = {'k': 'ookMask', 'r32': 'ookGp32', 'r64': 'ookGp64', 'm8': 'ookMemory8', 'm16': 'ookMemory16', 'm32': 'ookMemory32', 'm64': 'ookMemory64'}
+PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2'}
 FIELDS = {'mnemonic', 'extension', 'map', 'pp', 'w', 'l', 'opcode', 'operands', 'reg', 'rm', 'vvvv', 'writes_flags'}
+
+
+WIDTHS = {'b': ('AVX512DQ','66',0,8), 'w': ('AVX512F','none',0,16), 'd': ('AVX512BW','66',1,32), 'q': ('AVX512BW','none',1,64)}
+THREE = {'kandn':'42','kand':'41','kor':'45','kxnor':'46','kxor':'47'}
+TWO = {'knot':('44',False),'kortest':('98',True),'ktest':('99',True)}
+
+
+def allowed_forms() -> dict:
+    result = {}
+    def add(name, ops, extension, prefix, w, opcode, l=0, writes=False):
+        reg, rm, vvvv = (0,2,1) if len(ops)==3 else ((1,0,-1) if ops[0].startswith('m') else (0,1,-1))
+        result[name,tuple(ops)] = dict(mnemonic=name,extension=extension,map='0F',pp=prefix,w=w,l=l,opcode=opcode,operands=ops,reg=reg,rm=rm,vvvv=vvvv,writes_flags=writes)
+    for suffix,(feature,pp,w,bits) in WIDTHS.items():
+        for name,opcode in THREE.items():add(name+suffix,['k']*3,feature,pp,w,opcode,l=1)
+        for name,(opcode,writes) in TWO.items():add(name+suffix,['k','k'],'AVX512DQ' if name=='ktest' and suffix=='w' else feature,pp,w,opcode,writes=writes)
+        add('kadd'+suffix,['k']*3,'AVX512DQ' if suffix in 'bw' else 'AVX512BW',pp,w,'4A',l=1)
+        for ops,opcode in ((['k','k'],'90'),(['k','m'+str(bits)],'90'),(['m'+str(bits),'k'],'91'),(['k','r64' if suffix=='q' else 'r32'],'92'),(['r64' if suffix=='q' else 'r32','k'],'93')):
+            gp=any(o.startswith('r') for o in ops)
+            add('kmov'+suffix,ops,feature,'F2' if gp and suffix in 'dq' else pp,0 if gp and suffix=='d' else w,opcode)
+    add('kunpckbw',['k']*3,'AVX512F','66',0,'4B',l=1)
+    add('kunpckwd',['k']*3,'AVX512BW','none',0,'4B',l=1)
+    add('kunpckdq',['k']*3,'AVX512BW','none',1,'4B',l=1)
+    return result
+
+
+ALLOWED = allowed_forms()
 
 
 def parse_source(data: bytes) -> list[dict]:
     source = json.loads(data.decode('utf-8'))
-    if not isinstance(source, dict) or set(source) != {'version', 'forms'} or type(source['version']) is not int or source['version'] != 1:
+    if not isinstance(source,dict) or set(source) != {'version','forms'} or type(source['version']) is not int or source['version'] != 2:
         raise ValueError('Unsupported opmask schema')
     forms = source['forms']
-    if not isinstance(forms, list) or not forms or len(forms) > 65535:
+    if not isinstance(forms,list) or not forms or len(forms) > 65535:
         raise ValueError('Invalid opmask form list')
     seen = set()
-    for f in forms:
-        if not isinstance(f, dict) or set(f) != FIELDS:
+    for form in forms:
+        if not isinstance(form,dict) or set(form) != FIELDS:
             raise ValueError('Invalid opmask form fields')
-        name, ops = f['mnemonic'], f['operands']
-        if not isinstance(name, str) or re.fullmatch(r'[a-z][a-z0-9]*', name) is None:
-            raise ValueError('Invalid opmask mnemonic')
-        if not isinstance(ops, list) or len(ops) not in (2, 3) or any(not isinstance(op, str) or op not in KINDS for op in ops):
-            raise ValueError('Invalid opmask operand list')
-        if (name, tuple(ops)) in seen:
-            raise ValueError('Duplicate opmask form')
-        seen.add((name, tuple(ops)))
-        if f['extension'] != 'AVX512F' or f['map'] != '0F' or not isinstance(f['pp'], str) or f['pp'] not in PREFIXES:
-            raise ValueError('Unsupported opmask feature/map/prefix')
-        if any(type(f[key]) is not int for key in ('w', 'l', 'reg', 'rm', 'vvvv')) or type(f['writes_flags']) is not bool:
-            raise ValueError('Invalid opmask integer/Boolean metadata')
-        if f['w'] != 0 or f['l'] not in (0, 1):
-            raise ValueError('Unsupported opmask W/L')
-        if not isinstance(f['opcode'], str) or re.fullmatch(r'[0-9A-F]{2}', f['opcode']) is None:
-            raise ValueError('Invalid opmask opcode')
-        if not 0 <= f['reg'] < len(ops) or not 0 <= f['rm'] < len(ops) or f['reg'] == f['rm']:
-            raise ValueError('Invalid opmask ModRM routing')
-        if ops[f['reg']] == 'm16' or ops.count('m16') > 1:
-            raise ValueError('Memory cannot occupy ModRM.reg')
-        if len(ops) == 3:
-            if ops != ['k', 'k', 'k'] or (f['reg'], f['rm'], f['vvvv'], f['l']) != (0, 2, 1, 1) or f['writes_flags']:
-                raise ValueError('Invalid three-register mask form')
-            if (f['opcode'], f['pp']) not in [('41', 'none'), ('42', 'none'), ('45', 'none'), ('46', 'none'), ('47', 'none'), ('4B', '66')]:
-                raise ValueError('Unsupported three-register mask encoding')
-        else:
-            if f['vvvv'] != -1 or f['l'] != 0 or f['pp'] != 'none':
-                raise ValueError('Two-operand mask form has reserved vvvv/L/pp')
-            shape = (tuple(ops), f['reg'], f['rm'], f['opcode'], f['writes_flags'])
-            allowed = [(('k', 'k'), 0, 1, '90', False), (('k', 'm16'), 0, 1, '90', False),
-                       (('m16', 'k'), 1, 0, '91', False), (('k', 'r32'), 0, 1, '92', False),
-                       (('r32', 'k'), 0, 1, '93', False), (('k', 'k'), 0, 1, '44', False),
-                       (('k', 'k'), 0, 1, '98', True)]
-            if shape not in allowed:
-                raise ValueError('Unsupported two-operand mask encoding')
+        name,ops=form['mnemonic'],form['operands']
+        if not isinstance(name,str) or not isinstance(ops,list) or any(not isinstance(o,str) for o in ops):
+            raise ValueError('Invalid mnemonic/operand types')
+        if any(type(form[field]) is not int for field in ('w','l','reg','rm','vvvv')) or type(form['writes_flags']) is not bool:
+            raise ValueError('Invalid opmask metadata scalar type')
+        key=(name,tuple(ops))
+        if key in seen or key not in ALLOWED or form != ALLOWED[key]:
+            raise ValueError(f'Unsupported or duplicate opmask form {key}')
+        seen.add(key)
     return forms
-
 
 def generate(data: bytes) -> bytes:
     forms = parse_source(data)
@@ -88,14 +87,14 @@ def generate(data: bytes) -> bytes:
     records = []
     for f in forms:
         kinds = [KINDS[op] for op in f['operands']] + ['ookNone'] * (3 - len(f['operands']))
-        records.append(f"(MnemonicIndex: {names.index(f['mnemonic'])}; Extension: eeAVX512F; OpcodeMap: dbom1; MandatoryPrefix: {PREFIXES[f['pp']]}; W: dbw0; VexL: {bool(f['l'])}; Opcode: ${f['opcode']}; OperandCount: {len(f['operands'])}; Operands: ({', '.join(kinds)}); RegOperand: {f['reg']}; RmOperand: {f['rm']}; VvvvOperand: {f['vvvv']}; WritesFlags: {f['writes_flags']})")
+        records.append(f"(MnemonicIndex: {names.index(f['mnemonic'])}; Extension: ee{f['extension']}; OpcodeMap: dbom1; MandatoryPrefix: {PREFIXES[f['pp']]}; W: dbw{f['w']}; VexL: {bool(f['l'])}; Opcode: ${f['opcode']}; OperandCount: {len(f['operands'])}; Operands: ({', '.join(kinds)}); RegOperand: {f['reg']}; RmOperand: {f['rm']}; VvvvOperand: {f['vvvv']}; WritesFlags: {f['writes_flags']})")
     array('COpmaskForms', 'TOpmaskDbForm', records)
     lines.extend(['implementation', '', 'end.', ''])
     return '\r\n'.join(lines).encode('utf-8')
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description='Generate the separate VEX-encoded AVX512F opmask database.')
+    parser = argparse.ArgumentParser(description='Generate the separate VEX-encoded opmask database.')
     parser.add_argument('--check', action='store_true')
     args = parser.parse_args()
     result = generate(SOURCE.read_bytes())
