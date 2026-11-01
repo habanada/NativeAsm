@@ -228,7 +228,7 @@ begin
     P2 := Code[Start + 1];
     P3 := Code[Start + 2];
     Vex.Map := P2 and $1F;
-    if not (Vex.Map in [1, 2, 3]) then Exit;
+    if not (Vex.Map in [1, 2, 3, 5]) then Exit;
     Vex.Valid := True;
     Vex.Size := 3;
     Vex.R := (P2 and $80) = 0;
@@ -2052,6 +2052,21 @@ begin
           else if Vex.PP = 1 then Name := 'tileloaddt1'
           else if Vex.PP = 2 then Name := 'tilestored';
         end;
+      $4A:
+        begin
+          Amx := True;
+          Ext := 'AMX-MOVRS';
+          Nds := False;
+          if Vex.PP = 3 then Name := 'tileloaddrs'
+          else if Vex.PP = 1 then Name := 'tileloaddrst1';
+        end;
+      $6C:
+        begin
+          Amx := True;
+          Ext := 'AMX-COMPLEX';
+          if Vex.PP = 0 then Name := 'tcmmrlfp16ps'
+          else if Vex.PP = 1 then Name := 'tcmmimfp16ps';
+        end;
       $5C:
         begin
           if Vex.PP = 2 then begin Name := 'tdpbf16ps'; Ext := 'AMX-BF16'; Amx := True; end
@@ -2068,6 +2083,17 @@ begin
             3: Name := 'tdpbssd';
           end;
         end;
+    end;
+  end;
+  if (Vex.Map = 5) and (Vex.L = 0) and (Vex.W = 0) and (Op = $FD) then
+  begin
+    Amx := True;
+    Ext := 'AMX-FP8';
+    case Vex.PP of
+      0: Name := 'tdpbf8ps';
+      1: Name := 'tdphf8ps';
+      2: Name := 'tdphbf8ps';
+      3: Name := 'tdpbhf8ps';
     end;
   end;
   if (Name = '') and (Vex.PP = 1) then
@@ -2121,7 +2147,7 @@ begin
       if (not RM.IsRegister) or (RM.RmField <> 0) or (Vex.EncodedVvvv <> 15) then Exit;
       OperandText := 'tmm' + IntToStr(RM.RegField);
     end
-    else if (Name = 'tileloadd') or (Name = 'tileloaddt1') or (Name = 'tilestored') then
+    else if (Name = 'tileloadd') or (Name = 'tileloaddt1') or (Name = 'tilestored') or (Name = 'tileloaddrs') or (Name = 'tileloaddrst1') then
     begin
       if RM.IsRegister or not RM.HasSib or not RM.HasIndex or (Vex.EncodedVvvv <> 15) then Exit;
       Src := FormatMemoryEx(RM, '', '');
@@ -2613,19 +2639,31 @@ begin
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'XOP', Info);
 end;
 
+function FP16RoundingSuffix(LL: Byte; Rounding: Boolean): string;
+begin
+  if not Rounding then Exit('{sae}');
+  case LL of
+    0: Result := '{rn-sae}';
+    1: Result := '{rd-sae}';
+    2: Result := '{ru-sae}';
+    3: Result := '{rz-sae}';
+  else
+    Result := '';
+  end;
+end;
+
 function TryDecodeOnlyFP16Scalar(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var
   Prefix: TDecodePrefix;
   Evex: TEvexPrefix;
   RM: TDecodedRM;
   Name, Kind, OperandText, Dst, Src, MemName: string;
-  Bits, RegIndex, RmIndex, Scale: Integer;
+  Bits, RegIndex, RmIndex, Scale, RoundKind: Integer;
 begin
   Result := False;
   Prefix := DecodePrefixes(Code, Offset);
   if (Prefix.Next - Offset > 1) or Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) then Exit;
   if not DecodeEvex(Code, Prefix.Next, Evex) or (Evex.Map <> 5) and (Evex.Map <> 6) then Exit;
-  if (Evex.LL <> 0) then Exit;
   Name := '';
   Kind := '';
   if (Evex.Map = 5) and (Evex.PP = 0) and (Evex.W = 0) then
@@ -2651,18 +2689,22 @@ begin
   if (Evex.Map = 6) and (Evex.PP = 0) and (Evex.W = 0) and (Code[Evex.OpcodePos] = $13) then
   begin Name := 'vcvtsh2ss'; Kind := 'rvm16'; end;
   if Name = '' then Exit;
-  if Evex.BBit then Exit;
+  RoundKind := 0;
+  if (Kind = 'compare') or (Kind = 'rvm16') or ((Kind = 'togp') and (Copy(Name, 1, 5) = 'vcvtt')) then RoundKind := 1
+  else if (Kind = 'rvm32') or (Kind = 'rvm64') or (Kind = 'fromgp') or (Kind = 'togp') then RoundKind := 2;
   if (Kind = 'togp') or (Kind = 'compare') or (Kind = 'store') then
   begin
     if (Evex.EncodedVvvv <> 15) or Evex.V4 or Evex.Zeroing then Exit;
   end;
-  if (Kind = 'togp') or (Kind = 'compare') then
+  if (Kind = 'togp') or (Kind = 'compare') or (Kind = 'fromgp') then
   begin
     if Evex.MaskID <> 0 then Exit;
   end;
   if (Kind = 'store') and (Evex.MaskID = 0) and Evex.Zeroing then Exit;
   if (Kind <> 'store') and Evex.Zeroing and (Evex.MaskID = 0) then Exit;
   if not ParseRMEx(Code, Evex.OpcodePos + 1, Evex.R, Evex.X, Evex.B, False, RM) then Exit;
+  if Evex.BBit and (not RM.IsRegister or (RoundKind = 0)) then Exit;
+  if (Evex.LL <> 0) and not (Evex.BBit and RM.IsRegister and (RoundKind <> 0)) then Exit;
   RM.Address32 := Prefix.Has67;
   if RM.Address32 then RM.RipRelative := False;
   RegIndex := RM.RegField or (Ord(Evex.R4) shl 4);
@@ -2738,6 +2780,7 @@ begin
       OperandText := OperandText + ', ' + Src;
     end;
   end;
+  if Evex.BBit then OperandText := OperandText + FP16RoundingSuffix(Evex.LL, RoundKind = 2);
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, OperandText, 'AVX512FP16', Info);
 end;
 
@@ -2747,14 +2790,13 @@ var
   Evex: TEvexPrefix;
   RM: TDecodedRM;
   Name, Kind, Vec, Dst, Src, SourceName, OperandText, MemSize: string;
-  Bits, SourceBits, Scale, ImmPos, ElemBits: Integer;
+  Bits, SourceBits, Scale, ImmPos, ElemBits, RoundKind: Integer;
   MaskTarget, HasImm, HasSecond: Boolean;
 begin
   Result := False;
   Prefix := DecodePrefixes(Code, Offset);
   if (Prefix.Next - Offset > 1) or Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) then Exit;
   if not DecodeEvex(Code, Prefix.Next, Evex) or not (Evex.Map in [3, 5]) then Exit;
-  if Evex.LL > 2 then Exit;
   Name := '';
   if (Evex.Map = 3) and (Evex.PP = 0) and (Evex.W = 0) then
     case Code[Evex.OpcodePos] of
@@ -2808,6 +2850,9 @@ begin
       $7A: Name := 'vcvtuqq2ph';
     end;
   if Name = '' then Exit;
+  RoundKind := 0;
+  if (Name = 'vcmpph') or (Name = 'vcmpsh') or (Name = 'vcvtph2pd') or (Copy(Name, 1, 5) = 'vcvtt') then RoundKind := 1
+  else if (Copy(Name, 1, 4) = 'vcvt') then RoundKind := 2;
   Kind := '';
   if (Name = 'vfpclassph') then Kind := 'class';
   if (Name = 'vfpclasssh') then Kind := 'class_s';
@@ -2821,7 +2866,6 @@ begin
   MaskTarget := (Kind = 'compare') or (Kind = 'compare_s') or (Kind = 'class') or (Kind = 'class_s');
   HasImm := MaskTarget;
   HasSecond := (Kind = 'compare') or (Kind = 'compare_s');
-  if ((Kind = 'class_s') or (Kind = 'compare_s')) and (Evex.LL <> 0) then Exit;
   if (not HasSecond) and ((Evex.EncodedVvvv <> 15) or Evex.V4) then Exit;
   if Evex.Zeroing and ((Evex.MaskID = 0) or MaskTarget) then Exit;
   if not ParseRMEx(Code, Evex.OpcodePos + 1, Evex.R, Evex.X, Evex.B, False, RM) then Exit;
@@ -2830,8 +2874,12 @@ begin
   RM.Address32 := Prefix.Has67;
   if RM.Address32 then RM.RipRelative := False;
   if MaskTarget and (RM.RegField > 7) then Exit;
-  if Evex.BBit and RM.IsRegister then Exit;
+  if Evex.BBit and RM.IsRegister and (RoundKind = 0) then Exit;
+  if Evex.BBit and (not RM.IsRegister) and ((Kind = 'compare_s') or (Kind = 'class_s')) then Exit;
+  if ((Kind = 'class_s') or (Kind = 'compare_s')) and (Evex.LL <> 0) and not (Evex.BBit and RM.IsRegister and (RoundKind <> 0)) then Exit;
+  if (Evex.LL > 2) and not (Evex.BBit and RM.IsRegister and (RoundKind <> 0)) then Exit;
   Bits := 128 shl Evex.LL;
+  if Evex.BBit and RM.IsRegister and (Kind <> 'compare_s') then Bits := 512;
   SourceBits := Bits;
   ElemBits := 16;
   if (Kind = 'to32') then begin SourceBits := Bits div 2; ElemBits := 16; end
@@ -2845,9 +2893,9 @@ begin
     else Scale := SourceBits div 8;
     RM.Disp := RM.Disp * Scale;
   end;
-  case Evex.LL of
-    0: Vec := 'xmm';
-    1: Vec := 'ymm';
+  case Bits of
+    128: Vec := 'xmm';
+    256: Vec := 'ymm';
   else
     Vec := 'zmm';
   end;
@@ -2886,6 +2934,7 @@ begin
   OperandText := Dst;
   if HasSecond then OperandText := OperandText + ', ' + Vec + IntToStr(Evex.Vvvv);
   OperandText := OperandText + ', ' + Src;
+  if Evex.BBit and RM.IsRegister then OperandText := OperandText + FP16RoundingSuffix(Evex.LL, RoundKind = 2);
   ImmPos := RM.EndPos;
   if HasImm then
   begin
@@ -2902,14 +2951,14 @@ var
   Evex: TEvexPrefix;
   RM: TDecodedRM;
   Name, Kind, Vec, Dst, Src, SourceName, OperandText, MemSize: string;
-  Bits, Scale, ImmPos: Integer;
+  Bits, Scale, ImmPos, RoundKind: Integer;
   Scalar, Unary, HasImm, Narrow, Wide: Boolean;
 begin
   Result := False;
   Prefix := DecodePrefixes(Code, Offset);
   if (Prefix.Next - Offset > 1) or Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) then Exit;
   if not DecodeEvex(Code, Prefix.Next, Evex) or not (Evex.Map in [3, 5, 6]) then Exit;
-  if (Evex.W <> 0) or (Evex.LL > 2) then Exit;
+  if Evex.W <> 0 then Exit;
   Name := '';
   if (Evex.Map = 3) and (Evex.PP = 0) then
     case Code[Evex.OpcodePos] of
@@ -2987,6 +3036,9 @@ begin
       $BF: Name := 'vfnmsub231sh';
     end;
   if Name = '' then Exit;
+  RoundKind := 0;
+  if (Name = 'vcvtph2psx') or (Name = 'vminph') or (Name = 'vmaxph') or (Name = 'vminsh') or (Name = 'vmaxsh') or (Copy(Name, 1, 8) = 'vgetmant') or (Copy(Name, 1, 9) = 'vrndscale') or (Copy(Name, 1, 7) = 'vreduce') or (Copy(Name, 1, 7) = 'vgetexp') then RoundKind := 1
+  else if (Name = 'vcvtps2phx') or (Name = 'vsqrtph') or (Name = 'vsqrtsh') or (Name = 'vaddph') or (Name = 'vaddsh') or (Name = 'vsubph') or (Name = 'vsubsh') or (Name = 'vmulph') or (Name = 'vmulsh') or (Name = 'vdivph') or (Name = 'vdivsh') or (Name = 'vscalefph') or (Name = 'vscalefsh') or (Copy(Name, 1, 4) = 'vfma') or (Copy(Name, 1, 4) = 'vfms') or (Copy(Name, 1, 4) = 'vfnm') then RoundKind := 2;
   Scalar := False;
   Unary := False;
   HasImm := False;
@@ -3000,7 +3052,6 @@ begin
     HasImm := (Copy(Name, 1, 8) = 'vgetmant') or (Copy(Name, 1, 9) = 'vrndscale') or (Copy(Name, 1, 7) = 'vreduce');
     Unary := (Name = 'vsqrtph') or (Name = 'vrcpph') or (Name = 'vrsqrtph') or (Name = 'vgetexpph') or ((not Scalar) and HasImm);
   end;
-  if Scalar and (Evex.LL <> 0) then Exit;
   if (Unary or Wide) and ((Evex.EncodedVvvv <> 15) or Evex.V4) then Exit;
   if Evex.Zeroing and (Evex.MaskID = 0) then Exit;
   if not ParseRMEx(Code, Evex.OpcodePos + 1, Evex.R, Evex.X, Evex.B, False, RM) then Exit;
@@ -3008,9 +3059,12 @@ begin
   if RM.IsRegister then RM.RmField := RM.RmField or (Ord(Evex.X) shl 4);
   RM.Address32 := Prefix.Has67;
   if RM.Address32 then RM.RipRelative := False;
-  if Evex.BBit and RM.IsRegister then Exit;
-  if Evex.BBit and Scalar then Exit;
+  if Evex.BBit and RM.IsRegister and (RoundKind = 0) then Exit;
+  if Evex.BBit and Scalar and not RM.IsRegister then Exit;
+  if Scalar and (Evex.LL <> 0) and not (Evex.BBit and RM.IsRegister and (RoundKind <> 0)) then Exit;
+  if (Evex.LL > 2) and not (Evex.BBit and RM.IsRegister and (RoundKind <> 0)) then Exit;
   Bits := 128 shl Evex.LL;
+  if Evex.BBit and RM.IsRegister and not Scalar then Bits := 512;
   if RM.ModValue = 1 then
   begin
     if Scalar then Scale := 2
@@ -3023,12 +3077,13 @@ begin
     else Scale := Bits div 8;
     RM.Disp := RM.Disp * Scale;
   end;
-  case Evex.LL of
-    0: Vec := 'xmm';
-    1: Vec := 'ymm';
+  case Bits of
+    128: Vec := 'xmm';
+    256: Vec := 'ymm';
   else
     Vec := 'zmm';
   end;
+  if Scalar then Vec := 'xmm';
   Dst := Vec + IntToStr(RM.RegField);
   if Narrow then
   begin
@@ -3077,6 +3132,7 @@ begin
   OperandText := Dst;
   if not (Unary or Wide) then OperandText := OperandText + ', ' + Vec + IntToStr(Evex.Vvvv);
   OperandText := OperandText + ', ' + Src;
+  if Evex.BBit and RM.IsRegister then OperandText := OperandText + FP16RoundingSuffix(Evex.LL, RoundKind = 2);
   ImmPos := RM.EndPos;
   if HasImm then
   begin
@@ -3085,6 +3141,74 @@ begin
     Inc(ImmPos);
   end;
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, ImmPos, Name, OperandText, 'AVX512FP16', Info);
+end;
+
+function TryDecodeOnlyAMXRow(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Prefix: TDecodePrefix;
+  Evex: TEvexPrefix;
+  RM: TDecodedRM;
+  Op, EndPos: Integer;
+  Name, OperandText, ThirdOperand: string;
+  HasImmediate: Boolean;
+begin
+  Result := False;
+  Prefix := DecodePrefixes(Code, Offset);
+  if Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) or (Prefix.Next - Offset > 1) then Exit;
+  if not DecodeEvex(Code, Prefix.Next, Evex) then Exit;
+  if (Evex.Map <> 2) and (Evex.Map <> 3) then Exit;
+  if (Evex.W <> 0) or (Evex.LL <> 2) or Evex.BBit or Evex.Zeroing or (Evex.MaskID <> 0) or Evex.V4 then Exit;
+  Op := Code[Evex.OpcodePos];
+  Name := '';
+  HasImmediate := Evex.Map = 3;
+  if Evex.Map = 2 then
+  begin
+    case Op of
+      $4A:
+        case Evex.PP of
+          1: Name := 'tilemovrow';
+          2: Name := 'tcvtrowd2ps';
+        end;
+      $6D:
+        case Evex.PP of
+          0: Name := 'tcvtrowps2phh';
+          1: Name := 'tcvtrowps2phl';
+          2: Name := 'tcvtrowps2bf16l';
+          3: Name := 'tcvtrowps2bf16h';
+        end;
+    end;
+  end
+  else
+  begin
+    case Op of
+      $07:
+        case Evex.PP of
+          0: Name := 'tcvtrowps2phh';
+          1: Name := 'tilemovrow';
+          2: Name := 'tcvtrowd2ps';
+          3: Name := 'tcvtrowps2bf16h';
+        end;
+      $77:
+        case Evex.PP of
+          2: Name := 'tcvtrowps2bf16l';
+          3: Name := 'tcvtrowps2phl';
+        end;
+    end;
+  end;
+  if Name = '' then Exit;
+  if not ParseRMEx(Code, Evex.OpcodePos + 1, Evex.R, Evex.X, Evex.B, False, RM) then Exit;
+  if not RM.IsRegister or (RM.RmField > 7) or Evex.X then Exit;
+  RM.RegField := RM.RegField or (Ord(Evex.R4) shl 4);
+  EndPos := RM.EndPos;
+  if HasImmediate then
+  begin
+    if (Evex.EncodedVvvv <> 15) or (EndPos >= Length(Code)) then Exit;
+    ThirdOperand := '$' + IntToHex(Code[EndPos], 2);
+    Inc(EndPos);
+  end
+  else ThirdOperand := GpRegName(Evex.Vvvv, 32, True);
+  OperandText := 'zmm' + IntToStr(RM.RegField) + ', tmm' + IntToStr(RM.RmField) + ', ' + ThirdOperand;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, OperandText, 'AMX-AVX512', Info);
 end;
 
 function TryDecodeOnlyNeural(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
@@ -3223,6 +3347,8 @@ begin
   Result := TryDecodeOnlyFP16Convert(Code, BaseAddress, Offset, Info);
   if Result then Exit;
   Result := TryDecodeOnlyFP16(Code, BaseAddress, Offset, Info);
+  if Result then Exit;
+  Result := TryDecodeOnlyAMXRow(Code, BaseAddress, Offset, Info);
   if Result then Exit;
   Result := TryDecodeOnlyNeural(Code, BaseAddress, Offset, Info);
   if Result then Exit;
@@ -3479,30 +3605,33 @@ begin
   end
   else if DecodeVex(Code, Prefix.Next, Vex) and not (Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3) and (Prefix.Rex = 0) and (Prefix.Next - Offset <= 1) then
   begin
-    Bucket := GAvxDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
-    for I := 0 to High(Bucket) do
-      if TryDecodeAvx(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
-      begin
-        if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
-        Inc(Candidates);
-        if C.Score > Best.Score then Best := C;
-      end;
-    Bucket := GOpmaskDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
-    for I := 0 to High(Bucket) do
-      if TryDecodeOpmask(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
-      begin
-        if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
-        Inc(Candidates);
-        if C.Score > Best.Score then Best := C;
-      end;
-    Bucket := GBmiDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
-    for I := 0 to High(Bucket) do
-      if TryDecodeBmi(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
-      begin
-        if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
-        Inc(Candidates);
-        if C.Score > Best.Score then Best := C;
-      end;
+    if Vex.Map in [1, 2, 3] then
+    begin
+      Bucket := GAvxDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if TryDecodeAvx(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
+        begin
+          if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+      Bucket := GOpmaskDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if TryDecodeOpmask(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
+        begin
+          if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+      Bucket := GBmiDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if TryDecodeBmi(Code, Bucket[I], Vex, C) and (C.EndPos - Offset <= 15) then
+        begin
+          if Prefix.Has67 then begin C.RM.Address32 := True; C.RM.RipRelative := False; end;
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+    end;
   end
   else
   begin

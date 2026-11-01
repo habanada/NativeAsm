@@ -1,0 +1,6917 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm0, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 61 6c c1",
+      "id": 0
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm0, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 59 6c c2",
+      "id": 1
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm0, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 51 6c c3",
+      "id": 2
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm0, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 49 6c c4",
+      "id": 3
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm1, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 59 6c ca",
+      "id": 4
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm1, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 51 6c cb",
+      "id": 5
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm1, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 49 6c cc",
+      "id": 6
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm1, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 41 6c cd",
+      "id": 7
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm2, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 51 6c d3",
+      "id": 8
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm2, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 49 6c d4",
+      "id": 9
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm2, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 41 6c d5",
+      "id": 10
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm2, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 79 6c d6",
+      "id": 11
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm3, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 49 6c dc",
+      "id": 12
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm3, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 41 6c dd",
+      "id": 13
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm3, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 79 6c de",
+      "id": 14
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm3, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 71 6c df",
+      "id": 15
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm4, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 41 6c e5",
+      "id": 16
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm4, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 79 6c e6",
+      "id": 17
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm4, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 71 6c e7",
+      "id": 18
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm4, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 69 6c e0",
+      "id": 19
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm5, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 79 6c ee",
+      "id": 20
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm5, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 71 6c ef",
+      "id": 21
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm5, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 69 6c e8",
+      "id": 22
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm5, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 61 6c e9",
+      "id": 23
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm6, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 71 6c f7",
+      "id": 24
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm6, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 69 6c f0",
+      "id": 25
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm6, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 61 6c f1",
+      "id": 26
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm6, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 59 6c f2",
+      "id": 27
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm7, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 69 6c f8",
+      "id": 28
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm7, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 61 6c f9",
+      "id": 29
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm7, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 59 6c fa",
+      "id": 30
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmimfp16ps",
+      "asm": "tcmmimfp16ps tmm7, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 51 6c fb",
+      "id": 31
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm0, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 60 6c c1",
+      "id": 32
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm0, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 58 6c c2",
+      "id": 33
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm0, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 50 6c c3",
+      "id": 34
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm0, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 48 6c c4",
+      "id": 35
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm1, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 58 6c ca",
+      "id": 36
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm1, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 50 6c cb",
+      "id": 37
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm1, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 48 6c cc",
+      "id": 38
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm1, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 40 6c cd",
+      "id": 39
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm2, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 50 6c d3",
+      "id": 40
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm2, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 48 6c d4",
+      "id": 41
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm2, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 40 6c d5",
+      "id": 42
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm2, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 78 6c d6",
+      "id": 43
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm3, tmm4, tmm6",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 48 6c dc",
+      "id": 44
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm3, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 40 6c dd",
+      "id": 45
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm3, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 78 6c de",
+      "id": 46
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm3, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 70 6c df",
+      "id": 47
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm4, tmm5, tmm7",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 40 6c e5",
+      "id": 48
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm4, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 78 6c e6",
+      "id": 49
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm4, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 70 6c e7",
+      "id": 50
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm4, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 68 6c e0",
+      "id": 51
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm5, tmm6, tmm0",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 78 6c ee",
+      "id": 52
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm5, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 70 6c ef",
+      "id": 53
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm5, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 68 6c e8",
+      "id": 54
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm5, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 60 6c e9",
+      "id": 55
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm6, tmm7, tmm1",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 70 6c f7",
+      "id": 56
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm6, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 68 6c f0",
+      "id": 57
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm6, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 60 6c f1",
+      "id": 58
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm6, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 58 6c f2",
+      "id": 59
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm7, tmm0, tmm2",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 68 6c f8",
+      "id": 60
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm7, tmm1, tmm3",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 60 6c f9",
+      "id": 61
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm7, tmm2, tmm4",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 58 6c fa",
+      "id": 62
+    },
+    {
+      "family": "AMX-COMPLEX",
+      "name": "tcmmrlfp16ps",
+      "asm": "tcmmrlfp16ps tmm7, tmm3, tmm5",
+      "extension": "AMX-COMPLEX",
+      "kind": "vexreg",
+      "hex": "c4 e2 50 6c fb",
+      "id": 63
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm0, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 60 fd c1",
+      "id": 64
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm0, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 58 fd c2",
+      "id": 65
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm0, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 50 fd c3",
+      "id": 66
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm0, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 48 fd c4",
+      "id": 67
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm1, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 58 fd ca",
+      "id": 68
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm1, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 50 fd cb",
+      "id": 69
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm1, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 48 fd cc",
+      "id": 70
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm1, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 40 fd cd",
+      "id": 71
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm2, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 50 fd d3",
+      "id": 72
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm2, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 48 fd d4",
+      "id": 73
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm2, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 40 fd d5",
+      "id": 74
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm2, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 78 fd d6",
+      "id": 75
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm3, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 48 fd dc",
+      "id": 76
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm3, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 40 fd dd",
+      "id": 77
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm3, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 78 fd de",
+      "id": 78
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm3, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 70 fd df",
+      "id": 79
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm4, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 40 fd e5",
+      "id": 80
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm4, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 78 fd e6",
+      "id": 81
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm4, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 70 fd e7",
+      "id": 82
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm4, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 68 fd e0",
+      "id": 83
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm5, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 78 fd ee",
+      "id": 84
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm5, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 70 fd ef",
+      "id": 85
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm5, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 68 fd e8",
+      "id": 86
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm5, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 60 fd e9",
+      "id": 87
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm6, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 70 fd f7",
+      "id": 88
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm6, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 68 fd f0",
+      "id": 89
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm6, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 60 fd f1",
+      "id": 90
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm6, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 58 fd f2",
+      "id": 91
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm7, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 68 fd f8",
+      "id": 92
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm7, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 60 fd f9",
+      "id": 93
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm7, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 58 fd fa",
+      "id": 94
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbf8ps",
+      "asm": "tdpbf8ps tmm7, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 50 fd fb",
+      "id": 95
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm0, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 63 fd c1",
+      "id": 96
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm0, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5b fd c2",
+      "id": 97
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm0, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 53 fd c3",
+      "id": 98
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm0, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4b fd c4",
+      "id": 99
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm1, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5b fd ca",
+      "id": 100
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm1, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 53 fd cb",
+      "id": 101
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm1, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4b fd cc",
+      "id": 102
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm1, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 43 fd cd",
+      "id": 103
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm2, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 53 fd d3",
+      "id": 104
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm2, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4b fd d4",
+      "id": 105
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm2, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 43 fd d5",
+      "id": 106
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm2, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7b fd d6",
+      "id": 107
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm3, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4b fd dc",
+      "id": 108
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm3, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 43 fd dd",
+      "id": 109
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm3, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7b fd de",
+      "id": 110
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm3, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 73 fd df",
+      "id": 111
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm4, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 43 fd e5",
+      "id": 112
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm4, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7b fd e6",
+      "id": 113
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm4, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 73 fd e7",
+      "id": 114
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm4, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6b fd e0",
+      "id": 115
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm5, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7b fd ee",
+      "id": 116
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm5, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 73 fd ef",
+      "id": 117
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm5, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6b fd e8",
+      "id": 118
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm5, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 63 fd e9",
+      "id": 119
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm6, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 73 fd f7",
+      "id": 120
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm6, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6b fd f0",
+      "id": 121
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm6, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 63 fd f1",
+      "id": 122
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm6, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5b fd f2",
+      "id": 123
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm7, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6b fd f8",
+      "id": 124
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm7, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 63 fd f9",
+      "id": 125
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm7, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5b fd fa",
+      "id": 126
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdpbhf8ps",
+      "asm": "tdpbhf8ps tmm7, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 53 fd fb",
+      "id": 127
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm0, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 62 fd c1",
+      "id": 128
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm0, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5a fd c2",
+      "id": 129
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm0, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 52 fd c3",
+      "id": 130
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm0, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4a fd c4",
+      "id": 131
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm1, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5a fd ca",
+      "id": 132
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm1, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 52 fd cb",
+      "id": 133
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm1, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4a fd cc",
+      "id": 134
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm1, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 42 fd cd",
+      "id": 135
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm2, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 52 fd d3",
+      "id": 136
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm2, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4a fd d4",
+      "id": 137
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm2, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 42 fd d5",
+      "id": 138
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm2, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7a fd d6",
+      "id": 139
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm3, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 4a fd dc",
+      "id": 140
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm3, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 42 fd dd",
+      "id": 141
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm3, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7a fd de",
+      "id": 142
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm3, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 72 fd df",
+      "id": 143
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm4, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 42 fd e5",
+      "id": 144
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm4, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7a fd e6",
+      "id": 145
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm4, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 72 fd e7",
+      "id": 146
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm4, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6a fd e0",
+      "id": 147
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm5, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 7a fd ee",
+      "id": 148
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm5, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 72 fd ef",
+      "id": 149
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm5, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6a fd e8",
+      "id": 150
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm5, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 62 fd e9",
+      "id": 151
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm6, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 72 fd f7",
+      "id": 152
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm6, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6a fd f0",
+      "id": 153
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm6, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 62 fd f1",
+      "id": 154
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm6, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5a fd f2",
+      "id": 155
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm7, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 6a fd f8",
+      "id": 156
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm7, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 62 fd f9",
+      "id": 157
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm7, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 5a fd fa",
+      "id": 158
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphbf8ps",
+      "asm": "tdphbf8ps tmm7, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 52 fd fb",
+      "id": 159
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm0, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 61 fd c1",
+      "id": 160
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm0, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 59 fd c2",
+      "id": 161
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm0, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 51 fd c3",
+      "id": 162
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm0, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 49 fd c4",
+      "id": 163
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm1, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 59 fd ca",
+      "id": 164
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm1, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 51 fd cb",
+      "id": 165
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm1, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 49 fd cc",
+      "id": 166
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm1, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 41 fd cd",
+      "id": 167
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm2, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 51 fd d3",
+      "id": 168
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm2, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 49 fd d4",
+      "id": 169
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm2, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 41 fd d5",
+      "id": 170
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm2, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 79 fd d6",
+      "id": 171
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm3, tmm4, tmm6",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 49 fd dc",
+      "id": 172
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm3, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 41 fd dd",
+      "id": 173
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm3, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 79 fd de",
+      "id": 174
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm3, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 71 fd df",
+      "id": 175
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm4, tmm5, tmm7",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 41 fd e5",
+      "id": 176
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm4, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 79 fd e6",
+      "id": 177
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm4, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 71 fd e7",
+      "id": 178
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm4, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 69 fd e0",
+      "id": 179
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm5, tmm6, tmm0",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 79 fd ee",
+      "id": 180
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm5, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 71 fd ef",
+      "id": 181
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm5, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 69 fd e8",
+      "id": 182
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm5, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 61 fd e9",
+      "id": 183
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm6, tmm7, tmm1",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 71 fd f7",
+      "id": 184
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm6, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 69 fd f0",
+      "id": 185
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm6, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 61 fd f1",
+      "id": 186
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm6, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 59 fd f2",
+      "id": 187
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm7, tmm0, tmm2",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 69 fd f8",
+      "id": 188
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm7, tmm1, tmm3",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 61 fd f9",
+      "id": 189
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm7, tmm2, tmm4",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 59 fd fa",
+      "id": 190
+    },
+    {
+      "family": "AMX-FP8",
+      "name": "tdphf8ps",
+      "asm": "tdphf8ps tmm7, tmm3, tmm5",
+      "extension": "AMX-FP8",
+      "kind": "vexreg",
+      "hex": "c4 e5 51 fd fb",
+      "id": 191
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 04 18",
+      "id": 192
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 84 bc 80 00 00 00",
+      "id": 193
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 44 f5 f0",
+      "id": 194
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 84 05 00 01 00 00",
+      "id": 195
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 04 51",
+      "id": 196
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 04 8b",
+      "id": 197
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 44 f7 7f",
+      "id": 198
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 44 46 80",
+      "id": 199
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 84 10 00 04 00 00",
+      "id": 200
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm0, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 44 9b 1f",
+      "id": 201
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm0, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 44 58 20",
+      "id": 202
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm0, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 44 88 d0",
+      "id": 203
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 0c 18",
+      "id": 204
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 8c bc 80 00 00 00",
+      "id": 205
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 4c f5 f0",
+      "id": 206
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 8c 05 00 01 00 00",
+      "id": 207
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 0c 51",
+      "id": 208
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 0c 8b",
+      "id": 209
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 4c f7 7f",
+      "id": 210
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 4c 46 80",
+      "id": 211
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 8c 10 00 04 00 00",
+      "id": 212
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm1, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 4c 9b 1f",
+      "id": 213
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm1, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 4c 58 20",
+      "id": 214
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm1, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 4c 88 d0",
+      "id": 215
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 14 18",
+      "id": 216
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 94 bc 80 00 00 00",
+      "id": 217
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 54 f5 f0",
+      "id": 218
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 94 05 00 01 00 00",
+      "id": 219
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 14 51",
+      "id": 220
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 14 8b",
+      "id": 221
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 54 f7 7f",
+      "id": 222
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 54 46 80",
+      "id": 223
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 94 10 00 04 00 00",
+      "id": 224
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm2, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 54 9b 1f",
+      "id": 225
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm2, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 54 58 20",
+      "id": 226
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm2, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 54 88 d0",
+      "id": 227
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 1c 18",
+      "id": 228
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 9c bc 80 00 00 00",
+      "id": 229
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 5c f5 f0",
+      "id": 230
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 9c 05 00 01 00 00",
+      "id": 231
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 1c 51",
+      "id": 232
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 1c 8b",
+      "id": 233
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 5c f7 7f",
+      "id": 234
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 5c 46 80",
+      "id": 235
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 9c 10 00 04 00 00",
+      "id": 236
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm3, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 5c 9b 1f",
+      "id": 237
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm3, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 5c 58 20",
+      "id": 238
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm3, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 5c 88 d0",
+      "id": 239
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 24 18",
+      "id": 240
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a a4 bc 80 00 00 00",
+      "id": 241
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 64 f5 f0",
+      "id": 242
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a a4 05 00 01 00 00",
+      "id": 243
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 24 51",
+      "id": 244
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 24 8b",
+      "id": 245
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 64 f7 7f",
+      "id": 246
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 64 46 80",
+      "id": 247
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a a4 10 00 04 00 00",
+      "id": 248
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm4, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 64 9b 1f",
+      "id": 249
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm4, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 64 58 20",
+      "id": 250
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm4, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 64 88 d0",
+      "id": 251
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 2c 18",
+      "id": 252
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a ac bc 80 00 00 00",
+      "id": 253
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 6c f5 f0",
+      "id": 254
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a ac 05 00 01 00 00",
+      "id": 255
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 2c 51",
+      "id": 256
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 2c 8b",
+      "id": 257
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 6c f7 7f",
+      "id": 258
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 6c 46 80",
+      "id": 259
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a ac 10 00 04 00 00",
+      "id": 260
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm5, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 6c 9b 1f",
+      "id": 261
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm5, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 6c 58 20",
+      "id": 262
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm5, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 6c 88 d0",
+      "id": 263
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 34 18",
+      "id": 264
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a b4 bc 80 00 00 00",
+      "id": 265
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 74 f5 f0",
+      "id": 266
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a b4 05 00 01 00 00",
+      "id": 267
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 34 51",
+      "id": 268
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 34 8b",
+      "id": 269
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 74 f7 7f",
+      "id": 270
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 74 46 80",
+      "id": 271
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a b4 10 00 04 00 00",
+      "id": 272
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm6, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 74 9b 1f",
+      "id": 273
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm6, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 74 58 20",
+      "id": 274
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm6, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 74 88 d0",
+      "id": 275
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 3c 18",
+      "id": 276
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a bc bc 80 00 00 00",
+      "id": 277
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 7c f5 f0",
+      "id": 278
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a bc 05 00 01 00 00",
+      "id": 279
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 3c 51",
+      "id": 280
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 3c 8b",
+      "id": 281
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a 7c f7 7f",
+      "id": 282
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 7b 4a 7c 46 80",
+      "id": 283
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 7b 4a bc 10 00 04 00 00",
+      "id": 284
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "tileloaddrs tmm7, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 7b 4a 7c 9b 1f",
+      "id": 285
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm7, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 7b 4a 7c 58 20",
+      "id": 286
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrs",
+      "asm": "addr32 tileloaddrs tmm7, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 7b 4a 7c 88 d0",
+      "id": 287
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 04 18",
+      "id": 288
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 84 bc 80 00 00 00",
+      "id": 289
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 44 f5 f0",
+      "id": 290
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 84 05 00 01 00 00",
+      "id": 291
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 04 51",
+      "id": 292
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 04 8b",
+      "id": 293
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 44 f7 7f",
+      "id": 294
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 44 46 80",
+      "id": 295
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 84 10 00 04 00 00",
+      "id": 296
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm0, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 44 9b 1f",
+      "id": 297
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm0, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 44 58 20",
+      "id": 298
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm0, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 44 88 d0",
+      "id": 299
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 0c 18",
+      "id": 300
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 8c bc 80 00 00 00",
+      "id": 301
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 4c f5 f0",
+      "id": 302
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 8c 05 00 01 00 00",
+      "id": 303
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 0c 51",
+      "id": 304
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 0c 8b",
+      "id": 305
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 4c f7 7f",
+      "id": 306
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 4c 46 80",
+      "id": 307
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 8c 10 00 04 00 00",
+      "id": 308
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm1, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 4c 9b 1f",
+      "id": 309
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm1, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 4c 58 20",
+      "id": 310
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm1, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 4c 88 d0",
+      "id": 311
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 14 18",
+      "id": 312
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 94 bc 80 00 00 00",
+      "id": 313
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 54 f5 f0",
+      "id": 314
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 94 05 00 01 00 00",
+      "id": 315
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 14 51",
+      "id": 316
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 14 8b",
+      "id": 317
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 54 f7 7f",
+      "id": 318
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 54 46 80",
+      "id": 319
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 94 10 00 04 00 00",
+      "id": 320
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm2, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 54 9b 1f",
+      "id": 321
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm2, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 54 58 20",
+      "id": 322
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm2, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 54 88 d0",
+      "id": 323
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 1c 18",
+      "id": 324
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 9c bc 80 00 00 00",
+      "id": 325
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 5c f5 f0",
+      "id": 326
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 9c 05 00 01 00 00",
+      "id": 327
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 1c 51",
+      "id": 328
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 1c 8b",
+      "id": 329
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 5c f7 7f",
+      "id": 330
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 5c 46 80",
+      "id": 331
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 9c 10 00 04 00 00",
+      "id": 332
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm3, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 5c 9b 1f",
+      "id": 333
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm3, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 5c 58 20",
+      "id": 334
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm3, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 5c 88 d0",
+      "id": 335
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 24 18",
+      "id": 336
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a a4 bc 80 00 00 00",
+      "id": 337
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 64 f5 f0",
+      "id": 338
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a a4 05 00 01 00 00",
+      "id": 339
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 24 51",
+      "id": 340
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 24 8b",
+      "id": 341
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 64 f7 7f",
+      "id": 342
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 64 46 80",
+      "id": 343
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a a4 10 00 04 00 00",
+      "id": 344
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm4, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 64 9b 1f",
+      "id": 345
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm4, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 64 58 20",
+      "id": 346
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm4, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 64 88 d0",
+      "id": 347
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 2c 18",
+      "id": 348
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a ac bc 80 00 00 00",
+      "id": 349
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 6c f5 f0",
+      "id": 350
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a ac 05 00 01 00 00",
+      "id": 351
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 2c 51",
+      "id": 352
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 2c 8b",
+      "id": 353
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 6c f7 7f",
+      "id": 354
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 6c 46 80",
+      "id": 355
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a ac 10 00 04 00 00",
+      "id": 356
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm5, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 6c 9b 1f",
+      "id": 357
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm5, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 6c 58 20",
+      "id": 358
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm5, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 6c 88 d0",
+      "id": 359
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 34 18",
+      "id": 360
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a b4 bc 80 00 00 00",
+      "id": 361
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 74 f5 f0",
+      "id": 362
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a b4 05 00 01 00 00",
+      "id": 363
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 34 51",
+      "id": 364
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 34 8b",
+      "id": 365
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 74 f7 7f",
+      "id": 366
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 74 46 80",
+      "id": 367
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a b4 10 00 04 00 00",
+      "id": 368
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm6, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 74 9b 1f",
+      "id": 369
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm6, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 74 58 20",
+      "id": 370
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm6, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 74 88 d0",
+      "id": 371
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rax+rbx]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 3c 18",
+      "id": 372
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [r12+r15*4+128]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a bc bc 80 00 00 00",
+      "id": 373
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [r13+r14*8-16]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 7c f5 f0",
+      "id": 374
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rbp+rax+0x100]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a bc 05 00 01 00 00",
+      "id": 375
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [r9+r10*2]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 3c 51",
+      "id": 376
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rbx+rcx*4]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 3c 8b",
+      "id": 377
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rdi+rsi*8+0x7f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a 7c f7 7f",
+      "id": 378
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [r14+r8*2-0x80]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 82 79 4a 7c 46 80",
+      "id": 379
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rax+rdx+0x400]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 e2 79 4a bc 10 00 04 00 00",
+      "id": 380
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "tileloaddrst1 tmm7, [rbx+r11*4+0x1f]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "c4 a2 79 4a 7c 9b 1f",
+      "id": 381
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm7, [eax+ebx*2+32]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 e2 79 4a 7c 58 20",
+      "id": 382
+    },
+    {
+      "family": "AMX-MOVRS",
+      "name": "tileloaddrst1",
+      "asm": "addr32 tileloaddrst1 tmm7, [r8d+r9d*4-48]",
+      "extension": "AMX-MOVRS",
+      "kind": "vexmem",
+      "hex": "67 c4 82 79 4a 7c 88 d0",
+      "id": 383
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7e 48 4a c0",
+      "id": 384
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 76 48 4a c8",
+      "id": 385
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 4a f8",
+      "id": 386
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3e 48 4a c0",
+      "id": 387
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 36 48 4a f8",
+      "id": 388
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 06 48 4a c0",
+      "id": 389
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 26 48 4a c8",
+      "id": 390
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0e 48 4a f8",
+      "id": 391
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 76 48 4a c2",
+      "id": 392
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 4a ca",
+      "id": 393
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 4a fa",
+      "id": 394
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 36 48 4a c2",
+      "id": 395
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 06 48 4a fa",
+      "id": 396
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 26 48 4a c2",
+      "id": 397
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0e 48 4a ca",
+      "id": 398
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7e 48 4a fa",
+      "id": 399
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 4a c5",
+      "id": 400
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 4a cd",
+      "id": 401
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 36 48 4a fd",
+      "id": 402
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 06 48 4a c5",
+      "id": 403
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 26 48 4a fd",
+      "id": 404
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0e 48 4a c5",
+      "id": 405
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7e 48 4a cd",
+      "id": 406
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 76 48 4a fd",
+      "id": 407
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 4a c7",
+      "id": 408
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 36 48 4a cf",
+      "id": 409
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 06 48 4a ff",
+      "id": 410
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 26 48 4a c7",
+      "id": 411
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0e 48 4a ff",
+      "id": 412
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7e 48 4a c7",
+      "id": 413
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 76 48 4a cf",
+      "id": 414
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 46 48 4a ff",
+      "id": 415
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 c0 00",
+      "id": 416
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 c8 01",
+      "id": 417
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 f8 07",
+      "id": 418
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 c0 7f",
+      "id": 419
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 f8 80",
+      "id": 420
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 c0 ff",
+      "id": 421
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 c8 2a",
+      "id": 422
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 07 f8 10",
+      "id": 423
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 c2 01",
+      "id": 424
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 ca 07",
+      "id": 425
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 fa 7f",
+      "id": 426
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 c2 80",
+      "id": 427
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 fa ff",
+      "id": 428
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 c2 2a",
+      "id": 429
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 ca 10",
+      "id": 430
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 07 fa 00",
+      "id": 431
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 c5 07",
+      "id": 432
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 cd 7f",
+      "id": 433
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 fd 80",
+      "id": 434
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 c5 ff",
+      "id": 435
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 fd 2a",
+      "id": 436
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 c5 10",
+      "id": 437
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 cd 00",
+      "id": 438
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 07 fd 01",
+      "id": 439
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 c7 7f",
+      "id": 440
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 cf 80",
+      "id": 441
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 07 ff ff",
+      "id": 442
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 c7 2a",
+      "id": 443
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 07 ff 10",
+      "id": 444
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 c7 00",
+      "id": 445
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 07 cf 01",
+      "id": 446
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowd2ps",
+      "asm": "tcvtrowd2ps zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 07 ff 07",
+      "id": 447
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7f 48 6d c0",
+      "id": 448
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 77 48 6d c8",
+      "id": 449
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 47 48 6d f8",
+      "id": 450
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3f 48 6d c0",
+      "id": 451
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 37 48 6d f8",
+      "id": 452
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 07 48 6d c0",
+      "id": 453
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 27 48 6d c8",
+      "id": 454
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0f 48 6d f8",
+      "id": 455
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 77 48 6d c2",
+      "id": 456
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 47 48 6d ca",
+      "id": 457
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3f 48 6d fa",
+      "id": 458
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 37 48 6d c2",
+      "id": 459
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 07 48 6d fa",
+      "id": 460
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 27 48 6d c2",
+      "id": 461
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0f 48 6d ca",
+      "id": 462
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7f 48 6d fa",
+      "id": 463
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 47 48 6d c5",
+      "id": 464
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3f 48 6d cd",
+      "id": 465
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 37 48 6d fd",
+      "id": 466
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 07 48 6d c5",
+      "id": 467
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 27 48 6d fd",
+      "id": 468
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0f 48 6d c5",
+      "id": 469
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7f 48 6d cd",
+      "id": 470
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 77 48 6d fd",
+      "id": 471
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3f 48 6d c7",
+      "id": 472
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 37 48 6d cf",
+      "id": 473
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 07 48 6d ff",
+      "id": 474
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 27 48 6d c7",
+      "id": 475
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0f 48 6d ff",
+      "id": 476
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7f 48 6d c7",
+      "id": 477
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 77 48 6d cf",
+      "id": 478
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 47 48 6d ff",
+      "id": 479
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 c0 00",
+      "id": 480
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 c8 01",
+      "id": 481
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 f8 07",
+      "id": 482
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 c0 7f",
+      "id": 483
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 f8 80",
+      "id": 484
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 c0 ff",
+      "id": 485
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 c8 2a",
+      "id": 486
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 07 f8 10",
+      "id": 487
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 c2 01",
+      "id": 488
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 ca 07",
+      "id": 489
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 fa 7f",
+      "id": 490
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 c2 80",
+      "id": 491
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 fa ff",
+      "id": 492
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 c2 2a",
+      "id": 493
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 ca 10",
+      "id": 494
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 07 fa 00",
+      "id": 495
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 c5 07",
+      "id": 496
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 cd 7f",
+      "id": 497
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 fd 80",
+      "id": 498
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 c5 ff",
+      "id": 499
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 fd 2a",
+      "id": 500
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 c5 10",
+      "id": 501
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 cd 00",
+      "id": 502
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 07 fd 01",
+      "id": 503
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 c7 7f",
+      "id": 504
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 cf 80",
+      "id": 505
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 07 ff ff",
+      "id": 506
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 c7 2a",
+      "id": 507
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 07 ff 10",
+      "id": 508
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 c7 00",
+      "id": 509
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 07 cf 01",
+      "id": 510
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16h",
+      "asm": "tcvtrowps2bf16h zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 07 ff 07",
+      "id": 511
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7e 48 6d c0",
+      "id": 512
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 76 48 6d c8",
+      "id": 513
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 6d f8",
+      "id": 514
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3e 48 6d c0",
+      "id": 515
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 36 48 6d f8",
+      "id": 516
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 06 48 6d c0",
+      "id": 517
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 26 48 6d c8",
+      "id": 518
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0e 48 6d f8",
+      "id": 519
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 76 48 6d c2",
+      "id": 520
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 6d ca",
+      "id": 521
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 6d fa",
+      "id": 522
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 36 48 6d c2",
+      "id": 523
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 06 48 6d fa",
+      "id": 524
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 26 48 6d c2",
+      "id": 525
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0e 48 6d ca",
+      "id": 526
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7e 48 6d fa",
+      "id": 527
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 46 48 6d c5",
+      "id": 528
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 6d cd",
+      "id": 529
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 36 48 6d fd",
+      "id": 530
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 06 48 6d c5",
+      "id": 531
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 26 48 6d fd",
+      "id": 532
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0e 48 6d c5",
+      "id": 533
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7e 48 6d cd",
+      "id": 534
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 76 48 6d fd",
+      "id": 535
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3e 48 6d c7",
+      "id": 536
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 36 48 6d cf",
+      "id": 537
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 06 48 6d ff",
+      "id": 538
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 26 48 6d c7",
+      "id": 539
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0e 48 6d ff",
+      "id": 540
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7e 48 6d c7",
+      "id": 541
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 76 48 6d cf",
+      "id": 542
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 46 48 6d ff",
+      "id": 543
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 c0 00",
+      "id": 544
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 c8 01",
+      "id": 545
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 f8 07",
+      "id": 546
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 c0 7f",
+      "id": 547
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 f8 80",
+      "id": 548
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 c0 ff",
+      "id": 549
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 c8 2a",
+      "id": 550
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 77 f8 10",
+      "id": 551
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 c2 01",
+      "id": 552
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 ca 07",
+      "id": 553
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 fa 7f",
+      "id": 554
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 c2 80",
+      "id": 555
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 fa ff",
+      "id": 556
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 c2 2a",
+      "id": 557
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 ca 10",
+      "id": 558
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 77 fa 00",
+      "id": 559
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 c5 07",
+      "id": 560
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 cd 7f",
+      "id": 561
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 fd 80",
+      "id": 562
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 c5 ff",
+      "id": 563
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 fd 2a",
+      "id": 564
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 c5 10",
+      "id": 565
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 cd 00",
+      "id": 566
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 77 fd 01",
+      "id": 567
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 c7 7f",
+      "id": 568
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 cf 80",
+      "id": 569
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7e 48 77 ff ff",
+      "id": 570
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 c7 2a",
+      "id": 571
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7e 48 77 ff 10",
+      "id": 572
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 c7 00",
+      "id": 573
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7e 48 77 cf 01",
+      "id": 574
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2bf16l",
+      "asm": "tcvtrowps2bf16l zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7e 48 77 ff 07",
+      "id": 575
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7c 48 6d c0",
+      "id": 576
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 74 48 6d c8",
+      "id": 577
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 44 48 6d f8",
+      "id": 578
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3c 48 6d c0",
+      "id": 579
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 34 48 6d f8",
+      "id": 580
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 04 48 6d c0",
+      "id": 581
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 24 48 6d c8",
+      "id": 582
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0c 48 6d f8",
+      "id": 583
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 74 48 6d c2",
+      "id": 584
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 44 48 6d ca",
+      "id": 585
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3c 48 6d fa",
+      "id": 586
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 34 48 6d c2",
+      "id": 587
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 04 48 6d fa",
+      "id": 588
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 24 48 6d c2",
+      "id": 589
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0c 48 6d ca",
+      "id": 590
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7c 48 6d fa",
+      "id": 591
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 44 48 6d c5",
+      "id": 592
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3c 48 6d cd",
+      "id": 593
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 34 48 6d fd",
+      "id": 594
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 04 48 6d c5",
+      "id": 595
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 24 48 6d fd",
+      "id": 596
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0c 48 6d c5",
+      "id": 597
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7c 48 6d cd",
+      "id": 598
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 74 48 6d fd",
+      "id": 599
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3c 48 6d c7",
+      "id": 600
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 34 48 6d cf",
+      "id": 601
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 04 48 6d ff",
+      "id": 602
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 24 48 6d c7",
+      "id": 603
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0c 48 6d ff",
+      "id": 604
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7c 48 6d c7",
+      "id": 605
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 74 48 6d cf",
+      "id": 606
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 44 48 6d ff",
+      "id": 607
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 c0 00",
+      "id": 608
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 c8 01",
+      "id": 609
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 f8 07",
+      "id": 610
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 c0 7f",
+      "id": 611
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 f8 80",
+      "id": 612
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 c0 ff",
+      "id": 613
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 c8 2a",
+      "id": 614
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7c 48 07 f8 10",
+      "id": 615
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 c2 01",
+      "id": 616
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 ca 07",
+      "id": 617
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 fa 7f",
+      "id": 618
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 c2 80",
+      "id": 619
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 fa ff",
+      "id": 620
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 c2 2a",
+      "id": 621
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 ca 10",
+      "id": 622
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7c 48 07 fa 00",
+      "id": 623
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 c5 07",
+      "id": 624
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 cd 7f",
+      "id": 625
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 fd 80",
+      "id": 626
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 c5 ff",
+      "id": 627
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 fd 2a",
+      "id": 628
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 c5 10",
+      "id": 629
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 cd 00",
+      "id": 630
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7c 48 07 fd 01",
+      "id": 631
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 c7 7f",
+      "id": 632
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 cf 80",
+      "id": 633
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7c 48 07 ff ff",
+      "id": 634
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 c7 2a",
+      "id": 635
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7c 48 07 ff 10",
+      "id": 636
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 c7 00",
+      "id": 637
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7c 48 07 cf 01",
+      "id": 638
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phh",
+      "asm": "tcvtrowps2phh zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7c 48 07 ff 07",
+      "id": 639
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7d 48 6d c0",
+      "id": 640
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 75 48 6d c8",
+      "id": 641
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 6d f8",
+      "id": 642
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3d 48 6d c0",
+      "id": 643
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 35 48 6d f8",
+      "id": 644
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 05 48 6d c0",
+      "id": 645
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 25 48 6d c8",
+      "id": 646
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0d 48 6d f8",
+      "id": 647
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 75 48 6d c2",
+      "id": 648
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 6d ca",
+      "id": 649
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 6d fa",
+      "id": 650
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 35 48 6d c2",
+      "id": 651
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 05 48 6d fa",
+      "id": 652
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 25 48 6d c2",
+      "id": 653
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0d 48 6d ca",
+      "id": 654
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7d 48 6d fa",
+      "id": 655
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 6d c5",
+      "id": 656
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 6d cd",
+      "id": 657
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 35 48 6d fd",
+      "id": 658
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 05 48 6d c5",
+      "id": 659
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 25 48 6d fd",
+      "id": 660
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0d 48 6d c5",
+      "id": 661
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7d 48 6d cd",
+      "id": 662
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 75 48 6d fd",
+      "id": 663
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 6d c7",
+      "id": 664
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 35 48 6d cf",
+      "id": 665
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 05 48 6d ff",
+      "id": 666
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 25 48 6d c7",
+      "id": 667
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0d 48 6d ff",
+      "id": 668
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7d 48 6d c7",
+      "id": 669
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 75 48 6d cf",
+      "id": 670
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 45 48 6d ff",
+      "id": 671
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 c0 00",
+      "id": 672
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 c8 01",
+      "id": 673
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 f8 07",
+      "id": 674
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 c0 7f",
+      "id": 675
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 f8 80",
+      "id": 676
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 c0 ff",
+      "id": 677
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 c8 2a",
+      "id": 678
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 77 f8 10",
+      "id": 679
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 c2 01",
+      "id": 680
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 ca 07",
+      "id": 681
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 fa 7f",
+      "id": 682
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 c2 80",
+      "id": 683
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 fa ff",
+      "id": 684
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 c2 2a",
+      "id": 685
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 ca 10",
+      "id": 686
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 77 fa 00",
+      "id": 687
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 c5 07",
+      "id": 688
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 cd 7f",
+      "id": 689
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 fd 80",
+      "id": 690
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 c5 ff",
+      "id": 691
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 fd 2a",
+      "id": 692
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 c5 10",
+      "id": 693
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 cd 00",
+      "id": 694
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 77 fd 01",
+      "id": 695
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 c7 7f",
+      "id": 696
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 cf 80",
+      "id": 697
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7f 48 77 ff ff",
+      "id": 698
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 c7 2a",
+      "id": 699
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7f 48 77 ff 10",
+      "id": 700
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 c7 00",
+      "id": 701
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7f 48 77 cf 01",
+      "id": 702
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tcvtrowps2phl",
+      "asm": "tcvtrowps2phl zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7f 48 77 ff 07",
+      "id": 703
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm0, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 7d 48 4a c0",
+      "id": 704
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm0, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 75 48 4a c8",
+      "id": 705
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm0, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 4a f8",
+      "id": 706
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm0, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 3d 48 4a c0",
+      "id": 707
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm0, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 35 48 4a f8",
+      "id": 708
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm0, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 05 48 4a c0",
+      "id": 709
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm0, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 25 48 4a c8",
+      "id": 710
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm0, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 0d 48 4a f8",
+      "id": 711
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm2, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 75 48 4a c2",
+      "id": 712
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm2, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 4a ca",
+      "id": 713
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm2, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 4a fa",
+      "id": 714
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm2, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 35 48 4a c2",
+      "id": 715
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm2, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 05 48 4a fa",
+      "id": 716
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm2, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 25 48 4a c2",
+      "id": 717
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm2, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0d 48 4a ca",
+      "id": 718
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm2, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 7d 48 4a fa",
+      "id": 719
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm5, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 45 48 4a c5",
+      "id": 720
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm5, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 4a cd",
+      "id": 721
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm5, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 35 48 4a fd",
+      "id": 722
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm5, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 05 48 4a c5",
+      "id": 723
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm5, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 25 48 4a fd",
+      "id": 724
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm5, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 0d 48 4a c5",
+      "id": 725
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm5, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7d 48 4a cd",
+      "id": 726
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm5, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 75 48 4a fd",
+      "id": 727
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm7, r8d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 3d 48 4a c7",
+      "id": 728
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm7, r9d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 35 48 4a cf",
+      "id": 729
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm7, r15d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 f2 05 48 4a ff",
+      "id": 730
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm7, r11d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 25 48 4a c7",
+      "id": 731
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm7, r14d",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 72 0d 48 4a ff",
+      "id": 732
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm7, eax",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 7d 48 4a c7",
+      "id": 733
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm7, ecx",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 e2 75 48 4a cf",
+      "id": 734
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm7, edi",
+      "extension": "AMX-AVX512",
+      "kind": "evexreg",
+      "hex": "62 62 45 48 4a ff",
+      "id": 735
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm0, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 c0 00",
+      "id": 736
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm0, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 c8 01",
+      "id": 737
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm0, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 f8 07",
+      "id": 738
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm0, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 c0 7f",
+      "id": 739
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm0, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 f8 80",
+      "id": 740
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm0, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 c0 ff",
+      "id": 741
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm0, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 c8 2a",
+      "id": 742
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm0, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7d 48 07 f8 10",
+      "id": 743
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm2, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 c2 01",
+      "id": 744
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm2, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 ca 07",
+      "id": 745
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm2, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 fa 7f",
+      "id": 746
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm2, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 c2 80",
+      "id": 747
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm2, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 fa ff",
+      "id": 748
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm2, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 c2 2a",
+      "id": 749
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm2, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 ca 10",
+      "id": 750
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm2, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7d 48 07 fa 00",
+      "id": 751
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm5, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 c5 07",
+      "id": 752
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm5, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 cd 7f",
+      "id": 753
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm5, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 fd 80",
+      "id": 754
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm5, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 c5 ff",
+      "id": 755
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm5, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 fd 2a",
+      "id": 756
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm5, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 c5 10",
+      "id": 757
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm5, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 cd 00",
+      "id": 758
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm5, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7d 48 07 fd 01",
+      "id": 759
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm0, tmm7, 127",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 c7 7f",
+      "id": 760
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm1, tmm7, 128",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 cf 80",
+      "id": 761
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm7, tmm7, 255",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 f3 7d 48 07 ff ff",
+      "id": 762
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm8, tmm7, 42",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 c7 2a",
+      "id": 763
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm15, tmm7, 16",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 73 7d 48 07 ff 10",
+      "id": 764
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm16, tmm7, 0",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 c7 00",
+      "id": 765
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm17, tmm7, 1",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 e3 7d 48 07 cf 01",
+      "id": 766
+    },
+    {
+      "family": "AMX-AVX512",
+      "name": "tilemovrow",
+      "asm": "tilemovrow zmm31, tmm7, 7",
+      "extension": "AMX-AVX512",
+      "kind": "eveximm",
+      "hex": "62 63 7d 48 07 ff 07",
+      "id": 767
+    }
+  ]
+}

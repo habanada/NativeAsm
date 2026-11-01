@@ -110,6 +110,8 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Conversion.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Scalar.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Rounding.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.AMXExpansion.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
