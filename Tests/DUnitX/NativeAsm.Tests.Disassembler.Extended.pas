@@ -5,7 +5,9 @@ interface
 uses
   System.SysUtils,
   DUnitX.TestFramework,
-  NativeAsm.Disassembler;
+  NativeAsm.Disassembler,
+  NativeAsm.Opmask.Db,
+  NativeAsm.Evex.Db;
 
 type
   [TestFixture]
@@ -84,12 +86,32 @@ end;
 
 procedure TDisassemblerExtendedTests.OpmaskFeatureMetadata;
 const
+  Expected: array[0..66] of TEvexExtension = (
+    eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F,
+    eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F, eeAVX512F,
+    eeAVX512F, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ,
+    eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ,
+    eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512DQ, eeAVX512BW,
+    eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW,
+    eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW,
+    eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW,
+    eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW,
+    eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512BW, eeAVX512DQ,
+    eeAVX512F, eeAVX512BW, eeAVX512BW, eeAVX512DQ, eeAVX512F, eeAVX512BW,
+    eeAVX512BW
+  );
   Codes: array[0..2] of string = ('c5 f8 90 c0', 'c5 f9 90 c0', 'c4 e1 f9 90 c0');
   Extensions: array[0..2] of string = ('AVX512F', 'AVX512DQ', 'AVX512BW');
 var
   I: Integer;
   Info: TNativeAsmDisasmInstruction;
 begin
+  Assert.AreEqual(67, TOpmaskInstructionDb.FormCount);
+  for I := 0 to 66 do
+  begin
+    Assert.IsTrue(TOpmaskInstructionDb.Form(I)^.Extension = Expected[I]);
+    Assert.IsTrue(TOpmaskInstructionDb.RequiredExtensions(I) = [Expected[I]]);
+  end;
   for I := 0 to High(Codes) do
   begin
     Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(HexToBytes(Codes[I]), 0, 0, Info));

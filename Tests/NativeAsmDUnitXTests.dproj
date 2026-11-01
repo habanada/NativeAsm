@@ -109,6 +109,7 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Neural.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Conversion.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Scalar.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

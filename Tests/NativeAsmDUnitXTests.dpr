@@ -45,7 +45,8 @@ uses
   NativeAsm.Tests.Disassembler.AmdLegacy in 'DUnitX\NativeAsm.Tests.Disassembler.AmdLegacy.pas',
   NativeAsm.Tests.Disassembler.Neural in 'DUnitX\NativeAsm.Tests.Disassembler.Neural.pas',
   NativeAsm.Tests.Disassembler.FP16 in 'DUnitX\NativeAsm.Tests.Disassembler.FP16.pas',
-  NativeAsm.Tests.Disassembler.FP16Conversion in 'DUnitX\NativeAsm.Tests.Disassembler.FP16Conversion.pas';
+  NativeAsm.Tests.Disassembler.FP16Conversion in 'DUnitX\NativeAsm.Tests.Disassembler.FP16Conversion.pas',
+  NativeAsm.Tests.Disassembler.FP16Scalar in 'DUnitX\NativeAsm.Tests.Disassembler.FP16Scalar.pas';
 
 var
   Runner: ITestRunner;
