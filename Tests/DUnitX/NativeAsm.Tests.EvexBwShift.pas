@@ -97,8 +97,8 @@ end;
 procedure TEvexBwShiftTests.InventoryAndStableIds;
 var N, W, Kind, F: Integer;
 begin
-  Assert.AreEqual(Integer(2001), Integer(TEvexInstructionDb.FormCount));
-  Assert.AreEqual(Integer(265), Integer(TEvexInstructionDb.MnemonicCount));
+  Assert.AreEqual(Integer(2097), Integer(TEvexInstructionDb.FormCount));
+  Assert.AreEqual(Integer(280), Integer(TEvexInstructionDb.MnemonicCount));
   Assert.AreEqual('vpcmpuw k, zmm, zmm, imm8', TEvexInstructionDb.SourceSignature(1891));
   for N := 0 to High(BwShiftNames) do
   begin

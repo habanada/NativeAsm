@@ -350,6 +350,38 @@ end.
     output = run([str(checks)])
     require(output.stdout.strip().endswith('All shared BW shuffle check bodies passed'), 'BW shuffle completion marker missing')
     print(f'FPC {"checked" if checked else "optimized"}: {len(bw_shuffle_methods)} shared BW test bodies passed (assertion shim, NOT DUnitX)')
+    new_fixture = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexByteAlgorithms.pas'
+    new_source = new_fixture.read_text(encoding='utf-8-sig')
+    new_methods = re.findall(r'\[Test\] procedure (\w+);', new_source)
+    require(len(new_methods) == len(set(new_methods)) == 9, 'Expected 9 byte algorithm test methods')
+    new_source = new_source.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    new_source = new_source.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexByteAlgorithmsTests);', '')
+    (folder / new_fixture.name).write_text(new_source, encoding='utf-8')
+    for inc in ('NativeAsm.Tests.EvexByteAlgorithms.Data.inc', 'NativeAsm.Tests.EvexByteAlgorithms.Golden.inc'):
+        (folder / inc).write_bytes((ROOT / 'Tests/DUnitX' / inc).read_bytes())
+    new_runner = 'program byte_algorithm_checks; uses SysUtils, NativeAsm.Tests.EvexByteAlgorithms; var T: TEvexByteAlgorithmsTests; begin T := TEvexByteAlgorithmsTests.Create; try\n'
+    new_runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in new_methods)
+    new_runner += "finally T.Free; end; Writeln('All byte algorithm test bodies passed'); end.\n"
+    (folder / 'byte_algorithm_checks.dpr').write_text(new_runner, encoding='utf-8')
+    run([str(compiler), *flags, '-o' + str(folder / 'byte_algorithm_checks'), 'byte_algorithm_checks.dpr'], cwd=folder)
+    require(run([str(folder / 'byte_algorithm_checks')]).stdout.strip().endswith('All byte algorithm test bodies passed'), 'Byte algorithm tests incomplete')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(new_methods)} byte algorithm test methods passed (assertion shim, NOT DUnitX)')
+    new_fixture = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexVbmi.pas'
+    new_source = new_fixture.read_text(encoding='utf-8-sig')
+    new_methods = re.findall(r'\[Test\] procedure (\w+);', new_source)
+    require(len(new_methods) == len(set(new_methods)) == 10, 'Expected 10 VBMI test methods')
+    new_source = new_source.replace('System.SysUtils', 'SysUtils').replace('DUnitX.TestFramework', 'NativeAsm.ProbeAssertions')
+    new_source = new_source.replace('[TestFixture]', '').replace('[Test]', '').replace('initialization\n  TDUnitX.RegisterTestFixture(TEvexVbmiTests);', '')
+    (folder / new_fixture.name).write_text(new_source, encoding='utf-8')
+    for inc in ('NativeAsm.Tests.EvexVbmi.Data.inc', 'NativeAsm.Tests.EvexVbmi.Golden.inc'):
+        (folder / inc).write_bytes((ROOT / 'Tests/DUnitX' / inc).read_bytes())
+    new_runner = 'program vbmi_checks; uses SysUtils, NativeAsm.Tests.EvexVbmi; var T: TEvexVbmiTests; begin T := TEvexVbmiTests.Create; try\n'
+    new_runner += ''.join(f"Writeln('{name}'); T.{name};\n" for name in new_methods)
+    new_runner += "finally T.Free; end; Writeln('All VBMI test bodies passed'); end.\n"
+    (folder / 'vbmi_checks.dpr').write_text(new_runner, encoding='utf-8')
+    run([str(compiler), *flags, '-o' + str(folder / 'vbmi_checks'), 'vbmi_checks.dpr'], cwd=folder)
+    require(run([str(folder / 'vbmi_checks')]).stdout.strip().endswith('All VBMI test bodies passed'), 'Byte algorithm tests incomplete')
+    print(f'FPC {"checked" if checked else "optimized"}: {len(new_methods)} VBMI test methods passed (assertion shim, NOT DUnitX)')
     return exe, methods
 
 
@@ -582,11 +614,11 @@ def main() -> int:
                     require(form == expanded[i-len(old_values)-len(refs)]['form'], 'Expanded opmask form ID mismatch')
                 if len(old_values)+len(refs)+len(expanded) <= i < len(old_values)+len(refs)+len(expanded)+len(shifted):
                     require(form == shifted[i-len(old_values)-len(refs)-len(expanded)]['form'], 'KSHIFT form ID mismatch')
-            require({f for f,_ in actual[:len(old_values)]} == set(range(2001)), 'EVEX form coverage incomplete')
+            require({f for f,_ in actual[:len(old_values)]} == set(range(2097)), 'EVEX form coverage incomplete')
             outputs.append(actual)
             print(f'FPC {"checked" if checked else "optimized"}: {len(actual)} actual instruction encodings / {sum(len(v) for _,v in actual)} bytes match GNU as, Clang and GCC')
         if len(outputs) == 2: require(outputs[0] == outputs[1], 'FPC checked/optimized mismatch')
-        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':2001,'opmask_forms':67,'shared_text_test_methods_per_profile':12,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'shared_insert_extract_test_methods_per_profile':18,'shared_dq_test_methods_per_profile':25,'shared_dq_convert_test_methods_per_profile':15,'shared_bw_test_methods_per_profile':12,'shared_bw_pack_test_methods_per_profile':12,'shared_bw_compare_test_methods_per_profile':14,'shared_bw_shift_test_methods_per_profile':14,'shared_bw_shuffle_test_methods_per_profile':12,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
+        report = {'encodings_per_profile': len(statements), 'bytes_per_profile': sum(map(len,reference)), 'evex_forms':2097,'shared_byte_algorithm_methods_per_profile':9,'shared_vbmi_methods_per_profile':10,'opmask_forms':67,'shared_text_test_methods_per_profile':12,'shared_opmask_test_methods_per_profile':len(methods),'shared_arithmetic_test_methods_per_profile':30,'shared_integer_test_methods_per_profile':28,'shared_immediate_test_methods_per_profile':19,'shared_fixed_immediate_test_methods_per_profile':16,'shared_compare_test_methods_per_profile':21,'shared_insert_extract_test_methods_per_profile':18,'shared_dq_test_methods_per_profile':25,'shared_dq_convert_test_methods_per_profile':15,'shared_bw_test_methods_per_profile':12,'shared_bw_pack_test_methods_per_profile':12,'shared_bw_compare_test_methods_per_profile':14,'shared_bw_shift_test_methods_per_profile':14,'shared_bw_shuffle_test_methods_per_profile':12,'sha256':hashlib.sha256(b''.join(reference)).hexdigest()}
         if args.capstone:
             cases = [dict(asm=s, request=r, hex=v.hex()) for s,r,v in zip(statements,requests,[value for _,value in outputs[-1]])]
             report['capstone'] = check_capstone(args.capstone,args.asan,cases,sizes,folder)

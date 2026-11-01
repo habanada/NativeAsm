@@ -256,7 +256,7 @@ begin
   case F^.Layout of
     eolRvm: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), VectorOperand(1, F^.VectorLength), Rm);
     eolRm, eolGather: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), Rm);
-    eolScatter, eolMr: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(0, F^.RegisterLength));
+    eolScatter, eolMr, eolRr: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(0, F^.RegisterLength));
     eolRmi, eolVmi: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), Rm, TX86Operand.ImmOp(27));
     eolRvmi: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.RegisterLength), VectorOperand(1, F^.VectorLength), Rm, TX86Operand.ImmOp(27));
     eolMri: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(1, F^.RegisterLength), TX86Operand.ImmOp(27));
@@ -936,7 +936,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(2001), Integer(Count));
+  Assert.AreEqual(Integer(2097), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;

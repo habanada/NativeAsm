@@ -29,6 +29,8 @@ begin
         eeAVX512VL: if not Status.Avx512VLUsable then Exit(False);
         eeAVX512DQ: if not Status.Avx512DQUsable then Exit(False);
         eeAVX512BW: if not Status.Avx512BWUsable then Exit(False);
+        eeAVX512VBMI: if not Status.Avx512VBMIUsable then Exit(False);
+        eeAVX512VBMI2: if not Status.Avx512VBMI2Usable then Exit(False);
       else
         Exit(False);
       end;
@@ -44,6 +46,8 @@ begin
   if (eeAVX512VL in Required) and not TCpuFeatures.HardwareSupports(cfAVX512VL) then Exit(False);
   if (eeAVX512DQ in Required) and not TCpuFeatures.HardwareSupports(cfAVX512DQ) then Exit(False);
   if (eeAVX512BW in Required) and not TCpuFeatures.HardwareSupports(cfAVX512BW) then Exit(False);
+  if (eeAVX512VBMI in Required) and not TCpuFeatures.HardwareSupports(cfAVX512VBMI) then Exit(False);
+  if (eeAVX512VBMI2 in Required) and not TCpuFeatures.HardwareSupports(cfAVX512VBMI2) then Exit(False);
   Status := TCpuFeatures.QueryAvx512;
   Result := Supports(Required, Status);
 end;

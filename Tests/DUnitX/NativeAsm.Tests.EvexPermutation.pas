@@ -122,8 +122,8 @@ var
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2097), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(280), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual('vaddpd zmm, zmm, zmm', TEvexInstructionDb.SourceSignature(0));
   Assert.AreEqual('vmovdqu64 m512, zmm', TEvexInstructionDb.SourceSignature(209));
   for N := 0 to High(Names) do
@@ -406,11 +406,14 @@ procedure TEvexPermutationTests.RejectUnimplementedNeighbors;
 begin
   Reject('', [V(0), V(1), V(2)], O);
   Reject('unknown', [V(0), V(1), V(2)], O);
-  Reject('vpermb', [V(0), V(1), V(2)], O);
+  Assert.AreEqual(Integer(2059), Integer(TEvexInstructionEncoder.SelectForm('vpermb', [V(0), V(1), V(2)], O)));
+  Assert.AreEqual(Integer(2065), Integer(TEvexInstructionEncoder.SelectForm('vpermi2b', [V(0), V(1), V(2)], O)));
+  Assert.AreEqual(Integer(2071), Integer(TEvexInstructionEncoder.SelectForm('vpermt2b', [V(0), V(1), V(2)], O)));
+  Reject('vpermb', [V(0), V(1)], O);
+  Reject('vpermi2b', [V(0), V(1)], O);
+  Reject('vpermt2b', [V(0), V(1)], O);
   Reject('vpermw', [V(0), V(1), V(2)], O);
-  Reject('vpermi2b', [V(0), V(1), V(2)], O);
   Reject('vpermi2w', [V(0), V(1), V(2)], O);
-  Reject('vpermt2b', [V(0), V(1), V(2)], O);
   Reject('vpermt2w', [V(0), V(1), V(2)], O);
   Reject('vpshufhw', [V(0), V(1), V(2)], O);
   Reject('vpshuflw', [V(0), V(1), V(2)], O);

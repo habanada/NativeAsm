@@ -25,6 +25,8 @@ import generate_evex_dq_convert_tests as dq_convert
 import generate_evex_bw_pack_mul_tests as bw_pack
 import generate_evex_bw_compare_tests as bw_compare
 import generate_evex_text_tests as text_scan
+import generate_evex_byte_algorithms_tests as byte_algorithms
+import generate_evex_vbmi_tests as vbmi
 
 ROOT = Path(__file__).resolve().parents[1]
 TESTS = ROOT / 'Tests' / 'DUnitX' / 'NativeAsm.Tests.X86Evex.pas'
@@ -78,6 +80,12 @@ BW_SHIFT_INVALID_REFERENCE = ROOT / 'Tests/References/evex_bw_shift_invalid.json
 TEXT_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexText.Golden.inc'
 TEXT_REFERENCE = ROOT / 'Tests/References/evex_text_reference.s'
 TEXT_INVALID_REFERENCE = ROOT / 'Tests/References/evex_text_invalid.json'
+BYTE_ALG_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexByteAlgorithms.Golden.inc'
+BYTE_ALG_REFERENCE = ROOT / 'Tests/References/evex_byte_algorithms_reference.s'
+BYTE_ALG_INVALID_REFERENCE = ROOT / 'Tests/References/evex_byte_algorithms_invalid.json'
+VBMI_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexVbmi.Golden.inc'
+VBMI_REFERENCE = ROOT / 'Tests/References/evex_vbmi_reference.s'
+VBMI_INVALID_REFERENCE = ROOT / 'Tests/References/evex_vbmi_invalid.json'
 BW_SHUFFLE_TESTS = ROOT / 'Tests/DUnitX/NativeAsm.Tests.EvexBwShuffle.Golden.inc'
 BW_SHUFFLE_REFERENCE = ROOT / 'Tests/References/evex_bw_shuffle_reference.s'
 BW_SHUFFLE_INVALID_REFERENCE = ROOT / 'Tests/References/evex_bw_shuffle_invalid.json'
@@ -132,6 +140,17 @@ def verify_test_fixture_layouts() -> None:
         require(start in main, f'Missing EVEX test method {method}')
         body = main.split(start, 1)[1].split('\nend;', 1)[0]
         require('eolKrm, eolM2v' in body and 'Opt.MaskID := 0;' in body, f'{method} does not handle unmasked conversions')
+    require('else if I < 2073 then Expected := [eeAVX512VBMI]' in main and 'else if I < 2097 then Expected := [eeAVX512VBMI2]' in main, 'VBMI/VBMI2 independent FeatureMetadata expectations missing')
+    require('S.CpuAvx512VBMI := False;' in main and 'S.CpuAvx512VBMI2 := False;' in main, 'New feature CPU gate negative tests missing')
+    require('for Mode := 6 to 435 do CheckPendingPrefix(P, Mode)' in builder, 'VBMI Builder pending-prefix regression incomplete')
+    fixture = (source_dir / 'NativeAsm.Tests.EvexVbmi.pas').read_text(encoding='utf-8-sig')
+    method_names = re.findall(r'\[Test\]\s+procedure\s+(\w+);', fixture)
+    require(len(method_names) == len(set(method_names)) == 10, 'VBMI/VBMI2 fixture test inventory differs')
+    golden = (source_dir / 'NativeAsm.Tests.EvexVbmi.Golden.inc').read_text(encoding='utf-8-sig')
+    require(all(f'procedure TEvexVbmiTests.{name};' in (fixture + golden) for name in method_names), 'VBMI test method implementation missing')
+    for ext in ('dpr', 'dproj'):
+        project = (ROOT / f'Tests/NativeAsmDUnitXTests.{ext}').read_text(encoding='utf-8-sig')
+        require(project.count('DUnitX\\NativeAsm.Tests.EvexVbmi.pas') == 1, 'VBMI fixture missing/duplicated in project')
     print(f'EVEX test fixtures: {len(layouts)}/{len(layouts)} layouts in Builder, Runtime and X86Evex; conversion mask rules preserved')
 
 
@@ -152,8 +171,20 @@ def verify_generator(data: bytes) -> int:
         if 'variant' in group:
             instruction = {key: value for key, value in instruction['variants'][group['variant']].items() if key != 'vector_bits'}
         return instruction
-    expected_count = sum(2 if group_instruction(group)['layout'] in ('rvm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') and group_instruction(group)['broadcast_bits'] == 0 else 3 if group_instruction(group)['layout'] in ('rvm', 'rm', 'convert', 'move', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') else 2 if group_instruction(group)['layout'] in ('insert', 'extract') else 1 for group in groups)
+    def form_group_count(group):
+        entry = group_instruction(group)
+        layout = entry['layout']
+        if layout in ('compress', 'expand'): return 2
+        if layout == 'scalar_broadcast': return 2
+        if layout == 'packed_abs': return 3 if entry['broadcast_bits'] else 2
+        if layout in ('rvm', 'rm', 'convert', 'move', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi'):
+            return 3 if entry.get('broadcast_bits', 0) or layout in ('rm', 'move') else 2
+        if layout in ('insert', 'extract'): return 2
+        return 1
+    expected_count = sum(form_group_count(group) for group in groups)
     require(len(records) == expected_count == len(sigs), 'Generated form count mismatch')
+    require(hashlib.sha256('\n'.join(records[:2001]).encode()).hexdigest() == 'a76f71075adf740b3bfd4221b892417537be976a32bf987b98374c158b399092', 'Existing form prefix changed')
+    require(hashlib.sha256('\n'.join(sigs[:2001]).encode()).hexdigest() == '673a029f6085ae94f7efde4278ed9bb36cd72ac8ed2b82a416e0fc007715ee23', 'Existing signature prefix changed')
     require(all('FixedRegValue: 0' in record for record in records[:1170]), 'Historical EVEX forms gained a fixed ModRM field value')
     stable_records = [re.sub(r'; FixedRegValue: 0\)$', ')', record) for record in records]
     legacy_records = [record.split('; Layout:', 1)[0] + ')' for record in stable_records[:36]]
@@ -207,11 +238,13 @@ def verify_generator(data: bytes) -> int:
     require(tuple(names[238:246]) == bw_compare.OPS, 'BW K-destination mnemonic IDs changed')
     require(tuple(names[246:252]) == ('vpsllw', 'vpsrlw', 'vpsraw', 'vpsllvw', 'vpsrlvw', 'vpsravw'), 'BW word shift mnemonic IDs changed')
     require(tuple(names[252:255]) == ('vpshufhw', 'vpshuflw', 'vpalignr'), 'BW immediate shuffle mnemonic IDs changed')
+    require(tuple(names[265:273]) == byte_algorithms.NAMES, 'Byte algorithm mnemonic IDs changed')
+    require(tuple(names[273:280]) == vbmi.NAMES, 'VBMI/VBMI2 mnemonic IDs changed')
     require(hashlib.sha256('\n'.join(stable_records[:1845]).encode()).hexdigest() == '92c7651cd8a8f0f482812fef2e62ee24d80c99ab4ea211d00bf55f431ac982a5', 'Existing BW pack/multiply metadata changed')
     require(hashlib.sha256('\n'.join(sigs[:1845]).encode()).hexdigest() == '54817d3dd01e3de5d8f4df00d2d62105c9996f0aa3b87de407c204e507f71c4d', 'Existing BW pack/multiply form signatures changed')
     require(hashlib.sha256('\n'.join(records[:1893]).encode()).hexdigest() == 'cae62432fbd23fb34d224906ce3373f53e0ef67599aaf78621120175813b9c81', 'Existing BW compare form records changed')
     require(hashlib.sha256('\n'.join(sigs[:1893]).encode()).hexdigest() == '64a9109189555096bd60a0185173de899d9c75b91fc4b9c082f2f8753a3afecd', 'Existing BW compare form signatures changed')
-    require(len(records) == 2001, 'Expected 2001 reviewed EVEX forms')
+    require(len(records) == 2097, 'Expected 2097 reviewed EVEX forms')
     require(hashlib.sha256('\n'.join(records[:1947]).encode()).hexdigest() == '854a085ce208d6457921c651b18e92ebf9d060902807fced0fb521fd8843c3c0', 'Existing EVEX forms changed')
     require(hashlib.sha256('\n'.join(sigs[:1947]).encode()).hexdigest() == '4f17487cc2fea2ac3508c9d1752893acbb762d53fcc7a114d3d41e1c0d476bb3', 'Existing EVEX signatures changed')
     require(hashlib.sha256('\n'.join(records[:1929]).encode()).hexdigest() == '4146a75c674cbac69766a65aad560a52a47e1e3ffd48398001285a42ac3233b0', 'Existing BW word shift form records changed')
@@ -234,11 +267,12 @@ def verify_generator(data: bytes) -> int:
     for group in groups:
         instruction = group_instruction(group)
         bits, layout = group['vector_bits'], instruction['layout']
-        kinds = range(2) if layout in ('rvm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') and instruction['broadcast_bits'] == 0 else range(3) if layout in ('rvm', 'rm', 'convert', 'move', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') else range(2) if layout in ('insert', 'extract') else range(1)
+        count = form_group_count(group)
+        kinds = range(count)
         for kind in kinds:
             record = records[cursor]
             fields = dict(re.findall(r'(\w+): (\w+)', record))
-            if layout in ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi'):
+            if layout in ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi', 'packed_abs'):
                 divisor = 2 if instruction['tuple'] == 'half' else 1
                 memory_bits = bits // divisor
                 register_bits = bits
@@ -262,6 +296,20 @@ def verify_generator(data: bytes) -> int:
                 rounding = instruction['embedded_rounding'] and kind == 0 and bits == 512
                 require(fields['RegisterLength'] == f'dbvl{register_bits}' and fields['VsibIndexLength'] == 'dbvlNone', 'RVM vector metadata mismatch')
                 require(fields['VsibIndexSize'] == 'xmsUnspecified', 'RVM form has a VSIB index size')
+            elif layout in ('compress', 'expand'):
+                scale, rounding = (0 if kind == 0 else 1 if instruction['w'] == 0 else 2), False
+                require(fields['RmKind'] == ('ermRegister' if kind == 0 else 'ermMemory'), 'VBMI2 compress/expand register/memory kind')
+                require(fields['RmSize'] == ('xmsUnspecified' if kind == 0 else f'xms{bits}'), 'VBMI2 operand width')
+                require(fields['TupleKind'] == 'etkTuple1Scalar', 'VBMI2 tuple kind')
+                require(fields['RegisterLength'] == f'dbvl{bits}', 'VBMI2 source vector width')
+                require(fields['RmRegisterLength'] == (f'dbvl{bits}' if kind == 0 or layout == 'expand' else 'dbvlNone'), 'VBMI2 r/m register width')
+                require(fields['VsibIndexLength'] == 'dbvlNone' and fields['VsibIndexSize'] == 'xmsUnspecified', 'VBMI2 unexpected VSIB')
+            elif layout == 'scalar_broadcast':
+                scale, rounding = (0 if kind == 0 else instruction['element_bits'] // 8), False
+                require(fields['TupleKind'] == 'etkTuple1Scalar' and fields['RmRegisterLength'] == 'dbvl128', 'Scalar broadcast tuple/register mismatch')
+                require(fields['RmKind'] == ('ermRegister' if kind == 0 else 'ermMemory'), 'Scalar broadcast operand kind')
+                require(fields['RmSize'] == ('xmsUnspecified' if kind == 0 else f"xms{instruction['element_bits']}"), 'Scalar broadcast memory width')
+                require(fields['RegisterLength'] == f'dbvl{bits}' and fields['VsibIndexLength'] == 'dbvlNone' and fields['VsibIndexSize'] == 'xmsUnspecified', 'Scalar broadcast vector metadata')
             elif layout == 'move':
                 scale, rounding = (0 if kind == 0 else bits // 8), False
                 require(fields['TupleKind'] == 'etkFullMem', 'Move must use FullMem tuple')
@@ -305,7 +353,7 @@ def verify_generator(data: bytes) -> int:
             require(fields['TupleScale'] == str(scale), 'Tuple scale mismatch')
             require(fields['RequiresVL'] == str(bits != 512), 'AVX512VL metadata mismatch')
             require(fields['SupportsEmbeddedRounding'] == str(rounding), 'Embedded rounding metadata mismatch')
-            require(fields['Layout'] == ('eolMr' if layout == 'move' and kind == 2 else gen.LAYOUTS[layout]), 'Operand layout mismatch')
+            require(fields['Layout'] == ('eolMr' if (layout == 'move' and kind == 2) or (layout == 'compress' and kind == 1) else 'eolRr' if layout == 'compress' and kind == 0 else gen.LAYOUTS[layout]), 'Operand layout mismatch')
             require(int(fields['FixedRegValue']) == (instruction['fixed_reg'] if layout == 'vmi' else 0), 'Fixed ModRM reg metadata mismatch')
             cursor += 1
     require(cursor == len(records), 'Not all EVEX forms were validated')
@@ -503,6 +551,39 @@ def verify_generator(data: bytes) -> int:
             item = copy.deepcopy(source)
             item['instructions'][index][key] = value
             bad_inputs.append(json.dumps(item).encode())
+    for index in range(265, 273):
+        entry = source['instructions'][index]
+        for key, value in [('extension', 'AVX512DQ'), ('map', '0F3A'), ('pp', 'F3'), ('opcode', 'FF'), ('w', 2), ('layout', 'scatter')]:
+            item = copy.deepcopy(source)
+            item['instructions'][index][key] = value
+            bad_inputs.append(json.dumps(item).encode())
+        if index >= 269:
+            for key, value in [('tuple', 'half'), ('broadcast_bits', 8), ('sae', True), ('embedded_rounding', True)]:
+                item = copy.deepcopy(source)
+                item['instructions'][index][key] = value
+                bad_inputs.append(json.dumps(item).encode())
+        else:
+            item = copy.deepcopy(source)
+            item['instructions'][index]['element_bits'] = 128
+            bad_inputs.append(json.dumps(item).encode())
+    item = copy.deepcopy(source)
+    item['version'] = 13
+    bad_inputs.append(json.dumps(item).encode())
+    for index in range(273, 280):
+        original = source['instructions'][index]
+        for key, value in [('extension','AVX512BW'), ('opcode','FF'), ('map','0F3A'), ('pp','F3'), ('w',2), ('layout','scatter')]:
+            if original[key] == value: continue
+            item = copy.deepcopy(source)
+            item['instructions'][index][key] = value
+            bad_inputs.append(json.dumps(item).encode())
+    for index in range(273, 276):
+        for layout in ('rm', 'rmi', 'rvmi', 'kvm', 'kvmi'):
+            item = copy.deepcopy(source)
+            item['instructions'][index]['layout'] = layout
+            bad_inputs.append(json.dumps(item).encode())
+    item = copy.deepcopy(source)
+    item['version'] = 14
+    bad_inputs.append(json.dumps(item).encode())
     for i, invalid in enumerate(bad_inputs):
         try:
             gen.generate(invalid)
@@ -516,7 +597,7 @@ def verify_generator(data: bytes) -> int:
 def golden_bytes() -> tuple[list[bytes], list[str]]:
     text = TESTS.read_text(encoding='utf-8-sig') + ARITHMETIC_TESTS.read_text(encoding='utf-8-sig') + INTEGER_TESTS.read_text(encoding='utf-8-sig') + FAMILY_TESTS.read_text(encoding='utf-8-sig') + FMA_TESTS.read_text(encoding='utf-8-sig') + PERM_TESTS.read_text(encoding='utf-8-sig') + IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + FIXED_IMMEDIATE_TESTS.read_text(encoding='utf-8-sig') + COMPARE_TESTS.read_text(encoding='utf-8-sig') + INSERT_EXTRACT_TESTS.read_text(encoding='utf-8-sig') + DQ_TESTS.read_text(encoding='utf-8-sig') + DQ_CONVERT_TESTS.read_text(encoding='utf-8-sig')
     arrays = re.findall(r'CheckBytes\(\[([^\]]+)\]', text)
-    for path in (BW_TESTS, BW_PACK_TESTS, BW_COMPARE_TESTS, BW_SHIFT_TESTS, BW_SHUFFLE_TESTS, TEXT_TESTS):
+    for path in (BW_TESTS, BW_PACK_TESTS, BW_COMPARE_TESTS, BW_SHIFT_TESTS, BW_SHUFFLE_TESTS, TEXT_TESTS, BYTE_ALG_TESTS, VBMI_TESTS):
         arrays.extend(re.findall(r'CheckBytes\(\[([^\]]+)\]', path.read_text(encoding='utf-8-sig')))
     values = []
     for array in arrays:
@@ -525,7 +606,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
         values.append(bytes(int(token[1:], 16) for token in tokens))
     reference = REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii') + DQ_REFERENCE.read_text(encoding='ascii') + DQ_CONVERT_REFERENCE.read_text(encoding='ascii')
     rows = re.findall(r'^evex_(\d+):\n  ([^\n]+)$', reference, re.M)
-    for path, count, prefix in ((BW_REFERENCE, 2244, 'bw'), (BW_PACK_REFERENCE, 1530, 'bw'), (BW_COMPARE_REFERENCE, 840, 'bwk'), (BW_SHIFT_REFERENCE, 612, 'bws'), (BW_SHUFFLE_REFERENCE, 342, 'bws'), (TEXT_REFERENCE, 702, 'text')):
+    for path, count, prefix in ((BW_REFERENCE, 2244, 'bw'), (BW_PACK_REFERENCE, 1530, 'bw'), (BW_COMPARE_REFERENCE, 840, 'bwk'), (BW_SHIFT_REFERENCE, 612, 'bws'), (BW_SHUFFLE_REFERENCE, 342, 'bws'), (TEXT_REFERENCE, 702, 'text'), (BYTE_ALG_REFERENCE, 708, 'bytealg'), (VBMI_REFERENCE, 561, 'vbmi')):
         bw_rows = re.findall(r'^' + prefix + r'_(\d+):\n  ([^\n]+)$', path.read_text(encoding='ascii'), re.M)
         require(len(bw_rows) == count and [int(index) for index, _ in bw_rows] == list(range(count)), 'BW assembler case inventory changed: ' + path.name)
         offset = len(rows)
@@ -558,7 +639,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
         name = match.group(1)
         instruction = by_name[name]
         vectors = re.findall(r'\b(xmm|ymm|zmm)\d+', statement)
-        if instruction['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi'):
+        if instruction['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi', 'scalar_broadcast', 'packed_abs', 'compress', 'expand'):
             kind = 'bcst' if '{1to' in statement else 'mem' if ' ptr ' in statement else 'reg'
             coverage.add((name, vectors[0], kind))
             if re.search(r',\s*-?(?:0x[0-9a-fA-F]+|\d+)\s*$', statement): immediate_coverage.add((name, vectors[0], kind))
@@ -588,7 +669,7 @@ def golden_bytes() -> tuple[list[bytes], list[str]]:
             require(len(vectors) == 2 and '[' in statement, 'VSIB reference needs data and vector index')
             data, index = vectors if instruction['layout'] == 'gather' else list(reversed(vectors))
             vsib_coverage.add((name, data, index))
-    expected = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' not in g and by_name[g['mnemonic']]['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') for kind in (['reg', 'mem'] if by_name[g['mnemonic']].get('broadcast_bits') == 0 else ['reg', 'mem', 'bcst'])}
+    expected = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' not in g and by_name[g['mnemonic']]['layout'] in ('rvm', 'rm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi', 'scalar_broadcast', 'packed_abs', 'compress', 'expand') for kind in (['reg', 'mem'] if by_name[g['mnemonic']].get('broadcast_bits', 0) == 0 else ['reg', 'mem', 'bcst'])}
     expected_convert = {(g['mnemonic'], g['vector_bits'], kind) for g in source['form_groups'] if by_name[g['mnemonic']]['layout'] == 'convert' for kind in ['reg', 'mem', 'bcst']}
     expected_immediate = {(g['mnemonic'], gen.VECTOR_NAMES[g['vector_bits']], kind) for g in source['form_groups'] if 'variant' in g for kind in ['reg', 'mem', 'bcst']}
     require(expected <= coverage, 'Golden references do not cover all vector form classes')
@@ -654,7 +735,7 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         work = Path(directory)
         outputs = []
         combined = work / 'combined.s'
-        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii') + DQ_REFERENCE.read_text(encoding='ascii') + DQ_CONVERT_REFERENCE.read_text(encoding='ascii') + BW_REFERENCE.read_text(encoding='ascii') + BW_PACK_REFERENCE.read_text(encoding='ascii').replace('bw_', 'bw_pack_') + BW_COMPARE_REFERENCE.read_text(encoding='ascii') + BW_SHIFT_REFERENCE.read_text(encoding='ascii') + BW_SHUFFLE_REFERENCE.read_text(encoding='ascii').replace('bws_', 'bw_shuffle_') + TEXT_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
+        combined.write_text(REFERENCE.read_text(encoding='ascii') + FAMILY_REFERENCE.read_text(encoding='ascii') + FMA_REFERENCE.read_text(encoding='ascii') + PERM_REFERENCE.read_text(encoding='ascii') + IMMEDIATE_REFERENCE.read_text(encoding='ascii') + FIXED_IMMEDIATE_REFERENCE.read_text(encoding='ascii') + COMPARE_REFERENCE.read_text(encoding='ascii') + INSERT_EXTRACT_REFERENCE.read_text(encoding='ascii') + DQ_REFERENCE.read_text(encoding='ascii') + DQ_CONVERT_REFERENCE.read_text(encoding='ascii') + BW_REFERENCE.read_text(encoding='ascii') + BW_PACK_REFERENCE.read_text(encoding='ascii').replace('bw_', 'bw_pack_') + BW_COMPARE_REFERENCE.read_text(encoding='ascii') + BW_SHIFT_REFERENCE.read_text(encoding='ascii') + BW_SHUFFLE_REFERENCE.read_text(encoding='ascii').replace('bws_', 'bw_shuffle_') + TEXT_REFERENCE.read_text(encoding='ascii') + BYTE_ALG_REFERENCE.read_text(encoding='ascii') + VBMI_REFERENCE.read_text(encoding='ascii'), encoding='ascii')
         for name in ['as', 'clang']:
             obj, binary = work / (name + '.o'), work / (name + '.bin')
             command = [tools[name], '--64', '--fatal-warnings', str(combined), '-o', str(obj)] if name == 'as' else [tools[name], '-c', '-target', 'x86_64-unknown-linux-gnu', '-Wa,--fatal-warnings', str(combined), '-o', str(obj)]
@@ -713,6 +794,8 @@ def verify_assemblers(values: list[bytes], statements: list[str]) -> None:
         verify_invalid_assembly(tools, work, BW_SHIFT_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, BW_SHUFFLE_INVALID_REFERENCE)
         verify_invalid_assembly(tools, work, TEXT_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, BYTE_ALG_INVALID_REFERENCE)
+        verify_invalid_assembly(tools, work, VBMI_INVALID_REFERENCE)
     print(f'External assembler references and disassembly OK: {len(values)} sequences; SHA-256 {hashlib.sha256(expected).hexdigest()}')
     print('This checks reference bytes, not Delphi encoder execution or DUnitX results.')
 

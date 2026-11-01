@@ -32,6 +32,8 @@ type
     [Test] procedure Avx512RequiresFoundationForVl;
     [Test] procedure Avx512RequiresFoundationForDq;
     [Test] procedure Avx512RequiresFoundationForBw;
+    [Test] procedure Avx512RequiresFoundationForVbmi;
+    [Test] procedure Avx512RequiresFoundationForVbmi2;
     [Test] procedure Avx512RequiresEachBasePrerequisite;
     [Test] procedure Avx512RequiresBothAvxStateFlags;
     [Test] procedure Avx512RequiresWindowsApi;
@@ -132,7 +134,7 @@ begin
           cfFMA: Result := (R.ECX and $00001000) <> 0;
         end;
       end;
-    cfSHA, cfBMI1, cfBMI2, cfAVX2, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSHOPT, cfCLWB, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW:
+    cfSHA, cfBMI1, cfBMI2, cfAVX2, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSHOPT, cfCLWB, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2:
       begin
         R := System.GetCPUID(0);
         if R.EAX < 7 then Exit;
@@ -146,6 +148,8 @@ begin
           cfAVX512VL: Result := ((R.EBX shr 31) and 1) <> 0;
           cfAVX512DQ: Result := (R.EBX and $00020000) <> 0;
           cfAVX512BW: Result := (R.EBX and $40000000) <> 0;
+          cfAVX512VBMI: Result := (R.ECX and $00000002) <> 0;
+          cfAVX512VBMI2: Result := (R.ECX and $00000040) <> 0;
           cfRDSEED: Result := (R.EBX and $00040000) <> 0;
           cfRDPID: Result := (R.ECX and $00400000) <> 0;
           cfFSGSBASE: Result := (R.EBX and $00000001) <> 0;
@@ -187,7 +191,7 @@ var
   Xcr0, WindowsState: UInt64;
   AvxUsable, ApiAvailable: Boolean;
 begin
-  if not (Feature in [cfAVX, cfAVX2, cfFMA, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW]) then Exit(ExpectedHardwareSupport(Feature));
+  if not (Feature in [cfAVX, cfAVX2, cfFMA, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2]) then Exit(ExpectedHardwareSupport(Feature));
   Xcr0 := 0;
   AvxUsable := ExpectedHardwareSupport(cfXSAVE) and ExpectedHardwareSupport(cfOSXSAVE) and ExpectedHardwareSupport(cfAVX);
   if AvxUsable then
@@ -199,7 +203,7 @@ begin
     cfAVX: Result := AvxUsable;
     cfAVX2: Result := AvxUsable and ExpectedHardwareSupport(cfAVX2);
     cfFMA: Result := AvxUsable and ExpectedHardwareSupport(cfFMA);
-    cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW:
+    cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2:
       begin
         WindowsState := ReadWindowsXStateDirect(ApiAvailable);
         Result := AvxUsable and ExpectedHardwareSupport(cfAVX512F) and ExpectedHardwareSupport(Feature) and
@@ -250,6 +254,8 @@ begin
   Assert.IsTrue(TCpuFeatures.Name(cfAVX512VL) = 'AVX512VL');
   Assert.IsTrue(TCpuFeatures.Name(cfAVX512DQ) = 'AVX512DQ');
   Assert.IsTrue(TCpuFeatures.Name(cfAVX512BW) = 'AVX512BW');
+  Assert.IsTrue(TCpuFeatures.Name(cfAVX512VBMI) = 'AVX512VBMI');
+  Assert.IsTrue(TCpuFeatures.Name(cfAVX512VBMI2) = 'AVX512VBMI2');
 end;
 
 procedure TCpuFeaturesTests.FeatureNamesAreUnique;
@@ -276,6 +282,8 @@ begin
   Assert.IsTrue(Ord(cfAVX512VL) = 35);
   Assert.IsTrue(Ord(cfAVX512DQ) = 36);
   Assert.IsTrue(Ord(cfAVX512BW) = 37);
+  Assert.IsTrue(Ord(cfAVX512VBMI) = 38);
+  Assert.IsTrue(Ord(cfAVX512VBMI2) = 39);
 end;
 
 procedure TCpuFeaturesTests.EveryHardwareFeatureMatchesDirectCpuid;
@@ -299,7 +307,7 @@ var
   Feature: TCpuFeature;
 begin
   for Feature := Low(TCpuFeature) to High(TCpuFeature) do
-    if Feature in [cfAVX, cfAVX2, cfFMA, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW] then
+    if Feature in [cfAVX, cfAVX2, cfFMA, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2] then
       Assert.IsTrue(not TCpuFeatures.Supports(Feature) or TCpuFeatures.HardwareSupports(Feature))
     else
       Assert.IsTrue(TCpuFeatures.Supports(Feature) = TCpuFeatures.HardwareSupports(Feature));
@@ -402,6 +410,8 @@ begin
   Result.CpuAvx512VL := True;
   Result.CpuAvx512DQ := True;
   Result.CpuAvx512BW := True;
+  Result.CpuAvx512VBMI := True;
+  Result.CpuAvx512VBMI2 := True;
   Result.XStateApiAvailable := True;
   Result.EnabledXStateFeatures := $E7;
 end;
@@ -473,6 +483,38 @@ begin
   S := CompleteAvx512Status;
   S.XStateApiAvailable := False;
   Assert.IsFalse(S.Avx512BWUsable);
+end;
+
+procedure TCpuFeaturesTests.Avx512RequiresFoundationForVbmi;
+var S: TCpuAvx512Status;
+begin
+  S := CompleteAvx512Status;
+  Assert.IsTrue(S.Avx512VBMIUsable);
+  S.CpuAvx512VBMI := False;
+  Assert.IsFalse(S.Avx512VBMIUsable);
+  Assert.IsTrue(S.Avx512VBMI2Usable);
+  S := CompleteAvx512Status;
+  S.CpuAvx512F := False;
+  Assert.IsFalse(S.Avx512VBMIUsable);
+  S := CompleteAvx512Status;
+  S.XStateApiAvailable := False;
+  Assert.IsFalse(S.Avx512VBMIUsable);
+end;
+
+procedure TCpuFeaturesTests.Avx512RequiresFoundationForVbmi2;
+var S: TCpuAvx512Status;
+begin
+  S := CompleteAvx512Status;
+  Assert.IsTrue(S.Avx512VBMI2Usable);
+  S.CpuAvx512VBMI2 := False;
+  Assert.IsFalse(S.Avx512VBMI2Usable);
+  Assert.IsTrue(S.Avx512VBMIUsable);
+  S := CompleteAvx512Status;
+  S.CpuAvx512F := False;
+  Assert.IsFalse(S.Avx512VBMI2Usable);
+  S := CompleteAvx512Status;
+  S.XStateApiAvailable := False;
+  Assert.IsFalse(S.Avx512VBMI2Usable);
 end;
 
 procedure TCpuFeaturesTests.Avx512RequiresEachBasePrerequisite;
@@ -651,6 +693,8 @@ begin
   Assert.IsTrue(S.CpuAvx512VL = ExpectedHardwareSupport(cfAVX512VL));
   Assert.IsTrue(S.CpuAvx512DQ = ExpectedHardwareSupport(cfAVX512DQ));
   Assert.IsTrue(S.CpuAvx512BW = ExpectedHardwareSupport(cfAVX512BW));
+  Assert.IsTrue(S.CpuAvx512VBMI = ExpectedHardwareSupport(cfAVX512VBMI));
+  Assert.IsTrue(S.CpuAvx512VBMI2 = ExpectedHardwareSupport(cfAVX512VBMI2));
   WindowsState := ReadWindowsXStateDirect(Available);
   Assert.IsTrue(S.XStateApiAvailable = Available);
   Assert.AreEqual(UInt64(WindowsState), UInt64(S.EnabledXStateFeatures));

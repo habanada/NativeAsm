@@ -260,8 +260,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2097), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(280), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -424,7 +424,17 @@ begin
     F := TEvexInstructionDb.Form(I);
     Extensions := TEvexInstructionDb.RequiredExtensions(I);
     NeedsVL := F^.VectorLength <> dbvl512;
-    if I < 1410 then Expected := [eeAVX512F] else if I < 1623 then Expected := [eeAVX512DQ] else Expected := [eeAVX512BW];
+    if I < 1410 then Expected := [eeAVX512F]
+    else if I < 1623 then Expected := [eeAVX512DQ]
+    else if I < 2001 then Expected := [eeAVX512BW]
+    else if I < 2055 then
+    begin
+      if ((F^.MnemonicIndex = 267) or (F^.MnemonicIndex = 268) or (F^.MnemonicIndex = 271) or (F^.MnemonicIndex = 272)) then Expected := [eeAVX512F] else Expected := [eeAVX512BW];
+    end
+    else if I < 2073 then Expected := [eeAVX512VBMI]
+    else if I < 2097 then Expected := [eeAVX512VBMI2]
+    else
+      Assert.Fail('Unreviewed EVEX feature metadata: ' + IntToStr(I));
     if NeedsVL then Include(Expected, eeAVX512VL);
     Assert.IsTrue(Extensions = Expected, IntToStr(I));
     Assert.AreEqual(Boolean(NeedsVL), Boolean(F^.RequiresVL), IntToStr(I));
@@ -1891,7 +1901,7 @@ begin
     eolRvmi, eolKvmi: begin RmIndex := 2; Count := 4; ImmIndex := 3; end;
     eolRm: begin RmIndex := 1; Count := 2; end;
     eolRmi, eolVmi: begin RmIndex := 1; Count := 3; ImmIndex := 2; end;
-    eolMr: begin RmIndex := 0; RegIndex := 1; Count := 2; end;
+    eolMr, eolRr: begin RmIndex := 0; RegIndex := 1; Count := 2; end;
     eolMri: begin RmIndex := 0; RegIndex := 1; Count := 3; ImmIndex := 2; end;
   else
     raise EInvalidOpException.Create('Unsupported EVEX test operand layout');
@@ -1929,8 +1939,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2097), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(280), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2355,6 +2365,8 @@ begin
   Result.CpuAvx512VL := True;
   Result.CpuAvx512DQ := True;
   Result.CpuAvx512BW := True;
+  Result.CpuAvx512VBMI := True;
+  Result.CpuAvx512VBMI2 := True;
   Result.XStateApiAvailable := True;
   Result.EnabledXStateFeatures := $E7;
 end;
@@ -2404,6 +2416,12 @@ begin
     S := CompleteCpuStatus;
     S.CpuAvx512BW := False;
     Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension <> eeAVX512BW), IntToStr(I));
+    S := CompleteCpuStatus;
+    S.CpuAvx512VBMI := False;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension <> eeAVX512VBMI), IntToStr(I));
+    S := CompleteCpuStatus;
+    S.CpuAvx512VBMI2 := False;
+    Assert.IsTrue(TEvexCpuFeatures.SupportsForm(I, S) = (F^.Extension <> eeAVX512VBMI2), IntToStr(I));
     S := CompleteCpuStatus;
     S.CpuAvx512F := False;
     Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S), IntToStr(I));
@@ -2881,8 +2899,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2097), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(280), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
   Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
   Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));

@@ -133,6 +133,8 @@ const
   BwKNames: array[0..7] of string = ('vpcmpeqb', 'vpcmpeqw', 'vpcmpgtb', 'vpcmpgtw', 'vpcmpb', 'vpcmpub', 'vpcmpw', 'vpcmpuw');
   BwShiftNames: array[0..5] of string = ('vpsllw', 'vpsrlw', 'vpsraw', 'vpsllvw', 'vpsrlvw', 'vpsravw');
   BwShuffleNames: array[0..2] of string = ('vpshufhw', 'vpshuflw', 'vpalignr');
+  ByteNames: array[0..7] of string = ('vpbroadcastb', 'vpbroadcastw', 'vpbroadcastd', 'vpbroadcastq', 'vpabsb', 'vpabsw', 'vpabsd', 'vpabsq');
+  VbmiNames: array[0..6] of string = ('vpermb', 'vpermi2b', 'vpermt2b', 'vpcompressb', 'vpcompressw', 'vpexpandb', 'vpexpandw');
 var
   B: TAsmBuilder;
   Raised: Boolean;
@@ -182,6 +184,12 @@ begin
         402: B.Evex(BwShuffleNames[2], [V(0), V(1), V(2), TX86Operand.ImmOp(7)]);
         403..404: B.Evex(BwShuffleNames[Mode - 403], [V(0), V(1), TX86Operand.ImmOp(7)], Default(TEvexOptions));
         405: B.Evex(BwShuffleNames[2], [V(0), V(1), V(2), TX86Operand.ImmOp(7)], Default(TEvexOptions));
+        406..413: B.Evex(ByteNames[Mode - 406], [V(0), V(1)]);
+        414..421: B.Evex(ByteNames[Mode - 414], [V(0), V(1)], Default(TEvexOptions));
+        422..424: B.Evex(VbmiNames[Mode - 422], [V(0), V(1), V(2)]);
+        425..428: B.Evex(VbmiNames[Mode - 422], [V(0), V(1)]);
+        429..431: B.Evex(VbmiNames[Mode - 429], [V(0), V(1), V(2)], Default(TEvexOptions));
+        432..435: B.Evex(VbmiNames[Mode - 429], [V(0), V(1)], Default(TEvexOptions));
       end;
     except
       on E: EInvalidOpException do Raised := Pos('pending instruction prefix', E.Message) > 0;
@@ -536,7 +544,7 @@ begin
   for P := 0 to 3 do
     for Mode := 0 to 3 do CheckPendingPrefix(P, Mode);
   for P := 0 to 3 do
-    for Mode := 6 to 405 do CheckPendingPrefix(P, Mode);
+    for Mode := 6 to 435 do CheckPendingPrefix(P, Mode);
 end;
 
 procedure TEvexBuilderTests.PendingPrefixesRejectedByOpmask;
@@ -721,7 +729,7 @@ begin
         eolKrm: Ops := TArray<TX86Operand>.Create(K(0), V(2, Width(F^.VectorLength)));
         eolM2v: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.VectorLength)), K(2));
         eolRm, eolGather: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm);
-        eolMr, eolScatter: Ops := TArray<TX86Operand>.Create(Rm, V(0, Width(F^.RegisterLength)));
+        eolMr, eolRr, eolScatter: Ops := TArray<TX86Operand>.Create(Rm, V(0, Width(F^.RegisterLength)));
       else
         raise Exception.Create('Unsupported EVEX test layout');
       end;

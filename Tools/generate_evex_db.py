@@ -10,11 +10,11 @@ SOURCE = ROOT / 'Tools' / 'evex_db.json'
 OUTPUT = ROOT / 'Source' / 'NativeAsm.Evex.Db.Generated.pas'
 MAPS = {'0F': 'dbom1', '0F38': 'dbom2', '0F3A': 'dbom3'}
 PREFIXES = {'none': 'mpNone', '66': 'mp66', 'F2': 'mpF2', 'F3': 'mpF3'}
-EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ', 'AVX512BW': 'eeAVX512BW'}
+EXTENSIONS = {'AVX512F': 'eeAVX512F', 'AVX512DQ': 'eeAVX512DQ', 'AVX512BW': 'eeAVX512BW', 'AVX512VBMI': 'eeAVX512VBMI', 'AVX512VBMI2': 'eeAVX512VBMI2'}
 VECTOR_NAMES = {128: 'xmm', 256: 'ymm', 512: 'zmm'}
-LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'convert': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri', 'mask_extract': 'eolKrm', 'mask_expand': 'eolM2v'}
+LAYOUTS = {'rvm': 'eolRvm', 'gather': 'eolGather', 'scatter': 'eolScatter', 'rm': 'eolRm', 'convert': 'eolRm', 'move': 'eolRm', 'rmi': 'eolRmi', 'rvmi': 'eolRvmi', 'vmi': 'eolVmi', 'kvm': 'eolKvm', 'kvmi': 'eolKvmi', 'insert': 'eolRvmi', 'extract': 'eolMri', 'mask_extract': 'eolKrm', 'mask_expand': 'eolM2v', 'scalar_broadcast': 'eolRm', 'packed_abs': 'eolRm', 'compress': 'eolRm', 'expand': 'eolRm'}
 TUPLES = {'full': 'etkFull', 'half': 'etkHalf', 'tuple4': 'etkTuple4', 'tuple2': 'etkTuple2', 'tuple8': 'etkTuple8'}
-VECTOR_LAYOUTS = ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi')
+VECTOR_LAYOUTS = ('rvm', 'rm', 'convert', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi', 'packed_abs')
 BW_ENCODINGS = {
     'vpaddb': ('0F', 'FC'),
     'vpaddw': ('0F', 'FD'),
@@ -93,7 +93,13 @@ BW_MASK_CONVERSIONS = {
     'vpmovm2w': ('mask_expand', '28', 1),
 }
 
+VBMI_PERMUTES = {'vpermb': '8D', 'vpermi2b': '75', 'vpermt2b': '7D'}
+VBMI2_PACK = {'vpcompressb': ('compress', '63', 0), 'vpcompressw': ('compress', '63', 1), 'vpexpandb': ('expand', '62', 0), 'vpexpandw': ('expand', '62', 1)}
+
 BW_BYTE_MOVES = {'vmovdqu8': 0, 'vmovdqu16': 1}
+
+SCALAR_BROADCAST = {'vpbroadcastb': (8, '78', 0, 'AVX512BW'), 'vpbroadcastw': (16, '79', 0, 'AVX512BW'), 'vpbroadcastd': (32, '58', 0, 'AVX512F'), 'vpbroadcastq': (64, '59', 1, 'AVX512F')}
+PACKED_ABS = {'vpabsb': ('1C', 0, 0, 'AVX512BW'), 'vpabsw': ('1D', 0, 0, 'AVX512BW'), 'vpabsd': ('1E', 0, 32, 'AVX512F'), 'vpabsq': ('1F', 1, 64, 'AVX512F')}
 
 
 def encoding_fields(layout: str) -> set[str]:
@@ -103,6 +109,8 @@ def encoding_fields(layout: str) -> set[str]:
         if layout == 'convert': result.add('shape')
         if layout == 'vmi': result.add('fixed_reg')
         return result
+    if layout == 'scalar_broadcast': return fields | {'element_bits'}
+    if layout in ('compress', 'expand'): return fields
     if layout in ('mask_extract', 'mask_expand'):
         return fields
     if layout == 'move':
@@ -121,7 +129,24 @@ def validate_encoding(item: dict, name: str, layout: str) -> None:
     opcode = item['opcode']
     if not isinstance(opcode, str) or len(opcode) != 2 or any(c not in '0123456789ABCDEF' for c in opcode):
         raise ValueError(f'Invalid EVEX opcode for {name}')
+    if layout in ('compress', 'expand'):
+        if item['extension'] != 'AVX512VBMI2' or (layout, opcode, item['w']) != VBMI2_PACK.get(name) or item['map'] != '0F38' or item['pp'] != '66':
+            raise ValueError(f'Invalid VBMI2 compress/expand encoding for {name}')
+        return
+    if layout == 'scalar_broadcast':
+        expected = SCALAR_BROADCAST.get(name)
+        if not expected or (item['element_bits'], opcode, item['w'], item['extension']) != expected or item['map'] != '0F38' or item['pp'] != '66':
+            raise ValueError(f'Invalid scalar broadcast encoding for {name}')
+        return
     if layout in VECTOR_LAYOUTS:
+        if item.get('extension') == 'AVX512VBMI':
+            if layout != 'rvm' or opcode != VBMI_PERMUTES.get(name) or item['map'] != '0F38' or item['pp'] != '66' or item['w'] != 0 or item['broadcast_bits'] != 0 or item['tuple'] != 'full' or item['embedded_rounding'] or item['sae']:
+                raise ValueError(f'Invalid VBMI permute encoding for {name}')
+            return
+        if layout == 'packed_abs':
+            if (opcode, item['w'], item['broadcast_bits'], item['extension']) != PACKED_ABS.get(name) or item['map'] != '0F38' or item['pp'] != '66' or item['tuple'] != 'full' or item['sae'] or item['embedded_rounding']:
+                raise ValueError(f'Invalid packed absolute encoding for {name}')
+            return
         if type(item['broadcast_bits']) is not int or item['broadcast_bits'] not in (0, 32, 64):
             raise ValueError(f'Invalid EVEX broadcast width for {name}')
         if item['broadcast_bits'] == 0 and not (item.get('extension') == 'AVX512BW' and layout in ('rvm', 'rmi', 'rvmi', 'vmi', 'kvm', 'kvmi') and item['tuple'] == 'full' and not item['embedded_rounding'] and not item['sae']):
@@ -232,7 +257,7 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
     source = json.loads(data.decode('utf-8'))
     if not isinstance(source, dict) or set(source) != {'version', 'instructions', 'form_groups'}:
         raise ValueError('Unsupported EVEX database schema')
-    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11, 12, 13):
+    if type(source['version']) is not int or source['version'] not in (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15):
         raise ValueError('Unsupported EVEX database version')
     instructions = source['instructions']
     if not isinstance(instructions, list) or not instructions:
@@ -244,6 +269,10 @@ def parse_source(data: bytes) -> tuple[list[dict], list[dict]]:
         layout = instruction.get('layout')
         if not isinstance(layout, str) or layout not in LAYOUTS:
             raise ValueError('Unsupported EVEX operand layout')
+        if (layout in ('compress', 'expand') or instruction.get('extension') in ('AVX512VBMI', 'AVX512VBMI2')) and source['version'] < 15:
+            raise ValueError('VBMI/VBMI2 families require schema version 15')
+        if layout in ('scalar_broadcast', 'packed_abs') and source['version'] < 14:
+            raise ValueError('Scalar broadcast/absolute families require schema version 14')
         if layout in ('kvm', 'kvmi') and source['version'] < 8:
             raise ValueError('K-destination EVEX layouts require schema version 8')
         if (layout in ('mask_extract', 'mask_expand') or (isinstance(instruction.get('mnemonic'), str) and instruction['mnemonic'] in BW_BYTE_MOVES) or instruction.get('mnemonic') in ('vptestmb', 'vptestmw', 'vptestnmb', 'vptestnmw')) and source['version'] < 13:
@@ -345,7 +374,14 @@ def generate(data: bytes) -> str:
         prefix = f"MnemonicIndex: {index}; Extension: {EXTENSIONS[instructions[index]['extension']]}; OpcodeMap: {MAPS[instruction['map']]}; MandatoryPrefix: {PREFIXES[instruction['pp']]}; W: dbw{instruction['w']}; VectorLength: dbvl{vector_bits}; Opcode: ${instruction['opcode']}"
         name = instructions[index]['mnemonic']
         layout = instruction['layout']
-        if layout in VECTOR_LAYOUTS:
+        if layout == 'scalar_broadcast':
+            memory_bits = instruction['element_bits']
+            rm_register_bits = 128
+            register_bits = vector_bits
+            variants = [('ermRegister', 'xmsUnspecified', 0, 'xmm'), ('ermMemory', f'xms{memory_bits}', memory_bits // 8, f'm{memory_bits}')]
+            tuple_kind = 'etkTuple1Scalar'
+            index_length, index_size = 'dbvlNone', 'xmsUnspecified'
+        elif layout in VECTOR_LAYOUTS:
             bits = instruction['broadcast_bits']
             memory_bits = vector_bits if instruction['tuple'] == 'full' else vector_bits // 2
             rm_register_bits = max(128, memory_bits)
@@ -363,6 +399,10 @@ def generate(data: bytes) -> str:
             if bits: variants.append(('ermBroadcast', f'xms{bits}', bits // 8, f'm{bits}bcst'))
             tuple_kind = TUPLES[instruction['tuple']]
             index_length, index_size = 'dbvlNone', 'xmsUnspecified'
+        elif layout in ('compress', 'expand'):
+            register_bits = rm_register_bits = vector_bits
+            variants = [('ermRegister', 'xmsUnspecified', 0, vector), ('ermMemory', f'xms{vector_bits}', (1 if instruction['w'] == 0 else 2), f'm{vector_bits}')]
+            index_length, index_size, tuple_kind = 'dbvlNone', 'xmsUnspecified', 'etkTuple1Scalar'
         elif layout in ('mask_extract', 'mask_expand'):
             variants = [('ermRegister', 'xmsUnspecified', 0, vector)]
             register_bits, rm_register_bits = vector_bits, vector_bits
@@ -386,9 +426,9 @@ def generate(data: bytes) -> str:
             variants = [('ermVsib', f'xms{bits}', bits // 8, argument)]
             rm_register_bits, tuple_kind = None, 'etkTuple1Scalar'
         for variant_index, (kind, size, scale, argument) in enumerate(variants):
-            store = layout == 'move' and variant_index == 2
-            form_layout = 'eolMr' if store else LAYOUTS[layout]
-            form_prefix = prefix.rsplit('Opcode: $', 1)[0] + 'Opcode: $' + instruction['store_opcode'] if store else prefix
+            store = (layout == 'move' and variant_index == 2) or (layout == 'compress' and variant_index == 1)
+            form_layout = 'eolMr' if store else 'eolRr' if layout == 'compress' else LAYOUTS[layout]
+            form_prefix = prefix.rsplit('Opcode: $', 1)[0] + 'Opcode: $' + instruction['store_opcode'] if layout == 'move' and store else prefix
             requires_vl = str(vector_bits != 512)
             rounding = str(layout in ('rvm', 'convert') and instruction.get('embedded_rounding', False) and vector_bits == 512 and kind == 'ermRegister')
             sae = str(layout in ('rvm', 'rm', 'convert', 'kvmi') and instruction.get('sae', False) and vector_bits == 512 and kind == 'ermRegister')
@@ -417,7 +457,7 @@ def generate(data: bytes) -> str:
                 operands = f'k, {vector}'
             elif layout == 'mask_expand':
                 operands = f'{vector}, k'
-            elif layout in ('gather', 'rm', 'convert', 'move') and not store:
+            elif layout in ('gather', 'rm', 'convert', 'move', 'scalar_broadcast', 'packed_abs', 'compress', 'expand') and not store:
                 operands = f'{register}, {argument}'
             else:
                 operands = f'{argument}, {register}'

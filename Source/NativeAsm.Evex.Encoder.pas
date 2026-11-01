@@ -178,6 +178,11 @@ begin
         OperandCount := 3;
       end;
     eolRm: RmIndex := 1;
+    eolRr:
+      begin
+        RmIndex := 0;
+        RegIndex := 1;
+      end;
     eolMr:
       begin
         RmIndex := 0;
@@ -296,9 +301,9 @@ begin
     E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, 1, 3, F^.TupleScale, Flags);
     Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], Operands[2], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
   end;
-  if F^.Layout in [eolRm, eolMr] then
+  if F^.Layout in [eolRm, eolMr, eolRr] then
   begin
-    if F^.Layout = eolMr then D.ModRegOperandIdx := 1;
+    if F^.Layout in [eolMr, eolRr] then D.ModRegOperandIdx := 1;
     D.ModRmOperandIdx := 1 - D.ModRegOperandIdx;
     D.OperandCount := 3;
     E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 2, F^.TupleScale, Flags);
