@@ -701,6 +701,7 @@ begin
       F := TEvexInstructionDb.Form(I);
       O := Default(TEvexOptions);
       O.MaskID := 1;
+      if F^.Layout in [eolKrm, eolM2v] then O.MaskID := 0;
       O.Broadcast := F^.RmKind = ermBroadcast;
       if F^.RmKind = ermRegister then Rm := V(2, Width(F^.RmRegisterLength))
       else
@@ -717,6 +718,8 @@ begin
         eolMri: Ops := TArray<TX86Operand>.Create(Rm, V(1, Width(F^.RegisterLength)), TX86Operand.ImmOp(27));
         eolKvm: Ops := TArray<TX86Operand>.Create(K(0), V(1, Width(F^.VectorLength)), Rm);
         eolKvmi: Ops := TArray<TX86Operand>.Create(K(0), V(1, Width(F^.VectorLength)), Rm, TX86Operand.ImmOp(27));
+        eolKrm: Ops := TArray<TX86Operand>.Create(K(0), V(2, Width(F^.VectorLength)));
+        eolM2v: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.VectorLength)), K(2));
         eolRm, eolGather: Ops := TArray<TX86Operand>.Create(V(0, Width(F^.RegisterLength)), Rm);
         eolMr, eolScatter: Ops := TArray<TX86Operand>.Create(Rm, V(0, Width(F^.RegisterLength)));
       else

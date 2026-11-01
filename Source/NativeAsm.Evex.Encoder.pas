@@ -120,6 +120,19 @@ begin
     end;
     Exit;
   end;
+  if Form.Layout in [eolKrm, eolM2v] then
+  begin
+    Result := False;
+    if Length(Operands) <> 2 then Exit;
+    if (Options.MaskID <> 0) or Options.Zeroing or Options.Broadcast or (Rounding <> erNone) or SuppressExceptions then Exit;
+    if (Operands[1].Kind <> xokRegister) or not Operands[1].Reg.IsValid then Exit;
+    if Form.Layout = eolKrm then
+      Result := (Operands[0].Kind = xokRegister) and Operands[0].Reg.IsValid and
+        (Operands[0].Reg.Kind = xrkMask) and ValidVector(Operands[1], Form.VectorLength)
+    else
+      Result := ValidVector(Operands[0], Form.VectorLength) and (Operands[1].Reg.Kind = xrkMask);
+    Exit;
+  end;
   if Form.Layout in [eolKvm, eolKvmi] then
   begin
     Result := False;
@@ -259,6 +272,13 @@ begin
     D.OperandCount := 4;
     E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 3, F^.TupleScale, Flags);
     Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], Operands[2], TX86Operand.RegOp(TX86RegisterRef.Mask(Options.MaskID))]));
+  end;
+  if F^.Layout in [eolKrm, eolM2v] then
+  begin
+    D.ModRmOperandIdx := 1;
+    D.OperandCount := 3;
+    E := TDbEncodingInfo.Evex(F^.OpcodeMap, F^.MandatoryPrefix, F^.W, F^.VectorLength, -1, 2, F^.TupleScale, Flags);
+    Exit(TX86FormEncoder.EncodeSelected(D, E, [Operands[0], Operands[1], TX86Operand.RegOp(TX86RegisterRef.Mask(0))]));
   end;
   if F^.Layout in [eolKvm, eolKvmi] then
   begin

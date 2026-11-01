@@ -97,6 +97,7 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexBwCompare.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexBwShift.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.EvexBwShuffle.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.EvexText.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Win64Frame.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>

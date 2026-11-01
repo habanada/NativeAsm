@@ -13,7 +13,7 @@ type
   TEvexExtension = (eeAVX512F, eeAVX512VL, eeAVX512DQ, eeAVX512BW);
   TEvexExtensions = set of TEvexExtension;
   TEvexRmKind = (ermRegister, ermMemory, ermBroadcast, ermVsib);
-  TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm, eolMr, eolRmi, eolRvmi, eolVmi, eolKvm, eolKvmi, eolMri);
+  TEvexOperandLayout = (eolRvm, eolGather, eolScatter, eolRm, eolMr, eolRmi, eolRvmi, eolVmi, eolKvm, eolKvmi, eolMri, eolKrm, eolM2v);
   TEvexTupleKind = (etkFull, etkTuple1Scalar, etkHalf, etkFullMem, etkTuple4, etkTuple2, etkTuple8);
 
   TEvexDbForm = record

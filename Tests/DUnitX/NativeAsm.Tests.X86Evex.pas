@@ -260,8 +260,8 @@ procedure TEvexEncodingTests.IndependentDatabaseAndLegacyCount;
 begin
   Assert.AreEqual(Integer(619), TInstructionDb.FormCount);
   Assert.AreEqual(Integer(187), TInstructionDb.MnemonicCount);
-  Assert.AreEqual(Integer(1947), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(255), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(0), TEvexInstructionDb.MnemonicIndexOf('vaddpd'));
   Assert.AreEqual(Integer(1), TEvexInstructionDb.MnemonicIndexOf('VADDPS'));
   Assert.AreEqual(Integer(2), TEvexInstructionDb.MnemonicIndexOf('vpxord'));
@@ -449,8 +449,9 @@ begin
   begin
     F := TEvexInstructionDb.Form(I);
     O := FormOperands(I);
-    Opt := Options(7, not (F^.Layout in [eolGather, eolScatter, eolKvm, eolKvmi, eolMr]) and
+    Opt := Options(7, not (F^.Layout in [eolGather, eolScatter, eolKvm, eolKvmi, eolKrm, eolM2v, eolMr]) and
       not ((F^.Layout = eolMri) and (F^.RmKind = ermMemory)), F^.RmKind = ermBroadcast);
+    if F^.Layout in [eolKrm, eolM2v] then Opt.MaskID := 0;
     Assert.AreEqual(I, TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(F^.MnemonicIndex),
       O, Opt, erNone, False, FormLengthHint(I)), IntToStr(I));
     A := TEvexInstructionEncoder.EncodeForm(I, O, Opt);
@@ -1886,6 +1887,7 @@ begin
   ImmIndex := -1;
   case F^.Layout of
     eolRvm, eolKvm: begin RmIndex := 2; Count := 3; end;
+    eolKrm, eolM2v: begin RmIndex := 1; Count := 2; end;
     eolRvmi, eolKvmi: begin RmIndex := 2; Count := 4; ImmIndex := 3; end;
     eolRm: begin RmIndex := 1; Count := 2; end;
     eolRmi, eolVmi: begin RmIndex := 1; Count := 3; ImmIndex := 2; end;
@@ -1895,12 +1897,13 @@ begin
     raise EInvalidOpException.Create('Unsupported EVEX test operand layout');
   end;
   SetLength(Result, Count);
-  if F^.Layout in [eolKvm, eolKvmi] then
+  if F^.Layout in [eolKvm, eolKvmi, eolKrm] then
     Result[RegIndex] := TX86Operand.RegOp(TX86RegisterRef.Mask(3))
   else
     Result[RegIndex] := VectorOperand(17, F^.RegisterLength);
   if RmIndex = 2 then Result[1] := VectorOperand(18, F^.VectorLength);
-  if F^.RmKind = ermRegister then Result[RmIndex] := VectorOperand(19, F^.RmRegisterLength)
+  if F^.Layout = eolM2v then Result[RmIndex] := TX86Operand.RegOp(TX86RegisterRef.Mask(4))
+  else if F^.RmKind = ermRegister then Result[RmIndex] := VectorOperand(19, F^.RmRegisterLength)
   else Result[RmIndex] := Memory(TX86Address.BaseDisp(TX86RegisterRef.Gp(13, xrw64), 64), F^.RmSize);
   if ImmIndex >= 0 then Result[ImmIndex] := TX86Operand.ImmOp(3);
 end;
@@ -1926,8 +1929,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1947), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(255), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
   for N := 0 to High(Names) do
   begin
     Assert.AreEqual(Integer(20 + N), TEvexInstructionDb.MnemonicIndexOf(Names[N]));
@@ -2012,6 +2015,7 @@ begin
     F := TEvexInstructionDb.Form(I);
     O := FormOperands(I);
     Opt := Options(1, False, F^.RmKind = ermBroadcast);
+    if F^.Layout in [eolKrm, eolM2v] then Opt.MaskID := 0;
     if F^.SupportsSae then
     begin
       Inc(Supported);
@@ -2041,6 +2045,7 @@ begin
   begin
     O := FormOperands(I);
     Opt := Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast);
+    if TEvexInstructionDb.Form(I)^.Layout in [eolKrm, eolM2v] then Opt.MaskID := 0;
     for R := erNearest to erTruncate do
     begin
       Assert.AreEqual(Integer(-1), TEvexInstructionEncoder.SelectForm(TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex), O, Opt, R, True));
@@ -2299,6 +2304,7 @@ begin
   begin
     O := FormOperands(I);
     Opt := Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast);
+    if TEvexInstructionDb.Form(I)^.Layout in [eolKrm, eolM2v] then Opt.MaskID := 0;
     Name := TEvexInstructionDb.MnemonicName(TEvexInstructionDb.Form(I)^.MnemonicIndex);
     Selected := TEvexInstructionEncoder.SelectForm(Name, O, Opt);
     Assert.AreEqual(Selected, TEvexInstructionEncoder.SelectForm(Name, O, Opt, erNone, False));
@@ -2527,13 +2533,16 @@ var
   I: Integer;
   O: TArray<TX86Operand>;
   Bytes: TBytes;
+  Opt: TEvexOptions;
 begin
   S := Default(TCpuAvx512Status);
   for I := 0 to TEvexInstructionDb.FormCount - 1 do
   begin
     Assert.IsFalse(TEvexCpuFeatures.SupportsForm(I, S));
     O := FormOperands(I);
-    Bytes := TEvexInstructionEncoder.EncodeForm(I, O, Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast));
+    Opt := Options(1, False, TEvexInstructionDb.Form(I)^.RmKind = ermBroadcast);
+    if TEvexInstructionDb.Form(I)^.Layout in [eolKrm, eolM2v] then Opt.MaskID := 0;
+    Bytes := TEvexInstructionEncoder.EncodeForm(I, O, Opt);
     Assert.IsTrue(Length(Bytes) > 0, IntToStr(I));
   end;
 end;
@@ -2872,8 +2881,8 @@ var
   N, V, K, I: Integer;
   F: PEvexDbForm;
 begin
-  Assert.AreEqual(Integer(1947), TEvexInstructionDb.FormCount);
-  Assert.AreEqual(Integer(255), TEvexInstructionDb.MnemonicCount);
+  Assert.AreEqual(Integer(2001), TEvexInstructionDb.FormCount);
+  Assert.AreEqual(Integer(265), TEvexInstructionDb.MnemonicCount);
   Assert.AreEqual(Integer(3), Integer(Ord(eolRm)));
   Assert.AreEqual(Integer(4), Integer(Ord(eolMr)));
   Assert.AreEqual(Integer(2), Integer(Ord(etkHalf)));

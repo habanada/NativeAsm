@@ -34,6 +34,7 @@ uses
   NativeAsm.Tests.EvexBwCompare in 'DUnitX\NativeAsm.Tests.EvexBwCompare.pas',
   NativeAsm.Tests.EvexBwShift in 'DUnitX\NativeAsm.Tests.EvexBwShift.pas',
   NativeAsm.Tests.EvexBwShuffle in 'DUnitX\NativeAsm.Tests.EvexBwShuffle.pas',
+  NativeAsm.Tests.EvexText in 'DUnitX\NativeAsm.Tests.EvexText.pas',
   NativeAsm.Tests.Win64Frame in 'DUnitX\NativeAsm.Tests.Win64Frame.pas';
 
 var

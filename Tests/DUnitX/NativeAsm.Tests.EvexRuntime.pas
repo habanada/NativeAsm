@@ -262,6 +262,8 @@ begin
     eolMri: Result := TArray<TX86Operand>.Create(Rm, VectorOperand(1, F^.RegisterLength), TX86Operand.ImmOp(27));
     eolKvm: Result := TArray<TX86Operand>.Create(TX86Operand.RegOp(TX86RegisterRef.Mask(0)), VectorOperand(1, F^.VectorLength), Rm);
     eolKvmi: Result := TArray<TX86Operand>.Create(TX86Operand.RegOp(TX86RegisterRef.Mask(0)), VectorOperand(1, F^.VectorLength), Rm, TX86Operand.ImmOp(27));
+    eolKrm: Result := TArray<TX86Operand>.Create(TX86Operand.RegOp(TX86RegisterRef.Mask(0)), VectorOperand(2, F^.VectorLength));
+    eolM2v: Result := TArray<TX86Operand>.Create(VectorOperand(0, F^.VectorLength), TX86Operand.RegOp(TX86RegisterRef.Mask(2)));
   else
     raise EArgumentOutOfRangeException.Create('Runtime operand layout');
   end;
@@ -270,7 +272,7 @@ end;
 function FormOptions(FormIndex: Integer; Zeroing: Boolean = False; Unmasked: Boolean = False): TEvexOptions;
 begin
   Result := Default(TEvexOptions);
-  if not Unmasked then Result.MaskID := 1;
+  if not Unmasked and not (TEvexInstructionDb.Form(FormIndex)^.Layout in [eolKrm, eolM2v]) then Result.MaskID := 1;
   Result.Zeroing := Zeroing;
   Result.Broadcast := TEvexInstructionDb.Form(FormIndex)^.RmKind = ermBroadcast;
 end;
@@ -934,7 +936,7 @@ begin
     Assert.IsTrue(Length(TEvexInstructionEncoder.EncodeForm(I, Operands, Options)) > 0, Name);
     Inc(Count);
   end;
-  Assert.AreEqual(Integer(1947), Integer(Count));
+  Assert.AreEqual(Integer(2001), Integer(Count));
 end;
 
 procedure TEvexRuntimeTests.FoundationRegisterSemantics;
