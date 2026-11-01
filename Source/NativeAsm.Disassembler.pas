@@ -3672,6 +3672,351 @@ begin
   Result := SizeName + Segment + '[' + S + ']';
 end;
 
+function TryDecodeOnly32Simd(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Op, PP, B, SourceWidth, DestWidth, Group: Integer;
+  Prefix67, PrefixLock, Address16, Reverse, GprSource, GprDest, Immediate: Boolean;
+  Segment, Name, Left, Right, Operands, RegKind, MemorySize: string;
+  RM: TDecodedRM;
+  U: UInt64;
+  function RegisterName(Index: Integer): string;
+  begin
+    Result := RegKind + IntToStr(Index);
+  end;
+  function SourceName: string;
+  begin
+    if GprSource and RM.IsRegister then Exit(GpRegName(RM.RmField, 32, False));
+    if RM.IsRegister then Exit(RegisterName(RM.RmField));
+    case SourceWidth of
+      8: MemorySize := 'byte ptr ';
+      16: MemorySize := 'word ptr ';
+      32: MemorySize := 'dword ptr ';
+      64: MemorySize := 'qword ptr ';
+      128: MemorySize := 'xmmword ptr ';
+    else
+      Exit('');
+    end;
+    Result := Format32Memory(RM, Address16, MemorySize, Segment);
+  end;
+  function DestName: string;
+  begin
+    if GprDest and RM.IsRegister then Exit(GpRegName(RM.RmField, 32, False));
+    if RM.IsRegister then Exit(RegisterName(RM.RmField));
+    case DestWidth of
+      32: MemorySize := 'dword ptr ';
+      64: MemorySize := 'qword ptr ';
+      128: MemorySize := 'xmmword ptr ';
+    else
+      Exit('');
+    end;
+    Result := Format32Memory(RM, Address16, MemorySize, Segment);
+  end;
+begin
+  Result := False;
+  Pos := Offset;
+  PP := 0;
+  Prefix67 := False;
+  PrefixLock := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    if B = $67 then Prefix67 := True
+    else if B = $F0 then PrefixLock := True
+    else if B in [$66, $F2, $F3] then
+    begin
+      if PP <> 0 then Exit;
+      if B = $66 then PP := 1 else if B = $F3 then PP := 2 else PP := 3;
+    end
+    else if B = $26 then Segment := 'es:'
+    else if B = $2E then Segment := 'cs:'
+    else if B = $36 then Segment := 'ss:'
+    else if B = $3E then Segment := 'ds:'
+    else if B = $64 then Segment := 'fs:'
+    else if B = $65 then Segment := 'gs:'
+    else Break;
+    Inc(Pos);
+  end;
+  if PrefixLock or (Pos + 2 > Length(Code)) then Exit;
+  if Code[Pos] <> $0F then Exit;
+  Op := Code[Pos + 1];
+  Inc(Pos, 2);
+  Name := '';
+  RegKind := 'xmm';
+  SourceWidth := 128;
+  DestWidth := 128;
+  Reverse := False;
+  GprSource := False;
+  GprDest := False;
+  Immediate := False;
+  Address16 := Prefix67;
+  case Op of
+    $10, $11:
+      begin
+        case PP of
+          0: Name := 'movups';
+          1: Name := 'movupd';
+          2: begin Name := 'movss'; SourceWidth := 32; DestWidth := 32; end;
+          3: begin Name := 'movsd'; SourceWidth := 64; DestWidth := 64; end;
+        end;
+        Reverse := Op = $11;
+      end;
+    $28, $29:
+      begin
+        if PP > 1 then Exit;
+        if PP = 0 then Name := 'movaps' else Name := 'movapd';
+        Reverse := Op = $29;
+      end;
+    $2B:
+      begin
+        if PP > 1 then Exit;
+        if PP = 0 then Name := 'movntps' else Name := 'movntpd';
+        Reverse := True;
+      end;
+    $2E, $2F:
+      begin
+        if PP > 1 then Exit;
+        if Op = $2E then Name := 'ucomis' else Name := 'comis';
+        if PP = 0 then begin Name := Name + 's'; SourceWidth := 32; end
+        else begin Name := Name + 'd'; SourceWidth := 64; end;
+      end;
+    $50:
+      begin
+        if PP > 1 then Exit;
+        if PP = 0 then Name := 'movmskps' else Name := 'movmskpd';
+      end;
+    $51, $52, $53, $54..$59, $5C..$5F:
+      begin
+        case Op of
+          $51: Name := 'sqrt';
+          $52: Name := 'rsqrt';
+          $53: Name := 'rcp';
+          $54: Name := 'and';
+          $55: Name := 'andn';
+          $56: Name := 'or';
+          $57: Name := 'xor';
+          $58: Name := 'add';
+          $59: Name := 'mul';
+          $5C: Name := 'sub';
+          $5D: Name := 'min';
+          $5E: Name := 'div';
+          $5F: Name := 'max';
+        end;
+        if Op in [$54..$57] then
+        begin
+          if PP > 1 then Exit;
+          if PP = 0 then Name := Name + 'ps' else Name := Name + 'pd';
+        end
+        else
+        begin
+          if (Op in [$52, $53]) and (PP in [1, 3]) then Exit;
+          case PP of
+            0: Name := Name + 'ps';
+            1: Name := Name + 'pd';
+            2: begin Name := Name + 'ss'; SourceWidth := 32; end;
+            3: begin Name := Name + 'sd'; SourceWidth := 64; end;
+          end;
+        end;
+      end;
+    $5A:
+      begin
+        case PP of
+          0: begin Name := 'cvtps2pd'; SourceWidth := 64; end;
+          1: begin Name := 'cvtpd2ps'; SourceWidth := 128; end;
+          2: begin Name := 'cvtss2sd'; SourceWidth := 32; end;
+          3: begin Name := 'cvtsd2ss'; SourceWidth := 64; end;
+        end;
+      end;
+    $5B:
+      begin
+        case PP of
+          0: Name := 'cvtdq2ps';
+          1: Name := 'cvtps2dq';
+          2: Name := 'cvttps2dq';
+        else Exit;
+        end;
+      end;
+    $6E, $7E:
+      begin
+        if PP > 1 then Exit;
+        Name := 'movd';
+        SourceWidth := 32;
+        DestWidth := 32;
+        GprSource := True;
+        GprDest := True;
+        Reverse := Op = $7E;
+        if PP = 0 then RegKind := 'mm';
+      end;
+    $6F, $7F:
+      begin
+        case PP of
+          0: begin Name := 'movq'; RegKind := 'mm'; SourceWidth := 64; DestWidth := 64; end;
+          1: Name := 'movdqa';
+          2: Name := 'movdqu';
+        else Exit;
+        end;
+        Reverse := Op = $7F;
+      end;
+    $60..$6D:
+      begin
+        if PP > 1 then Exit;
+        case Op of
+          $60: Name := 'punpcklbw';
+          $61: Name := 'punpcklwd';
+          $62: Name := 'punpckldq';
+          $63: Name := 'packsswb';
+          $64: Name := 'pcmpgtb';
+          $65: Name := 'pcmpgtw';
+          $66: Name := 'pcmpgtd';
+          $67: Name := 'packuswb';
+          $68: Name := 'punpckhbw';
+          $69: Name := 'punpckhwd';
+          $6A: Name := 'punpckhdq';
+          $6B: Name := 'packssdw';
+          $6C: Name := 'punpcklqdq';
+          $6D: Name := 'punpckhqdq';
+        end;
+        if (PP = 0) and (Op in [$6C, $6D]) then Exit;
+        if PP = 0 then begin RegKind := 'mm'; SourceWidth := 64; end;
+      end;
+    $70:
+      begin
+        case PP of
+          0: begin Name := 'pshufw'; RegKind := 'mm'; SourceWidth := 64; end;
+          1: Name := 'pshufd';
+          2: Name := 'pshufhw';
+          3: Name := 'pshuflw';
+        end;
+        Immediate := True;
+      end;
+    $74..$76:
+      begin
+        if PP > 1 then Exit;
+        case Op of
+          $74: Name := 'pcmpeqb';
+          $75: Name := 'pcmpeqw';
+          $76: Name := 'pcmpeqd';
+        end;
+        if PP = 0 then begin RegKind := 'mm'; SourceWidth := 64; end;
+      end;
+    $71..$73:
+      begin
+        if PP > 1 then Exit;
+        Immediate := True;
+        if PP = 0 then RegKind := 'mm';
+      end;
+    $C2:
+      begin
+        case PP of
+          0: Name := 'cmpps';
+          1: Name := 'cmppd';
+          2: begin Name := 'cmpss'; SourceWidth := 32; end;
+          3: begin Name := 'cmpsd'; SourceWidth := 64; end;
+        end;
+        Immediate := True;
+      end;
+    $C6:
+      begin
+        if PP > 1 then Exit;
+        if PP = 0 then Name := 'shufps' else Name := 'shufpd';
+        Immediate := True;
+      end;
+    $D1..$D5, $D8..$DF, $E1, $E2, $E8..$EF, $F1..$F4, $F8..$FE:
+      begin
+        if PP > 1 then Exit;
+        case Op of
+          $D1: Name := 'psrlw';
+          $D2: Name := 'psrld';
+          $D3: Name := 'psrlq';
+          $D4: Name := 'paddq';
+          $D5: Name := 'pmullw';
+          $D8: Name := 'psubusb';
+          $D9: Name := 'psubusw';
+          $DA: Name := 'pminub';
+          $DB: Name := 'pand';
+          $DC: Name := 'paddusb';
+          $DD: Name := 'paddusw';
+          $DE: Name := 'pmaxub';
+          $DF: Name := 'pandn';
+          $E1: Name := 'psraw';
+          $E2: Name := 'psrad';
+          $E8: Name := 'psubsb';
+          $E9: Name := 'psubsw';
+          $EA: Name := 'pminsw';
+          $EB: Name := 'por';
+          $EC: Name := 'paddsb';
+          $ED: Name := 'paddsw';
+          $EE: Name := 'pmaxsw';
+          $EF: Name := 'pxor';
+          $F1: Name := 'psllw';
+          $F2: Name := 'pslld';
+          $F3: Name := 'psllq';
+          $F4: Name := 'pmuludq';
+          $F8: Name := 'psubb';
+          $F9: Name := 'psubw';
+          $FA: Name := 'psubd';
+          $FB: Name := 'psubq';
+          $FC: Name := 'paddb';
+          $FD: Name := 'paddw';
+          $FE: Name := 'paddd';
+        end;
+        if PP = 0 then begin RegKind := 'mm'; SourceWidth := 64; end;
+      end;
+  end;
+  if (Name = '') and not (Op in [$71..$73]) then Exit;
+  if not Parse32RM(Code, Pos, Address16, RM) then Exit;
+  Pos := RM.EndPos;
+  if (Op = $2B) and RM.IsRegister then Exit;
+  if (Op = $50) or (Op in [$71..$73]) then
+  begin
+    if not RM.IsRegister then Exit;
+    if Op = $50 then
+    begin
+      Operands := GpRegName(RM.RegField, 32, False) + ', xmm' + IntToStr(RM.RmField);
+    end
+    else
+    begin
+      Group := RM.RegField;
+      case Group of
+        2: Name := 'psrl';
+        3: if (Op = $73) and (PP = 1) then Name := 'psrldq' else Exit;
+        4: Name := 'psra';
+        6: Name := 'psll';
+        7: if (Op = $73) and (PP = 1) then Name := 'pslldq' else Exit;
+      else Exit;
+      end;
+      if (Group = 4) and (Op = $73) then Exit;
+      if Group in [2, 4, 6] then
+      begin
+        if Op = $71 then Name := Name + 'w' else if Op = $72 then Name := Name + 'd' else Name := Name + 'q';
+      end;
+      Operands := RegisterName(RM.RmField);
+    end;
+  end
+  else
+  begin
+    if Reverse then
+    begin
+      Left := DestName;
+      Right := RegisterName(RM.RegField);
+    end
+    else
+    begin
+      Left := RegisterName(RM.RegField);
+      Right := SourceName;
+    end;
+    Operands := Left + ', ' + Right;
+  end;
+  if Immediate then
+  begin
+    if not ReadUnsigned(Code, Pos, 1, U) then Exit;
+    Operands := Operands + ', $' + IntToHex(U, 2);
+    Inc(Pos);
+  end;
+  if Pos - Offset > 15 then Exit;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, 'X86-32', Info);
+end;
+
 function TryDecodeOnly32(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 const
   Arithmetic: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', 'cmp');
@@ -4180,7 +4525,7 @@ begin
   if (Offset < 0) or (Offset >= Length(Code)) then Exit;
   if Mode = dm32 then
   begin
-    if not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
+    if not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
     Exit(True);
   end;
   Best := Default(TDecodeCandidate);

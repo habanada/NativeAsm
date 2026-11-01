@@ -49,7 +49,8 @@ uses
   NativeAsm.Tests.Disassembler.FP16Scalar in 'DUnitX\NativeAsm.Tests.Disassembler.FP16Scalar.pas',
   NativeAsm.Tests.Disassembler.FP16Rounding in 'DUnitX\NativeAsm.Tests.Disassembler.FP16Rounding.pas',
   NativeAsm.Tests.Disassembler.AMXExpansion in 'DUnitX\NativeAsm.Tests.Disassembler.AMXExpansion.pas',
-  NativeAsm.Tests.Disassembler.X86_32 in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32.pas';
+  NativeAsm.Tests.Disassembler.X86_32 in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32.pas',
+  NativeAsm.Tests.Disassembler.X86_32_SIMD in 'DUnitX\NativeAsm.Tests.Disassembler.X86_32_SIMD.pas';
 
 var
   Runner: ITestRunner;

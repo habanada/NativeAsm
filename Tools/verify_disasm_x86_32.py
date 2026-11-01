@@ -40,14 +40,16 @@ def static_checks():
     assert 'if Mode = dm32 then' in source
     shift_block = source.split('    $C0, $C1, $D0..$D3:', 1)[1].split('    $C2, $CA:', 1)[0]
     assert 'LockAllowed :=' not in shift_block
-    assert 'if not TryDecodeOnly32(Code, BaseAddress, Offset, Info)' in source
+    assert 'not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback' in source
+    assert source.index('TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)') < source.index('not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback')
     assert 'RM.RipRelative := True;' in source
     assert 'Result := TryDecodeOnlyAMXRow(' in source
     assert "Info.Extension := 'AVX512F'" in source
     project = (ROOT / 'Tests/NativeAsmDUnitXTests.dpr').read_text(encoding='utf-8-sig')
     dproj = (ROOT / 'Tests/NativeAsmDUnitXTests.dproj').read_text(encoding='utf-8-sig')
-    assert project.count('NativeAsm.Tests.Disassembler.X86_32') == 2
-    assert dproj.count('NativeAsm.Tests.Disassembler.X86_32') == 1
+    assert project.count('NativeAsm.Tests.Disassembler.X86_32 in ') == 1
+    assert project.count('NativeAsm.Tests.Disassembler.X86_32.pas') == 1
+    assert dproj.count('NativeAsm.Tests.Disassembler.X86_32.pas') == 1
     cli = (ROOT / 'Tools/NativeAsmDisasm.dpr').read_text(encoding='utf-8-sig')
     assert "SameText(ParamStr(I), '/32')" in cli
     assert 'DecodeAll(Code, BaseAddress, Mode)' in cli
