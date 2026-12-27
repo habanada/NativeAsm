@@ -74,6 +74,8 @@
         <DCCReference Include="..\Source\NativeAsm.InstructionDB.Generated.pas"/>
         <DCCReference Include="..\Source\NativeAsm.Types.pas"/>
         <DCCReference Include="..\Source\NativeAsm.Disassembler.pas"/>
+        <DCCReference Include="..\Source\NativeAsm.Evex.Db.pas"/>
+        <DCCReference Include="..\Source\NativeAsm.Opmask.Db.pas"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>

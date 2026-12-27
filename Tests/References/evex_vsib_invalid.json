@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "gather_mask_missing",
+      "asm": "vgatherdps zmm1, [rax+zmm2*4]"
+    },
+    {
+      "name": "gather_k0",
+      "asm": "vgatherdps zmm1{k0}, [rax+zmm2*4]"
+    },
+    {
+      "name": "gather_zero",
+      "asm": "vgatherdps zmm1{k1}{z}, [rax+zmm2*4]"
+    },
+    {
+      "name": "gather_broadcast",
+      "asm": "vgatherdps zmm1{k1}, [rax+zmm2*4]{1to16}"
+    },
+    {
+      "name": "gather_rounding",
+      "asm": "vgatherdps zmm1{k1}, [rax+zmm2*4], {rn-sae}"
+    },
+    {
+      "name": "gather_alias",
+      "asm": "vgatherdps zmm1{k1}, [rax+zmm1*4]"
+    },
+    {
+      "name": "gather_mixed_alias",
+      "asm": "vgatherqps ymm1{k1}, [rax+zmm1*4]"
+    },
+    {
+      "name": "gather_gpr_index",
+      "asm": "vgatherdps zmm1{k1}, [rax+rcx*4]"
+    },
+    {
+      "name": "gather_rip",
+      "asm": "vgatherdps zmm1{k1}, [rip+64]"
+    },
+    {
+      "name": "gather_register_rm",
+      "asm": "vgatherdps zmm1{k1}, zmm2"
+    },
+    {
+      "name": "gather_wrong_index_width",
+      "asm": "vgatherdpd ymm1{k1}, [rax+ymm2*4]"
+    },
+    {
+      "name": "gather_wrong_data_width",
+      "asm": "vgatherqps zmm1{k1}, [rax+zmm2*4]"
+    },
+    {
+      "name": "scatter_mask_missing",
+      "asm": "vscatterdps [rax+zmm2*4], zmm1"
+    },
+    {
+      "name": "scatter_k0",
+      "asm": "vscatterdps [rax+zmm2*4]{k0}, zmm1"
+    },
+    {
+      "name": "scatter_zero",
+      "asm": "vscatterdps [rax+zmm2*4]{k1}{z}, zmm1"
+    },
+    {
+      "name": "scatter_broadcast",
+      "asm": "vscatterdps [rax+zmm2*4]{k1}{1to16}, zmm1"
+    },
+    {
+      "name": "scatter_sae",
+      "asm": "vscatterdps [rax+zmm2*4]{k1}, zmm1, {sae}"
+    },
+    {
+      "name": "scatter_gpr_index",
+      "asm": "vscatterdps [rax+rcx*4]{k1}, zmm1"
+    },
+    {
+      "name": "scatter_wrong_order",
+      "asm": "vscatterdps zmm1{k1}, [rax+zmm2*4]"
+    },
+    {
+      "name": "scatter_wrong_data_width",
+      "asm": "vscatterqps [rax+zmm2*4]{k1}, zmm1"
+    },
+    {
+      "name": "gather_bad_scale",
+      "asm": "vgatherdps zmm1{k1}, [rax+zmm2*3]"
+    },
+    {
+      "name": "scatter_bad_scale",
+      "asm": "vscatterdps [rax+zmm2*3]{k1}, zmm1"
+    }
+  ]
+}

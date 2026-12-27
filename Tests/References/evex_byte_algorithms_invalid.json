@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpbroadcastb_wrong_destination",
+      "asm": "{evex} vpbroadcastb k1, xmm2"
+    },
+    {
+      "name": "vpbroadcastb_wrong_register_width",
+      "asm": "{evex} vpbroadcastb zmm1, ymm2"
+    },
+    {
+      "name": "vpbroadcastb_missing_source",
+      "asm": "{evex} vpbroadcastb zmm1"
+    },
+    {
+      "name": "vpbroadcastb_extra_operand",
+      "asm": "{evex} vpbroadcastb zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpbroadcastb_invalid_mask",
+      "asm": "{evex} vpbroadcastb zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpbroadcastw_wrong_destination",
+      "asm": "{evex} vpbroadcastw k1, xmm2"
+    },
+    {
+      "name": "vpbroadcastw_wrong_register_width",
+      "asm": "{evex} vpbroadcastw zmm1, ymm2"
+    },
+    {
+      "name": "vpbroadcastw_missing_source",
+      "asm": "{evex} vpbroadcastw zmm1"
+    },
+    {
+      "name": "vpbroadcastw_extra_operand",
+      "asm": "{evex} vpbroadcastw zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpbroadcastw_invalid_mask",
+      "asm": "{evex} vpbroadcastw zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpbroadcastd_wrong_destination",
+      "asm": "{evex} vpbroadcastd k1, xmm2"
+    },
+    {
+      "name": "vpbroadcastd_wrong_register_width",
+      "asm": "{evex} vpbroadcastd zmm1, ymm2"
+    },
+    {
+      "name": "vpbroadcastd_missing_source",
+      "asm": "{evex} vpbroadcastd zmm1"
+    },
+    {
+      "name": "vpbroadcastd_extra_operand",
+      "asm": "{evex} vpbroadcastd zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpbroadcastd_invalid_mask",
+      "asm": "{evex} vpbroadcastd zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpbroadcastq_wrong_destination",
+      "asm": "{evex} vpbroadcastq k1, xmm2"
+    },
+    {
+      "name": "vpbroadcastq_wrong_register_width",
+      "asm": "{evex} vpbroadcastq zmm1, ymm2"
+    },
+    {
+      "name": "vpbroadcastq_missing_source",
+      "asm": "{evex} vpbroadcastq zmm1"
+    },
+    {
+      "name": "vpbroadcastq_extra_operand",
+      "asm": "{evex} vpbroadcastq zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpbroadcastq_invalid_mask",
+      "asm": "{evex} vpbroadcastq zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpabsb_wrong_destination",
+      "asm": "{evex} vpabsb k1, xmm2"
+    },
+    {
+      "name": "vpabsb_wrong_register_width",
+      "asm": "{evex} vpabsb zmm1, ymm2"
+    },
+    {
+      "name": "vpabsb_missing_source",
+      "asm": "{evex} vpabsb zmm1"
+    },
+    {
+      "name": "vpabsb_extra_operand",
+      "asm": "{evex} vpabsb zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpabsb_invalid_mask",
+      "asm": "{evex} vpabsb zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpabsw_wrong_destination",
+      "asm": "{evex} vpabsw k1, xmm2"
+    },
+    {
+      "name": "vpabsw_wrong_register_width",
+      "asm": "{evex} vpabsw zmm1, ymm2"
+    },
+    {
+      "name": "vpabsw_missing_source",
+      "asm": "{evex} vpabsw zmm1"
+    },
+    {
+      "name": "vpabsw_extra_operand",
+      "asm": "{evex} vpabsw zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpabsw_invalid_mask",
+      "asm": "{evex} vpabsw zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpabsd_wrong_destination",
+      "asm": "{evex} vpabsd k1, xmm2"
+    },
+    {
+      "name": "vpabsd_wrong_register_width",
+      "asm": "{evex} vpabsd zmm1, ymm2"
+    },
+    {
+      "name": "vpabsd_missing_source",
+      "asm": "{evex} vpabsd zmm1"
+    },
+    {
+      "name": "vpabsd_extra_operand",
+      "asm": "{evex} vpabsd zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpabsd_invalid_mask",
+      "asm": "{evex} vpabsd zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpabsq_wrong_destination",
+      "asm": "{evex} vpabsq k1, xmm2"
+    },
+    {
+      "name": "vpabsq_wrong_register_width",
+      "asm": "{evex} vpabsq zmm1, ymm2"
+    },
+    {
+      "name": "vpabsq_missing_source",
+      "asm": "{evex} vpabsq zmm1"
+    },
+    {
+      "name": "vpabsq_extra_operand",
+      "asm": "{evex} vpabsq zmm1, zmm2, zmm3"
+    },
+    {
+      "name": "vpabsq_invalid_mask",
+      "asm": "{evex} vpabsq zmm1{k8}, zmm2"
+    },
+    {
+      "name": "vpbroadcastb_incorrect_memory",
+      "asm": "{evex} vpbroadcastb zmm1, zmmword ptr [rax]"
+    },
+    {
+      "name": "vpbroadcastb_broadcast_decorator",
+      "asm": "{evex} vpbroadcastb zmm1, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vpbroadcastw_incorrect_memory",
+      "asm": "{evex} vpbroadcastw zmm1, zmmword ptr [rax]"
+    },
+    {
+      "name": "vpbroadcastw_broadcast_decorator",
+      "asm": "{evex} vpbroadcastw zmm1, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vpbroadcastd_incorrect_memory",
+      "asm": "{evex} vpbroadcastd zmm1, zmmword ptr [rax]"
+    },
+    {
+      "name": "vpbroadcastd_broadcast_decorator",
+      "asm": "{evex} vpbroadcastd zmm1, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vpbroadcastq_incorrect_memory",
+      "asm": "{evex} vpbroadcastq zmm1, zmmword ptr [rax]"
+    },
+    {
+      "name": "vpbroadcastq_broadcast_decorator",
+      "asm": "{evex} vpbroadcastq zmm1, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vpabsb_broadcast_decorator",
+      "asm": "{evex} vpabsb zmm1, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "vpabsw_broadcast_decorator",
+      "asm": "{evex} vpabsw zmm1, dword ptr [rax]{1to16}"
+    }
+  ]
+}

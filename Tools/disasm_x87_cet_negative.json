@@ -1,0 +1,911 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "x87_reserved_memory_0",
+      "hex": "d9 08",
+      "kind": "x87_reserved_memory",
+      "id": 0
+    },
+    {
+      "name": "x87_reserved_memory_2",
+      "hex": "d9 48",
+      "kind": "x87_reserved_memory",
+      "id": 1
+    },
+    {
+      "name": "x87_reserved_memory_4",
+      "hex": "db 20",
+      "kind": "x87_reserved_memory",
+      "id": 2
+    },
+    {
+      "name": "x87_reserved_memory_5",
+      "hex": "db 24 44 8c 20",
+      "kind": "x87_reserved_memory",
+      "id": 3
+    },
+    {
+      "name": "x87_reserved_memory_6",
+      "hex": "db 30",
+      "kind": "x87_reserved_memory",
+      "id": 4
+    },
+    {
+      "name": "x87_reserved_memory_7",
+      "hex": "db 34 44 8c 20",
+      "kind": "x87_reserved_memory",
+      "id": 5
+    },
+    {
+      "name": "x87_reserved_memory_8",
+      "hex": "dd 28",
+      "kind": "x87_reserved_memory",
+      "id": 6
+    },
+    {
+      "name": "x87_reserved_register_10",
+      "hex": "d9 d1",
+      "kind": "x87_reserved_register",
+      "id": 7
+    },
+    {
+      "name": "x87_reserved_register_11",
+      "hex": "d9 d2",
+      "kind": "x87_reserved_register",
+      "id": 8
+    },
+    {
+      "name": "x87_reserved_register_12",
+      "hex": "d9 d3",
+      "kind": "x87_reserved_register",
+      "id": 9
+    },
+    {
+      "name": "x87_reserved_register_13",
+      "hex": "d9 d4",
+      "kind": "x87_reserved_register",
+      "id": 10
+    },
+    {
+      "name": "x87_reserved_register_14",
+      "hex": "d9 d5",
+      "kind": "x87_reserved_register",
+      "id": 11
+    },
+    {
+      "name": "x87_reserved_register_15",
+      "hex": "d9 d6",
+      "kind": "x87_reserved_register",
+      "id": 12
+    },
+    {
+      "name": "x87_reserved_register_16",
+      "hex": "d9 d7",
+      "kind": "x87_reserved_register",
+      "id": 13
+    },
+    {
+      "name": "x87_reserved_register_17",
+      "hex": "d9 e2",
+      "kind": "x87_reserved_register",
+      "id": 14
+    },
+    {
+      "name": "x87_reserved_register_18",
+      "hex": "d9 e3",
+      "kind": "x87_reserved_register",
+      "id": 15
+    },
+    {
+      "name": "x87_reserved_register_19",
+      "hex": "d9 e6",
+      "kind": "x87_reserved_register",
+      "id": 16
+    },
+    {
+      "name": "x87_reserved_register_20",
+      "hex": "d9 e7",
+      "kind": "x87_reserved_register",
+      "id": 17
+    },
+    {
+      "name": "x87_reserved_register_21",
+      "hex": "d9 ef",
+      "kind": "x87_reserved_register",
+      "id": 18
+    },
+    {
+      "name": "x87_reserved_register_22",
+      "hex": "da e0",
+      "kind": "x87_reserved_register",
+      "id": 19
+    },
+    {
+      "name": "x87_reserved_register_23",
+      "hex": "da e1",
+      "kind": "x87_reserved_register",
+      "id": 20
+    },
+    {
+      "name": "x87_reserved_register_24",
+      "hex": "da e2",
+      "kind": "x87_reserved_register",
+      "id": 21
+    },
+    {
+      "name": "x87_reserved_register_25",
+      "hex": "da e3",
+      "kind": "x87_reserved_register",
+      "id": 22
+    },
+    {
+      "name": "x87_reserved_register_26",
+      "hex": "da e4",
+      "kind": "x87_reserved_register",
+      "id": 23
+    },
+    {
+      "name": "x87_reserved_register_27",
+      "hex": "da e5",
+      "kind": "x87_reserved_register",
+      "id": 24
+    },
+    {
+      "name": "x87_reserved_register_28",
+      "hex": "da e6",
+      "kind": "x87_reserved_register",
+      "id": 25
+    },
+    {
+      "name": "x87_reserved_register_29",
+      "hex": "da e7",
+      "kind": "x87_reserved_register",
+      "id": 26
+    },
+    {
+      "name": "x87_reserved_register_30",
+      "hex": "da e8",
+      "kind": "x87_reserved_register",
+      "id": 27
+    },
+    {
+      "name": "x87_reserved_register_31",
+      "hex": "da ea",
+      "kind": "x87_reserved_register",
+      "id": 28
+    },
+    {
+      "name": "x87_reserved_register_32",
+      "hex": "da eb",
+      "kind": "x87_reserved_register",
+      "id": 29
+    },
+    {
+      "name": "x87_reserved_register_33",
+      "hex": "da ec",
+      "kind": "x87_reserved_register",
+      "id": 30
+    },
+    {
+      "name": "x87_reserved_register_34",
+      "hex": "da ed",
+      "kind": "x87_reserved_register",
+      "id": 31
+    },
+    {
+      "name": "x87_reserved_register_35",
+      "hex": "da ee",
+      "kind": "x87_reserved_register",
+      "id": 32
+    },
+    {
+      "name": "x87_reserved_register_36",
+      "hex": "da ef",
+      "kind": "x87_reserved_register",
+      "id": 33
+    },
+    {
+      "name": "x87_reserved_register_43",
+      "hex": "dc d0",
+      "kind": "x87_reserved_register",
+      "id": 34
+    },
+    {
+      "name": "x87_reserved_register_44",
+      "hex": "dc d1",
+      "kind": "x87_reserved_register",
+      "id": 35
+    },
+    {
+      "name": "x87_reserved_register_45",
+      "hex": "dc d2",
+      "kind": "x87_reserved_register",
+      "id": 36
+    },
+    {
+      "name": "x87_reserved_register_46",
+      "hex": "dc d3",
+      "kind": "x87_reserved_register",
+      "id": 37
+    },
+    {
+      "name": "x87_reserved_register_47",
+      "hex": "dc d4",
+      "kind": "x87_reserved_register",
+      "id": 38
+    },
+    {
+      "name": "x87_reserved_register_48",
+      "hex": "dc d5",
+      "kind": "x87_reserved_register",
+      "id": 39
+    },
+    {
+      "name": "x87_reserved_register_49",
+      "hex": "dc d6",
+      "kind": "x87_reserved_register",
+      "id": 40
+    },
+    {
+      "name": "x87_reserved_register_50",
+      "hex": "dc d7",
+      "kind": "x87_reserved_register",
+      "id": 41
+    },
+    {
+      "name": "x87_reserved_register_51",
+      "hex": "dc d8",
+      "kind": "x87_reserved_register",
+      "id": 42
+    },
+    {
+      "name": "x87_reserved_register_52",
+      "hex": "dc d9",
+      "kind": "x87_reserved_register",
+      "id": 43
+    },
+    {
+      "name": "x87_reserved_register_53",
+      "hex": "dc da",
+      "kind": "x87_reserved_register",
+      "id": 44
+    },
+    {
+      "name": "x87_reserved_register_54",
+      "hex": "dc db",
+      "kind": "x87_reserved_register",
+      "id": 45
+    },
+    {
+      "name": "x87_reserved_register_55",
+      "hex": "dc dc",
+      "kind": "x87_reserved_register",
+      "id": 46
+    },
+    {
+      "name": "x87_reserved_register_56",
+      "hex": "dc dd",
+      "kind": "x87_reserved_register",
+      "id": 47
+    },
+    {
+      "name": "x87_reserved_register_57",
+      "hex": "dc de",
+      "kind": "x87_reserved_register",
+      "id": 48
+    },
+    {
+      "name": "x87_reserved_register_58",
+      "hex": "dc df",
+      "kind": "x87_reserved_register",
+      "id": 49
+    },
+    {
+      "name": "x87_reserved_register_59",
+      "hex": "dd f0",
+      "kind": "x87_reserved_register",
+      "id": 50
+    },
+    {
+      "name": "x87_reserved_register_60",
+      "hex": "dd f1",
+      "kind": "x87_reserved_register",
+      "id": 51
+    },
+    {
+      "name": "x87_reserved_register_61",
+      "hex": "dd f2",
+      "kind": "x87_reserved_register",
+      "id": 52
+    },
+    {
+      "name": "x87_reserved_register_62",
+      "hex": "dd f3",
+      "kind": "x87_reserved_register",
+      "id": 53
+    },
+    {
+      "name": "x87_reserved_register_63",
+      "hex": "dd f4",
+      "kind": "x87_reserved_register",
+      "id": 54
+    },
+    {
+      "name": "x87_reserved_register_64",
+      "hex": "dd f5",
+      "kind": "x87_reserved_register",
+      "id": 55
+    },
+    {
+      "name": "x87_reserved_register_65",
+      "hex": "dd f6",
+      "kind": "x87_reserved_register",
+      "id": 56
+    },
+    {
+      "name": "x87_reserved_register_66",
+      "hex": "dd f7",
+      "kind": "x87_reserved_register",
+      "id": 57
+    },
+    {
+      "name": "x87_reserved_register_67",
+      "hex": "dd f8",
+      "kind": "x87_reserved_register",
+      "id": 58
+    },
+    {
+      "name": "x87_reserved_register_68",
+      "hex": "dd f9",
+      "kind": "x87_reserved_register",
+      "id": 59
+    },
+    {
+      "name": "x87_reserved_register_69",
+      "hex": "dd fa",
+      "kind": "x87_reserved_register",
+      "id": 60
+    },
+    {
+      "name": "x87_reserved_register_70",
+      "hex": "dd fb",
+      "kind": "x87_reserved_register",
+      "id": 61
+    },
+    {
+      "name": "x87_reserved_register_71",
+      "hex": "dd fc",
+      "kind": "x87_reserved_register",
+      "id": 62
+    },
+    {
+      "name": "x87_reserved_register_72",
+      "hex": "dd fd",
+      "kind": "x87_reserved_register",
+      "id": 63
+    },
+    {
+      "name": "x87_reserved_register_73",
+      "hex": "dd fe",
+      "kind": "x87_reserved_register",
+      "id": 64
+    },
+    {
+      "name": "x87_reserved_register_74",
+      "hex": "dd ff",
+      "kind": "x87_reserved_register",
+      "id": 65
+    },
+    {
+      "name": "x87_reserved_register_75",
+      "hex": "de d0",
+      "kind": "x87_reserved_register",
+      "id": 66
+    },
+    {
+      "name": "x87_reserved_register_76",
+      "hex": "de d1",
+      "kind": "x87_reserved_register",
+      "id": 67
+    },
+    {
+      "name": "x87_reserved_register_77",
+      "hex": "de d2",
+      "kind": "x87_reserved_register",
+      "id": 68
+    },
+    {
+      "name": "x87_reserved_register_78",
+      "hex": "de d3",
+      "kind": "x87_reserved_register",
+      "id": 69
+    },
+    {
+      "name": "x87_reserved_register_79",
+      "hex": "de d4",
+      "kind": "x87_reserved_register",
+      "id": 70
+    },
+    {
+      "name": "x87_reserved_register_80",
+      "hex": "de d5",
+      "kind": "x87_reserved_register",
+      "id": 71
+    },
+    {
+      "name": "x87_reserved_register_81",
+      "hex": "de d6",
+      "kind": "x87_reserved_register",
+      "id": 72
+    },
+    {
+      "name": "x87_reserved_register_82",
+      "hex": "de d7",
+      "kind": "x87_reserved_register",
+      "id": 73
+    },
+    {
+      "name": "x87_reserved_register_83",
+      "hex": "de d8",
+      "kind": "x87_reserved_register",
+      "id": 74
+    },
+    {
+      "name": "x87_reserved_register_84",
+      "hex": "de da",
+      "kind": "x87_reserved_register",
+      "id": 75
+    },
+    {
+      "name": "x87_reserved_register_85",
+      "hex": "de db",
+      "kind": "x87_reserved_register",
+      "id": 76
+    },
+    {
+      "name": "x87_reserved_register_86",
+      "hex": "de dc",
+      "kind": "x87_reserved_register",
+      "id": 77
+    },
+    {
+      "name": "x87_reserved_register_87",
+      "hex": "de dd",
+      "kind": "x87_reserved_register",
+      "id": 78
+    },
+    {
+      "name": "x87_reserved_register_88",
+      "hex": "de de",
+      "kind": "x87_reserved_register",
+      "id": 79
+    },
+    {
+      "name": "x87_reserved_register_89",
+      "hex": "de df",
+      "kind": "x87_reserved_register",
+      "id": 80
+    },
+    {
+      "name": "x87_reserved_register_90",
+      "hex": "df c8",
+      "kind": "x87_reserved_register",
+      "id": 81
+    },
+    {
+      "name": "x87_reserved_register_91",
+      "hex": "df c9",
+      "kind": "x87_reserved_register",
+      "id": 82
+    },
+    {
+      "name": "x87_reserved_register_92",
+      "hex": "df ca",
+      "kind": "x87_reserved_register",
+      "id": 83
+    },
+    {
+      "name": "x87_reserved_register_93",
+      "hex": "df cb",
+      "kind": "x87_reserved_register",
+      "id": 84
+    },
+    {
+      "name": "x87_reserved_register_94",
+      "hex": "df cc",
+      "kind": "x87_reserved_register",
+      "id": 85
+    },
+    {
+      "name": "x87_reserved_register_95",
+      "hex": "df cd",
+      "kind": "x87_reserved_register",
+      "id": 86
+    },
+    {
+      "name": "x87_reserved_register_96",
+      "hex": "df ce",
+      "kind": "x87_reserved_register",
+      "id": 87
+    },
+    {
+      "name": "x87_reserved_register_97",
+      "hex": "df cf",
+      "kind": "x87_reserved_register",
+      "id": 88
+    },
+    {
+      "name": "x87_reserved_register_98",
+      "hex": "df d0",
+      "kind": "x87_reserved_register",
+      "id": 89
+    },
+    {
+      "name": "x87_reserved_register_99",
+      "hex": "df d1",
+      "kind": "x87_reserved_register",
+      "id": 90
+    },
+    {
+      "name": "x87_reserved_register_100",
+      "hex": "df d2",
+      "kind": "x87_reserved_register",
+      "id": 91
+    },
+    {
+      "name": "x87_reserved_register_101",
+      "hex": "df d3",
+      "kind": "x87_reserved_register",
+      "id": 92
+    },
+    {
+      "name": "x87_reserved_register_102",
+      "hex": "df d4",
+      "kind": "x87_reserved_register",
+      "id": 93
+    },
+    {
+      "name": "x87_reserved_register_103",
+      "hex": "df d5",
+      "kind": "x87_reserved_register",
+      "id": 94
+    },
+    {
+      "name": "x87_reserved_register_104",
+      "hex": "df d6",
+      "kind": "x87_reserved_register",
+      "id": 95
+    },
+    {
+      "name": "x87_reserved_register_105",
+      "hex": "df d7",
+      "kind": "x87_reserved_register",
+      "id": 96
+    },
+    {
+      "name": "x87_reserved_register_106",
+      "hex": "df d8",
+      "kind": "x87_reserved_register",
+      "id": 97
+    },
+    {
+      "name": "x87_reserved_register_107",
+      "hex": "df d9",
+      "kind": "x87_reserved_register",
+      "id": 98
+    },
+    {
+      "name": "x87_reserved_register_108",
+      "hex": "df da",
+      "kind": "x87_reserved_register",
+      "id": 99
+    },
+    {
+      "name": "x87_reserved_register_109",
+      "hex": "df db",
+      "kind": "x87_reserved_register",
+      "id": 100
+    },
+    {
+      "name": "x87_reserved_register_110",
+      "hex": "df dc",
+      "kind": "x87_reserved_register",
+      "id": 101
+    },
+    {
+      "name": "x87_reserved_register_111",
+      "hex": "df dd",
+      "kind": "x87_reserved_register",
+      "id": 102
+    },
+    {
+      "name": "x87_reserved_register_112",
+      "hex": "df de",
+      "kind": "x87_reserved_register",
+      "id": 103
+    },
+    {
+      "name": "x87_reserved_register_113",
+      "hex": "df df",
+      "kind": "x87_reserved_register",
+      "id": 104
+    },
+    {
+      "name": "x87_reserved_register_114",
+      "hex": "df e1",
+      "kind": "x87_reserved_register",
+      "id": 105
+    },
+    {
+      "name": "x87_reserved_register_115",
+      "hex": "df e2",
+      "kind": "x87_reserved_register",
+      "id": 106
+    },
+    {
+      "name": "x87_reserved_register_116",
+      "hex": "df e3",
+      "kind": "x87_reserved_register",
+      "id": 107
+    },
+    {
+      "name": "x87_reserved_register_117",
+      "hex": "df e4",
+      "kind": "x87_reserved_register",
+      "id": 108
+    },
+    {
+      "name": "x87_reserved_register_118",
+      "hex": "df e5",
+      "kind": "x87_reserved_register",
+      "id": 109
+    },
+    {
+      "name": "x87_reserved_register_119",
+      "hex": "df e6",
+      "kind": "x87_reserved_register",
+      "id": 110
+    },
+    {
+      "name": "x87_reserved_register_120",
+      "hex": "df e7",
+      "kind": "x87_reserved_register",
+      "id": 111
+    },
+    {
+      "name": "x87_reserved_register_121",
+      "hex": "df f8",
+      "kind": "x87_reserved_register",
+      "id": 112
+    },
+    {
+      "name": "x87_reserved_register_122",
+      "hex": "df f9",
+      "kind": "x87_reserved_register",
+      "id": 113
+    },
+    {
+      "name": "x87_reserved_register_123",
+      "hex": "df fa",
+      "kind": "x87_reserved_register",
+      "id": 114
+    },
+    {
+      "name": "x87_reserved_register_124",
+      "hex": "df fb",
+      "kind": "x87_reserved_register",
+      "id": 115
+    },
+    {
+      "name": "x87_reserved_register_125",
+      "hex": "df fc",
+      "kind": "x87_reserved_register",
+      "id": 116
+    },
+    {
+      "name": "x87_reserved_register_126",
+      "hex": "df fd",
+      "kind": "x87_reserved_register",
+      "id": 117
+    },
+    {
+      "name": "x87_reserved_register_127",
+      "hex": "df fe",
+      "kind": "x87_reserved_register",
+      "id": 118
+    },
+    {
+      "name": "x87_reserved_register_128",
+      "hex": "df ff",
+      "kind": "x87_reserved_register",
+      "id": 119
+    },
+    {
+      "name": "x87_invalid_or_truncated_129",
+      "hex": "d8",
+      "kind": "x87_invalid_or_truncated",
+      "id": 120
+    },
+    {
+      "name": "x87_invalid_or_truncated_130",
+      "hex": "d9",
+      "kind": "x87_invalid_or_truncated",
+      "id": 121
+    },
+    {
+      "name": "x87_invalid_or_truncated_131",
+      "hex": "da",
+      "kind": "x87_invalid_or_truncated",
+      "id": 122
+    },
+    {
+      "name": "x87_invalid_or_truncated_132",
+      "hex": "db",
+      "kind": "x87_invalid_or_truncated",
+      "id": 123
+    },
+    {
+      "name": "x87_invalid_or_truncated_133",
+      "hex": "dc",
+      "kind": "x87_invalid_or_truncated",
+      "id": 124
+    },
+    {
+      "name": "x87_invalid_or_truncated_134",
+      "hex": "dd",
+      "kind": "x87_invalid_or_truncated",
+      "id": 125
+    },
+    {
+      "name": "x87_invalid_or_truncated_135",
+      "hex": "de",
+      "kind": "x87_invalid_or_truncated",
+      "id": 126
+    },
+    {
+      "name": "x87_invalid_or_truncated_136",
+      "hex": "df",
+      "kind": "x87_invalid_or_truncated",
+      "id": 127
+    },
+    {
+      "name": "x87_invalid_or_truncated_137",
+      "hex": "d8 05",
+      "kind": "x87_invalid_or_truncated",
+      "id": 128
+    },
+    {
+      "name": "x87_invalid_or_truncated_138",
+      "hex": "d9 05 00 00",
+      "kind": "x87_invalid_or_truncated",
+      "id": 129
+    },
+    {
+      "name": "x87_invalid_or_truncated_139",
+      "hex": "67 d8 44 88",
+      "kind": "x87_invalid_or_truncated",
+      "id": 130
+    },
+    {
+      "name": "x87_invalid_or_truncated_140",
+      "hex": "d8 44 88",
+      "kind": "x87_invalid_or_truncated",
+      "id": 131
+    },
+    {
+      "name": "x87_invalid_or_truncated_141",
+      "hex": "d9 84 8c 00 00",
+      "kind": "x87_invalid_or_truncated",
+      "id": 132
+    },
+    {
+      "name": "x87_invalid_or_truncated_142",
+      "hex": "dc 05 01",
+      "kind": "x87_invalid_or_truncated",
+      "id": 133
+    },
+    {
+      "name": "x87_invalid_or_truncated_143",
+      "hex": "df 84 24 00 00 00",
+      "kind": "x87_invalid_or_truncated",
+      "id": 134
+    },
+    {
+      "name": "x87_invalid_or_truncated_145",
+      "hex": "f0 d9 e8",
+      "kind": "x87_invalid_or_truncated",
+      "id": 135
+    },
+    {
+      "name": "cet_reserved_or_truncated_148",
+      "hex": "f3 0f 1e c0",
+      "kind": "cet_reserved_or_truncated",
+      "id": 136
+    },
+    {
+      "name": "cet_reserved_or_truncated_149",
+      "hex": "f3 0f 1e d0",
+      "kind": "cet_reserved_or_truncated",
+      "id": 137
+    },
+    {
+      "name": "cet_reserved_or_truncated_152",
+      "hex": "f3 0f 01 e9",
+      "kind": "cet_reserved_or_truncated",
+      "id": 138
+    },
+    {
+      "name": "cet_reserved_or_truncated_153",
+      "hex": "0f 38 f6 c0",
+      "kind": "cet_reserved_or_truncated",
+      "id": 139
+    },
+    {
+      "name": "cet_reserved_or_truncated_154",
+      "hex": "66 0f 38 f5 c0",
+      "kind": "cet_reserved_or_truncated",
+      "id": 140
+    },
+    {
+      "name": "cet_reserved_or_truncated_156",
+      "hex": "f0 0f 38 f6 00",
+      "kind": "cet_reserved_or_truncated",
+      "id": 141
+    },
+    {
+      "name": "cet_reserved_or_truncated_157",
+      "hex": "f3 66 0f 1e c8",
+      "kind": "cet_reserved_or_truncated",
+      "id": 142
+    },
+    {
+      "name": "cet_reserved_or_truncated_158",
+      "hex": "f3 0f 1e",
+      "kind": "cet_reserved_or_truncated",
+      "id": 143
+    },
+    {
+      "name": "cet_reserved_or_truncated_159",
+      "hex": "f3 0f ae",
+      "kind": "cet_reserved_or_truncated",
+      "id": 144
+    },
+    {
+      "name": "cet_reserved_or_truncated_160",
+      "hex": "f3 0f 01",
+      "kind": "cet_reserved_or_truncated",
+      "id": 145
+    },
+    {
+      "name": "cet_reserved_or_truncated_161",
+      "hex": "0f 38 f6",
+      "kind": "cet_reserved_or_truncated",
+      "id": 146
+    },
+    {
+      "name": "cet_reserved_or_truncated_162",
+      "hex": "66 0f 38 f5",
+      "kind": "cet_reserved_or_truncated",
+      "id": 147
+    },
+    {
+      "name": "cet_reserved_or_truncated_163",
+      "hex": "f3 0f 01 2d 00 00",
+      "kind": "cet_reserved_or_truncated",
+      "id": 148
+    },
+    {
+      "name": "cet_reserved_or_truncated_165",
+      "hex": "66 0f 38 f5 84 8c 00 00",
+      "kind": "cet_reserved_or_truncated",
+      "id": 149
+    },
+    {
+      "name": "cet_reserved_or_truncated_166",
+      "hex": "f3 0f 1e d8",
+      "kind": "cet_reserved_or_truncated",
+      "id": 150
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "valignd_imm_256",
+      "asm": "{evex} valignd xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "valignd_imm_neg129",
+      "asm": "{evex} valignd xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "valignd_wrong_rm_width",
+      "asm": "{evex} valignd xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "valignq_imm_256",
+      "asm": "{evex} valignq xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "valignq_imm_neg129",
+      "asm": "{evex} valignq xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "valignq_wrong_rm_width",
+      "asm": "{evex} valignq xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "vpshufd_imm_256",
+      "asm": "{evex} vpshufd xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpshufd_imm_neg129",
+      "asm": "{evex} vpshufd xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpshufd_wrong_rm_width",
+      "asm": "{evex} vpshufd xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpternlogd_imm_256",
+      "asm": "{evex} vpternlogd xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "vpternlogd_imm_neg129",
+      "asm": "{evex} vpternlogd xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "vpternlogd_wrong_rm_width",
+      "asm": "{evex} vpternlogd xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "vpternlogq_imm_256",
+      "asm": "{evex} vpternlogq xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "vpternlogq_imm_neg129",
+      "asm": "{evex} vpternlogq xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "vpternlogq_wrong_rm_width",
+      "asm": "{evex} vpternlogq xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "vshuff32x4_imm_256",
+      "asm": "{evex} vshuff32x4 ymm1{k1}, ymm2, ymm3, 256"
+    },
+    {
+      "name": "vshuff32x4_imm_neg129",
+      "asm": "{evex} vshuff32x4 ymm1{k1}, ymm2, ymm3, -129"
+    },
+    {
+      "name": "vshuff32x4_wrong_rm_width",
+      "asm": "{evex} vshuff32x4 ymm1{k1}, ymm2, zmm3, 27"
+    },
+    {
+      "name": "vshuff32x4_no_xmm",
+      "asm": "{evex} vshuff32x4 xmm1{k1}, xmm2, xmm3, 27"
+    },
+    {
+      "name": "vshuff64x2_imm_256",
+      "asm": "{evex} vshuff64x2 ymm1{k1}, ymm2, ymm3, 256"
+    },
+    {
+      "name": "vshuff64x2_imm_neg129",
+      "asm": "{evex} vshuff64x2 ymm1{k1}, ymm2, ymm3, -129"
+    },
+    {
+      "name": "vshuff64x2_wrong_rm_width",
+      "asm": "{evex} vshuff64x2 ymm1{k1}, ymm2, zmm3, 27"
+    },
+    {
+      "name": "vshuff64x2_no_xmm",
+      "asm": "{evex} vshuff64x2 xmm1{k1}, xmm2, xmm3, 27"
+    },
+    {
+      "name": "vshufi32x4_imm_256",
+      "asm": "{evex} vshufi32x4 ymm1{k1}, ymm2, ymm3, 256"
+    },
+    {
+      "name": "vshufi32x4_imm_neg129",
+      "asm": "{evex} vshufi32x4 ymm1{k1}, ymm2, ymm3, -129"
+    },
+    {
+      "name": "vshufi32x4_wrong_rm_width",
+      "asm": "{evex} vshufi32x4 ymm1{k1}, ymm2, zmm3, 27"
+    },
+    {
+      "name": "vshufi32x4_no_xmm",
+      "asm": "{evex} vshufi32x4 xmm1{k1}, xmm2, xmm3, 27"
+    },
+    {
+      "name": "vshufi64x2_imm_256",
+      "asm": "{evex} vshufi64x2 ymm1{k1}, ymm2, ymm3, 256"
+    },
+    {
+      "name": "vshufi64x2_imm_neg129",
+      "asm": "{evex} vshufi64x2 ymm1{k1}, ymm2, ymm3, -129"
+    },
+    {
+      "name": "vshufi64x2_wrong_rm_width",
+      "asm": "{evex} vshufi64x2 ymm1{k1}, ymm2, zmm3, 27"
+    },
+    {
+      "name": "vshufi64x2_no_xmm",
+      "asm": "{evex} vshufi64x2 xmm1{k1}, xmm2, xmm3, 27"
+    },
+    {
+      "name": "vshufps_imm_256",
+      "asm": "{evex} vshufps xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "vshufps_imm_neg129",
+      "asm": "{evex} vshufps xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "vshufps_wrong_rm_width",
+      "asm": "{evex} vshufps xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "vshufpd_imm_256",
+      "asm": "{evex} vshufpd xmm1{k1}, xmm2, xmm3, 256"
+    },
+    {
+      "name": "vshufpd_imm_neg129",
+      "asm": "{evex} vshufpd xmm1{k1}, xmm2, xmm3, -129"
+    },
+    {
+      "name": "vshufpd_wrong_rm_width",
+      "asm": "{evex} vshufpd xmm1{k1}, xmm2, ymm3, 27"
+    },
+    {
+      "name": "vpermq_imm_256",
+      "asm": "{evex} vpermq ymm1{k1}, ymm3, 256"
+    },
+    {
+      "name": "vpermq_imm_neg129",
+      "asm": "{evex} vpermq ymm1{k1}, ymm3, -129"
+    },
+    {
+      "name": "vpermq_wrong_rm_width",
+      "asm": "{evex} vpermq ymm1{k1}, zmm3, 27"
+    },
+    {
+      "name": "vpermq_no_xmm",
+      "asm": "{evex} vpermq xmm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpermpd_imm_256",
+      "asm": "{evex} vpermpd ymm1{k1}, ymm3, 256"
+    },
+    {
+      "name": "vpermpd_imm_neg129",
+      "asm": "{evex} vpermpd ymm1{k1}, ymm3, -129"
+    },
+    {
+      "name": "vpermpd_wrong_rm_width",
+      "asm": "{evex} vpermpd ymm1{k1}, zmm3, 27"
+    },
+    {
+      "name": "vpermpd_no_xmm",
+      "asm": "{evex} vpermpd xmm1{k1}, xmm3, 27"
+    },
+    {
+      "name": "vpermilps_imm_256",
+      "asm": "{evex} vpermilps xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpermilps_imm_neg129",
+      "asm": "{evex} vpermilps xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpermilps_wrong_rm_width",
+      "asm": "{evex} vpermilps xmm1{k1}, ymm3, 27"
+    },
+    {
+      "name": "vpermilpd_imm_256",
+      "asm": "{evex} vpermilpd xmm1{k1}, xmm3, 256"
+    },
+    {
+      "name": "vpermilpd_imm_neg129",
+      "asm": "{evex} vpermilpd xmm1{k1}, xmm3, -129"
+    },
+    {
+      "name": "vpermilpd_wrong_rm_width",
+      "asm": "{evex} vpermilpd xmm1{k1}, ymm3, 27"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "name": "fluent",
+    "asm": "nop\nvaddps zmm1, zmm2, zmm3\nkmovw k1, eax\nret",
+    "hex": "9062f16c4858cbc5f892c8c3"
+  },
+  {
+    "name": "high",
+    "asm": "{evex} vaddps xmm17{k3}{z}, xmm18, xmm31\n{evex} vaddpd ymm17{k3}{z}, ymm18, ymm31\nvpxorq zmm17{k3}{z}, zmm18, zmm31",
+    "hex": "62816c8358cf6281eda358cf6281edc3efcf"
+  },
+  {
+    "name": "sae",
+    "asm": "vminps zmm0{k1}, zmm1, zmm2, {sae}\nvcvtps2pd zmm17{k1}{z}, ymm18, {sae}",
+    "hex": "62f174195dc262a17c995aca"
+  },
+  {
+    "name": "tuples",
+    "asm": "vaddps zmm17{k2}{z}, zmm18, dword ptr [r12+508]{1to16}\nvcvtps2pd zmm17{k2}{z}, ymmword ptr [r12+4064]",
+    "hex": "62c16cd2584c247f62c17cca5a4c247f"
+  },
+  {
+    "name": "vsib",
+    "asm": "vgatherqps ymm17{k2}, [r12+zmm31*4-512]\nvscatterdpd [r12+ymm31*8+1016]{k2}, zmm17",
+    "hex": "62827d42934cbc806282fd42a24cfc7f"
+  },
+  {
+    "name": "kmov",
+    "asm": "kmovw k0, k7\nkmovw k7, r15d\nkmovw r15d, k0\nkmovw k1, word ptr [r12+128]\nkmovw word ptr [r12-128], k1",
+    "hex": "c5f890c7c4c17892ffc57893f8c4c178908c2480000000c4c178914c2480"
+  },
+  {
+    "name": "helpers",
+    "asm": "pxor xmm0, xmm1\nvaddps ymm0, ymm1, ymm2\nandn rax, rcx, rdx\nvaddps zmm0, zmm1, zmm2\nkmovw k1, eax\nret",
+    "hex": "660fefc1c5f458c2c4e2f0f2c262f1744858c2c5f892c8c3"
+  },
+  {
+    "name": "vexevex",
+    "asm": "vaddps xmm0, xmm1, xmm2\n{evex} vaddps xmm0, xmm1, xmm2",
+    "hex": "c5f058c262f1740858c2"
+  },
+  {
+    "name": "intlabels",
+    "asm": ".Lbi_start:\n{disp32} je .Lbi_end\nkmovw k1, eax\nvaddps zmm0, zmm1, zmm2\n.Lbi_end:\n{disp32} jmp .Lbi_start\nret",
+    "hex": "0f840a000000c5f892c862f1744858c2e9ebffffffc3"
+  },
+  {
+    "name": "stringlabels",
+    "asm": "call .Lbs_sub\nvaddps zmm0, zmm1, zmm2\n{disp32} jmp .Lbs_end\n.Lbs_sub:\nkmovw k1, eax\nret\n.Lbs_end:\nret",
+    "hex": "e80b00000062f1744858c2e905000000c5f892c8c3c3"
+  },
+  {
+    "name": "shortlabels",
+    "asm": ".Lbshort_start:\njrcxz .Lbshort_end\nvaddps zmm0, zmm1, zmm2\nloop .Lbshort_start\n.Lbshort_end:\nret",
+    "hex": "e30862f1744858c2e2f6c3"
+  },
+  {
+    "name": "rip",
+    "asm": "nop\nvmovups zmm17, zmmword ptr [rip+64]\nkmovw k1, word ptr [rip-128]",
+    "hex": "9062e17c48100d40000000c5f8900d80ffffff"
+  },
+  {
+    "name": "legacy",
+    "asm": "vaddps zmm0, zmm1, zmm2\nlock add qword ptr [rax], rcx\nrep movsb\nkmovw k1, eax\nret",
+    "hex": "62f1744858c2f0480108f3a4c5f892c8c3"
+  },
+  {
+    "name": "forward",
+    "asm": "{disp32} jmp .Lbf_end\nvaddps zmm0, zmm1, zmm2\n.Lbf_end:\nret",
+    "hex": "e90600000062f1744858c2c3"
+  }
+]

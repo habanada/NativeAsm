@@ -8,7 +8,7 @@ uses
   Winapi.Windows;
 
 type
-  TCpuFeature = (cfAES, cfSHA, cfLZCNT, cfBMI1, cfSSE2, cfSSSE3, cfSSE42, cfPOPCNT, cfPCLMULQDQ, cfRDRAND, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSH, cfCLFLUSHOPT, cfCLWB, cfPREFETCHW, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfFXSR, cfXSAVE, cfOSXSAVE, cfXSAVEOPT, cfXSAVEC, cfXSAVES, cfAVX, cfAVX2, cfFMA, cfBMI2, cfSSE3, cfSSE41, cfSSE4A);
+  TCpuFeature = (cfAES, cfSHA, cfLZCNT, cfBMI1, cfSSE2, cfSSSE3, cfSSE42, cfPOPCNT, cfPCLMULQDQ, cfRDRAND, cfRDSEED, cfRDPID, cfFSGSBASE, cfCLFLUSH, cfCLFLUSHOPT, cfCLWB, cfPREFETCHW, cfPREFETCHWT1, cfSERIALIZE, cfPKU, cfOSPKE, cfFXSR, cfXSAVE, cfOSXSAVE, cfXSAVEOPT, cfXSAVEC, cfXSAVES, cfAVX, cfAVX2, cfFMA, cfBMI2, cfSSE3, cfSSE41, cfSSE4A, cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2);
   TCpuFeatureSet = set of TCpuFeature;
 
   TCpuAvxStatus = record
@@ -23,6 +23,25 @@ type
     function AvxUsable: Boolean;
     function Avx2Usable: Boolean;
     function FmaUsable: Boolean;
+  end;
+
+  TCpuAvx512Status = record
+    Avx: TCpuAvxStatus;
+    CpuAvx512F: Boolean;
+    CpuAvx512VL: Boolean;
+    XStateApiAvailable: Boolean;
+    EnabledXStateFeatures: UInt64;
+    CpuAvx512DQ: Boolean;
+    CpuAvx512BW: Boolean;
+    CpuAvx512VBMI: Boolean;
+    CpuAvx512VBMI2: Boolean;
+    function StateUsable: Boolean;
+    function Avx512FUsable: Boolean;
+    function Avx512VLUsable: Boolean;
+    function Avx512DQUsable: Boolean;
+    function Avx512BWUsable: Boolean;
+    function Avx512VBMIUsable: Boolean;
+    function Avx512VBMI2Usable: Boolean;
   end;
 
   TCpuBmiStatus = record
@@ -43,6 +62,7 @@ type
     class function ReadXcr0: UInt64; static;
   public
     class function QueryAvx: TCpuAvxStatus; static;
+    class function QueryAvx512: TCpuAvx512Status; static;
     class function QueryBmi: TCpuBmiStatus; static;
     class function HardwareSupports(Feature: TCpuFeature): Boolean; static;
     class function Supports(Feature: TCpuFeature): Boolean; static;
@@ -56,6 +76,7 @@ uses
 
 type
   TXgetbvProc = function: UInt64;
+  TGetEnabledXStateFeaturesProc = function: UInt64; stdcall;
 
 function TCpuAvxStatus.AvxUsable: Boolean;
 begin
@@ -70,6 +91,44 @@ end;
 function TCpuAvxStatus.FmaUsable: Boolean;
 begin
   Result := AvxUsable and CpuFma;
+end;
+
+function TCpuAvx512Status.StateUsable: Boolean;
+const
+  RequiredState: UInt64 = $E6;
+begin
+  Result := Avx.AvxUsable and ((Avx.Xcr0 and RequiredState) = RequiredState) and XStateApiAvailable and
+    ((EnabledXStateFeatures and RequiredState) = RequiredState);
+end;
+
+function TCpuAvx512Status.Avx512FUsable: Boolean;
+begin
+  Result := CpuAvx512F and StateUsable;
+end;
+
+function TCpuAvx512Status.Avx512VLUsable: Boolean;
+begin
+  Result := CpuAvx512VL and Avx512FUsable;
+end;
+
+function TCpuAvx512Status.Avx512DQUsable: Boolean;
+begin
+  Result := CpuAvx512DQ and Avx512FUsable;
+end;
+
+function TCpuAvx512Status.Avx512BWUsable: Boolean;
+begin
+  Result := CpuAvx512BW and Avx512FUsable;
+end;
+
+function TCpuAvx512Status.Avx512VBMIUsable: Boolean;
+begin
+  Result := CpuAvx512VBMI and Avx512FUsable;
+end;
+
+function TCpuAvx512Status.Avx512VBMI2Usable: Boolean;
+begin
+  Result := CpuAvx512VBMI2 and Avx512FUsable;
 end;
 
 class constructor TCpuFeatures.Create;
@@ -126,6 +185,12 @@ begin
     Add(cfBMI1, (R.EBX and $00000008) <> 0);
     Add(cfAVX2, (R.EBX and $00000020) <> 0);
     Add(cfBMI2, (R.EBX and $00000100) <> 0);
+    Add(cfAVX512F, (R.EBX and $00010000) <> 0);
+    Add(cfAVX512VL, (R.EBX and $80000000) <> 0);
+    Add(cfAVX512DQ, (R.EBX and $00020000) <> 0);
+    Add(cfAVX512BW, (R.EBX and $40000000) <> 0);
+    Add(cfAVX512VBMI, (R.ECX and $00000002) <> 0);
+    Add(cfAVX512VBMI2, (R.ECX and $00000040) <> 0);
     Add(cfRDSEED, (R.EBX and $00040000) <> 0);
     Add(cfCLFLUSHOPT, (R.EBX and $00800000) <> 0);
     Add(cfCLWB, (R.EBX and $01000000) <> 0);
@@ -205,6 +270,27 @@ begin
   end;
 end;
 
+class function TCpuFeatures.QueryAvx512: TCpuAvx512Status;
+var
+  Module: HMODULE;
+  Proc: TGetEnabledXStateFeaturesProc;
+begin
+  Result := Default(TCpuAvx512Status);
+  Result.CpuAvx512F := HardwareSupports(cfAVX512F);
+  Result.CpuAvx512VL := HardwareSupports(cfAVX512VL);
+  Result.CpuAvx512DQ := HardwareSupports(cfAVX512DQ);
+  Result.CpuAvx512BW := HardwareSupports(cfAVX512BW);
+  Result.CpuAvx512VBMI := HardwareSupports(cfAVX512VBMI);
+  Result.CpuAvx512VBMI2 := HardwareSupports(cfAVX512VBMI2);
+  Result.Avx := QueryAvx;
+  Module := GetModuleHandle('kernel32.dll');
+  if Module = 0 then Exit;
+  Proc := TGetEnabledXStateFeaturesProc(GetProcAddress(Module, 'GetEnabledXStateFeatures'));
+  if not Assigned(Proc) then Exit;
+  Result.XStateApiAvailable := True;
+  Result.EnabledXStateFeatures := Proc();
+end;
+
 class function TCpuFeatures.QueryBmi: TCpuBmiStatus;
 begin
   Result := FBmiStatus;
@@ -218,6 +304,7 @@ end;
 class function TCpuFeatures.Supports(Feature: TCpuFeature): Boolean;
 var
   Avx: TCpuAvxStatus;
+  Avx512: TCpuAvx512Status;
 begin
   case Feature of
     cfAVX, cfAVX2, cfFMA:
@@ -227,6 +314,21 @@ begin
           cfAVX: Result := Avx.AvxUsable;
           cfAVX2: Result := Avx.Avx2Usable;
           cfFMA: Result := Avx.FmaUsable;
+        else
+          Result := False;
+        end;
+      end;
+    cfAVX512F, cfAVX512VL, cfAVX512DQ, cfAVX512BW, cfAVX512VBMI, cfAVX512VBMI2:
+      begin
+        if not HardwareSupports(cfAVX512F) or not HardwareSupports(Feature) then Exit(False);
+        Avx512 := QueryAvx512;
+        case Feature of
+          cfAVX512F: Result := Avx512.Avx512FUsable;
+          cfAVX512VL: Result := Avx512.Avx512VLUsable;
+          cfAVX512DQ: Result := Avx512.Avx512DQUsable;
+          cfAVX512BW: Result := Avx512.Avx512BWUsable;
+          cfAVX512VBMI: Result := Avx512.Avx512VBMIUsable;
+          cfAVX512VBMI2: Result := Avx512.Avx512VBMI2Usable;
         else
           Result := False;
         end;
@@ -273,6 +375,12 @@ begin
     cfSSE3: Result := 'SSE3';
     cfSSE41: Result := 'SSE4.1';
     cfSSE4A: Result := 'SSE4A';
+    cfAVX512F: Result := 'AVX512F';
+    cfAVX512VL: Result := 'AVX512VL';
+    cfAVX512DQ: Result := 'AVX512DQ';
+    cfAVX512BW: Result := 'AVX512BW';
+    cfAVX512VBMI: Result := 'AVX512VBMI';
+    cfAVX512VBMI2: Result := 'AVX512VBMI2';
   else
     Result := 'Unknown';
   end;

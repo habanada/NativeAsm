@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": 229,
+      "mode": 64,
+      "mnemonic": "prefetchwt1",
+      "hex": "0f 0d 10",
+      "asm": "prefetchwt1 BYTE PTR [rax]",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 230,
+      "mode": 64,
+      "mnemonic": "prefetchwt1",
+      "hex": "0f 0d 50 10",
+      "asm": "prefetchwt1 BYTE PTR [rax+0x10]",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 231,
+      "mode": 64,
+      "mnemonic": "xabort",
+      "hex": "c6 f8 00",
+      "asm": "xabort 0",
+      "operands": "$00",
+      "extension": "RTM"
+    },
+    {
+      "id": 232,
+      "mode": 64,
+      "mnemonic": "xabort",
+      "hex": "c6 f8 01",
+      "asm": "xabort 1",
+      "operands": "$01",
+      "extension": "RTM"
+    },
+    {
+      "id": 233,
+      "mode": 64,
+      "mnemonic": "xabort",
+      "hex": "c6 f8 7f",
+      "asm": "xabort 127",
+      "operands": "$7F",
+      "extension": "RTM"
+    },
+    {
+      "id": 234,
+      "mode": 64,
+      "mnemonic": "xabort",
+      "hex": "c6 f8 80",
+      "asm": "xabort 128",
+      "operands": "$80",
+      "extension": "RTM"
+    },
+    {
+      "id": 235,
+      "mode": 64,
+      "mnemonic": "xabort",
+      "hex": "c6 f8 ff",
+      "asm": "xabort 255",
+      "operands": "$FF",
+      "extension": "RTM"
+    },
+    {
+      "id": 236,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "66 c7 f8 00 00",
+      "asm": ".byte 0x66,0xc7,0xf8,0x0,0x0",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 237,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "c7 f8 00 00 00 00",
+      "asm": ".byte 0xc7,0xf8,0x0,0x0,0x0,0x0",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 238,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "66 c7 f8 01 00",
+      "asm": ".byte 0x66,0xc7,0xf8,0x1,0x0",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 239,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "c7 f8 01 00 00 00",
+      "asm": ".byte 0xc7,0xf8,0x1,0x0,0x0,0x0",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 240,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "66 c7 f8 ff ff",
+      "asm": ".byte 0x66,0xc7,0xf8,0xff,0xff",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 241,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "c7 f8 ff ff ff ff",
+      "asm": ".byte 0xc7,0xf8,0xff,0xff,0xff,0xff",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 242,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "66 c7 f8 34 12",
+      "asm": ".byte 0x66,0xc7,0xf8,0x34,0x12",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 243,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "c7 f8 34 12 00 00",
+      "asm": ".byte 0xc7,0xf8,0x34,0x12,0x0,0x0",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 244,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "66 c7 f8 cc ed",
+      "asm": ".byte 0x66,0xc7,0xf8,0xcc,0xed",
+      "operands": "",
+      "extension": "RTM"
+    },
+    {
+      "id": 245,
+      "mode": 64,
+      "mnemonic": "xbegin",
+      "hex": "c7 f8 cc ed ff ff",
+      "asm": ".byte 0xc7,0xf8,0xcc,0xed,0xff,0xff",
+      "operands": "",
+      "extension": "RTM"
+    }
+  ]
+}

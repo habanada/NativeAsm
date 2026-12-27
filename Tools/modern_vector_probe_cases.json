@@ -1,0 +1,3819 @@
+{
+  "version": 1,
+  "positive": [
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmm3",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2e9b4cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm7, xmm4, xmm5",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2d9b4fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2e9b44c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "64c4e2e9b44c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "67c4e2e9b44810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymm3",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2edb4cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm7, ymm4, ymm5",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2ddb4fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2edb44c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "64c4e2edb44c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "67c4e2edb44810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmm3",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2e9b5cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm7, xmm4, xmm5",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2d9b5fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2e9b54c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "64c4e2e9b54c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "67c4e2e9b54810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymm3",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2edb5cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm7, ymm4, ymm5",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2ddb5fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2edb54c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "64c4e2edb54c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "67c4e2edb54810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr [eax+edx*2+32]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4e27ab14c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "64c4e27ab14c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr [bx+si+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "67c4e27ab14810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr [eax+edx*2+32]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4e27eb14c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "64c4e27eb14c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr [bx+si+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "67c4e27eb14810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr [eax+edx*2+32]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c4e279b14c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "64c4e279b14c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr [bx+si+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "67c4e279b14810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr [eax+edx*2+32]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c4e27db14c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "64c4e27db14c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr [bx+si+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "67c4e27db14810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4e27ab04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "64c4e27ab04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "67c4e27ab04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4e27eb04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "64c4e27eb04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "67c4e27eb04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c4e279b04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "64c4e279b04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "67c4e279b04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c4e27db04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "64c4e27db04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "67c4e27db04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4e27bb04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "64c4e27bb04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "67c4e27bb04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4e27fb04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "64c4e27fb04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "67c4e27fb04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c4e278b04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "64c4e278b04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "67c4e278b04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c4e27cb04c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "64c4e27cb04c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "67c4e27cb04810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmm3",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27a72cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm7, xmm5",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27a72fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27a724c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "64c4e27a724c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "67c4e27a724810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymm3",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27e72cb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm7, ymm5",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27e72fd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27e724c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "64c4e27e724c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr [bx+si+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "67c4e27e724810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg1 ymm1, xmm3",
+      "mnemonic": "vsha512msg1",
+      "hex": "c4e27fcccb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg2 ymm1, ymm3",
+      "mnemonic": "vsha512msg2",
+      "hex": "c4e27fcdcb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512rnds2 ymm1, ymm2, xmm3",
+      "mnemonic": "vsha512rnds2",
+      "hex": "c4e26fcbcb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg1 ymm7, xmm5",
+      "mnemonic": "vsha512msg1",
+      "hex": "c4e27fccfd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg2 ymm7, ymm5",
+      "mnemonic": "vsha512msg2",
+      "hex": "c4e27fcdfd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "asm": "{vex} vsha512rnds2 ymm7, ymm4, xmm5",
+      "mnemonic": "vsha512rnds2",
+      "hex": "c4e25fcbfd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm3msg1",
+      "hex": "c4e268dacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm3msg1",
+      "hex": "c4e258dafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm3msg1",
+      "hex": "c4e268da4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm3msg1",
+      "hex": "64c4e268da4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm3msg1",
+      "hex": "67c4e268da4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm3msg2",
+      "hex": "c4e269dacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm3msg2",
+      "hex": "c4e259dafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm3msg2",
+      "hex": "c4e269da4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm3msg2",
+      "hex": "64c4e269da4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm3msg2",
+      "hex": "67c4e269da4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmm3, 4",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c4e369decb04",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm7, xmm4, xmm5, 4",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c4e359defd04",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr [eax+edx*2+32], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c4e369de4c50207f",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "64c4e369de4c8b107f",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr [bx+si+16], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "67c4e369de48107f",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26adacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e25adafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26ada4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "64c4e26ada4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "67c4e26ada4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26edacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm7, ymm4, ymm5",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e25edafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26eda4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "64c4e26eda4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "67c4e26eda4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e08dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm4key4",
+      "hex": "62f25e08dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e08da4c5002",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e08da4c8b01",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6762f26e08da4801",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e28dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm7, ymm4, ymm5",
+      "mnemonic": "vsm4key4",
+      "hex": "62f25e28dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e28da4c5001",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e28da8c8b10000000",
+      "size": 12
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6762f26e28da881000",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e48dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm7, zmm4, zmm5",
+      "mnemonic": "vsm4key4",
+      "hex": "62f25e48dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e48da8c5020000000",
+      "size": 11
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e48da8c8b10000000",
+      "size": 12
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "6762f26e48da881000",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26bdacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e25bdafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26bda4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "64c4e26bda4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "67c4e26bda4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26fdacb",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm7, ymm4, ymm5",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e25fdafd",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26fda4c5020",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "64c4e26fda4c8b10",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "67c4e26fda4810",
+      "size": 7
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f08dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm7, xmm4, xmm5",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f25f08dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f08da4c5002",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f08da4c8b01",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6762f26f08da4801",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f28dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm7, ymm4, ymm5",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f25f28dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f28da4c5001",
+      "size": 8
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f28da8c8b10000000",
+      "size": 12
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr [bx+si+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6762f26f28da881000",
+      "size": 9
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f48dacb",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm7, zmm4, zmm5",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f25f48dafd",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr [eax+edx*2+32]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f48da8c5020000000",
+      "size": 11
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr fs:[ebx+ecx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f48da8c8b10000000",
+      "size": 12
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr [bx+si+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6762f26f48da881000",
+      "size": 9
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmm3",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2e9b4cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm9, xmm10, xmm11",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c442a9b4cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2e9b44c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c482e9b44c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "64c4e2e9b40d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymm3",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2edb4cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm9, ymm10, ymm11",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c442adb4cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c4e2edb44c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "c482edb44c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52luq ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vpmadd52luq",
+      "hex": "64c4e2edb40d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmm3",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2e9b5cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm9, xmm10, xmm11",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c442a9b5cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2e9b54c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c482e9b54c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "64c4e2e9b50d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymm3",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2edb5cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm9, ymm10, ymm11",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c442adb5cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c4e2edb54c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "c482edb54c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "asm": "{vex} vpmadd52huq ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vpmadd52huq",
+      "hex": "64c4e2edb50d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr [rax+rcx*4+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4e27ab14c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr [r12+r9*2+64]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4827ab14c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps xmm1, word ptr fs:[rip+64]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "64c4e27ab10d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr [rax+rcx*4+16]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4e27eb14c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr [r12+r9*2+64]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "c4827eb14c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnebf162ps ymm1, word ptr fs:[rip+64]",
+      "mnemonic": "vbcstnebf162ps",
+      "hex": "64c4e27eb10d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr [rax+rcx*4+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c4e279b14c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr [r12+r9*2+64]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c48279b14c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps xmm1, word ptr fs:[rip+64]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "64c4e279b10d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr [rax+rcx*4+16]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c4e27db14c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr [r12+r9*2+64]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "c4827db14c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vbcstnesh2ps ymm1, word ptr fs:[rip+64]",
+      "mnemonic": "vbcstnesh2ps",
+      "hex": "64c4e27db10d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4e27ab04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4827ab04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps xmm1, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "64c4e27ab00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4e27eb04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "c4827eb04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneebf162ps ymm1, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneebf162ps",
+      "hex": "64c4e27eb00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c4e279b04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c48279b04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps xmm1, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "64c4e279b00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c4e27db04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "c4827db04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneeph2ps ymm1, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneeph2ps",
+      "hex": "64c4e27db00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4e27bb04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4827bb04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps xmm1, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "64c4e27bb00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4e27fb04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "c4827fb04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneobf162ps ymm1, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneobf162ps",
+      "hex": "64c4e27fb00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c4e278b04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c48278b04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps xmm1, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "64c4e278b00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c4e27cb04c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "c4827cb04c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneoph2ps ymm1, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneoph2ps",
+      "hex": "64c4e27cb00d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmm3",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27a72cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm9, xmm11",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4427a72cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27a724c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4827a724c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "64c4e27a720d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymm3",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27e72cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm9, ymm11",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4427e72cb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4e27e724c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "c4827e724c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "asm": "{vex} vcvtneps2bf16 xmm1, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vcvtneps2bf16",
+      "hex": "64c4e27e720d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg1 ymm1, xmm3",
+      "mnemonic": "vsha512msg1",
+      "hex": "c4e27fcccb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg2 ymm1, ymm3",
+      "mnemonic": "vsha512msg2",
+      "hex": "c4e27fcdcb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512rnds2 ymm1, ymm2, xmm3",
+      "mnemonic": "vsha512rnds2",
+      "hex": "c4e26fcbcb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg1 ymm9, xmm11",
+      "mnemonic": "vsha512msg1",
+      "hex": "c4427fcccb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512msg2 ymm9, ymm11",
+      "mnemonic": "vsha512msg2",
+      "hex": "c4427fcdcb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "asm": "{vex} vsha512rnds2 ymm9, ymm10, xmm11",
+      "mnemonic": "vsha512rnds2",
+      "hex": "c4422fcbcb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm3msg1",
+      "hex": "c4e268dacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm3msg1",
+      "hex": "c44228dacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm3msg1",
+      "hex": "c4e268da4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm3msg1",
+      "hex": "c48268da4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg1 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm3msg1",
+      "hex": "64c4e268da0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm3msg2",
+      "hex": "c4e269dacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm3msg2",
+      "hex": "c44229dacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm3msg2",
+      "hex": "c4e269da4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm3msg2",
+      "hex": "c48269da4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3msg2 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm3msg2",
+      "hex": "64c4e269da0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmm3, 4",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c4e369decb04",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm9, xmm10, xmm11, 4",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c44329decb04",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr [rax+rcx*4+16], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c4e369de4c88107f",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr [r12+r9*2+64], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "c48369de4c4c407f",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "asm": "{vex} vsm3rnds2 xmm1, xmm2, xmmword ptr fs:[rip+64], 127",
+      "mnemonic": "vsm3rnds2",
+      "hex": "64c4e369de0d400000007f",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26adacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm4key4",
+      "hex": "c4422adacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26ada4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4826ada4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "64c4e26ada0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26edacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm9, ymm10, ymm11",
+      "mnemonic": "vsm4key4",
+      "hex": "c4422edacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4e26eda4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "c4826eda4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4key4 ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "64c4e26eda0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e08dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm4key4",
+      "hex": "62522e08dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e08da4c8801",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "62926e08da4c4c04",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e08da0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e28dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm9, ymm10, ymm11",
+      "mnemonic": "vsm4key4",
+      "hex": "62522e28dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e28da8c8810000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "62926e28da4c4c02",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e28da0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmm3",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e48dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm9, zmm10, zmm11",
+      "mnemonic": "vsm4key4",
+      "hex": "62522e48dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4key4",
+      "hex": "62f26e48da8c8810000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "62926e48da4c4c01",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4key4 zmm1, zmm2, zmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4key4",
+      "hex": "6462f26e48da0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26bdacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4422bdacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26bda4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4826bda4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "64c4e26bda0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26fdacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm9, ymm10, ymm11",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4422fdacb",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4e26fda4c8810",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "c4826fda4c4c40",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "asm": "{vex} vsm4rnds4 ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "64c4e26fda0d40000000",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f08dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm9, xmm10, xmm11",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62522f08dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f08da4c8801",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62926f08da4c4c04",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 xmm1, xmm2, xmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f08da0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f28dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm9, ymm10, ymm11",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62522f28dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f28da8c8810000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62926f28da4c4c02",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 ymm1, ymm2, ymmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f28da0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmm3",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f48dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm9, zmm10, zmm11",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62522f48dacb",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr [rax+rcx*4+16]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62f26f48da8c8810000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr [r12+r9*2+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "62926f48da4c4c01",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "asm": "{evex} vsm4rnds4 zmm1, zmm2, zmmword ptr fs:[rip+64]",
+      "mnemonic": "vsm4rnds4",
+      "hex": "6462f26f48da0d40000000",
+      "size": 11
+    }
+  ],
+  "negative": [
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2e9b4",
+      "parent": 0
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2d9b4",
+      "parent": 1
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2e9b44c50",
+      "parent": 2
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "64c4e2e9b44c8b",
+      "parent": 3
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "67c4e2e9b448",
+      "parent": 4
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2edb4",
+      "parent": 5
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2ddb4",
+      "parent": 6
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2edb44c50",
+      "parent": 7
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "64c4e2edb44c8b",
+      "parent": 8
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "67c4e2edb448",
+      "parent": 9
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2e9b5",
+      "parent": 10
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2d9b5",
+      "parent": 11
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2e9b54c50",
+      "parent": 12
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "64c4e2e9b54c8b",
+      "parent": 13
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "67c4e2e9b548",
+      "parent": 14
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2edb5",
+      "parent": 15
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2ddb5",
+      "parent": 16
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "c4e2edb54c50",
+      "parent": 17
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "64c4e2edb54c8b",
+      "parent": 18
+    },
+    {
+      "mode": 32,
+      "family": "ifma",
+      "hex": "67c4e2edb548",
+      "parent": 19
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27ab14c50",
+      "parent": 20
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27ab14c8b",
+      "parent": 21
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27ab148",
+      "parent": 22
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27eb14c50",
+      "parent": 23
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27eb14c8b",
+      "parent": 24
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27eb148",
+      "parent": 25
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e279b14c50",
+      "parent": 26
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e279b14c8b",
+      "parent": 27
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e279b148",
+      "parent": 28
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27db14c50",
+      "parent": 29
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27db14c8b",
+      "parent": 30
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27db148",
+      "parent": 31
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27ab04c50",
+      "parent": 32
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27ab04c8b",
+      "parent": 33
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27ab048",
+      "parent": 34
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27eb04c50",
+      "parent": 35
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27eb04c8b",
+      "parent": 36
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27eb048",
+      "parent": 37
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e279b04c50",
+      "parent": 38
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e279b04c8b",
+      "parent": 39
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e279b048",
+      "parent": 40
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27db04c50",
+      "parent": 41
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27db04c8b",
+      "parent": 42
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27db048",
+      "parent": 43
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27bb04c50",
+      "parent": 44
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27bb04c8b",
+      "parent": 45
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27bb048",
+      "parent": 46
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27fb04c50",
+      "parent": 47
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27fb04c8b",
+      "parent": 48
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27fb048",
+      "parent": 49
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e278b04c50",
+      "parent": 50
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e278b04c8b",
+      "parent": 51
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e278b048",
+      "parent": 52
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27cb04c50",
+      "parent": 53
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27cb04c8b",
+      "parent": 54
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27cb048",
+      "parent": 55
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27a72",
+      "parent": 56
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27a724c50",
+      "parent": 58
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27a724c8b",
+      "parent": 59
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27a7248",
+      "parent": 60
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27e72",
+      "parent": 61
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "c4e27e724c50",
+      "parent": 63
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "64c4e27e724c8b",
+      "parent": 64
+    },
+    {
+      "mode": 32,
+      "family": "ne_convert",
+      "hex": "67c4e27e7248",
+      "parent": 65
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "hex": "c4e27fcc",
+      "parent": 66
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "hex": "c4e27fcd",
+      "parent": 67
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "hex": "c4e26fcb",
+      "parent": 68
+    },
+    {
+      "mode": 32,
+      "family": "sha512",
+      "hex": "c4e25fcb",
+      "parent": 71
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e268da",
+      "parent": 72
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e258da",
+      "parent": 73
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e268da4c50",
+      "parent": 74
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "64c4e268da4c8b",
+      "parent": 75
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "67c4e268da48",
+      "parent": 76
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e269da",
+      "parent": 77
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e259da",
+      "parent": 78
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e269da4c50",
+      "parent": 79
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "64c4e269da4c8b",
+      "parent": 80
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "67c4e269da48",
+      "parent": 81
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e369decb",
+      "parent": 82
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e359defd",
+      "parent": 83
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "c4e369de4c5020",
+      "parent": 84
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "64c4e369de4c8b10",
+      "parent": 85
+    },
+    {
+      "mode": 32,
+      "family": "sm3",
+      "hex": "67c4e369de4810",
+      "parent": 86
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26ada",
+      "parent": 87
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e25ada",
+      "parent": 88
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26ada4c50",
+      "parent": 89
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "64c4e26ada4c8b",
+      "parent": 90
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "67c4e26ada48",
+      "parent": 91
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26eda",
+      "parent": 92
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e25eda",
+      "parent": 93
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26eda4c50",
+      "parent": 94
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "64c4e26eda4c8b",
+      "parent": 95
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "67c4e26eda48",
+      "parent": 96
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e08da",
+      "parent": 97
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25e08da",
+      "parent": 98
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e08da4c50",
+      "parent": 99
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26e08da4c8b",
+      "parent": 100
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26e08da48",
+      "parent": 101
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e28da",
+      "parent": 102
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25e28da",
+      "parent": 103
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e28da4c50",
+      "parent": 104
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26e28da8c8b100000",
+      "parent": 105
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26e28da8810",
+      "parent": 106
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e48da",
+      "parent": 107
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25e48da",
+      "parent": 108
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26e48da8c50200000",
+      "parent": 109
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26e48da8c8b100000",
+      "parent": 110
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26e48da8810",
+      "parent": 111
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26bda",
+      "parent": 112
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e25bda",
+      "parent": 113
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26bda4c50",
+      "parent": 114
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "64c4e26bda4c8b",
+      "parent": 115
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "67c4e26bda48",
+      "parent": 116
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26fda",
+      "parent": 117
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e25fda",
+      "parent": 118
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "c4e26fda4c50",
+      "parent": 119
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "64c4e26fda4c8b",
+      "parent": 120
+    },
+    {
+      "mode": 32,
+      "family": "sm4",
+      "hex": "67c4e26fda48",
+      "parent": 121
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f08da",
+      "parent": 122
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25f08da",
+      "parent": 123
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f08da4c50",
+      "parent": 124
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26f08da4c8b",
+      "parent": 125
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26f08da48",
+      "parent": 126
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f28da",
+      "parent": 127
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25f28da",
+      "parent": 128
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f28da4c50",
+      "parent": 129
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26f28da8c8b100000",
+      "parent": 130
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26f28da8810",
+      "parent": 131
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f48da",
+      "parent": 132
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f25f48da",
+      "parent": 133
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "62f26f48da8c50200000",
+      "parent": 134
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6462f26f48da8c8b100000",
+      "parent": 135
+    },
+    {
+      "mode": 32,
+      "family": "sm4_evex",
+      "hex": "6762f26f48da8810",
+      "parent": 136
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2e9b4",
+      "parent": 137
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c442a9b4",
+      "parent": 138
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2e9b44c88",
+      "parent": 139
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c482e9b44c4c",
+      "parent": 140
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "64c4e2e9b40d400000",
+      "parent": 141
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2edb4",
+      "parent": 142
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c442adb4",
+      "parent": 143
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2edb44c88",
+      "parent": 144
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c482edb44c4c",
+      "parent": 145
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "64c4e2edb40d400000",
+      "parent": 146
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2e9b5",
+      "parent": 147
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c442a9b5",
+      "parent": 148
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2e9b54c88",
+      "parent": 149
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c482e9b54c4c",
+      "parent": 150
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "64c4e2e9b50d400000",
+      "parent": 151
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2edb5",
+      "parent": 152
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c442adb5",
+      "parent": 153
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c4e2edb54c88",
+      "parent": 154
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "c482edb54c4c",
+      "parent": 155
+    },
+    {
+      "mode": 64,
+      "family": "ifma",
+      "hex": "64c4e2edb50d400000",
+      "parent": 156
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27ab14c88",
+      "parent": 157
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827ab14c4c",
+      "parent": 158
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27ab10d400000",
+      "parent": 159
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27eb14c88",
+      "parent": 160
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827eb14c4c",
+      "parent": 161
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27eb10d400000",
+      "parent": 162
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e279b14c88",
+      "parent": 163
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c48279b14c4c",
+      "parent": 164
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e279b10d400000",
+      "parent": 165
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27db14c88",
+      "parent": 166
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827db14c4c",
+      "parent": 167
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27db10d400000",
+      "parent": 168
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27ab04c88",
+      "parent": 169
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827ab04c4c",
+      "parent": 170
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27ab00d400000",
+      "parent": 171
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27eb04c88",
+      "parent": 172
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827eb04c4c",
+      "parent": 173
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27eb00d400000",
+      "parent": 174
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e279b04c88",
+      "parent": 175
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c48279b04c4c",
+      "parent": 176
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e279b00d400000",
+      "parent": 177
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27db04c88",
+      "parent": 178
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827db04c4c",
+      "parent": 179
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27db00d400000",
+      "parent": 180
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27bb04c88",
+      "parent": 181
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827bb04c4c",
+      "parent": 182
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27bb00d400000",
+      "parent": 183
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27fb04c88",
+      "parent": 184
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827fb04c4c",
+      "parent": 185
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27fb00d400000",
+      "parent": 186
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e278b04c88",
+      "parent": 187
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c48278b04c4c",
+      "parent": 188
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e278b00d400000",
+      "parent": 189
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27cb04c88",
+      "parent": 190
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827cb04c4c",
+      "parent": 191
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27cb00d400000",
+      "parent": 192
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27a72",
+      "parent": 193
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4427a72",
+      "parent": 194
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27a724c88",
+      "parent": 195
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827a724c4c",
+      "parent": 196
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27a720d400000",
+      "parent": 197
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27e72",
+      "parent": 198
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4427e72",
+      "parent": 199
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4e27e724c88",
+      "parent": 200
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "c4827e724c4c",
+      "parent": 201
+    },
+    {
+      "mode": 64,
+      "family": "ne_convert",
+      "hex": "64c4e27e720d400000",
+      "parent": 202
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4e27fcc",
+      "parent": 203
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4e27fcd",
+      "parent": 204
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4e26fcb",
+      "parent": 205
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4427fcc",
+      "parent": 206
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4427fcd",
+      "parent": 207
+    },
+    {
+      "mode": 64,
+      "family": "sha512",
+      "hex": "c4422fcb",
+      "parent": 208
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e268da",
+      "parent": 209
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c44228da",
+      "parent": 210
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e268da4c88",
+      "parent": 211
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c48268da4c4c",
+      "parent": 212
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "64c4e268da0d400000",
+      "parent": 213
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e269da",
+      "parent": 214
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c44229da",
+      "parent": 215
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e269da4c88",
+      "parent": 216
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c48269da4c4c",
+      "parent": 217
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "64c4e269da0d400000",
+      "parent": 218
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e369decb",
+      "parent": 219
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c44329decb",
+      "parent": 220
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c4e369de4c8810",
+      "parent": 221
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "c48369de4c4c40",
+      "parent": 222
+    },
+    {
+      "mode": 64,
+      "family": "sm3",
+      "hex": "64c4e369de0d40000000",
+      "parent": 223
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26ada",
+      "parent": 224
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4422ada",
+      "parent": 225
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26ada4c88",
+      "parent": 226
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4826ada4c4c",
+      "parent": 227
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "64c4e26ada0d400000",
+      "parent": 228
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26eda",
+      "parent": 229
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4422eda",
+      "parent": 230
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26eda4c88",
+      "parent": 231
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4826eda4c4c",
+      "parent": 232
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "64c4e26eda0d400000",
+      "parent": 233
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e08da",
+      "parent": 234
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522e08da",
+      "parent": 235
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e08da4c88",
+      "parent": 236
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926e08da4c4c",
+      "parent": 237
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26e08da0d400000",
+      "parent": 238
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e28da",
+      "parent": 239
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522e28da",
+      "parent": 240
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e28da8c88100000",
+      "parent": 241
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926e28da4c4c",
+      "parent": 242
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26e28da0d400000",
+      "parent": 243
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e48da",
+      "parent": 244
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522e48da",
+      "parent": 245
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26e48da8c88100000",
+      "parent": 246
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926e48da4c4c",
+      "parent": 247
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26e48da0d400000",
+      "parent": 248
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26bda",
+      "parent": 249
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4422bda",
+      "parent": 250
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26bda4c88",
+      "parent": 251
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4826bda4c4c",
+      "parent": 252
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "64c4e26bda0d400000",
+      "parent": 253
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26fda",
+      "parent": 254
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4422fda",
+      "parent": 255
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4e26fda4c88",
+      "parent": 256
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "c4826fda4c4c",
+      "parent": 257
+    },
+    {
+      "mode": 64,
+      "family": "sm4",
+      "hex": "64c4e26fda0d400000",
+      "parent": 258
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f08da",
+      "parent": 259
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522f08da",
+      "parent": 260
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f08da4c88",
+      "parent": 261
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926f08da4c4c",
+      "parent": 262
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26f08da0d400000",
+      "parent": 263
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f28da",
+      "parent": 264
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522f28da",
+      "parent": 265
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f28da8c88100000",
+      "parent": 266
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926f28da4c4c",
+      "parent": 267
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26f28da0d400000",
+      "parent": 268
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f48da",
+      "parent": 269
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62522f48da",
+      "parent": 270
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62f26f48da8c88100000",
+      "parent": 271
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "62926f48da4c4c",
+      "parent": 272
+    },
+    {
+      "mode": 64,
+      "family": "sm4_evex",
+      "hex": "6462f26f48da0d400000",
+      "parent": 273
+    }
+  ]
+}

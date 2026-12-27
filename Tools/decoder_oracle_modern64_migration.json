@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "baseline_sha256": "7df6180a0a47db48862bb332630e0a32b3adde3cd12b8a85b76ed7d03a572b99",
+  "original_case_line": "64|n|isa|f30fc7f0|-|0|-|-",
+  "original_index": 16128,
+  "replacement_prefix": "64|n|isa|f0f30fc7f0|-",
+  "reason": "F3 0F C7 F0 encodes SENDUIPI RAX in long mode; LOCK F3 0F C7 F0 is invalid"
+}

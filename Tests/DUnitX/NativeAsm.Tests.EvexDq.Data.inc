@@ -1,0 +1,10 @@
+  DqRvmNames: array[0..8] of string = ('vandps', 'vandpd', 'vandnps', 'vandnpd', 'vorps', 'vorpd', 'vxorps', 'vxorpd', 'vpmullq');
+  DqRvmMnemonicIds: array[0..8] of Integer = (172, 173, 174, 175, 176, 177, 178, 179, 180);
+  DqRvmFirstForms: array[0..8] of Integer = (1410, 1419, 1428, 1437, 1446, 1455, 1464, 1473, 1482);
+  DqRvmElementBits: array[0..8] of Integer = (32, 64, 32, 64, 32, 64, 32, 64, 64);
+  DqTupleNames: array[0..7] of string = ('vinsertf64x2', 'vinsertf32x8', 'vinserti64x2', 'vinserti32x8', 'vextractf64x2', 'vextractf32x8', 'vextracti64x2', 'vextracti32x8');
+  DqTupleMnemonicIds: array[0..7] of Integer = (181, 182, 183, 184, 185, 186, 187, 188);
+  DqTupleFirstForms: array[0..7] of Integer = (1491, 1495, 1497, 1501, 1503, 1507, 1509, 1513);
+  DqTupleIsExtract: array[0..7] of Boolean = (False, False, False, False, True, True, True, True);
+  DqTupleRmBits: array[0..7] of Integer = (128, 256, 128, 256, 128, 256, 128, 256);
+  DqTupleWidthCounts: array[0..7] of Integer = (2, 1, 2, 1, 2, 1, 2, 1);

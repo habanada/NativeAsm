@@ -1,0 +1,7529 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7d ca",
+      "id": 0
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7d cb",
+      "id": 1
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7d ca",
+      "id": 2
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 7d cb",
+      "id": 3
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 7d ca",
+      "id": 4
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7d cb",
+      "id": 5
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7d 48 02",
+      "id": 6
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7d 4c 91 08",
+      "id": 7
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7d 0d 00 01 00 00",
+      "id": 8
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 7d 4c 48 04",
+      "id": 9
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7d 48 02",
+      "id": 10
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7d 4c 91 08",
+      "id": 11
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7d ca",
+      "id": 12
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 7d cb",
+      "id": 13
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 7d ca",
+      "id": 14
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 7d cb",
+      "id": 15
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 7d ca",
+      "id": 16
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 7d cb",
+      "id": 17
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7d 48 02",
+      "id": 18
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 7d 4c 91 08",
+      "id": 19
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7d 0d 00 01 00 00",
+      "id": 20
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 7d 4c 48 04",
+      "id": 21
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 7d 48 02",
+      "id": 22
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 7d 4c 91 08",
+      "id": 23
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7c ca",
+      "id": 24
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7c cb",
+      "id": 25
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7c ca",
+      "id": 26
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 7c cb",
+      "id": 27
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 7c ca",
+      "id": 28
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7c cb",
+      "id": 29
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7c 48 02",
+      "id": 30
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7c 4c 91 08",
+      "id": 31
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7c 0d 00 01 00 00",
+      "id": 32
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 7c 4c 48 04",
+      "id": 33
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7c 48 02",
+      "id": 34
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7c 4c 91 08",
+      "id": 35
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7c ca",
+      "id": 36
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 7c cb",
+      "id": 37
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 7c ca",
+      "id": 38
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 7c cb",
+      "id": 39
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 7c ca",
+      "id": 40
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 7c cb",
+      "id": 41
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7c 48 02",
+      "id": 42
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 7c 4c 91 08",
+      "id": 43
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 7c 0d 00 01 00 00",
+      "id": 44
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 7c 4c 48 04",
+      "id": 45
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 7c 48 02",
+      "id": 46
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 7c 4c 91 08",
+      "id": 47
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 7d ca",
+      "id": 48
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 08 7d cb",
+      "id": 49
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 8a 7d ca",
+      "id": 50
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 8a 7d cb",
+      "id": 51
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 0f 7d ca",
+      "id": 52
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 0f 7d cb",
+      "id": 53
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 7d 48 02",
+      "id": 54
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 08 7d 4c 91 08",
+      "id": 55
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 7d 0d 00 01 00 00",
+      "id": 56
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 08 7d 4c 48 04",
+      "id": 57
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 8a 7d 48 02",
+      "id": 58
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 0f 7d 4c 91 08",
+      "id": 59
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7d ca",
+      "id": 60
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 08 7d cb",
+      "id": 61
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 8a 7d ca",
+      "id": 62
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 8a 7d cb",
+      "id": 63
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 0f 7d ca",
+      "id": 64
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 0f 7d cb",
+      "id": 65
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7d 48 02",
+      "id": 66
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 08 7d 4c 91 08",
+      "id": 67
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7d 0d 00 01 00 00",
+      "id": 68
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 08 7d 4c 48 04",
+      "id": 69
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 8a 7d 48 02",
+      "id": 70
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 0f 7d 4c 91 08",
+      "id": 71
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 5b ca",
+      "id": 72
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 5b cb",
+      "id": 73
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 5b ca",
+      "id": 74
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 5b cb",
+      "id": 75
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 5b ca",
+      "id": 76
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 5b cb",
+      "id": 77
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 5b 48 04",
+      "id": 78
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 5b 4c 91 10",
+      "id": 79
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1, qword ptr [rip+256]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 5b 0d 00 01 00 00",
+      "id": 80
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1, qword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 5b 4c 48 08",
+      "id": 81
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1{k2}{z}, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 5b 48 04",
+      "id": 82
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 5b 4c 91 10",
+      "id": 83
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm1, word ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 18 5b 4b 02",
+      "id": 84
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq xmm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 1f 5b 4c 51 20",
+      "id": 85
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 79 ca",
+      "id": 86
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 79 cb",
+      "id": 87
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 79 ca",
+      "id": 88
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 79 cb",
+      "id": 89
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 79 ca",
+      "id": 90
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 79 cb",
+      "id": 91
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 79 48 04",
+      "id": 92
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 79 4c 91 10",
+      "id": 93
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1, qword ptr [rip+256]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 79 0d 00 01 00 00",
+      "id": 94
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1, qword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 79 4c 48 08",
+      "id": 95
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1{k2}{z}, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 79 48 04",
+      "id": 96
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 79 4c 91 10",
+      "id": 97
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm1, word ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 18 79 4b 02",
+      "id": 98
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq xmm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 1f 79 4c 51 20",
+      "id": 99
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 5b ca",
+      "id": 100
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 08 5b cb",
+      "id": 101
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 8a 5b ca",
+      "id": 102
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 8a 5b cb",
+      "id": 103
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 0f 5b ca",
+      "id": 104
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 0f 5b cb",
+      "id": 105
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 5b 48 04",
+      "id": 106
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 08 5b 4c 91 10",
+      "id": 107
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1, qword ptr [rip+256]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 08 5b 0d 00 01 00 00",
+      "id": 108
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1, qword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 08 5b 4c 48 08",
+      "id": 109
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1{k2}{z}, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 8a 5b 48 04",
+      "id": 110
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 0f 5b 4c 91 10",
+      "id": 111
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm1, word ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 18 5b 4b 02",
+      "id": 112
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq xmm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 1f 5b 4c 51 20",
+      "id": 113
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 78 ca",
+      "id": 114
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 78 cb",
+      "id": 115
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 78 ca",
+      "id": 116
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 78 cb",
+      "id": 117
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 78 ca",
+      "id": 118
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 78 cb",
+      "id": 119
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 78 48 04",
+      "id": 120
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 78 4c 91 10",
+      "id": 121
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1, qword ptr [rip+256]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 78 0d 00 01 00 00",
+      "id": 122
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1, qword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 78 4c 48 08",
+      "id": 123
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1{k2}{z}, qword ptr [rax+32]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 78 48 04",
+      "id": 124
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 78 4c 91 10",
+      "id": 125
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm1, word ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 18 78 4b 02",
+      "id": 126
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq xmm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 1f 78 4c 51 20",
+      "id": 127
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5b ca",
+      "id": 128
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 5b cb",
+      "id": 129
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 5b ca",
+      "id": 130
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 5b cb",
+      "id": 131
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 5b ca",
+      "id": 132
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 5b cb",
+      "id": 133
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5b 48 02",
+      "id": 134
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 5b 4c 91 08",
+      "id": 135
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5b 0d 00 01 00 00",
+      "id": 136
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 5b 4c 48 04",
+      "id": 137
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 5b 48 02",
+      "id": 138
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 5b 4c 91 08",
+      "id": 139
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, dword ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 18 5b 4b 01",
+      "id": 140
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, dword ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 1f 5b 4c 51 10",
+      "id": 141
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7a ca",
+      "id": 142
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 08 7a cb",
+      "id": 143
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 8a 7a ca",
+      "id": 144
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 8a 7a cb",
+      "id": 145
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 0f 7a ca",
+      "id": 146
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 0f 7a cb",
+      "id": 147
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7a 48 02",
+      "id": 148
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 08 7a 4c 91 08",
+      "id": 149
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 08 7a 0d 00 01 00 00",
+      "id": 150
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 08 7a 4c 48 04",
+      "id": 151
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 8a 7a 48 02",
+      "id": 152
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 0f 7a 4c 91 08",
+      "id": 153
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, dword ptr [rbx+4]{1to4}",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 18 7a 4b 01",
+      "id": 154
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, dword ptr [r9+r10*2+64]{1to4}",
+      "size": 128,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 1f 7a 4c 51 10",
+      "id": 155
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7b ca",
+      "id": 156
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7b cb",
+      "id": 157
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7b ca",
+      "id": 158
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 7b cb",
+      "id": 159
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 7b ca",
+      "id": 160
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7b cb",
+      "id": 161
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7b 48 08",
+      "id": 162
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7b 4c 91 20",
+      "id": 163
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1, dword ptr [rip+256]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7b 0d 00 01 00 00",
+      "id": 164
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1, dword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 7b 4c 48 10",
+      "id": 165
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1{k2}{z}, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7b 48 08",
+      "id": 166
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17{k7}, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7b 4c 91 20",
+      "id": 167
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm1, word ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 18 7b 4b 02",
+      "id": 168
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq xmm17{k7}, word ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 1f 7b 4c 51 20",
+      "id": 169
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 79 ca",
+      "id": 170
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 79 cb",
+      "id": 171
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 79 ca",
+      "id": 172
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 79 cb",
+      "id": 173
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 79 ca",
+      "id": 174
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 79 cb",
+      "id": 175
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 79 48 08",
+      "id": 176
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 79 4c 91 20",
+      "id": 177
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1, dword ptr [rip+256]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 79 0d 00 01 00 00",
+      "id": 178
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1, dword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 79 4c 48 10",
+      "id": 179
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1{k2}{z}, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 79 48 08",
+      "id": 180
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17{k7}, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 79 4c 91 20",
+      "id": 181
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm1, word ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 18 79 4b 02",
+      "id": 182
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq xmm17{k7}, word ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 1f 79 4c 51 20",
+      "id": 183
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7a ca",
+      "id": 184
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7a cb",
+      "id": 185
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7a ca",
+      "id": 186
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 7a cb",
+      "id": 187
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 7a ca",
+      "id": 188
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7a cb",
+      "id": 189
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7a 48 08",
+      "id": 190
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 7a 4c 91 20",
+      "id": 191
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1, dword ptr [rip+256]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 7a 0d 00 01 00 00",
+      "id": 192
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1, dword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 7a 4c 48 10",
+      "id": 193
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1{k2}{z}, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 7a 48 08",
+      "id": 194
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17{k7}, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 7a 4c 91 20",
+      "id": 195
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm1, word ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 18 7a 4b 02",
+      "id": 196
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq xmm17{k7}, word ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 1f 7a 4c 51 20",
+      "id": 197
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 78 ca",
+      "id": 198
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 78 cb",
+      "id": 199
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 78 ca",
+      "id": 200
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 8a 78 cb",
+      "id": 201
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 0f 78 ca",
+      "id": 202
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 78 cb",
+      "id": 203
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 78 48 08",
+      "id": 204
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 08 78 4c 91 20",
+      "id": 205
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1, dword ptr [rip+256]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 08 78 0d 00 01 00 00",
+      "id": 206
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1, dword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 08 78 4c 48 10",
+      "id": 207
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1{k2}{z}, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 8a 78 48 08",
+      "id": 208
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17{k7}, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 0f 78 4c 91 20",
+      "id": 209
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm1, word ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 18 78 4b 02",
+      "id": 210
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq xmm17{k7}, word ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 1f 78 4c 51 20",
+      "id": 211
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 08 5b ca",
+      "id": 212
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 08 5b cb",
+      "id": 213
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 8a 5b ca",
+      "id": 214
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 8a 5b cb",
+      "id": 215
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 0f 5b ca",
+      "id": 216
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 0f 5b cb",
+      "id": 217
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 08 5b 48 02",
+      "id": 218
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 08 5b 4c 91 08",
+      "id": 219
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 08 5b 0d 00 01 00 00",
+      "id": 220
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fc 08 5b 4c 48 04",
+      "id": 221
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 8a 5b 48 02",
+      "id": 222
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 0f 5b 4c 91 08",
+      "id": 223
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, qword ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 18 5b 8b 04 00 00 00",
+      "id": 224
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 1f 5b 4c 51 08",
+      "id": 225
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 08 7a ca",
+      "id": 226
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 08 7a cb",
+      "id": 227
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 8a 7a ca",
+      "id": 228
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 8a 7a cb",
+      "id": 229
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 0f 7a ca",
+      "id": 230
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 0f 7a cb",
+      "id": 231
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 08 7a 48 02",
+      "id": 232
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 08 7a 4c 91 08",
+      "id": 233
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 08 7a 0d 00 01 00 00",
+      "id": 234
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 ff 08 7a 4c 48 04",
+      "id": 235
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 8a 7a 48 02",
+      "id": 236
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 0f 7a 4c 91 08",
+      "id": 237
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, qword ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 18 7a 8b 04 00 00 00",
+      "id": 238
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 1f 7a 4c 51 08",
+      "id": 239
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5a ca",
+      "id": 240
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 5a cb",
+      "id": 241
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 5a ca",
+      "id": 242
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 8a 5a cb",
+      "id": 243
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 0f 5a ca",
+      "id": 244
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 5a cb",
+      "id": 245
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5a 48 08",
+      "id": 246
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 08 5a 4c 91 20",
+      "id": 247
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1, dword ptr [rip+256]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 08 5a 0d 00 01 00 00",
+      "id": 248
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1, dword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 08 5a 4c 48 10",
+      "id": 249
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1{k2}{z}, dword ptr [rax+32]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 8a 5a 48 08",
+      "id": 250
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17{k7}, dword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 0f 5a 4c 91 20",
+      "id": 251
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm1, word ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 18 5a 4b 02",
+      "id": 252
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd xmm17{k7}, word ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 1f 5a 4c 51 20",
+      "id": 253
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 08 5a ca",
+      "id": 254
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 08 5a cb",
+      "id": 255
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 8a 5a ca",
+      "id": 256
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k2}{z}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 8a 5a cb",
+      "id": 257
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k7}, xmm2",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 0f 5a ca",
+      "id": 258
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, xmm27",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 0f 5a cb",
+      "id": 259
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 08 5a 48 02",
+      "id": 260
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 08 5a 4c 91 08",
+      "id": 261
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, xmmword ptr [rip+256]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 08 5a 0d 00 01 00 00",
+      "id": 262
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fd 08 5a 4c 48 04",
+      "id": 263
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 8a 5a 48 02",
+      "id": 264
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 0f 5a 4c 91 08",
+      "id": 265
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, qword ptr [rbx+4]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 18 5a 8b 04 00 00 00",
+      "id": 266
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to2}",
+      "size": 128,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 1f 5a 4c 51 08",
+      "id": 267
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7d ca",
+      "id": 268
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7d cb",
+      "id": 269
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7d ca",
+      "id": 270
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 7d cb",
+      "id": 271
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 7d ca",
+      "id": 272
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7d cb",
+      "id": 273
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7d 48 01",
+      "id": 274
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7d 4c 91 04",
+      "id": 275
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7d 0d 00 01 00 00",
+      "id": 276
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 7d 4c 48 02",
+      "id": 277
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7d 48 01",
+      "id": 278
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7d 4c 91 04",
+      "id": 279
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7d ca",
+      "id": 280
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 7d cb",
+      "id": 281
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 7d ca",
+      "id": 282
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 7d cb",
+      "id": 283
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 7d ca",
+      "id": 284
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 7d cb",
+      "id": 285
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7d 48 01",
+      "id": 286
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 7d 4c 91 04",
+      "id": 287
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7d 0d 00 01 00 00",
+      "id": 288
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 7d 4c 48 02",
+      "id": 289
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 7d 48 01",
+      "id": 290
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 7d 4c 91 04",
+      "id": 291
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7c ca",
+      "id": 292
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7c cb",
+      "id": 293
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7c ca",
+      "id": 294
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 7c cb",
+      "id": 295
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 7c ca",
+      "id": 296
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7c cb",
+      "id": 297
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7c 48 01",
+      "id": 298
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7c 4c 91 04",
+      "id": 299
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7c 0d 00 01 00 00",
+      "id": 300
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 7c 4c 48 02",
+      "id": 301
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7c 48 01",
+      "id": 302
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7c 4c 91 04",
+      "id": 303
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7c ca",
+      "id": 304
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 7c cb",
+      "id": 305
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 7c ca",
+      "id": 306
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 7c cb",
+      "id": 307
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 7c ca",
+      "id": 308
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 7c cb",
+      "id": 309
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7c 48 01",
+      "id": 310
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 7c 4c 91 04",
+      "id": 311
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 7c 0d 00 01 00 00",
+      "id": 312
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 7c 4c 48 02",
+      "id": 313
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 7c 48 01",
+      "id": 314
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 7c 4c 91 04",
+      "id": 315
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 7d ca",
+      "id": 316
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 28 7d cb",
+      "id": 317
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e aa 7d ca",
+      "id": 318
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e aa 7d cb",
+      "id": 319
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 2f 7d ca",
+      "id": 320
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 2f 7d cb",
+      "id": 321
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 7d 48 01",
+      "id": 322
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 28 7d 4c 91 04",
+      "id": 323
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 7d 0d 00 01 00 00",
+      "id": 324
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 28 7d 4c 48 02",
+      "id": 325
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e aa 7d 48 01",
+      "id": 326
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 2f 7d 4c 91 04",
+      "id": 327
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7d ca",
+      "id": 328
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm17, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 28 7d cb",
+      "id": 329
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f aa 7d ca",
+      "id": 330
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f aa 7d cb",
+      "id": 331
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1{k7}, ymm2",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 2f 7d ca",
+      "id": 332
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm17{k7}, ymm27",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 2f 7d cb",
+      "id": 333
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7d 48 01",
+      "id": 334
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 28 7d 4c 91 04",
+      "id": 335
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7d 0d 00 01 00 00",
+      "id": 336
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 28 7d 4c 48 02",
+      "id": 337
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f aa 7d 48 01",
+      "id": 338
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph ymm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 2f 7d 4c 91 04",
+      "id": 339
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 5b ca",
+      "id": 340
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 5b cb",
+      "id": 341
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 5b ca",
+      "id": 342
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 5b cb",
+      "id": 343
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 5b ca",
+      "id": 344
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 5b cb",
+      "id": 345
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 5b 48 02",
+      "id": 346
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 5b 4c 91 08",
+      "id": 347
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1, xmmword ptr [rip+256]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 5b 0d 00 01 00 00",
+      "id": 348
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 5b 4c 48 04",
+      "id": 349
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 5b 48 02",
+      "id": 350
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 5b 4c 91 08",
+      "id": 351
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm1, word ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 38 5b 4b 02",
+      "id": 352
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq ymm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 3f 5b 4c 51 20",
+      "id": 353
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 79 ca",
+      "id": 354
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 79 cb",
+      "id": 355
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 79 ca",
+      "id": 356
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 79 cb",
+      "id": 357
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 79 ca",
+      "id": 358
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 79 cb",
+      "id": 359
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 79 48 02",
+      "id": 360
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 79 4c 91 08",
+      "id": 361
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1, xmmword ptr [rip+256]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 79 0d 00 01 00 00",
+      "id": 362
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 79 4c 48 04",
+      "id": 363
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 79 48 02",
+      "id": 364
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 79 4c 91 08",
+      "id": 365
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm1, word ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 38 79 4b 02",
+      "id": 366
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq ymm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 3f 79 4c 51 20",
+      "id": 367
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 5b ca",
+      "id": 368
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 28 5b cb",
+      "id": 369
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e aa 5b ca",
+      "id": 370
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e aa 5b cb",
+      "id": 371
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 2f 5b ca",
+      "id": 372
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 2f 5b cb",
+      "id": 373
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 5b 48 02",
+      "id": 374
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 28 5b 4c 91 08",
+      "id": 375
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1, xmmword ptr [rip+256]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 28 5b 0d 00 01 00 00",
+      "id": 376
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 28 5b 4c 48 04",
+      "id": 377
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e aa 5b 48 02",
+      "id": 378
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 2f 5b 4c 91 08",
+      "id": 379
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm1, word ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 38 5b 4b 02",
+      "id": 380
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq ymm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 3f 5b 4c 51 20",
+      "id": 381
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 78 ca",
+      "id": 382
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 78 cb",
+      "id": 383
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 78 ca",
+      "id": 384
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 78 cb",
+      "id": 385
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 78 ca",
+      "id": 386
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 78 cb",
+      "id": 387
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 78 48 02",
+      "id": 388
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 78 4c 91 08",
+      "id": 389
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1, xmmword ptr [rip+256]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 78 0d 00 01 00 00",
+      "id": 390
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 78 4c 48 04",
+      "id": 391
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 78 48 02",
+      "id": 392
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 78 4c 91 08",
+      "id": 393
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm1, word ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 38 78 4b 02",
+      "id": 394
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq ymm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 3f 78 4c 51 20",
+      "id": 395
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5b ca",
+      "id": 396
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 5b cb",
+      "id": 397
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 5b ca",
+      "id": 398
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 5b cb",
+      "id": 399
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k7}, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 5b ca",
+      "id": 400
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 5b cb",
+      "id": 401
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5b 48 01",
+      "id": 402
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 5b 4c 91 04",
+      "id": 403
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5b 0d 00 01 00 00",
+      "id": 404
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 5b 4c 48 02",
+      "id": 405
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 5b 48 01",
+      "id": 406
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 5b 4c 91 04",
+      "id": 407
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm1, dword ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 38 5b 4b 01",
+      "id": 408
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph xmm17{k7}, dword ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 3f 5b 4c 51 10",
+      "id": 409
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7a ca",
+      "id": 410
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 28 7a cb",
+      "id": 411
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f aa 7a ca",
+      "id": 412
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f aa 7a cb",
+      "id": 413
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k7}, ymm2",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 2f 7a ca",
+      "id": 414
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, ymm27",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 2f 7a cb",
+      "id": 415
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7a 48 01",
+      "id": 416
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 28 7a 4c 91 04",
+      "id": 417
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 28 7a 0d 00 01 00 00",
+      "id": 418
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 28 7a 4c 48 02",
+      "id": 419
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f aa 7a 48 01",
+      "id": 420
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 2f 7a 4c 91 04",
+      "id": 421
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm1, dword ptr [rbx+4]{1to8}",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 38 7a 4b 01",
+      "id": 422
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph xmm17{k7}, dword ptr [r9+r10*2+64]{1to8}",
+      "size": 256,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 3f 7a 4c 51 10",
+      "id": 423
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7b ca",
+      "id": 424
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7b cb",
+      "id": 425
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7b ca",
+      "id": 426
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 7b cb",
+      "id": 427
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 7b ca",
+      "id": 428
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7b cb",
+      "id": 429
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7b 48 04",
+      "id": 430
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7b 4c 91 10",
+      "id": 431
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1, qword ptr [rip+256]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7b 0d 00 01 00 00",
+      "id": 432
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1, qword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 7b 4c 48 08",
+      "id": 433
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1{k2}{z}, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7b 48 04",
+      "id": 434
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7b 4c 91 10",
+      "id": 435
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm1, word ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 38 7b 4b 02",
+      "id": 436
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq ymm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 3f 7b 4c 51 20",
+      "id": 437
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 79 ca",
+      "id": 438
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 79 cb",
+      "id": 439
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 79 ca",
+      "id": 440
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 79 cb",
+      "id": 441
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 79 ca",
+      "id": 442
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 79 cb",
+      "id": 443
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 79 48 04",
+      "id": 444
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 79 4c 91 10",
+      "id": 445
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1, qword ptr [rip+256]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 79 0d 00 01 00 00",
+      "id": 446
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1, qword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 79 4c 48 08",
+      "id": 447
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1{k2}{z}, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 79 48 04",
+      "id": 448
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 79 4c 91 10",
+      "id": 449
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm1, word ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 38 79 4b 02",
+      "id": 450
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq ymm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 3f 79 4c 51 20",
+      "id": 451
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7a ca",
+      "id": 452
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7a cb",
+      "id": 453
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7a ca",
+      "id": 454
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 7a cb",
+      "id": 455
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 7a ca",
+      "id": 456
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7a cb",
+      "id": 457
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7a 48 04",
+      "id": 458
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 7a 4c 91 10",
+      "id": 459
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1, qword ptr [rip+256]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 7a 0d 00 01 00 00",
+      "id": 460
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1, qword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 7a 4c 48 08",
+      "id": 461
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1{k2}{z}, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 7a 48 04",
+      "id": 462
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 7a 4c 91 10",
+      "id": 463
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm1, word ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 38 7a 4b 02",
+      "id": 464
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq ymm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 3f 7a 4c 51 20",
+      "id": 465
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 78 ca",
+      "id": 466
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 78 cb",
+      "id": 467
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 78 ca",
+      "id": 468
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d aa 78 cb",
+      "id": 469
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 2f 78 ca",
+      "id": 470
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 78 cb",
+      "id": 471
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 78 48 04",
+      "id": 472
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 28 78 4c 91 10",
+      "id": 473
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1, qword ptr [rip+256]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 28 78 0d 00 01 00 00",
+      "id": 474
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1, qword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 28 78 4c 48 08",
+      "id": 475
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1{k2}{z}, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d aa 78 48 04",
+      "id": 476
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 2f 78 4c 91 10",
+      "id": 477
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm1, word ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 38 78 4b 02",
+      "id": 478
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq ymm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 3f 78 4c 51 20",
+      "id": 479
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 28 5b ca",
+      "id": 480
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 28 5b cb",
+      "id": 481
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc aa 5b ca",
+      "id": 482
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc aa 5b cb",
+      "id": 483
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k7}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 2f 5b ca",
+      "id": 484
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 2f 5b cb",
+      "id": 485
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 28 5b 48 01",
+      "id": 486
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 28 5b 4c 91 04",
+      "id": 487
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 28 5b 0d 00 01 00 00",
+      "id": 488
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fc 28 5b 4c 48 02",
+      "id": 489
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc aa 5b 48 01",
+      "id": 490
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 2f 5b 4c 91 04",
+      "id": 491
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, qword ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 38 5b 8b 04 00 00 00",
+      "id": 492
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 3f 5b 4c 51 08",
+      "id": 493
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 28 7a ca",
+      "id": 494
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 28 7a cb",
+      "id": 495
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff aa 7a ca",
+      "id": 496
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff aa 7a cb",
+      "id": 497
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k7}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 2f 7a ca",
+      "id": 498
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 2f 7a cb",
+      "id": 499
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 28 7a 48 01",
+      "id": 500
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 28 7a 4c 91 04",
+      "id": 501
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 28 7a 0d 00 01 00 00",
+      "id": 502
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 ff 28 7a 4c 48 02",
+      "id": 503
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff aa 7a 48 01",
+      "id": 504
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 2f 7a 4c 91 04",
+      "id": 505
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, qword ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 38 7a 8b 04 00 00 00",
+      "id": 506
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 3f 7a 4c 51 08",
+      "id": 507
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5a ca",
+      "id": 508
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 5a cb",
+      "id": 509
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1{k2}{z}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 5a ca",
+      "id": 510
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17{k2}{z}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c aa 5a cb",
+      "id": 511
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1{k7}, xmm2",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 2f 5a ca",
+      "id": 512
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17{k7}, xmm27",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 5a cb",
+      "id": 513
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5a 48 04",
+      "id": 514
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 28 5a 4c 91 10",
+      "id": 515
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1, qword ptr [rip+256]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 28 5a 0d 00 01 00 00",
+      "id": 516
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1, qword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 28 5a 4c 48 08",
+      "id": 517
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1{k2}{z}, qword ptr [rax+32]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c aa 5a 48 04",
+      "id": 518
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17{k7}, qword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 2f 5a 4c 91 10",
+      "id": 519
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm1, word ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 38 5a 4b 02",
+      "id": 520
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd ymm17{k7}, word ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 3f 5a 4c 51 20",
+      "id": 521
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 28 5a ca",
+      "id": 522
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 28 5a cb",
+      "id": 523
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd aa 5a ca",
+      "id": 524
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k2}{z}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd aa 5a cb",
+      "id": 525
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k7}, ymm2",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 2f 5a ca",
+      "id": 526
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, ymm27",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 2f 5a cb",
+      "id": 527
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 28 5a 48 01",
+      "id": 528
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 28 5a 4c 91 04",
+      "id": 529
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, ymmword ptr [rip+256]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 28 5a 0d 00 01 00 00",
+      "id": 530
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fd 28 5a 4c 48 02",
+      "id": 531
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd aa 5a 48 01",
+      "id": 532
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 2f 5a 4c 91 04",
+      "id": 533
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, qword ptr [rbx+4]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 38 5a 8b 04 00 00 00",
+      "id": 534
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to4}",
+      "size": 256,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 3f 5a 4c 51 08",
+      "id": 535
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7d ca",
+      "id": 536
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7d cb",
+      "id": 537
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7d ca",
+      "id": 538
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 7d cb",
+      "id": 539
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 7d ca",
+      "id": 540
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7d cb",
+      "id": 541
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7d 88 20 00 00 00",
+      "id": 542
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7d 4c 91 02",
+      "id": 543
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7d 0d 00 01 00 00",
+      "id": 544
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 7d 4c 48 01",
+      "id": 545
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7d 88 20 00 00 00",
+      "id": 546
+    },
+    {
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7d 4c 91 02",
+      "id": 547
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7d ca",
+      "id": 548
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 7d cb",
+      "id": 549
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 7d ca",
+      "id": 550
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 7d cb",
+      "id": 551
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 7d ca",
+      "id": 552
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 7d cb",
+      "id": 553
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7d 88 20 00 00 00",
+      "id": 554
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 7d 4c 91 02",
+      "id": 555
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7d 0d 00 01 00 00",
+      "id": 556
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 7d 4c 48 01",
+      "id": 557
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 7d 88 20 00 00 00",
+      "id": 558
+    },
+    {
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 7d 4c 91 02",
+      "id": 559
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7c ca",
+      "id": 560
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7c cb",
+      "id": 561
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7c ca",
+      "id": 562
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 7c cb",
+      "id": 563
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 7c ca",
+      "id": 564
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7c cb",
+      "id": 565
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7c 88 20 00 00 00",
+      "id": 566
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7c 4c 91 02",
+      "id": 567
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7c 0d 00 01 00 00",
+      "id": 568
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 7c 4c 48 01",
+      "id": 569
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7c 88 20 00 00 00",
+      "id": 570
+    },
+    {
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7c 4c 91 02",
+      "id": 571
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7c ca",
+      "id": 572
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 7c cb",
+      "id": 573
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 7c ca",
+      "id": 574
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 7c cb",
+      "id": 575
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 7c ca",
+      "id": 576
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 7c cb",
+      "id": 577
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7c 88 20 00 00 00",
+      "id": 578
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 7c 4c 91 02",
+      "id": 579
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 7c 0d 00 01 00 00",
+      "id": 580
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 7c 4c 48 01",
+      "id": 581
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 7c 88 20 00 00 00",
+      "id": 582
+    },
+    {
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 7c 4c 91 02",
+      "id": 583
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 7d ca",
+      "id": 584
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 48 7d cb",
+      "id": 585
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e ca 7d ca",
+      "id": 586
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e ca 7d cb",
+      "id": 587
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 4f 7d ca",
+      "id": 588
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 4f 7d cb",
+      "id": 589
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 7d 88 20 00 00 00",
+      "id": 590
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 48 7d 4c 91 02",
+      "id": 591
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 7d 0d 00 01 00 00",
+      "id": 592
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 48 7d 4c 48 01",
+      "id": 593
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e ca 7d 88 20 00 00 00",
+      "id": 594
+    },
+    {
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 4f 7d 4c 91 02",
+      "id": 595
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7d ca",
+      "id": 596
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm17, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 48 7d cb",
+      "id": 597
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f ca 7d ca",
+      "id": 598
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f ca 7d cb",
+      "id": 599
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 4f 7d ca",
+      "id": 600
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 4f 7d cb",
+      "id": 601
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7d 88 20 00 00 00",
+      "id": 602
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 48 7d 4c 91 02",
+      "id": 603
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7d 0d 00 01 00 00",
+      "id": 604
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 48 7d 4c 48 01",
+      "id": 605
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f ca 7d 88 20 00 00 00",
+      "id": 606
+    },
+    {
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "int16",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 4f 7d 4c 91 02",
+      "id": 607
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 5b ca",
+      "id": 608
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 5b cb",
+      "id": 609
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1{k2}{z}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 5b ca",
+      "id": 610
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17{k2}{z}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 5b cb",
+      "id": 611
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1{k7}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 5b ca",
+      "id": 612
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17{k7}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 5b cb",
+      "id": 613
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 5b 48 01",
+      "id": 614
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 5b 4c 91 04",
+      "id": 615
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 5b 0d 00 01 00 00",
+      "id": 616
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 5b 4c 48 02",
+      "id": 617
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 5b 48 01",
+      "id": 618
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 5b 4c 91 04",
+      "id": 619
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, word ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 58 5b 4b 02",
+      "id": 620
+    },
+    {
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm17{k7}, word ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 5f 5b 4c 51 20",
+      "id": 621
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 79 ca",
+      "id": 622
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 79 cb",
+      "id": 623
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1{k2}{z}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 79 ca",
+      "id": 624
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17{k2}{z}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 79 cb",
+      "id": 625
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1{k7}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 79 ca",
+      "id": 626
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17{k7}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 79 cb",
+      "id": 627
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 79 48 01",
+      "id": 628
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 79 4c 91 04",
+      "id": 629
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 79 0d 00 01 00 00",
+      "id": 630
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 79 4c 48 02",
+      "id": 631
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 79 48 01",
+      "id": 632
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 79 4c 91 04",
+      "id": 633
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, word ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 58 79 4b 02",
+      "id": 634
+    },
+    {
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm17{k7}, word ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 5f 79 4c 51 20",
+      "id": 635
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 5b ca",
+      "id": 636
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 48 5b cb",
+      "id": 637
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1{k2}{z}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e ca 5b ca",
+      "id": 638
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17{k2}{z}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e ca 5b cb",
+      "id": 639
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1{k7}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 4f 5b ca",
+      "id": 640
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17{k7}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 4f 5b cb",
+      "id": 641
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 5b 48 01",
+      "id": 642
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 48 5b 4c 91 04",
+      "id": 643
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, ymmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 48 5b 0d 00 01 00 00",
+      "id": 644
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7e 48 5b 4c 48 02",
+      "id": 645
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e ca 5b 48 01",
+      "id": 646
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 4f 5b 4c 91 04",
+      "id": 647
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, word ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7e 58 5b 4b 02",
+      "id": 648
+    },
+    {
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm17{k7}, word ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7e 5f 5b 4c 51 20",
+      "id": 649
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 78 ca",
+      "id": 650
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 78 cb",
+      "id": 651
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1{k2}{z}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 78 ca",
+      "id": 652
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17{k2}{z}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 78 cb",
+      "id": 653
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1{k7}, ymm2",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 78 ca",
+      "id": 654
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17{k7}, ymm27",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 78 cb",
+      "id": 655
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 78 48 01",
+      "id": 656
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 78 4c 91 04",
+      "id": 657
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, ymmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 78 0d 00 01 00 00",
+      "id": 658
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, ymmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 78 4c 48 02",
+      "id": 659
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1{k2}{z}, ymmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 78 48 01",
+      "id": 660
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17{k7}, ymmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 78 4c 91 04",
+      "id": 661
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, word ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 58 78 4b 02",
+      "id": 662
+    },
+    {
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm17{k7}, word ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "to32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 5f 78 4c 51 20",
+      "id": 663
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5b ca",
+      "id": 664
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 5b cb",
+      "id": 665
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 5b ca",
+      "id": 666
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 5b cb",
+      "id": 667
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1{k7}, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 5b ca",
+      "id": 668
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17{k7}, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 5b cb",
+      "id": 669
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5b 88 20 00 00 00",
+      "id": 670
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 5b 4c 91 02",
+      "id": 671
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5b 0d 00 01 00 00",
+      "id": 672
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 5b 4c 48 01",
+      "id": 673
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 5b 88 20 00 00 00",
+      "id": 674
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 5b 4c 91 02",
+      "id": 675
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, dword ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 58 5b 4b 01",
+      "id": 676
+    },
+    {
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm17{k7}, dword ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 5f 5b 4c 51 10",
+      "id": 677
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7a ca",
+      "id": 678
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 48 7a cb",
+      "id": 679
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f ca 7a ca",
+      "id": 680
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f ca 7a cb",
+      "id": 681
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1{k7}, zmm2",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 4f 7a ca",
+      "id": 682
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17{k7}, zmm27",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 4f 7a cb",
+      "id": 683
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7a 88 20 00 00 00",
+      "id": 684
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 48 7a 4c 91 02",
+      "id": 685
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 48 7a 0d 00 01 00 00",
+      "id": 686
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7f 48 7a 4c 48 01",
+      "id": 687
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f ca 7a 88 20 00 00 00",
+      "id": 688
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 4f 7a 4c 91 02",
+      "id": 689
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, dword ptr [rbx+4]{1to16}",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 f5 7f 58 7a 4b 01",
+      "id": 690
+    },
+    {
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm17{k7}, dword ptr [r9+r10*2+64]{1to16}",
+      "size": 512,
+      "kind": "from32",
+      "encoding": "EVEX",
+      "hex": "62 85 7f 5f 7a 4c 51 10",
+      "id": 691
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7b ca",
+      "id": 692
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7b cb",
+      "id": 693
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1{k2}{z}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7b ca",
+      "id": 694
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17{k2}{z}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 7b cb",
+      "id": 695
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1{k7}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 7b ca",
+      "id": 696
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17{k7}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7b cb",
+      "id": 697
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7b 48 02",
+      "id": 698
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7b 4c 91 08",
+      "id": 699
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7b 0d 00 01 00 00",
+      "id": 700
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 7b 4c 48 04",
+      "id": 701
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7b 48 02",
+      "id": 702
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7b 4c 91 08",
+      "id": 703
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, word ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 58 7b 4b 02",
+      "id": 704
+    },
+    {
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 5f 7b 4c 51 20",
+      "id": 705
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 79 ca",
+      "id": 706
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 79 cb",
+      "id": 707
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1{k2}{z}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 79 ca",
+      "id": 708
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17{k2}{z}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 79 cb",
+      "id": 709
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1{k7}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 79 ca",
+      "id": 710
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17{k7}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 79 cb",
+      "id": 711
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 79 48 02",
+      "id": 712
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 79 4c 91 08",
+      "id": 713
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 79 0d 00 01 00 00",
+      "id": 714
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 79 4c 48 04",
+      "id": 715
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 79 48 02",
+      "id": 716
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 79 4c 91 08",
+      "id": 717
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, word ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 58 79 4b 02",
+      "id": 718
+    },
+    {
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 5f 79 4c 51 20",
+      "id": 719
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7a ca",
+      "id": 720
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7a cb",
+      "id": 721
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1{k2}{z}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7a ca",
+      "id": 722
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17{k2}{z}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 7a cb",
+      "id": 723
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1{k7}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 7a ca",
+      "id": 724
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17{k7}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7a cb",
+      "id": 725
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7a 48 02",
+      "id": 726
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 7a 4c 91 08",
+      "id": 727
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, xmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 7a 0d 00 01 00 00",
+      "id": 728
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 7a 4c 48 04",
+      "id": 729
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 7a 48 02",
+      "id": 730
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 7a 4c 91 08",
+      "id": 731
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, word ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 58 7a 4b 02",
+      "id": 732
+    },
+    {
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 5f 7a 4c 51 20",
+      "id": 733
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 78 ca",
+      "id": 734
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 78 cb",
+      "id": 735
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1{k2}{z}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 78 ca",
+      "id": 736
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17{k2}{z}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d ca 78 cb",
+      "id": 737
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1{k7}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 4f 78 ca",
+      "id": 738
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17{k7}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 78 cb",
+      "id": 739
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 78 48 02",
+      "id": 740
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 48 78 4c 91 08",
+      "id": 741
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, xmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 48 78 0d 00 01 00 00",
+      "id": 742
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7d 48 78 4c 48 04",
+      "id": 743
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d ca 78 48 02",
+      "id": 744
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 4f 78 4c 91 08",
+      "id": 745
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, word ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7d 58 78 4b 02",
+      "id": 746
+    },
+    {
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7d 5f 78 4c 51 20",
+      "id": 747
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 48 5b ca",
+      "id": 748
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 48 5b cb",
+      "id": 749
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc ca 5b ca",
+      "id": 750
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc ca 5b cb",
+      "id": 751
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 4f 5b ca",
+      "id": 752
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 4f 5b cb",
+      "id": 753
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 48 5b 88 20 00 00 00",
+      "id": 754
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 48 5b 4c 91 02",
+      "id": 755
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 48 5b 0d 00 01 00 00",
+      "id": 756
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fc 48 5b 4c 48 01",
+      "id": 757
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc ca 5b 88 20 00 00 00",
+      "id": 758
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 4f 5b 4c 91 02",
+      "id": 759
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, qword ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fc 58 5b 8b 04 00 00 00",
+      "id": 760
+    },
+    {
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fc 5f 5b 4c 51 08",
+      "id": 761
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 48 7a ca",
+      "id": 762
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 48 7a cb",
+      "id": 763
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff ca 7a ca",
+      "id": 764
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff ca 7a cb",
+      "id": 765
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 4f 7a ca",
+      "id": 766
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 4f 7a cb",
+      "id": 767
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 48 7a 88 20 00 00 00",
+      "id": 768
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 48 7a 4c 91 02",
+      "id": 769
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 48 7a 0d 00 01 00 00",
+      "id": 770
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 ff 48 7a 4c 48 01",
+      "id": 771
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff ca 7a 88 20 00 00 00",
+      "id": 772
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 4f 7a 4c 91 02",
+      "id": 773
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, qword ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 ff 58 7a 8b 04 00 00 00",
+      "id": 774
+    },
+    {
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 ff 5f 7a 4c 51 08",
+      "id": 775
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5a ca",
+      "id": 776
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 5a cb",
+      "id": 777
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1{k2}{z}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 5a ca",
+      "id": 778
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17{k2}{z}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c ca 5a cb",
+      "id": 779
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1{k7}, xmm2",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 4f 5a ca",
+      "id": 780
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17{k7}, xmm27",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 5a cb",
+      "id": 781
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5a 48 02",
+      "id": 782
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 48 5a 4c 91 08",
+      "id": 783
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, xmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 48 5a 0d 00 01 00 00",
+      "id": 784
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, xmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 7c 48 5a 4c 48 04",
+      "id": 785
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1{k2}{z}, xmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c ca 5a 48 02",
+      "id": 786
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17{k7}, xmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 4f 5a 4c 91 08",
+      "id": 787
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, word ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 f5 7c 58 5a 4b 02",
+      "id": 788
+    },
+    {
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm17{k7}, word ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "to64",
+      "encoding": "EVEX",
+      "hex": "62 85 7c 5f 5a 4c 51 20",
+      "id": 789
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 48 5a ca",
+      "id": 790
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 48 5a cb",
+      "id": 791
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd ca 5a ca",
+      "id": 792
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k2}{z}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd ca 5a cb",
+      "id": 793
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k7}, zmm2",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 4f 5a ca",
+      "id": 794
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, zmm27",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 4f 5a cb",
+      "id": 795
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 48 5a 88 20 00 00 00",
+      "id": 796
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 48 5a 4c 91 02",
+      "id": 797
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmmword ptr [rip+256]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 48 5a 0d 00 01 00 00",
+      "id": 798
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmmword ptr [eax+ecx*2+64]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "67 62 f5 fd 48 5a 4c 48 01",
+      "id": 799
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1{k2}{z}, zmmword ptr [rax+32]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd ca 5a 88 20 00 00 00",
+      "id": 800
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, zmmword ptr [r9+r10*4+128]",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 4f 5a 4c 91 02",
+      "id": 801
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, qword ptr [rbx+4]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 f5 fd 58 5a 8b 04 00 00 00",
+      "id": 802
+    },
+    {
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm17{k7}, qword ptr [r9+r10*2+64]{1to8}",
+      "size": 512,
+      "kind": "from64",
+      "encoding": "EVEX",
+      "hex": "62 85 fd 5f 5a 4c 51 08",
+      "id": 803
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, xmm2, xmm3, 0x1",
+      "size": 128,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 08 c2 cb 01",
+      "id": 804
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k7{k3}, xmm22, xmm27, 0x5",
+      "size": 128,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 03 c2 fb 05",
+      "id": 805
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, xmm2, xmmword ptr [rax+32], 0x8",
+      "size": 128,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 08 c2 48 02 08",
+      "id": 806
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k6{k2}, xmm22, xmmword ptr [r9+r10*2+64], 0x1",
+      "size": 128,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 02 c2 74 51 04 01",
+      "id": 807
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, xmm2, 0x5",
+      "size": 128,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 08 66 ca 05",
+      "id": 808
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k7{k3}, xmm27, 0x31",
+      "size": 128,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 0b 66 fb 31",
+      "id": 809
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, xmmword ptr [rax+32], 0x5",
+      "size": 128,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 08 66 48 02 05",
+      "id": 810
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k6{k2}, xmmword ptr [r9+r10*2+64], 0x51",
+      "size": 128,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 0a 66 74 51 04 51",
+      "id": 811
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, ymm2, ymm3, 0x1",
+      "size": 256,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 28 c2 cb 01",
+      "id": 812
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k7{k3}, ymm22, ymm27, 0x5",
+      "size": 256,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 23 c2 fb 05",
+      "id": 813
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, ymm2, ymmword ptr [rax+32], 0x8",
+      "size": 256,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 28 c2 48 01 08",
+      "id": 814
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k6{k2}, ymm22, ymmword ptr [r9+r10*2+64], 0x1",
+      "size": 256,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 22 c2 74 51 02 01",
+      "id": 815
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, ymm2, 0x5",
+      "size": 256,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 28 66 ca 05",
+      "id": 816
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k7{k3}, ymm27, 0x31",
+      "size": 256,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 2b 66 fb 31",
+      "id": 817
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, ymmword ptr [rax+32], 0x5",
+      "size": 256,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 28 66 48 01 05",
+      "id": 818
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k6{k2}, ymmword ptr [r9+r10*2+64], 0x51",
+      "size": 256,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 2a 66 74 51 02 51",
+      "id": 819
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, zmm2, zmm3, 0x1",
+      "size": 512,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 48 c2 cb 01",
+      "id": 820
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k7{k3}, zmm22, zmm27, 0x5",
+      "size": 512,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 43 c2 fb 05",
+      "id": 821
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k1, zmm2, zmmword ptr [rax+32], 0x8",
+      "size": 512,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 f3 6c 48 c2 88 20 00 00 00 08",
+      "id": 822
+    },
+    {
+      "name": "vcmpph",
+      "asm": "vcmpph k6{k2}, zmm22, zmmword ptr [r9+r10*2+64], 0x1",
+      "size": 512,
+      "kind": "compare",
+      "encoding": "EVEX",
+      "hex": "62 93 4c 42 c2 74 51 01 01",
+      "id": 823
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, zmm2, 0x5",
+      "size": 512,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 48 66 ca 05",
+      "id": 824
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k7{k3}, zmm27, 0x31",
+      "size": 512,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 4b 66 fb 31",
+      "id": 825
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k1, zmmword ptr [rax+32], 0x5",
+      "size": 512,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 48 66 88 20 00 00 00 05",
+      "id": 826
+    },
+    {
+      "name": "vfpclassph",
+      "asm": "vfpclassph k6{k2}, zmmword ptr [r9+r10*2+64], 0x51",
+      "size": 512,
+      "kind": "class",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 4a 66 74 51 01 51",
+      "id": 827
+    },
+    {
+      "name": "vcmpsh",
+      "asm": "vcmpsh k1, xmm2, xmm3, 0x1",
+      "size": 128,
+      "kind": "compare_s",
+      "encoding": "EVEX",
+      "hex": "62 f3 6e 08 c2 cb 01",
+      "id": 828
+    },
+    {
+      "name": "vcmpsh",
+      "asm": "vcmpsh k7{k3}, xmm22, xmm27, 0x5",
+      "size": 128,
+      "kind": "compare_s",
+      "encoding": "EVEX",
+      "hex": "62 93 4e 03 c2 fb 05",
+      "id": 829
+    },
+    {
+      "name": "vcmpsh",
+      "asm": "vcmpsh k1, xmm2, word ptr [rax+32], 0x8",
+      "size": 128,
+      "kind": "compare_s",
+      "encoding": "EVEX",
+      "hex": "62 f3 6e 08 c2 48 10 08",
+      "id": 830
+    },
+    {
+      "name": "vcmpsh",
+      "asm": "vcmpsh k7{k3}, xmm22, word ptr [r9+r10*2+64], 0x5",
+      "size": 128,
+      "kind": "compare_s",
+      "encoding": "EVEX",
+      "hex": "62 93 4e 03 c2 7c 51 20 05",
+      "id": 831
+    },
+    {
+      "name": "vfpclasssh",
+      "asm": "vfpclasssh k1, xmm2, 0x5",
+      "size": 128,
+      "kind": "class_s",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 08 67 ca 05",
+      "id": 832
+    },
+    {
+      "name": "vfpclasssh",
+      "asm": "vfpclasssh k7{k3}, xmm27, 0x31",
+      "size": 128,
+      "kind": "class_s",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 0b 67 fb 31",
+      "id": 833
+    },
+    {
+      "name": "vfpclasssh",
+      "asm": "vfpclasssh k1, word ptr [rax+32], 0x5",
+      "size": 128,
+      "kind": "class_s",
+      "encoding": "EVEX",
+      "hex": "62 f3 7c 08 67 48 10 05",
+      "id": 834
+    },
+    {
+      "name": "vfpclasssh",
+      "asm": "vfpclasssh k7{k3}, word ptr [r9+r10*2+64], 0x31",
+      "size": 128,
+      "kind": "class_s",
+      "encoding": "EVEX",
+      "hex": "62 93 7c 0b 67 7c 51 20 31",
+      "id": 835
+    }
+  ]
+}

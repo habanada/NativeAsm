@@ -141,7 +141,9 @@ uses
 
   NativeAsm.Types,
 
-  NativeAsm.Encoder;
+  NativeAsm.Encoder,
+  NativeAsm.X86.Model,
+  NativeAsm.Evex.Encoder;
 
 
 
@@ -429,6 +431,13 @@ type
     function EmitByte(B: Byte): TAsmBuilder;
 
     function EmitBytes(const Data: array of Byte): TAsmBuilder;
+
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder; overload;
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+      Rounding: TEvexRoundingMode = erNone; SuppressExceptions: Boolean = False): TAsmBuilder; overload;
+    function Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+      Rounding: TEvexRoundingMode; SuppressExceptions: Boolean; VectorLengthHint: TEvexVectorLengthHint): TAsmBuilder; overload;
+    function Opmask(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder;
 
 
 
@@ -849,7 +858,8 @@ implementation
 uses
 
   NativeAsm.StaticEncoder,
-  NativeAsm.InstructionDB;
+  NativeAsm.InstructionDB,
+  NativeAsm.Opmask.Encoder;
 
 
 
@@ -1507,6 +1517,45 @@ begin
 
 end;
 
+
+
+function TAsmBuilder.Evex(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder;
+begin
+  Result := Evex(Mnemonic, Operands, Default(TEvexOptions));
+end;
+
+function TAsmBuilder.Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+  Rounding: TEvexRoundingMode; SuppressExceptions: Boolean): TAsmBuilder;
+begin
+  Result := Evex(Mnemonic, Operands, Options, Rounding, SuppressExceptions, evlhAuto);
+end;
+
+function TAsmBuilder.Evex(const Mnemonic: string; const Operands: array of TX86Operand; const Options: TEvexOptions;
+  Rounding: TEvexRoundingMode; SuppressExceptions: Boolean; VectorLengthHint: TEvexVectorLengthHint): TAsmBuilder;
+var
+  Code: TBytes;
+begin
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Evex cannot follow a pending instruction prefix');
+  end;
+  Code := TEvexInstructionEncoder.Encode(Mnemonic, Operands, Options, Rounding, SuppressExceptions, VectorLengthHint);
+  Result := EmitBytes(Code);
+end;
+
+function TAsmBuilder.Opmask(const Mnemonic: string; const Operands: array of TX86Operand): TAsmBuilder;
+var
+  Code: TBytes;
+begin
+  if FEncoder.PendingInstructionOptions <> 0 then
+  begin
+    FEncoder.TakePendingInstructionOptions;
+    raise EInvalidOpException.Create('Opmask cannot follow a pending instruction prefix');
+  end;
+  Code := TOpmaskInstructionEncoder.Encode(Mnemonic, Operands);
+  Result := EmitBytes(Code);
+end;
 
 
 // ---------------------------------------------------------------------------

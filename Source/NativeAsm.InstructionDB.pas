@@ -283,7 +283,10 @@ const
   DB_EF_EVEX_U          = $00000040;
   DB_EF_APX_LEGACY      = $00000080;
   DB_EF_APX_VEX         = $00000100;
-  DB_EF_ALL             = $000001FF;
+  DB_EF_EVEX_RC_SHIFT   = 9;
+  DB_EF_EVEX_RC_MASK    = $00000600;
+  DB_EF_EVEX_SAE        = $00000800;
+  DB_EF_ALL             = $00000FFF;
 
 type
   /// <summary>
@@ -499,6 +502,19 @@ begin
   ApxLegacy := HasFlag(DB_EF_APX_LEGACY);
   ApxVex := HasFlag(DB_EF_APX_VEX);
   if ApxLegacy and ApxVex then raise EInvalidOpException.Create('APX legacy and APX-promoted VEX modes are mutually exclusive');
+  if HasFlag(DB_EF_EVEX_RC) then
+  begin
+    if (Family <> dbefEvex) or ApxLegacy or ApxVex or (VectorLength <> dbvl512) or not HasFlag(DB_EF_EVEX_B) then
+      raise EInvalidOpException.Create('Embedded rounding requires vector EVEX.512 with EVEX.b');
+  end
+  else if (Flags and DB_EF_EVEX_RC_MASK) <> 0 then
+    raise EInvalidOpException.Create('Rounding control bits require embedded rounding');
+
+  if HasFlag(DB_EF_EVEX_SAE) then
+  begin
+    if (Family <> dbefEvex) or ApxLegacy or ApxVex or (VectorLength <> dbvl512) or not HasFlag(DB_EF_EVEX_B) or HasFlag(DB_EF_EVEX_RC) then
+      raise EInvalidOpException.Create('Standalone SAE requires vector EVEX.512 with EVEX.b and without rounding control');
+  end;
 
   case Family of
     dbefLegacy:

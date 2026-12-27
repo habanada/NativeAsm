@@ -30,6 +30,7 @@ AVX_DB = SRC / "NativeAsm.Avx.Db.pas"
 AVX_GEN = SRC / "NativeAsm.Avx.Db.Generated.pas"
 PACKAGE = ROOT / "NativeAsm.dpk"
 PACKAGE_PROJECT = ROOT / "NativeAsm.dproj"
+GROUP_PROJECT = ROOT / "NativeAsm.groupproj"
 JITALLOC = SRC / "NativeAsm.JitAlloc.pas"
 EXTENSIONS = SRC / "NativeAsm.Extensions.pas"
 
@@ -40,6 +41,14 @@ def require(cond: bool, msg: str) -> None:
 
 
 def main() -> int:
+    for directory in (SRC, ROOT / "Tests"):
+        for path in directory.rglob("*"):
+            if path.suffix.lower() not in (".pas", ".inc", ".dpr", ".dpk"):
+                continue
+            for number, line in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+                require(len(line) <= 1023,
+                        f"{path.relative_to(ROOT)}:{number} exceeds the Delphi line length limit")
+
     subprocess.run([sys.executable, str(ROOT / "Tools" / "verify_instruction_db.py")],
                    check=True, cwd=ROOT)
 
@@ -66,6 +75,7 @@ def main() -> int:
     avx_gen = AVX_GEN.read_text(encoding="utf-8")
     package = PACKAGE.read_text(encoding="utf-8-sig")
     package_project = PACKAGE_PROJECT.read_text(encoding="utf-8-sig")
+    group_project = GROUP_PROJECT.read_text(encoding="utf-8-sig")
     jitalloc = JITALLOC.read_text(encoding="utf-8")
     extensions = EXTENSIONS.read_text(encoding="utf-8")
 
@@ -143,9 +153,9 @@ def main() -> int:
     require("NativeAsm.CpuFeatures" in bmi_cpu and "TCpuFeatures.QueryBmi" in bmi_cpu and
             "System.GetCPUID" not in bmi_cpu,
             "BMI CPU compatibility facade still contains independent detection logic")
-    require("TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData)" in disasm and
-            "NativeAsm.Simd.Db" in disasm and "NativeAsm.Avx.Db" in disasm and "NativeAsm.Bmi.Db" in disasm,
-            "Disassembler is not unified across Core/SIMD/BMI/AVX databases")
+    require("TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData, ddbEvex, ddbDecodeOnly, ddbOpmask)" in disasm and
+            "NativeAsm.Simd.Db" in disasm and "NativeAsm.Avx.Db" in disasm and "NativeAsm.Bmi.Db" in disasm and "NativeAsm.Evex.Db" in disasm and "NativeAsm.Opmask.Db" in disasm,
+            "Disassembler is not unified across Core/SIMD/BMI/AVX/EVEX/Opmask databases")
     require("ImmediateOperandIdx2" in disasm and "ImmediateBytes2" in disasm and
             "DecodeVex" in disasm and "AvxVsibIndexPrefix" in disasm and
             "ncNativeMultiByteNop" in disasm,
@@ -176,9 +186,18 @@ def main() -> int:
             "PatchCode" in jitalloc and "RollbackInstalledAllocation" in jitalloc and
             "FlushInstructionCache" in jitalloc,
             "TExecutableCode is not wired to transactional JIT allocator semantics")
-    for unit_name in ("NativeAsm.Avx.Db", "NativeAsm.Avx.Db.Generated", "NativeAsm.Bmi.Db", "NativeAsm.Bmi.Db.Generated"):
-        require(unit_name in package and unit_name in package_project,
-                f"runtime package is missing disassembler database dependency: {unit_name}")
+    source_units = sorted(p.stem for p in SRC.glob("*.pas"))
+    package_units = re.findall(r"^\s*(NativeAsm(?:\.[A-Za-z0-9_]+)+)\s+in\s+'Source\\[^']+\.pas'", package, re.M)
+    project_units = re.findall(r'<DCCReference Include="Source\\([^"<>]+)\.pas"\s*/>', package_project)
+    require(sorted(package_units) == source_units and len(package_units) == len(set(package_units)),
+            "runtime package unit list does not exactly match Source/*.pas")
+    require(sorted(project_units) == source_units and len(project_units) == len(set(project_units)),
+            "runtime package project unit list does not exactly match Source/*.pas")
+    require(group_project.count('<Projects Include="NativeAsm.dproj">') == 1 and
+            '<MSBuild Projects="NativeAsm.dproj"/>' in group_project and
+            '<MSBuild Projects="NativeAsm.dproj" Targets="Clean"/>' in group_project and
+            '<MSBuild Projects="NativeAsm.dproj" Targets="Make"/>' in group_project,
+            "runtime group project does not reference NativeAsm.dproj consistently")
 
     test = (ROOT / "Tests" / "StaticDbRegression.dpr").read_text(encoding="utf-8")
     for case in ("mov rax,rbx", "add rax,1", "adc rax,rdx", "sbb r9,r10", "mul r8",

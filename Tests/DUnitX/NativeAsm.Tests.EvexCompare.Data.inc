@@ -1,0 +1,9 @@
+  CompareNames: array[0..13] of string = ('vcmpps', 'vcmppd', 'vpcmpd', 'vpcmpq', 'vpcmpud', 'vpcmpuq', 'vpcmpeqd', 'vpcmpeqq', 'vpcmpgtd', 'vpcmpgtq', 'vptestmd', 'vptestmq', 'vptestnmd', 'vptestnmq');
+  CompareMnemonicIds: array[0..13] of Integer = (150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163);
+  CompareFirstForms: array[0..13] of Integer = (1260, 1269, 1278, 1287, 1296, 1305, 1314, 1323, 1332, 1341, 1350, 1359, 1368, 1377);
+  CompareHasImmediate: array[0..13] of Boolean = (True, True, True, True, True, True, False, False, False, False, False, False, False, False);
+  CompareElementBits: array[0..13] of Integer = (32, 64, 32, 64, 32, 64, 32, 64, 32, 64, 32, 64, 32, 64);
+  CompareSupportsSae: array[0..13] of Boolean = (True, True, False, False, False, False, False, False, False, False, False, False, False, False);
+  CompareWidths: array[0..2] of TX86RegisterWidth = (xrw128, xrw256, xrw512);
+  CompareLengths: array[0..2] of TDbVectorLength = (dbvl128, dbvl256, dbvl512);
+  CompareSizes: array[0..2] of TX86MemorySize = (xms128, xms256, xms512);

@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "min_sae_mem",
+      "asm": "vminps zmm1{k1}, zmm2, zmmword ptr [rax], {sae}"
+    },
+    {
+      "name": "minpd_sae_broadcast",
+      "asm": "vminpd zmm1{k1}, zmm2, qword ptr [rax]{1to8}, {sae}"
+    },
+    {
+      "name": "max_sae_mem",
+      "asm": "vmaxps zmm1{k1}, zmm2, zmmword ptr [rax], {sae}"
+    },
+    {
+      "name": "maxpd_sae_broadcast",
+      "asm": "vmaxpd zmm1{k1}, zmm2, qword ptr [rax]{1to8}, {sae}"
+    },
+    {
+      "name": "min_er",
+      "asm": "vminps zmm1{k1}, zmm2, zmm3, {rn-sae}"
+    },
+    {
+      "name": "max_er",
+      "asm": "vmaxpd zmm1{k1}, zmm2, zmm3, {rd-sae}"
+    },
+    {
+      "name": "cvtps_er",
+      "asm": "vcvtps2pd zmm1{k1}, ymm2, {ru-sae}"
+    },
+    {
+      "name": "cvtdq_sae",
+      "asm": "vcvtdq2pd zmm1{k1}, ymm2, {sae}"
+    },
+    {
+      "name": "cvtdq_er",
+      "asm": "vcvtdq2pd zmm1{k1}, ymm2, {rn-sae}"
+    },
+    {
+      "name": "cvtps_sae_mem",
+      "asm": "vcvtps2pd zmm1{k1}, ymmword ptr [rax], {sae}"
+    },
+    {
+      "name": "cvtps_sae_broadcast",
+      "asm": "vcvtps2pd zmm1{k1}, dword ptr [rax]{1to8}, {sae}"
+    },
+    {
+      "name": "cvtps_wrong_reg512",
+      "asm": "vcvtps2pd zmm1{k1}, zmm2"
+    },
+    {
+      "name": "cvtdq_wrong_reg256",
+      "asm": "vcvtdq2pd ymm1{k1}, ymm2"
+    },
+    {
+      "name": "cvtps_wrong_mem512",
+      "asm": "vcvtps2pd zmm1{k1}, zmmword ptr [rax]"
+    },
+    {
+      "name": "cvtps_wrong_mem128",
+      "asm": "vcvtps2pd xmm1{k1}, xmmword ptr [rax]"
+    },
+    {
+      "name": "cvtdq_wrong_bcast",
+      "asm": "vcvtdq2pd zmm1{k1}, dword ptr [rax]{1to16}"
+    },
+    {
+      "name": "cvtps_wrong_bcast_element",
+      "asm": "vcvtps2pd zmm1{k1}, qword ptr [rax]{1to8}"
+    },
+    {
+      "name": "cvtps_three_operands",
+      "asm": "vcvtps2pd zmm1{k1}, zmm2, ymm3"
+    },
+    {
+      "name": "cvtps_memory_dest",
+      "asm": "vcvtps2pd ymmword ptr [rax]{k1}, ymm2"
+    },
+    {
+      "name": "cvtps_vsib",
+      "asm": "vcvtps2pd zmm1{k1}, ymmword ptr [rax+ymm2*4]",
+      "accepted_aliases": {
+        "clang": "62f17c495a0c90"
+      }
+    },
+    {
+      "name": "min_sae_zero_without_mask",
+      "asm": "vminps zmm1{z}, zmm2, zmm3, {sae}",
+      "accepted_aliases": {
+        "clang": "62f16c185dcb"
+      }
+    },
+    {
+      "name": "cvtps_zero_without_mask",
+      "asm": "vcvtps2pd zmm1{z}, ymm2",
+      "accepted_aliases": {
+        "clang": "62f17c485aca"
+      }
+    },
+    {
+      "name": "min_mask_k0",
+      "asm": "vminps zmm1{k0}, zmm2, zmm3, {sae}"
+    },
+    {
+      "name": "cvtps_sae_mask_k0",
+      "asm": "vcvtps2pd zmm1{k0}, ymm2, {sae}"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpsllw_bad_imm_high",
+      "asm": "{evex} vpsllw zmm1{k2}, zmm3, 256"
+    },
+    {
+      "name": "vpsllw_bad_imm_low",
+      "asm": "{evex} vpsllw zmm1{k2}, zmm3, -129"
+    },
+    {
+      "name": "vpsllw_missing_imm",
+      "asm": "{evex} vpsllw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsllw_gpr",
+      "asm": "{evex} vpsllw zmm1{k2}, rax, 7"
+    },
+    {
+      "name": "vpsllw_broadcast",
+      "asm": "{evex} vpsllw zmm1{k2}, word ptr [rax]{1to32}, 7"
+    },
+    {
+      "name": "vpsllw_sae",
+      "asm": "{evex} vpsllw zmm1{k2}, zmm3, {sae}, 7"
+    },
+    {
+      "name": "vpsllw_er",
+      "asm": "{evex} vpsllw zmm1{k2}, zmm3, {rn-sae}, 7"
+    },
+    {
+      "name": "vpsllw_wrong_rm",
+      "asm": "{evex} vpsllw zmm1{k2}, ymm3, 7"
+    },
+    {
+      "name": "vpsllw_wrong_mem",
+      "asm": "{evex} vpsllw zmm1{k2}, xmmword ptr [rax], 7"
+    },
+    {
+      "name": "vpsrlw_bad_imm_high",
+      "asm": "{evex} vpsrlw zmm1{k2}, zmm3, 256"
+    },
+    {
+      "name": "vpsrlw_bad_imm_low",
+      "asm": "{evex} vpsrlw zmm1{k2}, zmm3, -129"
+    },
+    {
+      "name": "vpsrlw_missing_imm",
+      "asm": "{evex} vpsrlw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsrlw_gpr",
+      "asm": "{evex} vpsrlw zmm1{k2}, rax, 7"
+    },
+    {
+      "name": "vpsrlw_broadcast",
+      "asm": "{evex} vpsrlw zmm1{k2}, word ptr [rax]{1to32}, 7"
+    },
+    {
+      "name": "vpsrlw_sae",
+      "asm": "{evex} vpsrlw zmm1{k2}, zmm3, {sae}, 7"
+    },
+    {
+      "name": "vpsrlw_er",
+      "asm": "{evex} vpsrlw zmm1{k2}, zmm3, {rn-sae}, 7"
+    },
+    {
+      "name": "vpsrlw_wrong_rm",
+      "asm": "{evex} vpsrlw zmm1{k2}, ymm3, 7"
+    },
+    {
+      "name": "vpsrlw_wrong_mem",
+      "asm": "{evex} vpsrlw zmm1{k2}, xmmword ptr [rax], 7"
+    },
+    {
+      "name": "vpsraw_bad_imm_high",
+      "asm": "{evex} vpsraw zmm1{k2}, zmm3, 256"
+    },
+    {
+      "name": "vpsraw_bad_imm_low",
+      "asm": "{evex} vpsraw zmm1{k2}, zmm3, -129"
+    },
+    {
+      "name": "vpsraw_missing_imm",
+      "asm": "{evex} vpsraw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsraw_gpr",
+      "asm": "{evex} vpsraw zmm1{k2}, rax, 7"
+    },
+    {
+      "name": "vpsraw_broadcast",
+      "asm": "{evex} vpsraw zmm1{k2}, word ptr [rax]{1to32}, 7"
+    },
+    {
+      "name": "vpsraw_sae",
+      "asm": "{evex} vpsraw zmm1{k2}, zmm3, {sae}, 7"
+    },
+    {
+      "name": "vpsraw_er",
+      "asm": "{evex} vpsraw zmm1{k2}, zmm3, {rn-sae}, 7"
+    },
+    {
+      "name": "vpsraw_wrong_rm",
+      "asm": "{evex} vpsraw zmm1{k2}, ymm3, 7"
+    },
+    {
+      "name": "vpsraw_wrong_mem",
+      "asm": "{evex} vpsraw zmm1{k2}, xmmword ptr [rax], 7"
+    },
+    {
+      "name": "vpsllvw_gpr",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, rax"
+    },
+    {
+      "name": "vpsllvw_missing_source",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsllvw_broadcast",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpsllvw_sae",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, zmm4, {sae}"
+    },
+    {
+      "name": "vpsllvw_er",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, zmm4, {rn-sae}"
+    },
+    {
+      "name": "vpsllvw_wrong_left",
+      "asm": "{evex} vpsllvw zmm1{k2}, ymm3, zmm4"
+    },
+    {
+      "name": "vpsllvw_wrong_right",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, ymm4"
+    },
+    {
+      "name": "vpsllvw_wrong_mem",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpsllvw_imm_instead",
+      "asm": "{evex} vpsllvw zmm1{k2}, zmm3, 7"
+    },
+    {
+      "name": "vpsrlvw_gpr",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, rax"
+    },
+    {
+      "name": "vpsrlvw_missing_source",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsrlvw_broadcast",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpsrlvw_sae",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, zmm4, {sae}"
+    },
+    {
+      "name": "vpsrlvw_er",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, zmm4, {rn-sae}"
+    },
+    {
+      "name": "vpsrlvw_wrong_left",
+      "asm": "{evex} vpsrlvw zmm1{k2}, ymm3, zmm4"
+    },
+    {
+      "name": "vpsrlvw_wrong_right",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, ymm4"
+    },
+    {
+      "name": "vpsrlvw_wrong_mem",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpsrlvw_imm_instead",
+      "asm": "{evex} vpsrlvw zmm1{k2}, zmm3, 7"
+    },
+    {
+      "name": "vpsravw_gpr",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, rax"
+    },
+    {
+      "name": "vpsravw_missing_source",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3"
+    },
+    {
+      "name": "vpsravw_broadcast",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpsravw_sae",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, zmm4, {sae}"
+    },
+    {
+      "name": "vpsravw_er",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, zmm4, {rn-sae}"
+    },
+    {
+      "name": "vpsravw_wrong_left",
+      "asm": "{evex} vpsravw zmm1{k2}, ymm3, zmm4"
+    },
+    {
+      "name": "vpsravw_wrong_right",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, ymm4"
+    },
+    {
+      "name": "vpsravw_wrong_mem",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, xmmword ptr [rax]"
+    },
+    {
+      "name": "vpsravw_imm_instead",
+      "asm": "{evex} vpsravw zmm1{k2}, zmm3, 7"
+    }
+  ]
+}

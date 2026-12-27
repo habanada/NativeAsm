@@ -1,0 +1,2241 @@
+{
+  "version": 1,
+  "mode": "x86-32",
+  "cases": [
+    {
+      "id": 0,
+      "hex": "0f ba c0 01",
+      "reason": "bit_group_reserved"
+    },
+    {
+      "id": 1,
+      "hex": "8f c8",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 2,
+      "hex": "c6 c8 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 3,
+      "hex": "c7 c8 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 4,
+      "hex": "0f ba c8 01",
+      "reason": "bit_group_reserved"
+    },
+    {
+      "id": 5,
+      "hex": "8f d0",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 6,
+      "hex": "c6 d0 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 7,
+      "hex": "c7 d0 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 8,
+      "hex": "0f ba d0 01",
+      "reason": "bit_group_reserved"
+    },
+    {
+      "id": 9,
+      "hex": "fe d0",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 10,
+      "hex": "8f d8",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 11,
+      "hex": "c6 d8 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 12,
+      "hex": "c7 d8 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 13,
+      "hex": "0f ba d8 01",
+      "reason": "bit_group_reserved"
+    },
+    {
+      "id": 14,
+      "hex": "fe d8",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 15,
+      "hex": "ff d8",
+      "reason": "ff_invalid_reg"
+    },
+    {
+      "id": 16,
+      "hex": "8f e0",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 17,
+      "hex": "c6 e0 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 18,
+      "hex": "c7 e0 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 19,
+      "hex": "fe e0",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 20,
+      "hex": "8f e8",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 21,
+      "hex": "c6 e8 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 22,
+      "hex": "c7 e8 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 23,
+      "hex": "fe e8",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 24,
+      "hex": "ff e8",
+      "reason": "ff_invalid_reg"
+    },
+    {
+      "id": 25,
+      "hex": "8f f0",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 26,
+      "hex": "c6 f0 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 27,
+      "hex": "c7 f0 00 00 00 00",
+      "reason": "mov_group_reserved"
+    },
+    {
+      "id": 28,
+      "hex": "fe f0",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 29,
+      "hex": "8f f8",
+      "reason": "pop_group_reserved"
+    },
+    {
+      "id": 30,
+      "hex": "fe f8",
+      "reason": "fe_group_reserved"
+    },
+    {
+      "id": 31,
+      "hex": "ff f8",
+      "reason": "ff_invalid_reg"
+    },
+    {
+      "id": 32,
+      "hex": "62 c0",
+      "reason": "bound_register"
+    },
+    {
+      "id": 33,
+      "hex": "c4 c0",
+      "reason": "les_register"
+    },
+    {
+      "id": 34,
+      "hex": "c5 c0",
+      "reason": "lds_register"
+    },
+    {
+      "id": 35,
+      "hex": "62 c1",
+      "reason": "bound_register"
+    },
+    {
+      "id": 36,
+      "hex": "c4 c1",
+      "reason": "les_register"
+    },
+    {
+      "id": 37,
+      "hex": "c5 c1",
+      "reason": "lds_register"
+    },
+    {
+      "id": 38,
+      "hex": "62 c2",
+      "reason": "bound_register"
+    },
+    {
+      "id": 39,
+      "hex": "c4 c2",
+      "reason": "les_register"
+    },
+    {
+      "id": 40,
+      "hex": "c5 c2",
+      "reason": "lds_register"
+    },
+    {
+      "id": 41,
+      "hex": "62 c3",
+      "reason": "bound_register"
+    },
+    {
+      "id": 42,
+      "hex": "c4 c3",
+      "reason": "les_register"
+    },
+    {
+      "id": 43,
+      "hex": "c5 c3",
+      "reason": "lds_register"
+    },
+    {
+      "id": 44,
+      "hex": "62 c4",
+      "reason": "bound_register"
+    },
+    {
+      "id": 45,
+      "hex": "c4 c4",
+      "reason": "les_register"
+    },
+    {
+      "id": 46,
+      "hex": "c5 c4",
+      "reason": "lds_register"
+    },
+    {
+      "id": 47,
+      "hex": "62 c5",
+      "reason": "bound_register"
+    },
+    {
+      "id": 48,
+      "hex": "c4 c5",
+      "reason": "les_register"
+    },
+    {
+      "id": 49,
+      "hex": "c5 c5",
+      "reason": "lds_register"
+    },
+    {
+      "id": 50,
+      "hex": "62 c6",
+      "reason": "bound_register"
+    },
+    {
+      "id": 51,
+      "hex": "c4 c6",
+      "reason": "les_register"
+    },
+    {
+      "id": 52,
+      "hex": "c5 c6",
+      "reason": "lds_register"
+    },
+    {
+      "id": 53,
+      "hex": "62 c7",
+      "reason": "bound_register"
+    },
+    {
+      "id": 54,
+      "hex": "c4 c7",
+      "reason": "les_register"
+    },
+    {
+      "id": 55,
+      "hex": "c5 c7",
+      "reason": "lds_register"
+    },
+    {
+      "id": 56,
+      "hex": "62 c8",
+      "reason": "bound_register"
+    },
+    {
+      "id": 57,
+      "hex": "c4 c8",
+      "reason": "les_register"
+    },
+    {
+      "id": 58,
+      "hex": "c5 c8",
+      "reason": "lds_register"
+    },
+    {
+      "id": 59,
+      "hex": "8e c8",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 60,
+      "hex": "62 c9",
+      "reason": "bound_register"
+    },
+    {
+      "id": 61,
+      "hex": "c4 c9",
+      "reason": "les_register"
+    },
+    {
+      "id": 62,
+      "hex": "c5 c9",
+      "reason": "lds_register"
+    },
+    {
+      "id": 63,
+      "hex": "8e c9",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 64,
+      "hex": "62 ca",
+      "reason": "bound_register"
+    },
+    {
+      "id": 65,
+      "hex": "c4 ca",
+      "reason": "les_register"
+    },
+    {
+      "id": 66,
+      "hex": "c5 ca",
+      "reason": "lds_register"
+    },
+    {
+      "id": 67,
+      "hex": "8e ca",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 68,
+      "hex": "62 cb",
+      "reason": "bound_register"
+    },
+    {
+      "id": 69,
+      "hex": "c4 cb",
+      "reason": "les_register"
+    },
+    {
+      "id": 70,
+      "hex": "c5 cb",
+      "reason": "lds_register"
+    },
+    {
+      "id": 71,
+      "hex": "8e cb",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 72,
+      "hex": "62 cc",
+      "reason": "bound_register"
+    },
+    {
+      "id": 73,
+      "hex": "c4 cc",
+      "reason": "les_register"
+    },
+    {
+      "id": 74,
+      "hex": "c5 cc",
+      "reason": "lds_register"
+    },
+    {
+      "id": 75,
+      "hex": "8e cc",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 76,
+      "hex": "62 cd",
+      "reason": "bound_register"
+    },
+    {
+      "id": 77,
+      "hex": "c4 cd",
+      "reason": "les_register"
+    },
+    {
+      "id": 78,
+      "hex": "c5 cd",
+      "reason": "lds_register"
+    },
+    {
+      "id": 79,
+      "hex": "8e cd",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 80,
+      "hex": "62 ce",
+      "reason": "bound_register"
+    },
+    {
+      "id": 81,
+      "hex": "c4 ce",
+      "reason": "les_register"
+    },
+    {
+      "id": 82,
+      "hex": "c5 ce",
+      "reason": "lds_register"
+    },
+    {
+      "id": 83,
+      "hex": "8e ce",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 84,
+      "hex": "62 cf",
+      "reason": "bound_register"
+    },
+    {
+      "id": 85,
+      "hex": "c4 cf",
+      "reason": "les_register"
+    },
+    {
+      "id": 86,
+      "hex": "c5 cf",
+      "reason": "lds_register"
+    },
+    {
+      "id": 87,
+      "hex": "8e cf",
+      "reason": "mov_cs_invalid"
+    },
+    {
+      "id": 88,
+      "hex": "62 d0",
+      "reason": "bound_register"
+    },
+    {
+      "id": 89,
+      "hex": "c4 d0",
+      "reason": "les_register"
+    },
+    {
+      "id": 90,
+      "hex": "c5 d0",
+      "reason": "lds_register"
+    },
+    {
+      "id": 91,
+      "hex": "62 d1",
+      "reason": "bound_register"
+    },
+    {
+      "id": 92,
+      "hex": "c4 d1",
+      "reason": "les_register"
+    },
+    {
+      "id": 93,
+      "hex": "c5 d1",
+      "reason": "lds_register"
+    },
+    {
+      "id": 94,
+      "hex": "62 d2",
+      "reason": "bound_register"
+    },
+    {
+      "id": 95,
+      "hex": "c4 d2",
+      "reason": "les_register"
+    },
+    {
+      "id": 96,
+      "hex": "c5 d2",
+      "reason": "lds_register"
+    },
+    {
+      "id": 97,
+      "hex": "62 d3",
+      "reason": "bound_register"
+    },
+    {
+      "id": 98,
+      "hex": "c4 d3",
+      "reason": "les_register"
+    },
+    {
+      "id": 99,
+      "hex": "c5 d3",
+      "reason": "lds_register"
+    },
+    {
+      "id": 100,
+      "hex": "62 d4",
+      "reason": "bound_register"
+    },
+    {
+      "id": 101,
+      "hex": "c4 d4",
+      "reason": "les_register"
+    },
+    {
+      "id": 102,
+      "hex": "c5 d4",
+      "reason": "lds_register"
+    },
+    {
+      "id": 103,
+      "hex": "62 d5",
+      "reason": "bound_register"
+    },
+    {
+      "id": 104,
+      "hex": "c4 d5",
+      "reason": "les_register"
+    },
+    {
+      "id": 105,
+      "hex": "c5 d5",
+      "reason": "lds_register"
+    },
+    {
+      "id": 106,
+      "hex": "62 d6",
+      "reason": "bound_register"
+    },
+    {
+      "id": 107,
+      "hex": "c4 d6",
+      "reason": "les_register"
+    },
+    {
+      "id": 108,
+      "hex": "c5 d6",
+      "reason": "lds_register"
+    },
+    {
+      "id": 109,
+      "hex": "62 d7",
+      "reason": "bound_register"
+    },
+    {
+      "id": 110,
+      "hex": "c4 d7",
+      "reason": "les_register"
+    },
+    {
+      "id": 111,
+      "hex": "c5 d7",
+      "reason": "lds_register"
+    },
+    {
+      "id": 112,
+      "hex": "62 d8",
+      "reason": "bound_register"
+    },
+    {
+      "id": 113,
+      "hex": "c4 d8",
+      "reason": "les_register"
+    },
+    {
+      "id": 114,
+      "hex": "c5 d8",
+      "reason": "lds_register"
+    },
+    {
+      "id": 115,
+      "hex": "62 d9",
+      "reason": "bound_register"
+    },
+    {
+      "id": 116,
+      "hex": "c4 d9",
+      "reason": "les_register"
+    },
+    {
+      "id": 117,
+      "hex": "c5 d9",
+      "reason": "lds_register"
+    },
+    {
+      "id": 118,
+      "hex": "62 da",
+      "reason": "bound_register"
+    },
+    {
+      "id": 119,
+      "hex": "c4 da",
+      "reason": "les_register"
+    },
+    {
+      "id": 120,
+      "hex": "c5 da",
+      "reason": "lds_register"
+    },
+    {
+      "id": 121,
+      "hex": "62 db",
+      "reason": "bound_register"
+    },
+    {
+      "id": 122,
+      "hex": "c4 db",
+      "reason": "les_register"
+    },
+    {
+      "id": 123,
+      "hex": "c5 db",
+      "reason": "lds_register"
+    },
+    {
+      "id": 124,
+      "hex": "62 dc",
+      "reason": "bound_register"
+    },
+    {
+      "id": 125,
+      "hex": "c4 dc",
+      "reason": "les_register"
+    },
+    {
+      "id": 126,
+      "hex": "c5 dc",
+      "reason": "lds_register"
+    },
+    {
+      "id": 127,
+      "hex": "62 dd",
+      "reason": "bound_register"
+    },
+    {
+      "id": 128,
+      "hex": "c4 dd",
+      "reason": "les_register"
+    },
+    {
+      "id": 129,
+      "hex": "c5 dd",
+      "reason": "lds_register"
+    },
+    {
+      "id": 130,
+      "hex": "62 de",
+      "reason": "bound_register"
+    },
+    {
+      "id": 131,
+      "hex": "c4 de",
+      "reason": "les_register"
+    },
+    {
+      "id": 132,
+      "hex": "c5 de",
+      "reason": "lds_register"
+    },
+    {
+      "id": 133,
+      "hex": "62 df",
+      "reason": "bound_register"
+    },
+    {
+      "id": 134,
+      "hex": "c4 df",
+      "reason": "les_register"
+    },
+    {
+      "id": 135,
+      "hex": "c5 df",
+      "reason": "lds_register"
+    },
+    {
+      "id": 136,
+      "hex": "62 e0",
+      "reason": "bound_register"
+    },
+    {
+      "id": 137,
+      "hex": "c4 e0",
+      "reason": "les_register"
+    },
+    {
+      "id": 138,
+      "hex": "c5 e0",
+      "reason": "lds_register"
+    },
+    {
+      "id": 139,
+      "hex": "62 e1",
+      "reason": "bound_register"
+    },
+    {
+      "id": 140,
+      "hex": "c4 e1",
+      "reason": "les_register"
+    },
+    {
+      "id": 141,
+      "hex": "c5 e1",
+      "reason": "lds_register"
+    },
+    {
+      "id": 142,
+      "hex": "62 e2",
+      "reason": "bound_register"
+    },
+    {
+      "id": 143,
+      "hex": "c4 e2",
+      "reason": "les_register"
+    },
+    {
+      "id": 144,
+      "hex": "c5 e2",
+      "reason": "lds_register"
+    },
+    {
+      "id": 145,
+      "hex": "62 e3",
+      "reason": "bound_register"
+    },
+    {
+      "id": 146,
+      "hex": "c4 e3",
+      "reason": "les_register"
+    },
+    {
+      "id": 147,
+      "hex": "c5 e3",
+      "reason": "lds_register"
+    },
+    {
+      "id": 148,
+      "hex": "62 e4",
+      "reason": "bound_register"
+    },
+    {
+      "id": 149,
+      "hex": "c4 e4",
+      "reason": "les_register"
+    },
+    {
+      "id": 150,
+      "hex": "c5 e4",
+      "reason": "lds_register"
+    },
+    {
+      "id": 151,
+      "hex": "62 e5",
+      "reason": "bound_register"
+    },
+    {
+      "id": 152,
+      "hex": "c4 e5",
+      "reason": "les_register"
+    },
+    {
+      "id": 153,
+      "hex": "c5 e5",
+      "reason": "lds_register"
+    },
+    {
+      "id": 154,
+      "hex": "62 e6",
+      "reason": "bound_register"
+    },
+    {
+      "id": 155,
+      "hex": "c4 e6",
+      "reason": "les_register"
+    },
+    {
+      "id": 156,
+      "hex": "c5 e6",
+      "reason": "lds_register"
+    },
+    {
+      "id": 157,
+      "hex": "62 e7",
+      "reason": "bound_register"
+    },
+    {
+      "id": 158,
+      "hex": "c4 e7",
+      "reason": "les_register"
+    },
+    {
+      "id": 159,
+      "hex": "c5 e7",
+      "reason": "lds_register"
+    },
+    {
+      "id": 160,
+      "hex": "62 e8",
+      "reason": "bound_register"
+    },
+    {
+      "id": 161,
+      "hex": "c4 e8",
+      "reason": "les_register"
+    },
+    {
+      "id": 162,
+      "hex": "c5 e8",
+      "reason": "lds_register"
+    },
+    {
+      "id": 163,
+      "hex": "62 e9",
+      "reason": "bound_register"
+    },
+    {
+      "id": 164,
+      "hex": "c4 e9",
+      "reason": "les_register"
+    },
+    {
+      "id": 165,
+      "hex": "c5 e9",
+      "reason": "lds_register"
+    },
+    {
+      "id": 166,
+      "hex": "62 ea",
+      "reason": "bound_register"
+    },
+    {
+      "id": 167,
+      "hex": "c4 ea",
+      "reason": "les_register"
+    },
+    {
+      "id": 168,
+      "hex": "c5 ea",
+      "reason": "lds_register"
+    },
+    {
+      "id": 169,
+      "hex": "62 eb",
+      "reason": "bound_register"
+    },
+    {
+      "id": 170,
+      "hex": "c4 eb",
+      "reason": "les_register"
+    },
+    {
+      "id": 171,
+      "hex": "c5 eb",
+      "reason": "lds_register"
+    },
+    {
+      "id": 172,
+      "hex": "62 ec",
+      "reason": "bound_register"
+    },
+    {
+      "id": 173,
+      "hex": "c4 ec",
+      "reason": "les_register"
+    },
+    {
+      "id": 174,
+      "hex": "c5 ec",
+      "reason": "lds_register"
+    },
+    {
+      "id": 175,
+      "hex": "62 ed",
+      "reason": "bound_register"
+    },
+    {
+      "id": 176,
+      "hex": "c4 ed",
+      "reason": "les_register"
+    },
+    {
+      "id": 177,
+      "hex": "c5 ed",
+      "reason": "lds_register"
+    },
+    {
+      "id": 178,
+      "hex": "62 ee",
+      "reason": "bound_register"
+    },
+    {
+      "id": 179,
+      "hex": "c4 ee",
+      "reason": "les_register"
+    },
+    {
+      "id": 180,
+      "hex": "c5 ee",
+      "reason": "lds_register"
+    },
+    {
+      "id": 181,
+      "hex": "62 ef",
+      "reason": "bound_register"
+    },
+    {
+      "id": 182,
+      "hex": "c4 ef",
+      "reason": "les_register"
+    },
+    {
+      "id": 183,
+      "hex": "c5 ef",
+      "reason": "lds_register"
+    },
+    {
+      "id": 184,
+      "hex": "62 f0",
+      "reason": "bound_register"
+    },
+    {
+      "id": 185,
+      "hex": "c4 f0",
+      "reason": "les_register"
+    },
+    {
+      "id": 186,
+      "hex": "c5 f0",
+      "reason": "lds_register"
+    },
+    {
+      "id": 187,
+      "hex": "62 f1",
+      "reason": "bound_register"
+    },
+    {
+      "id": 188,
+      "hex": "c4 f1",
+      "reason": "les_register"
+    },
+    {
+      "id": 189,
+      "hex": "c5 f1",
+      "reason": "lds_register"
+    },
+    {
+      "id": 190,
+      "hex": "62 f2",
+      "reason": "bound_register"
+    },
+    {
+      "id": 191,
+      "hex": "c4 f2",
+      "reason": "les_register"
+    },
+    {
+      "id": 192,
+      "hex": "c5 f2",
+      "reason": "lds_register"
+    },
+    {
+      "id": 193,
+      "hex": "62 f3",
+      "reason": "bound_register"
+    },
+    {
+      "id": 194,
+      "hex": "c4 f3",
+      "reason": "les_register"
+    },
+    {
+      "id": 195,
+      "hex": "c5 f3",
+      "reason": "lds_register"
+    },
+    {
+      "id": 196,
+      "hex": "62 f4",
+      "reason": "bound_register"
+    },
+    {
+      "id": 197,
+      "hex": "c4 f4",
+      "reason": "les_register"
+    },
+    {
+      "id": 198,
+      "hex": "c5 f4",
+      "reason": "lds_register"
+    },
+    {
+      "id": 199,
+      "hex": "62 f5",
+      "reason": "bound_register"
+    },
+    {
+      "id": 200,
+      "hex": "c4 f5",
+      "reason": "les_register"
+    },
+    {
+      "id": 201,
+      "hex": "c5 f5",
+      "reason": "lds_register"
+    },
+    {
+      "id": 202,
+      "hex": "62 f6",
+      "reason": "bound_register"
+    },
+    {
+      "id": 203,
+      "hex": "c4 f6",
+      "reason": "les_register"
+    },
+    {
+      "id": 204,
+      "hex": "c5 f6",
+      "reason": "lds_register"
+    },
+    {
+      "id": 205,
+      "hex": "62 f7",
+      "reason": "bound_register"
+    },
+    {
+      "id": 206,
+      "hex": "c4 f7",
+      "reason": "les_register"
+    },
+    {
+      "id": 207,
+      "hex": "c5 f7",
+      "reason": "lds_register"
+    },
+    {
+      "id": 208,
+      "hex": "62 f8",
+      "reason": "bound_register"
+    },
+    {
+      "id": 209,
+      "hex": "c4 f8",
+      "reason": "les_register"
+    },
+    {
+      "id": 210,
+      "hex": "c5 f8",
+      "reason": "lds_register"
+    },
+    {
+      "id": 211,
+      "hex": "62 f9",
+      "reason": "bound_register"
+    },
+    {
+      "id": 212,
+      "hex": "c4 f9",
+      "reason": "les_register"
+    },
+    {
+      "id": 213,
+      "hex": "c5 f9",
+      "reason": "lds_register"
+    },
+    {
+      "id": 214,
+      "hex": "62 fa",
+      "reason": "bound_register"
+    },
+    {
+      "id": 215,
+      "hex": "c4 fa",
+      "reason": "les_register"
+    },
+    {
+      "id": 216,
+      "hex": "c5 fa",
+      "reason": "lds_register"
+    },
+    {
+      "id": 217,
+      "hex": "62 fb",
+      "reason": "bound_register"
+    },
+    {
+      "id": 218,
+      "hex": "c4 fb",
+      "reason": "les_register"
+    },
+    {
+      "id": 219,
+      "hex": "c5 fb",
+      "reason": "lds_register"
+    },
+    {
+      "id": 220,
+      "hex": "62 fc",
+      "reason": "bound_register"
+    },
+    {
+      "id": 221,
+      "hex": "c4 fc",
+      "reason": "les_register"
+    },
+    {
+      "id": 222,
+      "hex": "c5 fc",
+      "reason": "lds_register"
+    },
+    {
+      "id": 223,
+      "hex": "62 fd",
+      "reason": "bound_register"
+    },
+    {
+      "id": 224,
+      "hex": "c4 fd",
+      "reason": "les_register"
+    },
+    {
+      "id": 225,
+      "hex": "c5 fd",
+      "reason": "lds_register"
+    },
+    {
+      "id": 226,
+      "hex": "62 fe",
+      "reason": "bound_register"
+    },
+    {
+      "id": 227,
+      "hex": "c4 fe",
+      "reason": "les_register"
+    },
+    {
+      "id": 228,
+      "hex": "c5 fe",
+      "reason": "lds_register"
+    },
+    {
+      "id": 229,
+      "hex": "62 ff",
+      "reason": "bound_register"
+    },
+    {
+      "id": 230,
+      "hex": "c4 ff",
+      "reason": "les_register"
+    },
+    {
+      "id": 231,
+      "hex": "c5 ff",
+      "reason": "lds_register"
+    },
+    {
+      "id": 232,
+      "hex": "f0 d1 20",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 233,
+      "hex": "f0 d1 28",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 234,
+      "hex": "f0 d1 30",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 235,
+      "hex": "f0 d1 38",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 236,
+      "hex": "f0 d0 20",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 237,
+      "hex": "f0 d0 28",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 238,
+      "hex": "f0 c1 20 04",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 239,
+      "hex": "f0 c1 28 04",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 240,
+      "hex": "f0 c0 20 04",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 241,
+      "hex": "f0 c0 28 04",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 242,
+      "hex": "f0 d3 20",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 243,
+      "hex": "f0 d3 28",
+      "reason": "lock_shift_forbidden"
+    },
+    {
+      "id": 244,
+      "hex": "f0 90",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 245,
+      "hex": "f0 40",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 246,
+      "hex": "f0 89 c8",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 247,
+      "hex": "f0 3b 08",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 248,
+      "hex": "f0 8b 08",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 249,
+      "hex": "f0 01 c8",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 250,
+      "hex": "f0 83 c0 01",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 251,
+      "hex": "f0 0f a3 08",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 252,
+      "hex": "f0 ff c0",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 253,
+      "hex": "f0 f7 d0",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 254,
+      "hex": "f0 c7 00 01 00 00 00",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 255,
+      "hex": "f0 c3",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 256,
+      "hex": "f2 01 c8",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 257,
+      "hex": "f3 8b c0",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 258,
+      "hex": "f2 f3 c3",
+      "reason": "invalid_or_unsupported_prefix"
+    },
+    {
+      "id": 259,
+      "hex": "0f",
+      "reason": "truncated"
+    },
+    {
+      "id": 260,
+      "hex": "0f 80",
+      "reason": "truncated"
+    },
+    {
+      "id": 261,
+      "hex": "0f 84 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 262,
+      "hex": "0f b6",
+      "reason": "truncated"
+    },
+    {
+      "id": 263,
+      "hex": "0f 1f",
+      "reason": "truncated"
+    },
+    {
+      "id": 264,
+      "hex": "8b",
+      "reason": "truncated"
+    },
+    {
+      "id": 265,
+      "hex": "8d",
+      "reason": "truncated"
+    },
+    {
+      "id": 266,
+      "hex": "8f",
+      "reason": "truncated"
+    },
+    {
+      "id": 267,
+      "hex": "62",
+      "reason": "truncated"
+    },
+    {
+      "id": 268,
+      "hex": "c4",
+      "reason": "truncated"
+    },
+    {
+      "id": 269,
+      "hex": "c5",
+      "reason": "truncated"
+    },
+    {
+      "id": 270,
+      "hex": "c6",
+      "reason": "truncated"
+    },
+    {
+      "id": 271,
+      "hex": "c7",
+      "reason": "truncated"
+    },
+    {
+      "id": 272,
+      "hex": "81",
+      "reason": "truncated"
+    },
+    {
+      "id": 273,
+      "hex": "83",
+      "reason": "truncated"
+    },
+    {
+      "id": 274,
+      "hex": "ff",
+      "reason": "truncated"
+    },
+    {
+      "id": 275,
+      "hex": "fe",
+      "reason": "truncated"
+    },
+    {
+      "id": 276,
+      "hex": "f6",
+      "reason": "truncated"
+    },
+    {
+      "id": 277,
+      "hex": "f7",
+      "reason": "truncated"
+    },
+    {
+      "id": 278,
+      "hex": "d1",
+      "reason": "truncated"
+    },
+    {
+      "id": 279,
+      "hex": "c1",
+      "reason": "truncated"
+    },
+    {
+      "id": 280,
+      "hex": "69",
+      "reason": "truncated"
+    },
+    {
+      "id": 281,
+      "hex": "6b",
+      "reason": "truncated"
+    },
+    {
+      "id": 282,
+      "hex": "68",
+      "reason": "truncated"
+    },
+    {
+      "id": 283,
+      "hex": "6a",
+      "reason": "truncated"
+    },
+    {
+      "id": 284,
+      "hex": "e8",
+      "reason": "truncated"
+    },
+    {
+      "id": 285,
+      "hex": "e9",
+      "reason": "truncated"
+    },
+    {
+      "id": 286,
+      "hex": "eb",
+      "reason": "truncated"
+    },
+    {
+      "id": 287,
+      "hex": "c2",
+      "reason": "truncated"
+    },
+    {
+      "id": 288,
+      "hex": "ca",
+      "reason": "truncated"
+    },
+    {
+      "id": 289,
+      "hex": "c8",
+      "reason": "truncated"
+    },
+    {
+      "id": 290,
+      "hex": "cd",
+      "reason": "truncated"
+    },
+    {
+      "id": 291,
+      "hex": "d4",
+      "reason": "truncated"
+    },
+    {
+      "id": 292,
+      "hex": "d5",
+      "reason": "truncated"
+    },
+    {
+      "id": 293,
+      "hex": "b8",
+      "reason": "truncated"
+    },
+    {
+      "id": 294,
+      "hex": "b8 00 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 295,
+      "hex": "66 b8 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 296,
+      "hex": "67 8b 06 34",
+      "reason": "truncated"
+    },
+    {
+      "id": 297,
+      "hex": "67 8b 40",
+      "reason": "truncated"
+    },
+    {
+      "id": 298,
+      "hex": "8b 05 00 00 00",
+      "reason": "truncated"
+    },
+    {
+      "id": 299,
+      "hex": "8b 04",
+      "reason": "truncated"
+    },
+    {
+      "id": 300,
+      "hex": "8b 04 25 11 22 33",
+      "reason": "truncated"
+    },
+    {
+      "id": 301,
+      "hex": "f0 01",
+      "reason": "truncated"
+    },
+    {
+      "id": 302,
+      "hex": "66 0f 84 01",
+      "reason": "truncated"
+    },
+    {
+      "id": 303,
+      "hex": "0f 8f 01 02 03",
+      "reason": "truncated"
+    },
+    {
+      "id": 304,
+      "hex": "f3",
+      "reason": "truncated"
+    },
+    {
+      "id": 305,
+      "hex": "66",
+      "reason": "truncated"
+    },
+    {
+      "id": 306,
+      "hex": "67",
+      "reason": "truncated"
+    },
+    {
+      "id": 307,
+      "hex": "64",
+      "reason": "truncated"
+    },
+    {
+      "id": 308,
+      "hex": "2e",
+      "reason": "truncated"
+    },
+    {
+      "id": 309,
+      "hex": "f0",
+      "reason": "truncated"
+    },
+    {
+      "id": 310,
+      "hex": "66 67",
+      "reason": "truncated"
+    },
+    {
+      "id": 311,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 00",
+      "reason": "overlong"
+    },
+    {
+      "id": 312,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 00",
+      "reason": "overlong"
+    },
+    {
+      "id": 313,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 01",
+      "reason": "overlong"
+    },
+    {
+      "id": 314,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 01",
+      "reason": "overlong"
+    },
+    {
+      "id": 315,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 02",
+      "reason": "overlong"
+    },
+    {
+      "id": 316,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 02",
+      "reason": "overlong"
+    },
+    {
+      "id": 317,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 03",
+      "reason": "overlong"
+    },
+    {
+      "id": 318,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 03",
+      "reason": "overlong"
+    },
+    {
+      "id": 319,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 04",
+      "reason": "overlong"
+    },
+    {
+      "id": 320,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 04",
+      "reason": "overlong"
+    },
+    {
+      "id": 321,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 05",
+      "reason": "overlong"
+    },
+    {
+      "id": 322,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 05",
+      "reason": "overlong"
+    },
+    {
+      "id": 323,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 06",
+      "reason": "overlong"
+    },
+    {
+      "id": 324,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 06",
+      "reason": "overlong"
+    },
+    {
+      "id": 325,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 07",
+      "reason": "overlong"
+    },
+    {
+      "id": 326,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 07",
+      "reason": "overlong"
+    },
+    {
+      "id": 327,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 08",
+      "reason": "overlong"
+    },
+    {
+      "id": 328,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 08",
+      "reason": "overlong"
+    },
+    {
+      "id": 329,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 09",
+      "reason": "overlong"
+    },
+    {
+      "id": 330,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 09",
+      "reason": "overlong"
+    },
+    {
+      "id": 331,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0a",
+      "reason": "overlong"
+    },
+    {
+      "id": 332,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0a",
+      "reason": "overlong"
+    },
+    {
+      "id": 333,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0b",
+      "reason": "overlong"
+    },
+    {
+      "id": 334,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0b",
+      "reason": "overlong"
+    },
+    {
+      "id": 335,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0c",
+      "reason": "overlong"
+    },
+    {
+      "id": 336,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0c",
+      "reason": "overlong"
+    },
+    {
+      "id": 337,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0d",
+      "reason": "overlong"
+    },
+    {
+      "id": 338,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0d",
+      "reason": "overlong"
+    },
+    {
+      "id": 339,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0e",
+      "reason": "overlong"
+    },
+    {
+      "id": 340,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0e",
+      "reason": "overlong"
+    },
+    {
+      "id": 341,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0f",
+      "reason": "overlong"
+    },
+    {
+      "id": 342,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0f",
+      "reason": "overlong"
+    },
+    {
+      "id": 343,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 10",
+      "reason": "overlong"
+    },
+    {
+      "id": 344,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 10",
+      "reason": "overlong"
+    },
+    {
+      "id": 345,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 11",
+      "reason": "overlong"
+    },
+    {
+      "id": 346,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 11",
+      "reason": "overlong"
+    },
+    {
+      "id": 347,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 12",
+      "reason": "overlong"
+    },
+    {
+      "id": 348,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 12",
+      "reason": "overlong"
+    },
+    {
+      "id": 349,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 13",
+      "reason": "overlong"
+    },
+    {
+      "id": 350,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 13",
+      "reason": "overlong"
+    },
+    {
+      "id": 351,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 14",
+      "reason": "overlong"
+    },
+    {
+      "id": 352,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 14",
+      "reason": "overlong"
+    },
+    {
+      "id": 353,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 15",
+      "reason": "overlong"
+    },
+    {
+      "id": 354,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 15",
+      "reason": "overlong"
+    },
+    {
+      "id": 355,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 16",
+      "reason": "overlong"
+    },
+    {
+      "id": 356,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 16",
+      "reason": "overlong"
+    },
+    {
+      "id": 357,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 17",
+      "reason": "overlong"
+    },
+    {
+      "id": 358,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 17",
+      "reason": "overlong"
+    },
+    {
+      "id": 359,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 18",
+      "reason": "overlong"
+    },
+    {
+      "id": 360,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 18",
+      "reason": "overlong"
+    },
+    {
+      "id": 361,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 19",
+      "reason": "overlong"
+    },
+    {
+      "id": 362,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 19",
+      "reason": "overlong"
+    },
+    {
+      "id": 363,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1a",
+      "reason": "overlong"
+    },
+    {
+      "id": 364,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1a",
+      "reason": "overlong"
+    },
+    {
+      "id": 365,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1b",
+      "reason": "overlong"
+    },
+    {
+      "id": 366,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1b",
+      "reason": "overlong"
+    },
+    {
+      "id": 367,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1c",
+      "reason": "overlong"
+    },
+    {
+      "id": 368,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1c",
+      "reason": "overlong"
+    },
+    {
+      "id": 369,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1d",
+      "reason": "overlong"
+    },
+    {
+      "id": 370,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1d",
+      "reason": "overlong"
+    },
+    {
+      "id": 371,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1e",
+      "reason": "overlong"
+    },
+    {
+      "id": 372,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1e",
+      "reason": "overlong"
+    },
+    {
+      "id": 373,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 1f",
+      "reason": "overlong"
+    },
+    {
+      "id": 374,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 1f",
+      "reason": "overlong"
+    },
+    {
+      "id": 375,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 20",
+      "reason": "overlong"
+    },
+    {
+      "id": 376,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 20",
+      "reason": "overlong"
+    },
+    {
+      "id": 377,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 21",
+      "reason": "overlong"
+    },
+    {
+      "id": 378,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 21",
+      "reason": "overlong"
+    },
+    {
+      "id": 379,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 22",
+      "reason": "overlong"
+    },
+    {
+      "id": 380,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 22",
+      "reason": "overlong"
+    },
+    {
+      "id": 381,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 23",
+      "reason": "overlong"
+    },
+    {
+      "id": 382,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 23",
+      "reason": "overlong"
+    },
+    {
+      "id": 383,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 24",
+      "reason": "overlong"
+    },
+    {
+      "id": 384,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 24",
+      "reason": "overlong"
+    },
+    {
+      "id": 385,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 25",
+      "reason": "overlong"
+    },
+    {
+      "id": 386,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 25",
+      "reason": "overlong"
+    },
+    {
+      "id": 387,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 26",
+      "reason": "overlong"
+    },
+    {
+      "id": 388,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 26",
+      "reason": "overlong"
+    },
+    {
+      "id": 389,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 27",
+      "reason": "overlong"
+    },
+    {
+      "id": 390,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 27",
+      "reason": "overlong"
+    },
+    {
+      "id": 391,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 28",
+      "reason": "overlong"
+    },
+    {
+      "id": 392,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 28",
+      "reason": "overlong"
+    },
+    {
+      "id": 393,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 29",
+      "reason": "overlong"
+    },
+    {
+      "id": 394,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 29",
+      "reason": "overlong"
+    },
+    {
+      "id": 395,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2a",
+      "reason": "overlong"
+    },
+    {
+      "id": 396,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2a",
+      "reason": "overlong"
+    },
+    {
+      "id": 397,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2b",
+      "reason": "overlong"
+    },
+    {
+      "id": 398,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2b",
+      "reason": "overlong"
+    },
+    {
+      "id": 399,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2c",
+      "reason": "overlong"
+    },
+    {
+      "id": 400,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2c",
+      "reason": "overlong"
+    },
+    {
+      "id": 401,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2d",
+      "reason": "overlong"
+    },
+    {
+      "id": 402,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2d",
+      "reason": "overlong"
+    },
+    {
+      "id": 403,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2e",
+      "reason": "overlong"
+    },
+    {
+      "id": 404,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2e",
+      "reason": "overlong"
+    },
+    {
+      "id": 405,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2f",
+      "reason": "overlong"
+    },
+    {
+      "id": 406,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2f",
+      "reason": "overlong"
+    },
+    {
+      "id": 407,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 30",
+      "reason": "overlong"
+    },
+    {
+      "id": 408,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 30",
+      "reason": "overlong"
+    },
+    {
+      "id": 409,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 31",
+      "reason": "overlong"
+    },
+    {
+      "id": 410,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 31",
+      "reason": "overlong"
+    },
+    {
+      "id": 411,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 32",
+      "reason": "overlong"
+    },
+    {
+      "id": 412,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 32",
+      "reason": "overlong"
+    },
+    {
+      "id": 413,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 33",
+      "reason": "overlong"
+    },
+    {
+      "id": 414,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 33",
+      "reason": "overlong"
+    },
+    {
+      "id": 415,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 34",
+      "reason": "overlong"
+    },
+    {
+      "id": 416,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 34",
+      "reason": "overlong"
+    },
+    {
+      "id": 417,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 35",
+      "reason": "overlong"
+    },
+    {
+      "id": 418,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 35",
+      "reason": "overlong"
+    },
+    {
+      "id": 419,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 36",
+      "reason": "overlong"
+    },
+    {
+      "id": 420,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 36",
+      "reason": "overlong"
+    },
+    {
+      "id": 421,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 37",
+      "reason": "overlong"
+    },
+    {
+      "id": 422,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 37",
+      "reason": "overlong"
+    },
+    {
+      "id": 423,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 38",
+      "reason": "overlong"
+    },
+    {
+      "id": 424,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 38",
+      "reason": "overlong"
+    },
+    {
+      "id": 425,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 39",
+      "reason": "overlong"
+    },
+    {
+      "id": 426,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 39",
+      "reason": "overlong"
+    },
+    {
+      "id": 427,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3a",
+      "reason": "overlong"
+    },
+    {
+      "id": 428,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3a",
+      "reason": "overlong"
+    },
+    {
+      "id": 429,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3b",
+      "reason": "overlong"
+    },
+    {
+      "id": 430,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3b",
+      "reason": "overlong"
+    },
+    {
+      "id": 431,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3c",
+      "reason": "overlong"
+    },
+    {
+      "id": 432,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3c",
+      "reason": "overlong"
+    },
+    {
+      "id": 433,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3d",
+      "reason": "overlong"
+    },
+    {
+      "id": 434,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3d",
+      "reason": "overlong"
+    },
+    {
+      "id": 435,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3e",
+      "reason": "overlong"
+    },
+    {
+      "id": 436,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3e",
+      "reason": "overlong"
+    },
+    {
+      "id": 437,
+      "hex": "66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3f",
+      "reason": "overlong"
+    },
+    {
+      "id": 438,
+      "hex": "67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3f",
+      "reason": "overlong"
+    },
+    {
+      "id": 439,
+      "hex": "ff 38",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 440,
+      "hex": "ff 78 01",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 441,
+      "hex": "c7 c8 01 02 03 04",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 442,
+      "hex": "c6 c8 01",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 443,
+      "hex": "f6 c8 01",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 444,
+      "hex": "f7 c8 01 00 00 00",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 445,
+      "hex": "8d c0",
+      "reason": "invalid_operand_shape"
+    },
+    {
+      "id": 446,
+      "hex": "67 8d c0",
+      "reason": "invalid_operand_shape"
+    }
+  ]
+}

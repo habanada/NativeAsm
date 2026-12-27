@@ -2591,7 +2591,7 @@ end;
 procedure TNativeAsmUnwindTests.ChainInfoMultipleShrinkWrapMetadata;
 var
   P: TWin64UnwindPlan;
-  Root, Child1, Child2: TWin64UnwindFunction;
+  Root, Child1: TWin64UnwindFunction;
   M: TBytes;
   R: TWin64RuntimeFunctionArray;
   U1, U2: Integer;
@@ -2600,7 +2600,7 @@ begin
   try
     Root := P.AddFunction(0).EndFunction(100).EndProlog(0);
     Child1 := P.AddFunction(10).EndFunction(80).EndProlog(0).ChainTo(Root);
-    Child2 := P.AddFunction(20).EndFunction(40).EndProlog(0).ChainTo(Child1);
+    P.AddFunction(20).EndFunction(40).EndProlog(0).ChainTo(Child1);
     P.Build(100, 100, M, R);
     Assert.AreEqual(NativeInt(3), Length(R));
     U1 := Integer(R[1].UnwindData - 100);
@@ -2904,7 +2904,7 @@ var
   C: TWin64GrowableJitCache;
   B: TAsmBuilder;
   P: TWin64UnwindPlan;
-  Root, Child: TWin64UnwindFunction;
+  Root: TWin64UnwindFunction;
   E: TExecutableCode;
   ChildBegin, ChildEnd: Integer;
   Caught: Boolean;
@@ -2917,7 +2917,7 @@ begin
     Root := P.AddFunction(0); B.Sub(RSP, 40); Root.AllocStack(B.CodeSize, 40).EndProlog(B.CodeSize);
     ChildBegin := B.CodeSize; B.Call(Pointer(@RaiseProbe)).Nop; ChildEnd := B.CodeSize; B.Add(RSP, 40).Ret;
     Root.EndFunction(B.CodeSize).ExceptionHandler(Pointer(@ProbeExceptionHandler), MakeHandlerData($74));
-    Child := P.AddFunction(Cardinal(ChildBegin)).EndFunction(Cardinal(ChildEnd)).EndProlog(0).ChainTo(Root);
+    P.AddFunction(Cardinal(ChildBegin)).EndFunction(Cardinal(ChildEnd)).EndProlog(0).ChainTo(Root);
     E := C.AddBuilderWithUnwind(B, P);
     try
       Assert.AreEqual(Cardinal(2), C.RegisteredFunctionCount);
@@ -2982,7 +2982,6 @@ var
   Code: TBytes;
   Raised: Boolean;
 begin
-  C := nil;
   Raised := False;
   try C := TWin64GrowableJitCache.Create(4096, 0); C.Free; except on E: EAsmError do Raised := True; end;
   Assert.IsTrue(Raised);

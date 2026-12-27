@@ -1,0 +1,2373 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddph",
+      "asm": "vaddph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f5 64 18 58 cc",
+      "id": 0
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddph",
+      "asm": "vaddph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f5 64 38 58 cc",
+      "id": 1
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddph",
+      "asm": "vaddph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f5 64 58 58 cc",
+      "id": 2
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddph",
+      "asm": "vaddph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f5 64 78 58 cc",
+      "id": 3
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddsh",
+      "asm": "vaddsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f5 66 18 58 cc",
+      "id": 4
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddsh",
+      "asm": "vaddsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f5 66 38 58 cc",
+      "id": 5
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddsh",
+      "asm": "vaddsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f5 66 58 58 cc",
+      "id": 6
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vaddsh",
+      "asm": "vaddsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f5 66 78 58 cc",
+      "id": 7
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vaddsh",
+      "asm": "vaddsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 85 46 70 58 cc",
+      "id": 8
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vcvtph2psx",
+      "asm": "vcvtph2psx zmm1, ymm2, {sae}",
+      "hex": "62 f6 7d 18 13 ca",
+      "id": 9
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vcvtps2phx",
+      "asm": "vcvtps2phx ymm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7d 18 1d ca",
+      "id": 10
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vcvtps2phx",
+      "asm": "vcvtps2phx ymm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7d 38 1d ca",
+      "id": 11
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vcvtps2phx",
+      "asm": "vcvtps2phx ymm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7d 58 1d ca",
+      "id": 12
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vcvtps2phx",
+      "asm": "vcvtps2phx ymm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7d 78 1d ca",
+      "id": 13
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivph",
+      "asm": "vdivph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f5 64 18 5e cc",
+      "id": 14
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivph",
+      "asm": "vdivph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f5 64 38 5e cc",
+      "id": 15
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivph",
+      "asm": "vdivph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f5 64 58 5e cc",
+      "id": 16
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivph",
+      "asm": "vdivph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f5 64 78 5e cc",
+      "id": 17
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivsh",
+      "asm": "vdivsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f5 66 18 5e cc",
+      "id": 18
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivsh",
+      "asm": "vdivsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f5 66 38 5e cc",
+      "id": 19
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivsh",
+      "asm": "vdivsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f5 66 58 5e cc",
+      "id": 20
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vdivsh",
+      "asm": "vdivsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f5 66 78 5e cc",
+      "id": 21
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vdivsh",
+      "asm": "vdivsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 85 46 70 5e cc",
+      "id": 22
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132ph",
+      "asm": "vfmadd132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 98 cc",
+      "id": 23
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132ph",
+      "asm": "vfmadd132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 98 cc",
+      "id": 24
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132ph",
+      "asm": "vfmadd132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 98 cc",
+      "id": 25
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132ph",
+      "asm": "vfmadd132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 98 cc",
+      "id": 26
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132sh",
+      "asm": "vfmadd132sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 99 cc",
+      "id": 27
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132sh",
+      "asm": "vfmadd132sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 99 cc",
+      "id": 28
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132sh",
+      "asm": "vfmadd132sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 99 cc",
+      "id": 29
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd132sh",
+      "asm": "vfmadd132sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 99 cc",
+      "id": 30
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmadd132sh",
+      "asm": "vfmadd132sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 99 cc",
+      "id": 31
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213ph",
+      "asm": "vfmadd213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 a8 cc",
+      "id": 32
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213ph",
+      "asm": "vfmadd213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 a8 cc",
+      "id": 33
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213ph",
+      "asm": "vfmadd213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 a8 cc",
+      "id": 34
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213ph",
+      "asm": "vfmadd213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 a8 cc",
+      "id": 35
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213sh",
+      "asm": "vfmadd213sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 a9 cc",
+      "id": 36
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213sh",
+      "asm": "vfmadd213sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 a9 cc",
+      "id": 37
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213sh",
+      "asm": "vfmadd213sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 a9 cc",
+      "id": 38
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd213sh",
+      "asm": "vfmadd213sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 a9 cc",
+      "id": 39
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmadd213sh",
+      "asm": "vfmadd213sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 a9 cc",
+      "id": 40
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231ph",
+      "asm": "vfmadd231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 b8 cc",
+      "id": 41
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231ph",
+      "asm": "vfmadd231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 b8 cc",
+      "id": 42
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231ph",
+      "asm": "vfmadd231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 b8 cc",
+      "id": 43
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231ph",
+      "asm": "vfmadd231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 b8 cc",
+      "id": 44
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231sh",
+      "asm": "vfmadd231sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 b9 cc",
+      "id": 45
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231sh",
+      "asm": "vfmadd231sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 b9 cc",
+      "id": 46
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231sh",
+      "asm": "vfmadd231sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 b9 cc",
+      "id": 47
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmadd231sh",
+      "asm": "vfmadd231sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 b9 cc",
+      "id": 48
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmadd231sh",
+      "asm": "vfmadd231sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 b9 cc",
+      "id": 49
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub132ph",
+      "asm": "vfmaddsub132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 96 cc",
+      "id": 50
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub132ph",
+      "asm": "vfmaddsub132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 96 cc",
+      "id": 51
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub132ph",
+      "asm": "vfmaddsub132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 96 cc",
+      "id": 52
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub132ph",
+      "asm": "vfmaddsub132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 96 cc",
+      "id": 53
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub213ph",
+      "asm": "vfmaddsub213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 a6 cc",
+      "id": 54
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub213ph",
+      "asm": "vfmaddsub213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 a6 cc",
+      "id": 55
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub213ph",
+      "asm": "vfmaddsub213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 a6 cc",
+      "id": 56
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub213ph",
+      "asm": "vfmaddsub213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 a6 cc",
+      "id": 57
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub231ph",
+      "asm": "vfmaddsub231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 b6 cc",
+      "id": 58
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub231ph",
+      "asm": "vfmaddsub231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 b6 cc",
+      "id": 59
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub231ph",
+      "asm": "vfmaddsub231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 b6 cc",
+      "id": 60
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmaddsub231ph",
+      "asm": "vfmaddsub231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 b6 cc",
+      "id": 61
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132ph",
+      "asm": "vfmsub132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9a cc",
+      "id": 62
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132ph",
+      "asm": "vfmsub132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9a cc",
+      "id": 63
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132ph",
+      "asm": "vfmsub132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9a cc",
+      "id": 64
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132ph",
+      "asm": "vfmsub132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9a cc",
+      "id": 65
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132sh",
+      "asm": "vfmsub132sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9b cc",
+      "id": 66
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132sh",
+      "asm": "vfmsub132sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9b cc",
+      "id": 67
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132sh",
+      "asm": "vfmsub132sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9b cc",
+      "id": 68
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub132sh",
+      "asm": "vfmsub132sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9b cc",
+      "id": 69
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmsub132sh",
+      "asm": "vfmsub132sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 9b cc",
+      "id": 70
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213ph",
+      "asm": "vfmsub213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 aa cc",
+      "id": 71
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213ph",
+      "asm": "vfmsub213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 aa cc",
+      "id": 72
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213ph",
+      "asm": "vfmsub213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 aa cc",
+      "id": 73
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213ph",
+      "asm": "vfmsub213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 aa cc",
+      "id": 74
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213sh",
+      "asm": "vfmsub213sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 ab cc",
+      "id": 75
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213sh",
+      "asm": "vfmsub213sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 ab cc",
+      "id": 76
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213sh",
+      "asm": "vfmsub213sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 ab cc",
+      "id": 77
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub213sh",
+      "asm": "vfmsub213sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 ab cc",
+      "id": 78
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmsub213sh",
+      "asm": "vfmsub213sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 ab cc",
+      "id": 79
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231ph",
+      "asm": "vfmsub231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 ba cc",
+      "id": 80
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231ph",
+      "asm": "vfmsub231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 ba cc",
+      "id": 81
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231ph",
+      "asm": "vfmsub231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 ba cc",
+      "id": 82
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231ph",
+      "asm": "vfmsub231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 ba cc",
+      "id": 83
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231sh",
+      "asm": "vfmsub231sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 bb cc",
+      "id": 84
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231sh",
+      "asm": "vfmsub231sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 bb cc",
+      "id": 85
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231sh",
+      "asm": "vfmsub231sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 bb cc",
+      "id": 86
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsub231sh",
+      "asm": "vfmsub231sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 bb cc",
+      "id": 87
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfmsub231sh",
+      "asm": "vfmsub231sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 bb cc",
+      "id": 88
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd132ph",
+      "asm": "vfmsubadd132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 97 cc",
+      "id": 89
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd132ph",
+      "asm": "vfmsubadd132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 97 cc",
+      "id": 90
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd132ph",
+      "asm": "vfmsubadd132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 97 cc",
+      "id": 91
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd132ph",
+      "asm": "vfmsubadd132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 97 cc",
+      "id": 92
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd213ph",
+      "asm": "vfmsubadd213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 a7 cc",
+      "id": 93
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd213ph",
+      "asm": "vfmsubadd213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 a7 cc",
+      "id": 94
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd213ph",
+      "asm": "vfmsubadd213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 a7 cc",
+      "id": 95
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd213ph",
+      "asm": "vfmsubadd213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 a7 cc",
+      "id": 96
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd231ph",
+      "asm": "vfmsubadd231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 b7 cc",
+      "id": 97
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd231ph",
+      "asm": "vfmsubadd231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 b7 cc",
+      "id": 98
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd231ph",
+      "asm": "vfmsubadd231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 b7 cc",
+      "id": 99
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfmsubadd231ph",
+      "asm": "vfmsubadd231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 b7 cc",
+      "id": 100
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132ph",
+      "asm": "vfnmadd132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9c cc",
+      "id": 101
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132ph",
+      "asm": "vfnmadd132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9c cc",
+      "id": 102
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132ph",
+      "asm": "vfnmadd132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9c cc",
+      "id": 103
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132ph",
+      "asm": "vfnmadd132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9c cc",
+      "id": 104
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132sh",
+      "asm": "vfnmadd132sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9d cc",
+      "id": 105
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132sh",
+      "asm": "vfnmadd132sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9d cc",
+      "id": 106
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132sh",
+      "asm": "vfnmadd132sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9d cc",
+      "id": 107
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd132sh",
+      "asm": "vfnmadd132sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9d cc",
+      "id": 108
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmadd132sh",
+      "asm": "vfnmadd132sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 9d cc",
+      "id": 109
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213ph",
+      "asm": "vfnmadd213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 ac cc",
+      "id": 110
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213ph",
+      "asm": "vfnmadd213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 ac cc",
+      "id": 111
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213ph",
+      "asm": "vfnmadd213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 ac cc",
+      "id": 112
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213ph",
+      "asm": "vfnmadd213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 ac cc",
+      "id": 113
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213sh",
+      "asm": "vfnmadd213sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 ad cc",
+      "id": 114
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213sh",
+      "asm": "vfnmadd213sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 ad cc",
+      "id": 115
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213sh",
+      "asm": "vfnmadd213sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 ad cc",
+      "id": 116
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd213sh",
+      "asm": "vfnmadd213sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 ad cc",
+      "id": 117
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmadd213sh",
+      "asm": "vfnmadd213sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 ad cc",
+      "id": 118
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231ph",
+      "asm": "vfnmadd231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 bc cc",
+      "id": 119
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231ph",
+      "asm": "vfnmadd231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 bc cc",
+      "id": 120
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231ph",
+      "asm": "vfnmadd231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 bc cc",
+      "id": 121
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231ph",
+      "asm": "vfnmadd231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 bc cc",
+      "id": 122
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231sh",
+      "asm": "vfnmadd231sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 bd cc",
+      "id": 123
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231sh",
+      "asm": "vfnmadd231sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 bd cc",
+      "id": 124
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231sh",
+      "asm": "vfnmadd231sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 bd cc",
+      "id": 125
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmadd231sh",
+      "asm": "vfnmadd231sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 bd cc",
+      "id": 126
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmadd231sh",
+      "asm": "vfnmadd231sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 bd cc",
+      "id": 127
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132ph",
+      "asm": "vfnmsub132ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9e cc",
+      "id": 128
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132ph",
+      "asm": "vfnmsub132ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9e cc",
+      "id": 129
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132ph",
+      "asm": "vfnmsub132ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9e cc",
+      "id": 130
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132ph",
+      "asm": "vfnmsub132ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9e cc",
+      "id": 131
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132sh",
+      "asm": "vfnmsub132sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 9f cc",
+      "id": 132
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132sh",
+      "asm": "vfnmsub132sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 9f cc",
+      "id": 133
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132sh",
+      "asm": "vfnmsub132sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 9f cc",
+      "id": 134
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub132sh",
+      "asm": "vfnmsub132sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 9f cc",
+      "id": 135
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmsub132sh",
+      "asm": "vfnmsub132sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 9f cc",
+      "id": 136
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213ph",
+      "asm": "vfnmsub213ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 ae cc",
+      "id": 137
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213ph",
+      "asm": "vfnmsub213ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 ae cc",
+      "id": 138
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213ph",
+      "asm": "vfnmsub213ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 ae cc",
+      "id": 139
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213ph",
+      "asm": "vfnmsub213ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 ae cc",
+      "id": 140
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213sh",
+      "asm": "vfnmsub213sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 af cc",
+      "id": 141
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213sh",
+      "asm": "vfnmsub213sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 af cc",
+      "id": 142
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213sh",
+      "asm": "vfnmsub213sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 af cc",
+      "id": 143
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub213sh",
+      "asm": "vfnmsub213sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 af cc",
+      "id": 144
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmsub213sh",
+      "asm": "vfnmsub213sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 af cc",
+      "id": 145
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231ph",
+      "asm": "vfnmsub231ph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 be cc",
+      "id": 146
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231ph",
+      "asm": "vfnmsub231ph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 be cc",
+      "id": 147
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231ph",
+      "asm": "vfnmsub231ph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 be cc",
+      "id": 148
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231ph",
+      "asm": "vfnmsub231ph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 be cc",
+      "id": 149
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231sh",
+      "asm": "vfnmsub231sh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 bf cc",
+      "id": 150
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231sh",
+      "asm": "vfnmsub231sh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 bf cc",
+      "id": 151
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231sh",
+      "asm": "vfnmsub231sh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 bf cc",
+      "id": 152
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vfnmsub231sh",
+      "asm": "vfnmsub231sh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 bf cc",
+      "id": 153
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vfnmsub231sh",
+      "asm": "vfnmsub231sh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 bf cc",
+      "id": 154
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vgetexpph",
+      "asm": "vgetexpph zmm1, zmm4, {sae}",
+      "hex": "62 f6 7d 18 42 cc",
+      "id": 155
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vgetexpsh",
+      "asm": "vgetexpsh xmm1, xmm3, xmm4, {sae}",
+      "hex": "62 f6 65 18 43 cc",
+      "id": 156
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vgetmantph",
+      "asm": "vgetmantph zmm1, zmm4, {sae}, 0x13",
+      "hex": "62 f3 7c 18 26 cc 13",
+      "id": 157
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vgetmantsh",
+      "asm": "vgetmantsh xmm1, xmm3, xmm4, {sae}, 0x13",
+      "hex": "62 f3 64 18 27 cc 13",
+      "id": 158
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vmaxph",
+      "asm": "vmaxph zmm1, zmm3, zmm4, {sae}",
+      "hex": "62 f5 64 18 5f cc",
+      "id": 159
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vmaxsh",
+      "asm": "vmaxsh xmm1, xmm3, xmm4, {sae}",
+      "hex": "62 f5 66 18 5f cc",
+      "id": 160
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vminph",
+      "asm": "vminph zmm1, zmm3, zmm4, {sae}",
+      "hex": "62 f5 64 18 5d cc",
+      "id": 161
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vminsh",
+      "asm": "vminsh xmm1, xmm3, xmm4, {sae}",
+      "hex": "62 f5 66 18 5d cc",
+      "id": 162
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulph",
+      "asm": "vmulph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f5 64 18 59 cc",
+      "id": 163
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulph",
+      "asm": "vmulph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f5 64 38 59 cc",
+      "id": 164
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulph",
+      "asm": "vmulph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f5 64 58 59 cc",
+      "id": 165
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulph",
+      "asm": "vmulph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f5 64 78 59 cc",
+      "id": 166
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulsh",
+      "asm": "vmulsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f5 66 18 59 cc",
+      "id": 167
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulsh",
+      "asm": "vmulsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f5 66 38 59 cc",
+      "id": 168
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulsh",
+      "asm": "vmulsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f5 66 58 59 cc",
+      "id": 169
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vmulsh",
+      "asm": "vmulsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f5 66 78 59 cc",
+      "id": 170
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vmulsh",
+      "asm": "vmulsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 85 46 70 59 cc",
+      "id": 171
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vreduceph",
+      "asm": "vreduceph zmm1, zmm4, {sae}, 0x13",
+      "hex": "62 f3 7c 18 56 cc 13",
+      "id": 172
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vreducesh",
+      "asm": "vreducesh xmm1, xmm3, xmm4, {sae}, 0x13",
+      "hex": "62 f3 64 18 57 cc 13",
+      "id": 173
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vrndscaleph",
+      "asm": "vrndscaleph zmm1, zmm4, {sae}, 0x13",
+      "hex": "62 f3 7c 18 08 cc 13",
+      "id": 174
+    },
+    {
+      "family": "fp16",
+      "group": "sae",
+      "name": "vrndscalesh",
+      "asm": "vrndscalesh xmm1, xmm3, xmm4, {sae}, 0x13",
+      "hex": "62 f3 64 18 0a cc 13",
+      "id": 175
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefph",
+      "asm": "vscalefph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f6 65 18 2c cc",
+      "id": 176
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefph",
+      "asm": "vscalefph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f6 65 38 2c cc",
+      "id": 177
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefph",
+      "asm": "vscalefph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f6 65 58 2c cc",
+      "id": 178
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefph",
+      "asm": "vscalefph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f6 65 78 2c cc",
+      "id": 179
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefsh",
+      "asm": "vscalefsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f6 65 18 2d cc",
+      "id": 180
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefsh",
+      "asm": "vscalefsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f6 65 38 2d cc",
+      "id": 181
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefsh",
+      "asm": "vscalefsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f6 65 58 2d cc",
+      "id": 182
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vscalefsh",
+      "asm": "vscalefsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f6 65 78 2d cc",
+      "id": 183
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vscalefsh",
+      "asm": "vscalefsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 86 45 70 2d cc",
+      "id": 184
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtph",
+      "asm": "vsqrtph zmm1, zmm4, {rn-sae}",
+      "hex": "62 f5 7c 18 51 cc",
+      "id": 185
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtph",
+      "asm": "vsqrtph zmm1, zmm4, {rd-sae}",
+      "hex": "62 f5 7c 38 51 cc",
+      "id": 186
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtph",
+      "asm": "vsqrtph zmm1, zmm4, {ru-sae}",
+      "hex": "62 f5 7c 58 51 cc",
+      "id": 187
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtph",
+      "asm": "vsqrtph zmm1, zmm4, {rz-sae}",
+      "hex": "62 f5 7c 78 51 cc",
+      "id": 188
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtsh",
+      "asm": "vsqrtsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f5 66 18 51 cc",
+      "id": 189
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtsh",
+      "asm": "vsqrtsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f5 66 38 51 cc",
+      "id": 190
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtsh",
+      "asm": "vsqrtsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f5 66 58 51 cc",
+      "id": 191
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsqrtsh",
+      "asm": "vsqrtsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f5 66 78 51 cc",
+      "id": 192
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vsqrtsh",
+      "asm": "vsqrtsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 85 46 70 51 cc",
+      "id": 193
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubph",
+      "asm": "vsubph zmm1, zmm3, zmm4, {rn-sae}",
+      "hex": "62 f5 64 18 5c cc",
+      "id": 194
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubph",
+      "asm": "vsubph zmm1, zmm3, zmm4, {rd-sae}",
+      "hex": "62 f5 64 38 5c cc",
+      "id": 195
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubph",
+      "asm": "vsubph zmm1, zmm3, zmm4, {ru-sae}",
+      "hex": "62 f5 64 58 5c cc",
+      "id": 196
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubph",
+      "asm": "vsubph zmm1, zmm3, zmm4, {rz-sae}",
+      "hex": "62 f5 64 78 5c cc",
+      "id": 197
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubsh",
+      "asm": "vsubsh xmm1, xmm3, xmm4, {rn-sae}",
+      "hex": "62 f5 66 18 5c cc",
+      "id": 198
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubsh",
+      "asm": "vsubsh xmm1, xmm3, xmm4, {rd-sae}",
+      "hex": "62 f5 66 38 5c cc",
+      "id": 199
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubsh",
+      "asm": "vsubsh xmm1, xmm3, xmm4, {ru-sae}",
+      "hex": "62 f5 66 58 5c cc",
+      "id": 200
+    },
+    {
+      "family": "fp16",
+      "group": "round",
+      "name": "vsubsh",
+      "asm": "vsubsh xmm1, xmm3, xmm4, {rz-sae}",
+      "hex": "62 f5 66 78 5c cc",
+      "id": 201
+    },
+    {
+      "family": "fp16",
+      "group": "high",
+      "name": "vsubsh",
+      "asm": "vsubsh xmm17, xmm23, xmm28, {rz-sae}",
+      "hex": "62 85 46 70 5c cc",
+      "id": 202
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcmpph",
+      "asm": "vcmpph k1, zmm2, zmm3, {sae}, 0x1",
+      "hex": "62 f3 6c 18 c2 cb 01",
+      "id": 203
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcmpsh",
+      "asm": "vcmpsh k1, xmm2, xmm3, {sae}, 0x1",
+      "hex": "62 f3 6e 18 c2 cb 01",
+      "id": 204
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7c 18 5b ca",
+      "id": 205
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7c 38 5b ca",
+      "id": 206
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7c 58 5b ca",
+      "id": 207
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtdq2ph",
+      "asm": "vcvtdq2ph ymm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7c 78 5b ca",
+      "id": 208
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 fd 18 5a ca",
+      "id": 209
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 fd 38 5a ca",
+      "id": 210
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 fd 58 5a ca",
+      "id": 211
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtpd2ph",
+      "asm": "vcvtpd2ph xmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 fd 78 5a ca",
+      "id": 212
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymm2, {rn-sae}",
+      "hex": "62 f5 7d 18 5b ca",
+      "id": 213
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymm2, {rd-sae}",
+      "hex": "62 f5 7d 38 5b ca",
+      "id": 214
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymm2, {ru-sae}",
+      "hex": "62 f5 7d 58 5b ca",
+      "id": 215
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2dq",
+      "asm": "vcvtph2dq zmm1, ymm2, {rz-sae}",
+      "hex": "62 f5 7d 78 5b ca",
+      "id": 216
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvtph2pd",
+      "asm": "vcvtph2pd zmm1, xmm2, {sae}",
+      "hex": "62 f5 7c 18 5a ca",
+      "id": 217
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmm2, {rn-sae}",
+      "hex": "62 f5 7d 18 7b ca",
+      "id": 218
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmm2, {rd-sae}",
+      "hex": "62 f5 7d 38 7b ca",
+      "id": 219
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmm2, {ru-sae}",
+      "hex": "62 f5 7d 58 7b ca",
+      "id": 220
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2qq",
+      "asm": "vcvtph2qq zmm1, xmm2, {rz-sae}",
+      "hex": "62 f5 7d 78 7b ca",
+      "id": 221
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymm2, {rn-sae}",
+      "hex": "62 f5 7c 18 79 ca",
+      "id": 222
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymm2, {rd-sae}",
+      "hex": "62 f5 7c 38 79 ca",
+      "id": 223
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymm2, {ru-sae}",
+      "hex": "62 f5 7c 58 79 ca",
+      "id": 224
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2udq",
+      "asm": "vcvtph2udq zmm1, ymm2, {rz-sae}",
+      "hex": "62 f5 7c 78 79 ca",
+      "id": 225
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmm2, {rn-sae}",
+      "hex": "62 f5 7d 18 79 ca",
+      "id": 226
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmm2, {rd-sae}",
+      "hex": "62 f5 7d 38 79 ca",
+      "id": 227
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmm2, {ru-sae}",
+      "hex": "62 f5 7d 58 79 ca",
+      "id": 228
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uqq",
+      "asm": "vcvtph2uqq zmm1, xmm2, {rz-sae}",
+      "hex": "62 f5 7d 78 79 ca",
+      "id": 229
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7c 18 7d ca",
+      "id": 230
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7c 38 7d ca",
+      "id": 231
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7c 58 7d ca",
+      "id": 232
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2uw",
+      "asm": "vcvtph2uw zmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7c 78 7d ca",
+      "id": 233
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7d 18 7d ca",
+      "id": 234
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7d 38 7d ca",
+      "id": 235
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7d 58 7d ca",
+      "id": 236
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtph2w",
+      "asm": "vcvtph2w zmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7d 78 7d ca",
+      "id": 237
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 fc 18 5b ca",
+      "id": 238
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 fc 38 5b ca",
+      "id": 239
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 fc 58 5b ca",
+      "id": 240
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtqq2ph",
+      "asm": "vcvtqq2ph xmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 fc 78 5b ca",
+      "id": 241
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2dq",
+      "asm": "vcvttph2dq zmm1, ymm2, {sae}",
+      "hex": "62 f5 7e 18 5b ca",
+      "id": 242
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2qq",
+      "asm": "vcvttph2qq zmm1, xmm2, {sae}",
+      "hex": "62 f5 7d 18 7a ca",
+      "id": 243
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2udq",
+      "asm": "vcvttph2udq zmm1, ymm2, {sae}",
+      "hex": "62 f5 7c 18 78 ca",
+      "id": 244
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2uqq",
+      "asm": "vcvttph2uqq zmm1, xmm2, {sae}",
+      "hex": "62 f5 7d 18 78 ca",
+      "id": 245
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2uw",
+      "asm": "vcvttph2uw zmm1, zmm2, {sae}",
+      "hex": "62 f5 7c 18 7c ca",
+      "id": 246
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "sae",
+      "name": "vcvttph2w",
+      "asm": "vcvttph2w zmm1, zmm2, {sae}",
+      "hex": "62 f5 7d 18 7c ca",
+      "id": 247
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7f 18 7a ca",
+      "id": 248
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7f 38 7a ca",
+      "id": 249
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7f 58 7a ca",
+      "id": 250
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtudq2ph",
+      "asm": "vcvtudq2ph ymm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7f 78 7a ca",
+      "id": 251
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 ff 18 7a ca",
+      "id": 252
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 ff 38 7a ca",
+      "id": 253
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 ff 58 7a ca",
+      "id": 254
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuqq2ph",
+      "asm": "vcvtuqq2ph xmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 ff 78 7a ca",
+      "id": 255
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7f 18 7d ca",
+      "id": 256
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7f 38 7d ca",
+      "id": 257
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7f 58 7d ca",
+      "id": 258
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtuw2ph",
+      "asm": "vcvtuw2ph zmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7f 78 7d ca",
+      "id": 259
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmm2, {rn-sae}",
+      "hex": "62 f5 7e 18 7d ca",
+      "id": 260
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmm2, {rd-sae}",
+      "hex": "62 f5 7e 38 7d ca",
+      "id": 261
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmm2, {ru-sae}",
+      "hex": "62 f5 7e 58 7d ca",
+      "id": 262
+    },
+    {
+      "family": "fp16_conversion",
+      "group": "round",
+      "name": "vcvtw2ph",
+      "asm": "vcvtw2ph zmm1, zmm2, {rz-sae}",
+      "hex": "62 f5 7e 78 7d ca",
+      "id": 263
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vcomish",
+      "asm": "vcomish xmm1, xmm2, {sae}",
+      "hex": "62 f5 7c 18 2f ca",
+      "id": 264
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsd2sh",
+      "asm": "vcvtsd2sh xmm1, xmm2, xmm3, {rn-sae}",
+      "hex": "62 f5 ef 18 5a cb",
+      "id": 265
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsd2sh",
+      "asm": "vcvtsd2sh xmm1, xmm2, xmm3, {rd-sae}",
+      "hex": "62 f5 ef 38 5a cb",
+      "id": 266
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsd2sh",
+      "asm": "vcvtsd2sh xmm1, xmm2, xmm3, {ru-sae}",
+      "hex": "62 f5 ef 58 5a cb",
+      "id": 267
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsd2sh",
+      "asm": "vcvtsd2sh xmm1, xmm2, xmm3, {rz-sae}",
+      "hex": "62 f5 ef 78 5a cb",
+      "id": 268
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "high",
+      "name": "vcvtsd2sh",
+      "asm": "vcvtsd2sh xmm17, xmm22, xmm27, {rz-sae}",
+      "hex": "62 85 cf 70 5a cb",
+      "id": 269
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vcvtsh2sd",
+      "asm": "vcvtsh2sd xmm1, xmm2, xmm3, {sae}",
+      "hex": "62 f5 6e 18 5a cb",
+      "id": 270
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2si",
+      "asm": "vcvtsh2si rax, xmm1, {rn-sae}",
+      "hex": "62 f5 fe 18 2d c1",
+      "id": 271
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2si",
+      "asm": "vcvtsh2si rax, xmm1, {rd-sae}",
+      "hex": "62 f5 fe 38 2d c1",
+      "id": 272
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2si",
+      "asm": "vcvtsh2si rax, xmm1, {ru-sae}",
+      "hex": "62 f5 fe 58 2d c1",
+      "id": 273
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2si",
+      "asm": "vcvtsh2si rax, xmm1, {rz-sae}",
+      "hex": "62 f5 fe 78 2d c1",
+      "id": 274
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vcvtsh2ss",
+      "asm": "vcvtsh2ss xmm1, xmm2, xmm3, {sae}",
+      "hex": "62 f6 6c 18 13 cb",
+      "id": 275
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2usi",
+      "asm": "vcvtsh2usi rax, xmm1, {rn-sae}",
+      "hex": "62 f5 fe 18 79 c1",
+      "id": 276
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2usi",
+      "asm": "vcvtsh2usi rax, xmm1, {rd-sae}",
+      "hex": "62 f5 fe 38 79 c1",
+      "id": 277
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2usi",
+      "asm": "vcvtsh2usi rax, xmm1, {ru-sae}",
+      "hex": "62 f5 fe 58 79 c1",
+      "id": 278
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsh2usi",
+      "asm": "vcvtsh2usi rax, xmm1, {rz-sae}",
+      "hex": "62 f5 fe 78 79 c1",
+      "id": 279
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsi2sh",
+      "asm": "vcvtsi2sh xmm1, xmm2, rax, {rn-sae}",
+      "hex": "62 f5 ee 18 2a c8",
+      "id": 280
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsi2sh",
+      "asm": "vcvtsi2sh xmm1, xmm2, rax, {rd-sae}",
+      "hex": "62 f5 ee 38 2a c8",
+      "id": 281
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsi2sh",
+      "asm": "vcvtsi2sh xmm1, xmm2, rax, {ru-sae}",
+      "hex": "62 f5 ee 58 2a c8",
+      "id": 282
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtsi2sh",
+      "asm": "vcvtsi2sh xmm1, xmm2, rax, {rz-sae}",
+      "hex": "62 f5 ee 78 2a c8",
+      "id": 283
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtss2sh",
+      "asm": "vcvtss2sh xmm1, xmm2, xmm3, {rn-sae}",
+      "hex": "62 f5 6c 18 1d cb",
+      "id": 284
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtss2sh",
+      "asm": "vcvtss2sh xmm1, xmm2, xmm3, {rd-sae}",
+      "hex": "62 f5 6c 38 1d cb",
+      "id": 285
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtss2sh",
+      "asm": "vcvtss2sh xmm1, xmm2, xmm3, {ru-sae}",
+      "hex": "62 f5 6c 58 1d cb",
+      "id": 286
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtss2sh",
+      "asm": "vcvtss2sh xmm1, xmm2, xmm3, {rz-sae}",
+      "hex": "62 f5 6c 78 1d cb",
+      "id": 287
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "high",
+      "name": "vcvtss2sh",
+      "asm": "vcvtss2sh xmm17, xmm22, xmm27, {rz-sae}",
+      "hex": "62 85 4c 70 1d cb",
+      "id": 288
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vcvttsh2si",
+      "asm": "vcvttsh2si rax, xmm1, {sae}",
+      "hex": "62 f5 fe 18 2c c1",
+      "id": 289
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vcvttsh2usi",
+      "asm": "vcvttsh2usi rax, xmm1, {sae}",
+      "hex": "62 f5 fe 18 78 c1",
+      "id": 290
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtusi2sh",
+      "asm": "vcvtusi2sh xmm1, xmm2, rax, {rn-sae}",
+      "hex": "62 f5 ee 18 7b c8",
+      "id": 291
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtusi2sh",
+      "asm": "vcvtusi2sh xmm1, xmm2, rax, {rd-sae}",
+      "hex": "62 f5 ee 38 7b c8",
+      "id": 292
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtusi2sh",
+      "asm": "vcvtusi2sh xmm1, xmm2, rax, {ru-sae}",
+      "hex": "62 f5 ee 58 7b c8",
+      "id": 293
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "round",
+      "name": "vcvtusi2sh",
+      "asm": "vcvtusi2sh xmm1, xmm2, rax, {rz-sae}",
+      "hex": "62 f5 ee 78 7b c8",
+      "id": 294
+    },
+    {
+      "family": "fp16_scalar",
+      "group": "sae",
+      "name": "vucomish",
+      "asm": "vucomish xmm1, xmm2, {sae}",
+      "hex": "62 f5 7c 18 2e ca",
+      "id": 295
+    }
+  ]
+}

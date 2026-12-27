@@ -148,6 +148,17 @@ dcc64.exe NativeAsmDemo.dpr -B -U..\Source
 
 The generated instruction database is checked in. Normal users do not need Python, PowerShell generation scripts, AsmJit, or JSON parsing at runtime.
 
+## AVX-512 runtime tests
+
+The fixture `TEvexRuntimeTests` in `Tests/NativeAsmDUnitXTests` generates AVX-512 instructions and executes them on the CPU. It runs only when the environment variable `NATIVEASM_EVEX_RUNTIME` is set to `1`:
+
+```cmd
+set NATIVEASM_EVEX_RUNTIME=1
+Bin\Win64\Debug\Tests\NativeAsmDUnitXTests.exe
+```
+
+The CPU and the operating system must support AVX-512F, and AVX-512VL for the 128-bit and 256-bit forms. Without the variable, or without that support, these tests are reported as **failed**, not as skipped, so that a run that did not execute AVX-512 code does not pass.
+
 ## Current validation snapshot
 
 The current development snapshot has been exercised locally with the following results:
@@ -198,7 +209,8 @@ For the current alpha, assume the following:
 - NativeASM is not a compiler optimizer, register allocator, SSA framework, or LLVM replacement.
 - Showcase implementations are demonstrations of the framework and can be simpler or more specialized than a production library would choose to be.
 - There is no branch relaxation or code layout pass: labels and fixups use the existing rel32 model as-is, with no automatic shortening or reordering.
-- EVEX and APX have internal encoding-model support in `Source/NativeAsm.X86.*.pas`, but no EVEX/APX instruction form is wired up yet, so no EVEX/APX instruction can currently be generated through the Builder.
+- AVX-512 (EVEX) and opmask instructions can be generated through the Builder (`TAsmBuilder.Evex` and the opmask methods) for the forms in the EVEX and opmask databases; this is not the whole AVX-512 instruction set.
+- APX has internal encoding-model support in `Source/NativeAsm.X86.*.pas`, but no APX instruction form is wired up yet, so no APX instruction can currently be generated through the Builder.
 
 The guiding idea is simple: keep the implementation direct where that is sufficient, and add complexity only where it solves a real problem for the framework.
 

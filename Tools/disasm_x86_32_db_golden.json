@@ -1,0 +1,1106 @@
+{
+  "version": 1,
+  "mode": "x86-32",
+  "family": "database32",
+  "cases": [
+    {
+      "id": 0,
+      "asm": "aesenc xmm1, xmm2",
+      "hex": "66 0f 38 dc ca",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "id": 1,
+      "asm": "aesdec xmm2, xmm1",
+      "hex": "66 0f 38 de d1",
+      "mnemonic": "aesdec",
+      "database": "SIMD"
+    },
+    {
+      "id": 2,
+      "asm": "aesenclast xmm1, xmm2",
+      "hex": "66 0f 38 dd ca",
+      "mnemonic": "aesenclast",
+      "database": "SIMD"
+    },
+    {
+      "id": 3,
+      "asm": "aesdeclast xmm2, xmm1",
+      "hex": "66 0f 38 df d1",
+      "mnemonic": "aesdeclast",
+      "database": "SIMD"
+    },
+    {
+      "id": 4,
+      "asm": "aesimc xmm3, xmm4",
+      "hex": "66 0f 38 db dc",
+      "mnemonic": "aesimc",
+      "database": "SIMD"
+    },
+    {
+      "id": 5,
+      "asm": "aeskeygenassist xmm1, xmm2, 0x1b",
+      "hex": "66 0f 3a df ca 1b",
+      "mnemonic": "aeskeygenassist",
+      "database": "SIMD"
+    },
+    {
+      "id": 6,
+      "asm": "sha1msg1 xmm1, xmm2",
+      "hex": "0f 38 c9 ca",
+      "mnemonic": "sha1msg1",
+      "database": "SIMD"
+    },
+    {
+      "id": 7,
+      "asm": "sha1msg2 xmm1, xmm2",
+      "hex": "0f 38 ca ca",
+      "mnemonic": "sha1msg2",
+      "database": "SIMD"
+    },
+    {
+      "id": 8,
+      "asm": "sha1nexte xmm1, xmm2",
+      "hex": "0f 38 c8 ca",
+      "mnemonic": "sha1nexte",
+      "database": "SIMD"
+    },
+    {
+      "id": 9,
+      "asm": "sha1rnds4 xmm1, xmm2, 0x2",
+      "hex": "0f 3a cc ca 02",
+      "mnemonic": "sha1rnds4",
+      "database": "SIMD"
+    },
+    {
+      "id": 10,
+      "asm": "sha256msg1 xmm1, xmm2",
+      "hex": "0f 38 cc ca",
+      "mnemonic": "sha256msg1",
+      "database": "SIMD"
+    },
+    {
+      "id": 11,
+      "asm": "sha256msg2 xmm1, xmm2",
+      "hex": "0f 38 cd ca",
+      "mnemonic": "sha256msg2",
+      "database": "SIMD"
+    },
+    {
+      "id": 12,
+      "asm": "sha256rnds2 xmm1, xmm2",
+      "hex": "0f 38 cb ca",
+      "mnemonic": "sha256rnds2",
+      "database": "SIMD"
+    },
+    {
+      "id": 13,
+      "asm": "movdq2q mm1, xmm2",
+      "hex": "f2 0f d6 ca",
+      "mnemonic": "movdq2q",
+      "database": "SIMD"
+    },
+    {
+      "id": 14,
+      "asm": "movq2dq xmm1, mm2",
+      "hex": "f3 0f d6 ca",
+      "mnemonic": "movq2dq",
+      "database": "SIMD"
+    },
+    {
+      "id": 15,
+      "asm": "movhlps xmm1, xmm2",
+      "hex": "0f 12 ca",
+      "mnemonic": "movhlps",
+      "database": "SIMD"
+    },
+    {
+      "id": 16,
+      "asm": "movlhps xmm1, xmm2",
+      "hex": "0f 16 ca",
+      "mnemonic": "movlhps",
+      "database": "SIMD"
+    },
+    {
+      "id": 17,
+      "asm": "movhpd xmm1, qword ptr [eax]",
+      "hex": "66 0f 16 08",
+      "mnemonic": "movhpd",
+      "database": "SIMD"
+    },
+    {
+      "id": 18,
+      "asm": "movlpd xmm1, qword ptr [ebx+ecx*2+0x10]",
+      "hex": "66 0f 12 4c 4b 10",
+      "mnemonic": "movlpd",
+      "database": "SIMD"
+    },
+    {
+      "id": 19,
+      "asm": "movhps xmm1, qword ptr [eax]",
+      "hex": "0f 16 08",
+      "mnemonic": "movhps",
+      "database": "SIMD"
+    },
+    {
+      "id": 20,
+      "asm": "movlps xmm1, qword ptr [ebx]",
+      "hex": "0f 12 0b",
+      "mnemonic": "movlps",
+      "database": "SIMD"
+    },
+    {
+      "id": 21,
+      "asm": "movntdq xmmword ptr [eax], xmm1",
+      "hex": "66 0f e7 08",
+      "mnemonic": "movntdq",
+      "database": "SIMD"
+    },
+    {
+      "id": 22,
+      "asm": "movntdqa xmm1, xmmword ptr [ebx]",
+      "hex": "66 0f 38 2a 0b",
+      "mnemonic": "movntdqa",
+      "database": "SIMD"
+    },
+    {
+      "id": 23,
+      "asm": "movnti dword ptr [eax], ecx",
+      "hex": "0f c3 08",
+      "mnemonic": "movnti",
+      "database": "SIMD"
+    },
+    {
+      "id": 24,
+      "asm": "movntss dword ptr [eax], xmm1",
+      "hex": "f3 0f 2b 08",
+      "mnemonic": "movntss",
+      "database": "SIMD"
+    },
+    {
+      "id": 25,
+      "asm": "movntsd qword ptr [eax], xmm1",
+      "hex": "f2 0f 2b 08",
+      "mnemonic": "movntsd",
+      "database": "SIMD"
+    },
+    {
+      "id": 26,
+      "asm": "cvtdq2pd xmm1, xmm2",
+      "hex": "f3 0f e6 ca",
+      "mnemonic": "cvtdq2pd",
+      "database": "SIMD"
+    },
+    {
+      "id": 27,
+      "asm": "cvtpd2dq xmm1, xmm2",
+      "hex": "f2 0f e6 ca",
+      "mnemonic": "cvtpd2dq",
+      "database": "SIMD"
+    },
+    {
+      "id": 28,
+      "asm": "cvtpd2pi mm1, xmm2",
+      "hex": "66 0f 2d ca",
+      "mnemonic": "cvtpd2pi",
+      "database": "SIMD"
+    },
+    {
+      "id": 29,
+      "asm": "cvtpi2pd xmm1, mm2",
+      "hex": "66 0f 2a ca",
+      "mnemonic": "cvtpi2pd",
+      "database": "SIMD"
+    },
+    {
+      "id": 30,
+      "asm": "cvtpi2ps xmm1, mm2",
+      "hex": "0f 2a ca",
+      "mnemonic": "cvtpi2ps",
+      "database": "SIMD"
+    },
+    {
+      "id": 31,
+      "asm": "cvtps2pi mm1, xmm2",
+      "hex": "0f 2d ca",
+      "mnemonic": "cvtps2pi",
+      "database": "SIMD"
+    },
+    {
+      "id": 32,
+      "asm": "cvttpd2dq xmm1, xmm2",
+      "hex": "66 0f e6 ca",
+      "mnemonic": "cvttpd2dq",
+      "database": "SIMD"
+    },
+    {
+      "id": 33,
+      "asm": "cvttpd2pi mm1, xmm2",
+      "hex": "66 0f 2c ca",
+      "mnemonic": "cvttpd2pi",
+      "database": "SIMD"
+    },
+    {
+      "id": 34,
+      "asm": "cvttps2pi mm1, xmm2",
+      "hex": "0f 2c ca",
+      "mnemonic": "cvttps2pi",
+      "database": "SIMD"
+    },
+    {
+      "id": 35,
+      "asm": "extractps eax, xmm1, 2",
+      "hex": "66 0f 3a 17 c8 02",
+      "mnemonic": "extractps",
+      "database": "SIMD"
+    },
+    {
+      "id": 36,
+      "asm": "unpckhpd xmm1, xmm2",
+      "hex": "66 0f 15 ca",
+      "mnemonic": "unpckhpd",
+      "database": "SIMD"
+    },
+    {
+      "id": 37,
+      "asm": "unpcklpd xmm1, xmm2",
+      "hex": "66 0f 14 ca",
+      "mnemonic": "unpcklpd",
+      "database": "SIMD"
+    },
+    {
+      "id": 38,
+      "asm": "unpckhps xmm1, xmm2",
+      "hex": "0f 15 ca",
+      "mnemonic": "unpckhps",
+      "database": "SIMD"
+    },
+    {
+      "id": 39,
+      "asm": "unpcklps xmm1, xmm2",
+      "hex": "0f 14 ca",
+      "mnemonic": "unpcklps",
+      "database": "SIMD"
+    },
+    {
+      "id": 40,
+      "asm": "movntdq xmmword ptr fs:[eax+ecx*4+0x20], xmm3",
+      "hex": "64 66 0f e7 5c 88 20",
+      "mnemonic": "movntdq",
+      "database": "SIMD"
+    },
+    {
+      "id": 41,
+      "asm": "aesenc xmm1, xmmword ptr fs:[eax+edx*4+0x20]",
+      "hex": "64 66 0f 38 dc 4c 90 20",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "id": 42,
+      "asm": "aesenc xmm1, xmmword ptr [bx+si+0x10]",
+      "hex": "67 66 0f 38 dc 48 10",
+      "mnemonic": "aesenc",
+      "database": "SIMD"
+    },
+    {
+      "id": 43,
+      "asm": "vaddsubpd xmm1, xmm2, xmm3",
+      "hex": "c5 e9 d0 cb",
+      "mnemonic": "vaddsubpd",
+      "database": "AVX"
+    },
+    {
+      "id": 44,
+      "asm": "vaddsubps ymm1, ymm2, ymm3",
+      "hex": "c5 ef d0 cb",
+      "mnemonic": "vaddsubps",
+      "database": "AVX"
+    },
+    {
+      "id": 45,
+      "asm": "vblendvpd ymm1, ymm2, ymm3, ymm4",
+      "hex": "c4 e3 6d 4b cb 40",
+      "mnemonic": "vblendvpd",
+      "database": "AVX"
+    },
+    {
+      "id": 46,
+      "asm": "vblendvps xmm1, xmm2, xmm3, xmm4",
+      "hex": "c4 e3 69 4a cb 40",
+      "mnemonic": "vblendvps",
+      "database": "AVX"
+    },
+    {
+      "id": 47,
+      "asm": "vbroadcastf128 ymm1, xmmword ptr [eax]",
+      "hex": "c4 e2 7d 1a 08",
+      "mnemonic": "vbroadcastf128",
+      "database": "AVX"
+    },
+    {
+      "id": 48,
+      "asm": "vbroadcasti128 ymm1, xmmword ptr [eax+edx*2+0x20]",
+      "hex": "c4 e2 7d 5a 4c 50 20",
+      "mnemonic": "vbroadcasti128",
+      "database": "AVX"
+    },
+    {
+      "id": 49,
+      "asm": "vbroadcastsd ymm1, xmm2",
+      "hex": "c4 e2 7d 19 ca",
+      "mnemonic": "vbroadcastsd",
+      "database": "AVX"
+    },
+    {
+      "id": 50,
+      "asm": "vbroadcastss ymm1, xmm2",
+      "hex": "c4 e2 7d 18 ca",
+      "mnemonic": "vbroadcastss",
+      "database": "AVX"
+    },
+    {
+      "id": 51,
+      "asm": "vcomisd xmm1, xmm2",
+      "hex": "c5 f9 2f ca",
+      "mnemonic": "vcomisd",
+      "database": "AVX"
+    },
+    {
+      "id": 52,
+      "asm": "vcomiss xmm1, xmm2",
+      "hex": "c5 f8 2f ca",
+      "mnemonic": "vcomiss",
+      "database": "AVX"
+    },
+    {
+      "id": 53,
+      "asm": "vcvtdq2pd ymm1, xmm2",
+      "hex": "c5 fe e6 ca",
+      "mnemonic": "vcvtdq2pd",
+      "database": "AVX"
+    },
+    {
+      "id": 54,
+      "asm": "vcvtdq2ps ymm1, ymm2",
+      "hex": "c5 fc 5b ca",
+      "mnemonic": "vcvtdq2ps",
+      "database": "AVX"
+    },
+    {
+      "id": 55,
+      "asm": "vcvtpd2dq xmm1, ymm2",
+      "hex": "c5 ff e6 ca",
+      "mnemonic": "vcvtpd2dq",
+      "database": "AVX"
+    },
+    {
+      "id": 56,
+      "asm": "vcvtpd2ps xmm1, ymm2",
+      "hex": "c5 fd 5a ca",
+      "mnemonic": "vcvtpd2ps",
+      "database": "AVX"
+    },
+    {
+      "id": 57,
+      "asm": "vcvtps2dq ymm1, ymm2",
+      "hex": "c5 fd 5b ca",
+      "mnemonic": "vcvtps2dq",
+      "database": "AVX"
+    },
+    {
+      "id": 58,
+      "asm": "vcvtps2pd ymm1, xmm2",
+      "hex": "c5 fc 5a ca",
+      "mnemonic": "vcvtps2pd",
+      "database": "AVX"
+    },
+    {
+      "id": 59,
+      "asm": "vcvtsd2si eax, xmm1",
+      "hex": "c5 fb 2d c1",
+      "mnemonic": "vcvtsd2si",
+      "database": "AVX"
+    },
+    {
+      "id": 60,
+      "asm": "vcvtsi2sd xmm1, xmm2, eax",
+      "hex": "c5 eb 2a c8",
+      "mnemonic": "vcvtsi2sd",
+      "database": "AVX"
+    },
+    {
+      "id": 61,
+      "asm": "vcvtsi2ss xmm1, xmm2, eax",
+      "hex": "c5 ea 2a c8",
+      "mnemonic": "vcvtsi2ss",
+      "database": "AVX"
+    },
+    {
+      "id": 62,
+      "asm": "vcvtss2si eax, xmm2",
+      "hex": "c5 fa 2d c2",
+      "mnemonic": "vcvtss2si",
+      "database": "AVX"
+    },
+    {
+      "id": 63,
+      "asm": "vcvttsd2si eax, xmm2",
+      "hex": "c5 fb 2c c2",
+      "mnemonic": "vcvttsd2si",
+      "database": "AVX"
+    },
+    {
+      "id": 64,
+      "asm": "vcvttss2si eax, xmm2",
+      "hex": "c5 fa 2c c2",
+      "mnemonic": "vcvttss2si",
+      "database": "AVX"
+    },
+    {
+      "id": 65,
+      "asm": "vdppd xmm1, xmm2, xmm3, 0x12",
+      "hex": "c4 e3 69 41 cb 12",
+      "mnemonic": "vdppd",
+      "database": "AVX"
+    },
+    {
+      "id": 66,
+      "asm": "vdpps ymm1, ymm2, ymm3, 0x12",
+      "hex": "c4 e3 6d 40 cb 12",
+      "mnemonic": "vdpps",
+      "database": "AVX"
+    },
+    {
+      "id": 67,
+      "asm": "vextractf128 xmmword ptr [eax], ymm1, 1",
+      "hex": "c4 e3 7d 19 08 01",
+      "mnemonic": "vextractf128",
+      "database": "AVX"
+    },
+    {
+      "id": 68,
+      "asm": "vextracti128 xmmword ptr [eax], ymm1, 1",
+      "hex": "c4 e3 7d 39 08 01",
+      "mnemonic": "vextracti128",
+      "database": "AVX"
+    },
+    {
+      "id": 69,
+      "asm": "vextractps eax, xmm1, 1",
+      "hex": "c4 e3 79 17 c8 01",
+      "mnemonic": "vextractps",
+      "database": "AVX"
+    },
+    {
+      "id": 70,
+      "asm": "vfmaddsub132pd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 ed 96 cb",
+      "mnemonic": "vfmaddsub132pd",
+      "database": "AVX"
+    },
+    {
+      "id": 71,
+      "asm": "vfmsubadd132ps ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 97 cb",
+      "mnemonic": "vfmsubadd132ps",
+      "database": "AVX"
+    },
+    {
+      "id": 72,
+      "asm": "vhaddpd ymm1, ymm2, ymm3",
+      "hex": "c5 ed 7c cb",
+      "mnemonic": "vhaddpd",
+      "database": "AVX"
+    },
+    {
+      "id": 73,
+      "asm": "vhsubps ymm1, ymm2, ymm3",
+      "hex": "c5 ef 7d cb",
+      "mnemonic": "vhsubps",
+      "database": "AVX"
+    },
+    {
+      "id": 74,
+      "asm": "vinsertf128 ymm1, ymm2, xmm3, 1",
+      "hex": "c4 e3 6d 18 cb 01",
+      "mnemonic": "vinsertf128",
+      "database": "AVX"
+    },
+    {
+      "id": 75,
+      "asm": "vinserti128 ymm1, ymm2, xmm3, 1",
+      "hex": "c4 e3 6d 38 cb 01",
+      "mnemonic": "vinserti128",
+      "database": "AVX"
+    },
+    {
+      "id": 76,
+      "asm": "vinsertps xmm1, xmm2, xmm3, 1",
+      "hex": "c4 e3 69 21 cb 01",
+      "mnemonic": "vinsertps",
+      "database": "AVX"
+    },
+    {
+      "id": 77,
+      "asm": "vlddqu ymm1, ymmword ptr [eax]",
+      "hex": "c5 ff f0 08",
+      "mnemonic": "vlddqu",
+      "database": "AVX"
+    },
+    {
+      "id": 78,
+      "asm": "vmaskmovpd ymm1, ymm2, ymmword ptr [eax]",
+      "hex": "c4 e2 6d 2d 08",
+      "mnemonic": "vmaskmovpd",
+      "database": "AVX"
+    },
+    {
+      "id": 79,
+      "asm": "vmaskmovps ymm1, ymm2, ymmword ptr [eax]",
+      "hex": "c4 e2 6d 2c 08",
+      "mnemonic": "vmaskmovps",
+      "database": "AVX"
+    },
+    {
+      "id": 80,
+      "asm": "vmovd xmm1, eax",
+      "hex": "c5 f9 6e c8",
+      "mnemonic": "vmovd",
+      "database": "AVX"
+    },
+    {
+      "id": 81,
+      "asm": "vmovddup ymm1, ymm2",
+      "hex": "c5 ff 12 ca",
+      "mnemonic": "vmovddup",
+      "database": "AVX"
+    },
+    {
+      "id": 82,
+      "asm": "vmovhlps xmm1, xmm2, xmm3",
+      "hex": "c5 e8 12 cb",
+      "mnemonic": "vmovhlps",
+      "database": "AVX"
+    },
+    {
+      "id": 83,
+      "asm": "vmovhpd xmm1, xmm2, qword ptr [eax]",
+      "hex": "c5 e9 16 08",
+      "mnemonic": "vmovhpd",
+      "database": "AVX"
+    },
+    {
+      "id": 84,
+      "asm": "vmovlhps xmm1, xmm2, xmm3",
+      "hex": "c5 e8 16 cb",
+      "mnemonic": "vmovlhps",
+      "database": "AVX"
+    },
+    {
+      "id": 85,
+      "asm": "vmovlpd xmm1, xmm2, qword ptr [eax]",
+      "hex": "c5 e9 12 08",
+      "mnemonic": "vmovlpd",
+      "database": "AVX"
+    },
+    {
+      "id": 86,
+      "asm": "vmovlps xmm1, xmm2, qword ptr [eax]",
+      "hex": "c5 e8 12 08",
+      "mnemonic": "vmovlps",
+      "database": "AVX"
+    },
+    {
+      "id": 87,
+      "asm": "vmovmskpd eax, ymm1",
+      "hex": "c5 fd 50 c1",
+      "mnemonic": "vmovmskpd",
+      "database": "AVX"
+    },
+    {
+      "id": 88,
+      "asm": "vmovmskps eax, ymm1",
+      "hex": "c5 fc 50 c1",
+      "mnemonic": "vmovmskps",
+      "database": "AVX"
+    },
+    {
+      "id": 89,
+      "asm": "vmovntdq ymmword ptr [eax], ymm1",
+      "hex": "c5 fd e7 08",
+      "mnemonic": "vmovntdq",
+      "database": "AVX"
+    },
+    {
+      "id": 90,
+      "asm": "vmovntdqa ymm1, ymmword ptr [eax]",
+      "hex": "c4 e2 7d 2a 08",
+      "mnemonic": "vmovntdqa",
+      "database": "AVX"
+    },
+    {
+      "id": 91,
+      "asm": "vmovq xmm1, xmm2",
+      "hex": "c5 fa 7e ca",
+      "mnemonic": "vmovq",
+      "database": "AVX"
+    },
+    {
+      "id": 92,
+      "asm": "vmovsd xmm1, xmm2, xmm3",
+      "hex": "c5 eb 10 cb",
+      "mnemonic": "vmovsd",
+      "database": "AVX"
+    },
+    {
+      "id": 93,
+      "asm": "vmovss xmm1, xmm2, xmm3",
+      "hex": "c5 ea 10 cb",
+      "mnemonic": "vmovss",
+      "database": "AVX"
+    },
+    {
+      "id": 94,
+      "asm": "vpackusdw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 2b cb",
+      "mnemonic": "vpackusdw",
+      "database": "AVX"
+    },
+    {
+      "id": 95,
+      "asm": "vpavgb ymm1, ymm2, ymm3",
+      "hex": "c5 ed e0 cb",
+      "mnemonic": "vpavgb",
+      "database": "AVX"
+    },
+    {
+      "id": 96,
+      "asm": "vpavgw ymm1, ymm2, ymm3",
+      "hex": "c5 ed e3 cb",
+      "mnemonic": "vpavgw",
+      "database": "AVX"
+    },
+    {
+      "id": 97,
+      "asm": "vpblendd ymm1, ymm2, ymm3, 2",
+      "hex": "c4 e3 6d 02 cb 02",
+      "mnemonic": "vpblendd",
+      "database": "AVX"
+    },
+    {
+      "id": 98,
+      "asm": "vpblendvb ymm1, ymm2, ymm3, ymm4",
+      "hex": "c4 e3 6d 4c cb 40",
+      "mnemonic": "vpblendvb",
+      "database": "AVX"
+    },
+    {
+      "id": 99,
+      "asm": "vpblendw ymm1, ymm2, ymm3, 2",
+      "hex": "c4 e3 6d 0e cb 02",
+      "mnemonic": "vpblendw",
+      "database": "AVX"
+    },
+    {
+      "id": 100,
+      "asm": "vpbroadcastq ymm1, xmm2",
+      "hex": "c4 e2 7d 59 ca",
+      "mnemonic": "vpbroadcastq",
+      "database": "AVX"
+    },
+    {
+      "id": 101,
+      "asm": "vpcmpeqq ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 29 cb",
+      "mnemonic": "vpcmpeqq",
+      "database": "AVX"
+    },
+    {
+      "id": 102,
+      "asm": "vpcmpgtq ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 37 cb",
+      "mnemonic": "vpcmpgtq",
+      "database": "AVX"
+    },
+    {
+      "id": 103,
+      "asm": "vpermilpd ymm1, ymm2, 2",
+      "hex": "c4 e3 7d 05 ca 02",
+      "mnemonic": "vpermilpd",
+      "database": "AVX"
+    },
+    {
+      "id": 104,
+      "asm": "vpermilps ymm1, ymm2, 2",
+      "hex": "c4 e3 7d 04 ca 02",
+      "mnemonic": "vpermilps",
+      "database": "AVX"
+    },
+    {
+      "id": 105,
+      "asm": "vpermpd ymm1, ymm2, 0x1b",
+      "hex": "c4 e3 fd 01 ca 1b",
+      "mnemonic": "vpermpd",
+      "database": "AVX"
+    },
+    {
+      "id": 106,
+      "asm": "vpermq ymm1, ymm2, 0x1b",
+      "hex": "c4 e3 fd 00 ca 1b",
+      "mnemonic": "vpermq",
+      "database": "AVX"
+    },
+    {
+      "id": 107,
+      "asm": "vpextrb eax, xmm1, 1",
+      "hex": "c4 e3 79 14 c8 01",
+      "mnemonic": "vpextrb",
+      "database": "AVX"
+    },
+    {
+      "id": 108,
+      "asm": "vpextrd eax, xmm1, 1",
+      "hex": "c4 e3 79 16 c8 01",
+      "mnemonic": "vpextrd",
+      "database": "AVX"
+    },
+    {
+      "id": 109,
+      "asm": "vpextrw eax, xmm1, 1",
+      "hex": "c5 f9 c5 c1 01",
+      "mnemonic": "vpextrw",
+      "database": "AVX"
+    },
+    {
+      "id": 110,
+      "asm": "vphaddd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 02 cb",
+      "mnemonic": "vphaddd",
+      "database": "AVX"
+    },
+    {
+      "id": 111,
+      "asm": "vphaddsw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 03 cb",
+      "mnemonic": "vphaddsw",
+      "database": "AVX"
+    },
+    {
+      "id": 112,
+      "asm": "vphaddw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 01 cb",
+      "mnemonic": "vphaddw",
+      "database": "AVX"
+    },
+    {
+      "id": 113,
+      "asm": "vphminposuw xmm1, xmm2",
+      "hex": "c4 e2 79 41 ca",
+      "mnemonic": "vphminposuw",
+      "database": "AVX"
+    },
+    {
+      "id": 114,
+      "asm": "vphsubd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 06 cb",
+      "mnemonic": "vphsubd",
+      "database": "AVX"
+    },
+    {
+      "id": 115,
+      "asm": "vphsubsw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 07 cb",
+      "mnemonic": "vphsubsw",
+      "database": "AVX"
+    },
+    {
+      "id": 116,
+      "asm": "vphsubw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 05 cb",
+      "mnemonic": "vphsubw",
+      "database": "AVX"
+    },
+    {
+      "id": 117,
+      "asm": "vpinsrb xmm1, xmm2, eax, 1",
+      "hex": "c4 e3 69 20 c8 01",
+      "mnemonic": "vpinsrb",
+      "database": "AVX"
+    },
+    {
+      "id": 118,
+      "asm": "vpinsrd xmm1, xmm2, eax, 1",
+      "hex": "c4 e3 69 22 c8 01",
+      "mnemonic": "vpinsrd",
+      "database": "AVX"
+    },
+    {
+      "id": 119,
+      "asm": "vpinsrw xmm1, xmm2, eax, 1",
+      "hex": "c5 e9 c4 c8 01",
+      "mnemonic": "vpinsrw",
+      "database": "AVX"
+    },
+    {
+      "id": 120,
+      "asm": "vpmaddubsw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 04 cb",
+      "mnemonic": "vpmaddubsw",
+      "database": "AVX"
+    },
+    {
+      "id": 121,
+      "asm": "vpmaddwd ymm1, ymm2, ymm3",
+      "hex": "c5 ed f5 cb",
+      "mnemonic": "vpmaddwd",
+      "database": "AVX"
+    },
+    {
+      "id": 122,
+      "asm": "vpmaskmovd ymm1, ymm2, ymmword ptr [eax]",
+      "hex": "c4 e2 6d 8c 08",
+      "mnemonic": "vpmaskmovd",
+      "database": "AVX"
+    },
+    {
+      "id": 123,
+      "asm": "vpmaxsb ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3c cb",
+      "mnemonic": "vpmaxsb",
+      "database": "AVX"
+    },
+    {
+      "id": 124,
+      "asm": "vpmaxsd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3d cb",
+      "mnemonic": "vpmaxsd",
+      "database": "AVX"
+    },
+    {
+      "id": 125,
+      "asm": "vpmaxud ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3f cb",
+      "mnemonic": "vpmaxud",
+      "database": "AVX"
+    },
+    {
+      "id": 126,
+      "asm": "vpmaxuw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3e cb",
+      "mnemonic": "vpmaxuw",
+      "database": "AVX"
+    },
+    {
+      "id": 127,
+      "asm": "vpminsb ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 38 cb",
+      "mnemonic": "vpminsb",
+      "database": "AVX"
+    },
+    {
+      "id": 128,
+      "asm": "vpminsd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 39 cb",
+      "mnemonic": "vpminsd",
+      "database": "AVX"
+    },
+    {
+      "id": 129,
+      "asm": "vpminud ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3b cb",
+      "mnemonic": "vpminud",
+      "database": "AVX"
+    },
+    {
+      "id": 130,
+      "asm": "vpminuw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 3a cb",
+      "mnemonic": "vpminuw",
+      "database": "AVX"
+    },
+    {
+      "id": 131,
+      "asm": "vpmovmskb eax, ymm1",
+      "hex": "c5 fd d7 c1",
+      "mnemonic": "vpmovmskb",
+      "database": "AVX"
+    },
+    {
+      "id": 132,
+      "asm": "vpmovsxbd ymm1, xmm2",
+      "hex": "c4 e2 7d 21 ca",
+      "mnemonic": "vpmovsxbd",
+      "database": "AVX"
+    },
+    {
+      "id": 133,
+      "asm": "vpmovsxwd ymm1, xmm2",
+      "hex": "c4 e2 7d 23 ca",
+      "mnemonic": "vpmovsxwd",
+      "database": "AVX"
+    },
+    {
+      "id": 134,
+      "asm": "vpmovzxbd ymm1, xmm2",
+      "hex": "c4 e2 7d 31 ca",
+      "mnemonic": "vpmovzxbd",
+      "database": "AVX"
+    },
+    {
+      "id": 135,
+      "asm": "vpmovzxwd ymm1, xmm2",
+      "hex": "c4 e2 7d 33 ca",
+      "mnemonic": "vpmovzxwd",
+      "database": "AVX"
+    },
+    {
+      "id": 136,
+      "asm": "vpmuldq ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 28 cb",
+      "mnemonic": "vpmuldq",
+      "database": "AVX"
+    },
+    {
+      "id": 137,
+      "asm": "vpmulhrsw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 0b cb",
+      "mnemonic": "vpmulhrsw",
+      "database": "AVX"
+    },
+    {
+      "id": 138,
+      "asm": "vpmulhuw ymm1, ymm2, ymm3",
+      "hex": "c5 ed e4 cb",
+      "mnemonic": "vpmulhuw",
+      "database": "AVX"
+    },
+    {
+      "id": 139,
+      "asm": "vpmulhw ymm1, ymm2, ymm3",
+      "hex": "c5 ed e5 cb",
+      "mnemonic": "vpmulhw",
+      "database": "AVX"
+    },
+    {
+      "id": 140,
+      "asm": "vpsadbw ymm1, ymm2, ymm3",
+      "hex": "c5 ed f6 cb",
+      "mnemonic": "vpsadbw",
+      "database": "AVX"
+    },
+    {
+      "id": 141,
+      "asm": "vpsignb ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 08 cb",
+      "mnemonic": "vpsignb",
+      "database": "AVX"
+    },
+    {
+      "id": 142,
+      "asm": "vpsignd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 0a cb",
+      "mnemonic": "vpsignd",
+      "database": "AVX"
+    },
+    {
+      "id": 143,
+      "asm": "vpsignw ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 09 cb",
+      "mnemonic": "vpsignw",
+      "database": "AVX"
+    },
+    {
+      "id": 144,
+      "asm": "vpslldq ymm1, ymm2, 4",
+      "hex": "c5 f5 73 fa 04",
+      "mnemonic": "vpslldq",
+      "database": "AVX"
+    },
+    {
+      "id": 145,
+      "asm": "vpsllvd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 47 cb",
+      "mnemonic": "vpsllvd",
+      "database": "AVX"
+    },
+    {
+      "id": 146,
+      "asm": "vpsravd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 46 cb",
+      "mnemonic": "vpsravd",
+      "database": "AVX"
+    },
+    {
+      "id": 147,
+      "asm": "vpsrldq ymm1, ymm2, 4",
+      "hex": "c5 f5 73 da 04",
+      "mnemonic": "vpsrldq",
+      "database": "AVX"
+    },
+    {
+      "id": 148,
+      "asm": "vpsrlvd ymm1, ymm2, ymm3",
+      "hex": "c4 e2 6d 45 cb",
+      "mnemonic": "vpsrlvd",
+      "database": "AVX"
+    },
+    {
+      "id": 149,
+      "asm": "vpsrlvq ymm1, ymm2, ymm3",
+      "hex": "c4 e2 ed 45 cb",
+      "mnemonic": "vpsrlvq",
+      "database": "AVX"
+    },
+    {
+      "id": 150,
+      "asm": "vgatherdps xmm1, dword ptr [eax+xmm2*4], xmm3",
+      "hex": "c4 e2 61 92 0c 90",
+      "mnemonic": "vgatherdps",
+      "database": "AVX"
+    },
+    {
+      "id": 151,
+      "asm": "vgatherdps ymm1, dword ptr [eax+ymm2*4], ymm3",
+      "hex": "c4 e2 65 92 0c 90",
+      "mnemonic": "vgatherdps",
+      "database": "AVX"
+    },
+    {
+      "id": 152,
+      "asm": "vgatherdpd xmm1, qword ptr [eax+xmm2*4], xmm3",
+      "hex": "c4 e2 e1 92 0c 90",
+      "mnemonic": "vgatherdpd",
+      "database": "AVX"
+    },
+    {
+      "id": 153,
+      "asm": "vpgatherdd xmm1, dword ptr [eax+xmm2*4], xmm3",
+      "hex": "c4 e2 61 90 0c 90",
+      "mnemonic": "vpgatherdd",
+      "database": "AVX"
+    },
+    {
+      "id": 154,
+      "asm": "vpgatherdd ymm1, dword ptr [eax+ymm2*4], ymm3",
+      "hex": "c4 e2 65 90 0c 90",
+      "mnemonic": "vpgatherdd",
+      "database": "AVX"
+    },
+    {
+      "id": 155,
+      "asm": "vpgatherdq xmm1, qword ptr [eax+xmm2*4], xmm3",
+      "hex": "c4 e2 e1 90 0c 90",
+      "mnemonic": "vpgatherdq",
+      "database": "AVX"
+    },
+    {
+      "id": 156,
+      "asm": "vpgatherqd xmm1, dword ptr [eax+xmm2*4], xmm3",
+      "hex": "c4 e2 61 91 0c 90",
+      "mnemonic": "vpgatherqd",
+      "database": "AVX"
+    }
+  ]
+}

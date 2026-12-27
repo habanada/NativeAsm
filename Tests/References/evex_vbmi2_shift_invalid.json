@@ -1,0 +1,245 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "name": "vpshldw_wrong_target",
+      "asm": "{evex} vpshldw k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldw_wrong_vector_width",
+      "asm": "{evex} vpshldw zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldw_invalid_mask",
+      "asm": "{evex} vpshldw zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldw_missing_operand",
+      "asm": "{evex} vpshldw zmm1, zmm2"
+    },
+    {
+      "name": "vpshldw_word_broadcast",
+      "asm": "{evex} vpshldw zmm1{k1}, zmm2, word ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshldd_wrong_target",
+      "asm": "{evex} vpshldd k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldd_wrong_vector_width",
+      "asm": "{evex} vpshldd zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldd_invalid_mask",
+      "asm": "{evex} vpshldd zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldd_missing_operand",
+      "asm": "{evex} vpshldd zmm1, zmm2"
+    },
+    {
+      "name": "vpshldd_wrong_broadcast",
+      "asm": "{evex} vpshldd zmm1{k1}, zmm2, byte ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshldq_wrong_target",
+      "asm": "{evex} vpshldq k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldq_wrong_vector_width",
+      "asm": "{evex} vpshldq zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldq_invalid_mask",
+      "asm": "{evex} vpshldq zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshldq_missing_operand",
+      "asm": "{evex} vpshldq zmm1, zmm2"
+    },
+    {
+      "name": "vpshldq_wrong_broadcast",
+      "asm": "{evex} vpshldq zmm1{k1}, zmm2, byte ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshrdw_wrong_target",
+      "asm": "{evex} vpshrdw k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdw_wrong_vector_width",
+      "asm": "{evex} vpshrdw zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdw_invalid_mask",
+      "asm": "{evex} vpshrdw zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdw_missing_operand",
+      "asm": "{evex} vpshrdw zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdw_word_broadcast",
+      "asm": "{evex} vpshrdw zmm1{k1}, zmm2, word ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshrdd_wrong_target",
+      "asm": "{evex} vpshrdd k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdd_wrong_vector_width",
+      "asm": "{evex} vpshrdd zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdd_invalid_mask",
+      "asm": "{evex} vpshrdd zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdd_missing_operand",
+      "asm": "{evex} vpshrdd zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdd_wrong_broadcast",
+      "asm": "{evex} vpshrdd zmm1{k1}, zmm2, byte ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshrdq_wrong_target",
+      "asm": "{evex} vpshrdq k1, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdq_wrong_vector_width",
+      "asm": "{evex} vpshrdq zmm1, ymm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdq_invalid_mask",
+      "asm": "{evex} vpshrdq zmm1{k8}, zmm2, zmm3, 3"
+    },
+    {
+      "name": "vpshrdq_missing_operand",
+      "asm": "{evex} vpshrdq zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdq_wrong_broadcast",
+      "asm": "{evex} vpshrdq zmm1{k1}, zmm2, byte ptr [rax]{1to32}, 3"
+    },
+    {
+      "name": "vpshldvw_wrong_target",
+      "asm": "{evex} vpshldvw k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvw_wrong_vector_width",
+      "asm": "{evex} vpshldvw zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshldvw_invalid_mask",
+      "asm": "{evex} vpshldvw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvw_missing_operand",
+      "asm": "{evex} vpshldvw zmm1, zmm2"
+    },
+    {
+      "name": "vpshldvw_word_broadcast",
+      "asm": "{evex} vpshldvw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshldvd_wrong_target",
+      "asm": "{evex} vpshldvd k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvd_wrong_vector_width",
+      "asm": "{evex} vpshldvd zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshldvd_invalid_mask",
+      "asm": "{evex} vpshldvd zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvd_missing_operand",
+      "asm": "{evex} vpshldvd zmm1, zmm2"
+    },
+    {
+      "name": "vpshldvd_wrong_broadcast",
+      "asm": "{evex} vpshldvd zmm1{k1}, zmm2, byte ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshldvq_wrong_target",
+      "asm": "{evex} vpshldvq k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvq_wrong_vector_width",
+      "asm": "{evex} vpshldvq zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshldvq_invalid_mask",
+      "asm": "{evex} vpshldvq zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshldvq_missing_operand",
+      "asm": "{evex} vpshldvq zmm1, zmm2"
+    },
+    {
+      "name": "vpshldvq_wrong_broadcast",
+      "asm": "{evex} vpshldvq zmm1{k1}, zmm2, byte ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshrdvw_wrong_target",
+      "asm": "{evex} vpshrdvw k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvw_wrong_vector_width",
+      "asm": "{evex} vpshrdvw zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshrdvw_invalid_mask",
+      "asm": "{evex} vpshrdvw zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvw_missing_operand",
+      "asm": "{evex} vpshrdvw zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdvw_word_broadcast",
+      "asm": "{evex} vpshrdvw zmm1{k1}, zmm2, word ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshrdvd_wrong_target",
+      "asm": "{evex} vpshrdvd k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvd_wrong_vector_width",
+      "asm": "{evex} vpshrdvd zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshrdvd_invalid_mask",
+      "asm": "{evex} vpshrdvd zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvd_missing_operand",
+      "asm": "{evex} vpshrdvd zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdvd_wrong_broadcast",
+      "asm": "{evex} vpshrdvd zmm1{k1}, zmm2, byte ptr [rax]{1to32}"
+    },
+    {
+      "name": "vpshrdvq_wrong_target",
+      "asm": "{evex} vpshrdvq k1, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvq_wrong_vector_width",
+      "asm": "{evex} vpshrdvq zmm1, ymm2, zmm3"
+    },
+    {
+      "name": "vpshrdvq_invalid_mask",
+      "asm": "{evex} vpshrdvq zmm1{k8}, zmm2, zmm3"
+    },
+    {
+      "name": "vpshrdvq_missing_operand",
+      "asm": "{evex} vpshrdvq zmm1, zmm2"
+    },
+    {
+      "name": "vpshrdvq_wrong_broadcast",
+      "asm": "{evex} vpshrdvq zmm1{k1}, zmm2, byte ptr [rax]{1to32}"
+    }
+  ]
+}

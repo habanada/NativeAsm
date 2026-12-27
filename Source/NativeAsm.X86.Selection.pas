@@ -385,6 +385,7 @@ var
 begin
   Result := -1;
   BestScore := Low(Integer);
+  SeenKey := 0;
   HaveKey := False;
   AmbiguousMemory := False;
   M := TInstructionDb.MnemonicIndexOf(Mnemonic);

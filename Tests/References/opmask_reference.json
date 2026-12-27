@@ -1,0 +1,885 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "form": 0,
+      "asm": "kandnw k0, k7, k3",
+      "hex": "c5c442c3"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k1, k6, k4",
+      "hex": "c5cc42cc"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k2, k5, k5",
+      "hex": "c5d442d5"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k3, k4, k6",
+      "hex": "c5dc42de"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k4, k3, k7",
+      "hex": "c5e442e7"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k5, k2, k0",
+      "hex": "c5ec42e8"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k6, k1, k1",
+      "hex": "c5f442f1"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k7, k0, k2",
+      "hex": "c5fc42fa"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k0, k0, k0",
+      "hex": "c5fc42c0"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k7, k7, k7",
+      "hex": "c5c442ff"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k3, k3, k6",
+      "hex": "c5e442de"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k3, k6, k3",
+      "hex": "c5cc42db"
+    },
+    {
+      "form": 0,
+      "asm": "kandnw k3, k6, k6",
+      "hex": "c5cc42de"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k0, k7, k3",
+      "hex": "c5c441c3"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k1, k6, k4",
+      "hex": "c5cc41cc"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k2, k5, k5",
+      "hex": "c5d441d5"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k3, k4, k6",
+      "hex": "c5dc41de"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k4, k3, k7",
+      "hex": "c5e441e7"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k5, k2, k0",
+      "hex": "c5ec41e8"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k6, k1, k1",
+      "hex": "c5f441f1"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k7, k0, k2",
+      "hex": "c5fc41fa"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k0, k0, k0",
+      "hex": "c5fc41c0"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k7, k7, k7",
+      "hex": "c5c441ff"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k3, k3, k6",
+      "hex": "c5e441de"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k3, k6, k3",
+      "hex": "c5cc41db"
+    },
+    {
+      "form": 1,
+      "asm": "kandw k3, k6, k6",
+      "hex": "c5cc41de"
+    },
+    {
+      "form": 9,
+      "asm": "korw k0, k7, k3",
+      "hex": "c5c445c3"
+    },
+    {
+      "form": 9,
+      "asm": "korw k1, k6, k4",
+      "hex": "c5cc45cc"
+    },
+    {
+      "form": 9,
+      "asm": "korw k2, k5, k5",
+      "hex": "c5d445d5"
+    },
+    {
+      "form": 9,
+      "asm": "korw k3, k4, k6",
+      "hex": "c5dc45de"
+    },
+    {
+      "form": 9,
+      "asm": "korw k4, k3, k7",
+      "hex": "c5e445e7"
+    },
+    {
+      "form": 9,
+      "asm": "korw k5, k2, k0",
+      "hex": "c5ec45e8"
+    },
+    {
+      "form": 9,
+      "asm": "korw k6, k1, k1",
+      "hex": "c5f445f1"
+    },
+    {
+      "form": 9,
+      "asm": "korw k7, k0, k2",
+      "hex": "c5fc45fa"
+    },
+    {
+      "form": 9,
+      "asm": "korw k0, k0, k0",
+      "hex": "c5fc45c0"
+    },
+    {
+      "form": 9,
+      "asm": "korw k7, k7, k7",
+      "hex": "c5c445ff"
+    },
+    {
+      "form": 9,
+      "asm": "korw k3, k3, k6",
+      "hex": "c5e445de"
+    },
+    {
+      "form": 9,
+      "asm": "korw k3, k6, k3",
+      "hex": "c5cc45db"
+    },
+    {
+      "form": 9,
+      "asm": "korw k3, k6, k6",
+      "hex": "c5cc45de"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k0, k7, k3",
+      "hex": "c5c54bc3"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k1, k6, k4",
+      "hex": "c5cd4bcc"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k2, k5, k5",
+      "hex": "c5d54bd5"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k3, k4, k6",
+      "hex": "c5dd4bde"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k4, k3, k7",
+      "hex": "c5e54be7"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k5, k2, k0",
+      "hex": "c5ed4be8"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k6, k1, k1",
+      "hex": "c5f54bf1"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k7, k0, k2",
+      "hex": "c5fd4bfa"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k0, k0, k0",
+      "hex": "c5fd4bc0"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k7, k7, k7",
+      "hex": "c5c54bff"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k3, k3, k6",
+      "hex": "c5e54bde"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k3, k6, k3",
+      "hex": "c5cd4bdb"
+    },
+    {
+      "form": 10,
+      "asm": "kunpckbw k3, k6, k6",
+      "hex": "c5cd4bde"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k0, k7, k3",
+      "hex": "c5c446c3"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k1, k6, k4",
+      "hex": "c5cc46cc"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k2, k5, k5",
+      "hex": "c5d446d5"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k3, k4, k6",
+      "hex": "c5dc46de"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k4, k3, k7",
+      "hex": "c5e446e7"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k5, k2, k0",
+      "hex": "c5ec46e8"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k6, k1, k1",
+      "hex": "c5f446f1"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k7, k0, k2",
+      "hex": "c5fc46fa"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k0, k0, k0",
+      "hex": "c5fc46c0"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k7, k7, k7",
+      "hex": "c5c446ff"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k3, k3, k6",
+      "hex": "c5e446de"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k3, k6, k3",
+      "hex": "c5cc46db"
+    },
+    {
+      "form": 11,
+      "asm": "kxnorw k3, k6, k6",
+      "hex": "c5cc46de"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k0, k7, k3",
+      "hex": "c5c447c3"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k1, k6, k4",
+      "hex": "c5cc47cc"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k2, k5, k5",
+      "hex": "c5d447d5"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k3, k4, k6",
+      "hex": "c5dc47de"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k4, k3, k7",
+      "hex": "c5e447e7"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k5, k2, k0",
+      "hex": "c5ec47e8"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k6, k1, k1",
+      "hex": "c5f447f1"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k7, k0, k2",
+      "hex": "c5fc47fa"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k0, k0, k0",
+      "hex": "c5fc47c0"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k7, k7, k7",
+      "hex": "c5c447ff"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k3, k3, k6",
+      "hex": "c5e447de"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k3, k6, k3",
+      "hex": "c5cc47db"
+    },
+    {
+      "form": 12,
+      "asm": "kxorw k3, k6, k6",
+      "hex": "c5cc47de"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k0, k7",
+      "hex": "c5f890c7"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k1, k6",
+      "hex": "c5f890ce"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k2, k5",
+      "hex": "c5f890d5"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k3, k4",
+      "hex": "c5f890dc"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k4, k3",
+      "hex": "c5f890e3"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k5, k2",
+      "hex": "c5f890ea"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k6, k1",
+      "hex": "c5f890f1"
+    },
+    {
+      "form": 2,
+      "asm": "kmovw k7, k0",
+      "hex": "c5f890f8"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k0, k7",
+      "hex": "c5f844c7"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k1, k6",
+      "hex": "c5f844ce"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k2, k5",
+      "hex": "c5f844d5"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k3, k4",
+      "hex": "c5f844dc"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k4, k3",
+      "hex": "c5f844e3"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k5, k2",
+      "hex": "c5f844ea"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k6, k1",
+      "hex": "c5f844f1"
+    },
+    {
+      "form": 7,
+      "asm": "knotw k7, k0",
+      "hex": "c5f844f8"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k0, k7",
+      "hex": "c5f898c7"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k1, k6",
+      "hex": "c5f898ce"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k2, k5",
+      "hex": "c5f898d5"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k3, k4",
+      "hex": "c5f898dc"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k4, k3",
+      "hex": "c5f898e3"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k5, k2",
+      "hex": "c5f898ea"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k6, k1",
+      "hex": "c5f898f1"
+    },
+    {
+      "form": 8,
+      "asm": "kortestw k7, k0",
+      "hex": "c5f898f8"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k0, eax",
+      "hex": "c5f892c0"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw eax, k0",
+      "hex": "c5f893c0"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k1, ecx",
+      "hex": "c5f892c9"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw ecx, k1",
+      "hex": "c5f893c9"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k2, edx",
+      "hex": "c5f892d2"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw edx, k2",
+      "hex": "c5f893d2"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k3, ebx",
+      "hex": "c5f892db"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw ebx, k3",
+      "hex": "c5f893db"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k4, esp",
+      "hex": "c5f892e4"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw esp, k4",
+      "hex": "c5f893e4"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k5, ebp",
+      "hex": "c5f892ed"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw ebp, k5",
+      "hex": "c5f893ed"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k6, esi",
+      "hex": "c5f892f6"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw esi, k6",
+      "hex": "c5f893f6"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k7, edi",
+      "hex": "c5f892ff"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw edi, k7",
+      "hex": "c5f893ff"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k0, r8d",
+      "hex": "c4c17892c0"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r8d, k0",
+      "hex": "c57893c0"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k1, r9d",
+      "hex": "c4c17892c9"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r9d, k1",
+      "hex": "c57893c9"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k2, r10d",
+      "hex": "c4c17892d2"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r10d, k2",
+      "hex": "c57893d2"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k3, r11d",
+      "hex": "c4c17892db"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r11d, k3",
+      "hex": "c57893db"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k4, r12d",
+      "hex": "c4c17892e4"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r12d, k4",
+      "hex": "c57893e4"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k5, r13d",
+      "hex": "c4c17892ed"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r13d, k5",
+      "hex": "c57893ed"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k6, r14d",
+      "hex": "c4c17892f6"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r14d, k6",
+      "hex": "c57893f6"
+    },
+    {
+      "form": 5,
+      "asm": "kmovw k7, r15d",
+      "hex": "c4c17892ff"
+    },
+    {
+      "form": 6,
+      "asm": "kmovw r15d, k7",
+      "hex": "c57893ff"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [rax]",
+      "hex": "c5f89038"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [rax], k7",
+      "hex": "c5f89138"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [rbp]",
+      "hex": "c5f8907d00"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [rbp], k7",
+      "hex": "c5f8917d00"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13]",
+      "hex": "c4c178907d00"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13], k7",
+      "hex": "c4c178917d00"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [rsp]",
+      "hex": "c5f8903c24"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [rsp], k7",
+      "hex": "c5f8913c24"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r12]",
+      "hex": "c4c178903c24"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r12], k7",
+      "hex": "c4c178913c24"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r12+r13*4+123]",
+      "hex": "c48178907cac7b"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r12+r13*4+123], k7",
+      "hex": "c48178917cac7b"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13-128]",
+      "hex": "c4c178907d80"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13-128], k7",
+      "hex": "c4c178917d80"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13+127]",
+      "hex": "c4c178907d7f"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13+127], k7",
+      "hex": "c4c178917d7f"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13-129]",
+      "hex": "c4c17890bd7fffffff"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13-129], k7",
+      "hex": "c4c17891bd7fffffff"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13+128]",
+      "hex": "c4c17890bd80000000"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13+128], k7",
+      "hex": "c4c17891bd80000000"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13+254]",
+      "hex": "c4c17890bdfe000000"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13+254], k7",
+      "hex": "c4c17891bdfe000000"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13-256]",
+      "hex": "c4c17890bd00ffffff"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13-256], k7",
+      "hex": "c4c17891bd00ffffff"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13+255]",
+      "hex": "c4c17890bdff000000"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13+255], k7",
+      "hex": "c4c17891bdff000000"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [rip+64]",
+      "hex": "c5f8903d40000000"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [rip+64], k7",
+      "hex": "c5f8913d40000000"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [0x12345678]",
+      "hex": "c5f8903c2578563412"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [0x12345678], k7",
+      "hex": "c5f8913c2578563412"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r9*8-16]",
+      "hex": "c4a178903ccdf0ffffff"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r9*8-16], k7",
+      "hex": "c4a178913ccdf0ffffff"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [eax+127]",
+      "hex": "67c5f890787f"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [eax+127], k7",
+      "hex": "67c5f891787f"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r12d+r13d*2-16]",
+      "hex": "67c48178907c6cf0"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r12d+r13d*2-16], k7",
+      "hex": "67c48178917c6cf0"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13+2147483647]",
+      "hex": "c4c17890bdffffff7f"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13+2147483647], k7",
+      "hex": "c4c17891bdffffff7f"
+    },
+    {
+      "form": 3,
+      "asm": "kmovw k7, word ptr [r13-2147483648]",
+      "hex": "c4c17890bd00000080"
+    },
+    {
+      "form": 4,
+      "asm": "kmovw word ptr [r13-2147483648], k7",
+      "hex": "c4c17891bd00000080"
+    },
+    {
+      "form": 3,
+      "asm": "addr32 kmovw k1, word ptr [0xffffffff]",
+      "hex": "67c5f8900c25ffffffff"
+    },
+    {
+      "form": 4,
+      "asm": "addr32 kmovw word ptr [0xffffffff], k1",
+      "hex": "67c5f8910c25ffffffff"
+    }
+  ]
+}

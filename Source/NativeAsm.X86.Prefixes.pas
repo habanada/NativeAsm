@@ -17,6 +17,7 @@ type
   TX86MandatoryPrefix = (xmpNone = 0, xmp66 = 1, xmpF3 = 2, xmpF2 = 3);
   TX86EvexLength = (xel128 = 0, xel256 = 1, xel512 = 2);
   TX86EvexMode = (xemVector, xemApxLegacy, xemApxVex);
+  TX86EvexRounding = (xerNone, xerNearest, xerDown, xerUp, xerTruncate);
 
   TX86VexControl = record
     OpcodeMap: TX86OpcodeMap;
@@ -74,7 +75,7 @@ type
     class function Rex(AW: Boolean; const Operands: TX86PrefixOperands; AForce: Boolean = False): TX86PrefixEncoding; static;
     class function Rex2(AMap: TX86OpcodeMap; AW: Boolean; const Operands: TX86PrefixOperands): TX86PrefixEncoding; static;
     class function Vex(const Control: TX86VexControl; const Operands: TX86PrefixOperands): TX86PrefixEncoding; static;
-    class function Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands): TX86PrefixEncoding; static;
+    class function Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding = xerNone; SuppressExceptions: Boolean = False): TX86PrefixEncoding; static;
   end;
 
 implementation
@@ -120,6 +121,16 @@ begin
   else
     raise EX86PrefixEncodingError.Create('Register kind is not encodable by REX/REX2');
   end;
+end;
+
+procedure ValidateVexFieldRegister(const R: TX86RegisterRef);
+begin
+  if R.Kind = xrkMask then
+  begin
+    if not R.IsValid then raise EX86PrefixEncodingError.Create('Invalid VEX mask register');
+  end
+  else
+    ValidateLegacyFieldRegister(R, False);
 end;
 
 procedure ValidateEvexFieldRegister(const R: TX86RegisterRef);
@@ -331,9 +342,9 @@ var
 begin
   if not (Control.OpcodeMap in [xom1, xom2, xom3]) then raise EX86PrefixEncodingError.Create('VEX encoding requires map 1..3');
   ValidateOperandShape(Operands);
-  if Operands.HasReg then ValidateLegacyFieldRegister(Operands.RegField, False);
-  if Operands.HasRm then ValidateLegacyFieldRegister(Operands.RmField, False);
-  if Operands.HasVvvv then ValidateLegacyFieldRegister(Operands.Vvvv, False);
+  if Operands.HasReg then ValidateVexFieldRegister(Operands.RegField);
+  if Operands.HasRm then ValidateVexFieldRegister(Operands.RmField);
+  if Operands.HasVvvv then ValidateVexFieldRegister(Operands.Vvvv);
   if HasHigh8(Operands) then raise EX86PrefixEncodingError.Create('High-byte GPR cannot be used with VEX');
   if Operands.HasAddress and ((Operands.Address.BaseBit4 <> 0) or (Operands.Address.IndexBit4 <> 0)) then raise EX86PrefixEncodingError.Create('Address requires APX/EVEX encoding');
   R := 0; X := 0; B := 0; V := 0;
@@ -367,12 +378,35 @@ begin
   end;
 end;
 
-class function TX86PrefixEncoder.Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands): TX86PrefixEncoding;
+class function TX86PrefixEncoder.Evex(const Control: TX86EvexControl; const Operands: TX86PrefixOperands; Rounding: TX86EvexRounding; SuppressExceptions: Boolean): TX86PrefixEncoding;
 var
-  R3, R4, X3, X4, B3, B4, V4, VLow4, U: Byte;
+  R3, R4, X3, X4, B3, B4, V4, VLow4, U, LL: Byte;
 begin
   ValidateEvexControl(Control);
   ValidateOperandShape(Operands);
+  LL := Byte(Control.VectorLength);
+  if SuppressExceptions then
+  begin
+    if (Control.Mode <> xemVector) or (Control.VectorLength <> xel512) or not Control.BroadcastOrRounding or (Rounding <> xerNone) then
+      raise EX86PrefixEncodingError.Create('Standalone SAE requires vector EVEX.512 with EVEX.b and without rounding control');
+    if Operands.HasAddress or not Operands.HasRm then raise EX86PrefixEncodingError.Create('Standalone SAE requires a register r/m operand');
+    if Operands.RmField.Kind <> xrkVector then raise EX86PrefixEncodingError.Create('Packed SAE requires a vector r/m operand');
+    LL := 0;
+  end;
+  case Rounding of
+    xerNone: ;
+    xerNearest, xerDown, xerUp, xerTruncate:
+      begin
+        if (Control.Mode <> xemVector) or (Control.VectorLength <> xel512) or not Control.BroadcastOrRounding then
+          raise EX86PrefixEncodingError.Create('Embedded rounding requires vector EVEX.512 with EVEX.b');
+        if Operands.HasAddress or not Operands.HasRm then raise EX86PrefixEncodingError.Create('Embedded rounding requires a register r/m operand');
+        if Operands.RmField.Kind <> xrkVector then
+          raise EX86PrefixEncodingError.Create('Packed embedded rounding requires a vector r/m operand');
+        LL := Byte(Ord(Rounding) - 1);
+      end;
+  else
+    raise EX86PrefixEncodingError.Create('Invalid embedded rounding control');
+  end;
   if Operands.HasReg then ValidateEvexFieldRegister(Operands.RegField);
   if Operands.HasRm then ValidateEvexFieldRegister(Operands.RmField);
   if Operands.HasVvvv then
@@ -430,7 +464,7 @@ begin
   Result.Byte2 := (Bit(Control.W) shl 7) or (((VLow4 xor $0F) and $0F) shl 3) or (U shl 2) or Byte(Control.PP);
   case Control.Mode of
     xemVector:
-      Result.Byte3 := (Bit(Control.Zeroing) shl 7) or (Byte(Control.VectorLength) shl 5) or (Bit(Control.BroadcastOrRounding) shl 4) or (InvBit(V4) shl 3) or Control.MaskID;
+      Result.Byte3 := (Bit(Control.Zeroing) shl 7) or (LL shl 5) or (Bit(Control.BroadcastOrRounding) shl 4) or (InvBit(V4) shl 3) or Control.MaskID;
     xemApxLegacy:
       Result.Byte3 := (Bit(Control.ND) shl 4) or (InvBit(V4) shl 3) or (Bit(Control.NF) shl 2);
     xemApxVex:
