@@ -31,7 +31,11 @@ def static_checks():
     assert fixture.count('TDUnitX.RegisterTestFixture(TDisassemblerX8632SIMDTests)') == 1
     for needle in ("CheckOperands('0f 58 c1', 'xmm0, xmm1')", "CheckOperands('67 f3 0f 58 40 10', 'xmm0, dword ptr [bx+si+$10]')", "Assert.IsTrue(A.IsData);"):
         assert needle in fixture
+    for op in ('60','61','62'):
+        for code in (f'0f {op} 00',f'64 0f {op} 6c c2 24',f'67 0f {op} 70 20',f'0f {op} c1',f'66 0f {op} 00'):
+            assert f"  CheckOperands('{code}', " in fixture,code
     source=(ROOT/'Source/NativeAsm.Disassembler.pas').read_text(encoding='utf-8-sig')
+    assert "if Op in [$60..$62] then SourceWidth := 32;" in source
     assert source.count('function TryDecodeOnly32Simd(')==1
     assert 'if not TryDecodeOnly32ModernVex(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32ModernLegacy(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info)' in source
     assert source.count('function TryDecodeOnly32(')==1
@@ -64,6 +68,8 @@ def external_checks(cases):
         binary=(p/'ref.bin').read_bytes()
         listing=subprocess.run(['objdump','-w','-d','-Mintel',str(p/'ref.o')],check=True,text=True,capture_output=True).stdout
         decoded={int(a,16):name for a,name in re.findall(r'^\s*([0-9a-f]+):\s+(?:[0-9a-f]{2}\s+)+([a-z0-9]+)\b',listing,re.M)}
+        widths={int(a,16):rest for a,rest in re.findall(r'^\s*([0-9a-f]+):\s+(?:[0-9a-f]{2}\s+)+[a-z0-9]+\s+([^\n]+)',listing,re.M)}
+        mmx_width_count=0
         alias_count=0
         for i,c in enumerate(cases):
             assert binary[positions[i]:positions[i+1]]==bytes.fromhex(c['hex']),(i,c)
@@ -72,8 +78,12 @@ def external_checks(cases):
             if expected.startswith('cmp') and expected in ('cmpps','cmppd','cmpss','cmpsd') and c['asm'].endswith(', 0'):
                 expected='cmpeq'+expected[3:]
                 alias_count+=1
+            if expected in ('punpcklbw','punpcklwd','punpckldq') and c['asm'].split(' ',1)[1].startswith('mm') and '[' in c['asm']:
+                assert 'DWORD PTR' in widths[positions[i]].upper(),(i,c,widths.get(positions[i]))
+                mmx_width_count+=1
             assert mnemonic==expected,(i,c,mnemonic,expected)
-        print(f'GNU as --32: {len(cases)}/{len(cases)} bytes; GNU objdump: {len(cases)}/{len(cases)} names ({alias_count} compare aliases)')
+        assert mmx_width_count==24,mmx_width_count
+        print(f'GNU as --32: {len(cases)}/{len(cases)} bytes; GNU objdump: {len(cases)}/{len(cases)} names ({alias_count} compare aliases); MMX low-unpack m32: {mmx_width_count}/24')
 
 
 def capstone_checks(cases,exe):

@@ -372,14 +372,14 @@ begin
   Check('c4 02 79 db 7c 54 20', 'vaesimc', ddbDecodeOnly, 7);
   Check('c4 83 79 df 44 54 20 7f', 'vaeskeygenassist', ddbDecodeOnly, 8);
   Check('c4 03 79 df 7c 54 20 7f', 'vaeskeygenassist', ddbDecodeOnly, 8);
+  Check('0f c7 30', 'vmptrld', ddbDecodeOnly, 3);
+  Check('0f c7 38', 'vmptrst', ddbDecodeOnly, 3);
 end;
 
 procedure TDisassemblerIsaTests.RejectInvalidMemoryAndRegisterModes;
 begin
-  CheckInvalid('0f c7 30');
-  CheckInvalid('0f c7 38');
   CheckInvalid('f3 0f c7 38');
-  CheckInvalid('f3 0f c7 f0');
+  CheckInvalid('f0 f3 0f c7 f0');
   CheckInvalid('f3 0f ae 00');
   CheckInvalid('f3 0f ae 10');
   CheckInvalid('0f ae c0');
@@ -432,7 +432,7 @@ begin
 end;
 
 procedure TDisassemblerIsaTests.MixedStreamAndFormMetadata;
-var Code: TBytes; Bytes: TBytes; Info: TNativeAsmDisasmInstruction; Items: TArray<TNativeAsmDisasmInstruction>; Offs, I, J, N: Integer;
+var Code: TBytes; Items: TArray<TNativeAsmDisasmInstruction>; Offs, I: Integer;
 begin
   Code := ParseHex('90 0F 01 C1 C4 E2 7B 49 C8 C4 E2 69 DC CB 62 81 6D 00 FC CF 66 0F 38 DC CA C3');
   Items := TNativeAsmDisassembler.DecodeAll(Code, $400000);

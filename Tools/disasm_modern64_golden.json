@@ -1,0 +1,3540 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": 0,
+      "asm": "uiret",
+      "hex": "f3 0f 01 ec",
+      "mnemonic": "uiret",
+      "extension": "UINTR"
+    },
+    {
+      "id": 1,
+      "asm": "testui",
+      "hex": "f3 0f 01 ed",
+      "mnemonic": "testui",
+      "extension": "UINTR"
+    },
+    {
+      "id": 2,
+      "asm": "clui",
+      "hex": "f3 0f 01 ee",
+      "mnemonic": "clui",
+      "extension": "UINTR"
+    },
+    {
+      "id": 3,
+      "asm": "stui",
+      "hex": "f3 0f 01 ef",
+      "mnemonic": "stui",
+      "extension": "UINTR"
+    },
+    {
+      "id": 4,
+      "asm": "senduipi rax",
+      "hex": "f3 0f c7 f0",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 5,
+      "asm": "senduipi rcx",
+      "hex": "f3 0f c7 f1",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 6,
+      "asm": "senduipi rdx",
+      "hex": "f3 0f c7 f2",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 7,
+      "asm": "senduipi rbx",
+      "hex": "f3 0f c7 f3",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 8,
+      "asm": "senduipi rsp",
+      "hex": "f3 0f c7 f4",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 9,
+      "asm": "senduipi rbp",
+      "hex": "f3 0f c7 f5",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 10,
+      "asm": "senduipi rsi",
+      "hex": "f3 0f c7 f6",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 11,
+      "asm": "senduipi rdi",
+      "hex": "f3 0f c7 f7",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 12,
+      "asm": "senduipi r8",
+      "hex": "f3 41 0f c7 f0",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 13,
+      "asm": "senduipi r9",
+      "hex": "f3 41 0f c7 f1",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 14,
+      "asm": "senduipi r10",
+      "hex": "f3 41 0f c7 f2",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 15,
+      "asm": "senduipi r11",
+      "hex": "f3 41 0f c7 f3",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 16,
+      "asm": "senduipi r12",
+      "hex": "f3 41 0f c7 f4",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 17,
+      "asm": "senduipi r13",
+      "hex": "f3 41 0f c7 f5",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 18,
+      "asm": "senduipi r14",
+      "hex": "f3 41 0f c7 f6",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 19,
+      "asm": "senduipi r15",
+      "hex": "f3 41 0f c7 f7",
+      "mnemonic": "senduipi",
+      "extension": "UINTR"
+    },
+    {
+      "id": 20,
+      "asm": "hreset 0",
+      "hex": "f3 0f 3a f0 c0 00",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 21,
+      "asm": "hreset 1",
+      "hex": "f3 0f 3a f0 c0 01",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 22,
+      "asm": "hreset 2",
+      "hex": "f3 0f 3a f0 c0 02",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 23,
+      "asm": "hreset 3",
+      "hex": "f3 0f 3a f0 c0 03",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 24,
+      "asm": "hreset 7",
+      "hex": "f3 0f 3a f0 c0 07",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 25,
+      "asm": "hreset 15",
+      "hex": "f3 0f 3a f0 c0 0f",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 26,
+      "asm": "hreset 16",
+      "hex": "f3 0f 3a f0 c0 10",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 27,
+      "asm": "hreset 31",
+      "hex": "f3 0f 3a f0 c0 1f",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 28,
+      "asm": "hreset 63",
+      "hex": "f3 0f 3a f0 c0 3f",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 29,
+      "asm": "hreset 64",
+      "hex": "f3 0f 3a f0 c0 40",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 30,
+      "asm": "hreset 65",
+      "hex": "f3 0f 3a f0 c0 41",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 31,
+      "asm": "hreset 127",
+      "hex": "f3 0f 3a f0 c0 7f",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 32,
+      "asm": "hreset 128",
+      "hex": "f3 0f 3a f0 c0 80",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 33,
+      "asm": "hreset 129",
+      "hex": "f3 0f 3a f0 c0 81",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 34,
+      "asm": "hreset 254",
+      "hex": "f3 0f 3a f0 c0 fe",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 35,
+      "asm": "hreset 255",
+      "hex": "f3 0f 3a f0 c0 ff",
+      "mnemonic": "hreset",
+      "extension": "HRESET"
+    },
+    {
+      "id": 36,
+      "asm": "rdmsrlist",
+      "hex": "f2 0f 01 c6",
+      "mnemonic": "rdmsrlist",
+      "extension": "MSRLIST"
+    },
+    {
+      "id": 37,
+      "asm": "wrmsrlist",
+      "hex": "f3 0f 01 c6",
+      "mnemonic": "wrmsrlist",
+      "extension": "MSRLIST"
+    },
+    {
+      "id": 38,
+      "asm": "lkgs eax",
+      "hex": "f2 0f 00 f0",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 39,
+      "asm": "lkgs ecx",
+      "hex": "f2 0f 00 f1",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 40,
+      "asm": "lkgs edx",
+      "hex": "f2 0f 00 f2",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 41,
+      "asm": "lkgs ebx",
+      "hex": "f2 0f 00 f3",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 42,
+      "asm": "lkgs esp",
+      "hex": "f2 0f 00 f4",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 43,
+      "asm": "lkgs ebp",
+      "hex": "f2 0f 00 f5",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 44,
+      "asm": "lkgs esi",
+      "hex": "f2 0f 00 f6",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 45,
+      "asm": "lkgs edi",
+      "hex": "f2 0f 00 f7",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 46,
+      "asm": "lkgs r8d",
+      "hex": "f2 41 0f 00 f0",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 47,
+      "asm": "lkgs r9d",
+      "hex": "f2 41 0f 00 f1",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 48,
+      "asm": "lkgs r10d",
+      "hex": "f2 41 0f 00 f2",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 49,
+      "asm": "lkgs r11d",
+      "hex": "f2 41 0f 00 f3",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 50,
+      "asm": "lkgs r12d",
+      "hex": "f2 41 0f 00 f4",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 51,
+      "asm": "lkgs r13d",
+      "hex": "f2 41 0f 00 f5",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 52,
+      "asm": "lkgs r14d",
+      "hex": "f2 41 0f 00 f6",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 53,
+      "asm": "lkgs r15d",
+      "hex": "f2 41 0f 00 f7",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 54,
+      "asm": "lkgs WORD PTR [rax]",
+      "hex": "f2 0f 00 30",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 55,
+      "asm": "lkgs WORD PTR [rbx+0x20]",
+      "hex": "f2 0f 00 73 20",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 56,
+      "asm": "lkgs WORD PTR [r12+r9*4+0x30]",
+      "hex": "f2 43 0f 00 74 8c 30",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 57,
+      "asm": "lkgs WORD PTR [r13-0x20]",
+      "hex": "f2 41 0f 00 75 e0",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 58,
+      "asm": "lkgs WORD PTR [rip+0x1234]",
+      "hex": "f2 0f 00 35 34 12 00 00",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 59,
+      "asm": "lkgs WORD PTR [rax+rcx*2+0x40]",
+      "hex": "f2 0f 00 74 48 40",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 60,
+      "asm": "lkgs WORD PTR [r8+rdx*8-0x60]",
+      "hex": "f2 41 0f 00 74 d0 a0",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 61,
+      "asm": "lkgs WORD PTR [rax+0x12345678]",
+      "hex": "f2 0f 00 b0 78 56 34 12",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 62,
+      "asm": "lkgs WORD PTR [eax]",
+      "hex": "67 f2 0f 00 30",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 63,
+      "asm": "lkgs WORD PTR [ecx+edx*4+0x20]",
+      "hex": "67 f2 0f 00 74 91 20",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 64,
+      "asm": "lkgs WORD PTR [r8d+r9d*2+0x30]",
+      "hex": "67 f2 43 0f 00 74 48 30",
+      "mnemonic": "lkgs",
+      "extension": "LKGS"
+    },
+    {
+      "id": 65,
+      "asm": "aadd DWORD PTR [rax], ecx",
+      "hex": "0f 38 fc 08",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 66,
+      "asm": "aadd DWORD PTR [rbx+0x20], ecx",
+      "hex": "0f 38 fc 4b 20",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 67,
+      "asm": "aadd DWORD PTR [r12+r9*4+0x30], ecx",
+      "hex": "43 0f 38 fc 4c 8c 30",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 68,
+      "asm": "aadd DWORD PTR [r13-0x20], ecx",
+      "hex": "41 0f 38 fc 4d e0",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 69,
+      "asm": "aadd DWORD PTR [rip+0x1234], ecx",
+      "hex": "0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 70,
+      "asm": "aadd DWORD PTR [rax+rcx*2+0x40], ecx",
+      "hex": "0f 38 fc 4c 48 40",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 71,
+      "asm": "aadd DWORD PTR [r8+rdx*8-0x60], ecx",
+      "hex": "41 0f 38 fc 4c d0 a0",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 72,
+      "asm": "aadd DWORD PTR [rax+0x12345678], ecx",
+      "hex": "0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 73,
+      "asm": "aadd DWORD PTR [eax], ecx",
+      "hex": "67 0f 38 fc 08",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 74,
+      "asm": "aadd DWORD PTR [ecx+edx*4+0x20], ecx",
+      "hex": "67 0f 38 fc 4c 91 20",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 75,
+      "asm": "aadd DWORD PTR [r8d+r9d*2+0x30], ecx",
+      "hex": "67 43 0f 38 fc 4c 48 30",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 76,
+      "asm": "aadd QWORD PTR [rax], r9",
+      "hex": "4c 0f 38 fc 08",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 77,
+      "asm": "aadd QWORD PTR [rbx+0x20], r9",
+      "hex": "4c 0f 38 fc 4b 20",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 78,
+      "asm": "aadd QWORD PTR [r12+r9*4+0x30], r9",
+      "hex": "4f 0f 38 fc 4c 8c 30",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 79,
+      "asm": "aadd QWORD PTR [r13-0x20], r9",
+      "hex": "4d 0f 38 fc 4d e0",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 80,
+      "asm": "aadd QWORD PTR [rip+0x1234], r9",
+      "hex": "4c 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 81,
+      "asm": "aadd QWORD PTR [rax+rcx*2+0x40], r9",
+      "hex": "4c 0f 38 fc 4c 48 40",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 82,
+      "asm": "aadd QWORD PTR [r8+rdx*8-0x60], r9",
+      "hex": "4d 0f 38 fc 4c d0 a0",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 83,
+      "asm": "aadd QWORD PTR [rax+0x12345678], r9",
+      "hex": "4c 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 84,
+      "asm": "aadd QWORD PTR [eax], r9",
+      "hex": "67 4c 0f 38 fc 08",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 85,
+      "asm": "aadd QWORD PTR [ecx+edx*4+0x20], r9",
+      "hex": "67 4c 0f 38 fc 4c 91 20",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 86,
+      "asm": "aadd QWORD PTR [r8d+r9d*2+0x30], r9",
+      "hex": "67 4f 0f 38 fc 4c 48 30",
+      "mnemonic": "aadd",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 87,
+      "asm": "aand DWORD PTR [rax], ecx",
+      "hex": "66 0f 38 fc 08",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 88,
+      "asm": "aand DWORD PTR [rbx+0x20], ecx",
+      "hex": "66 0f 38 fc 4b 20",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 89,
+      "asm": "aand DWORD PTR [r12+r9*4+0x30], ecx",
+      "hex": "66 43 0f 38 fc 4c 8c 30",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 90,
+      "asm": "aand DWORD PTR [r13-0x20], ecx",
+      "hex": "66 41 0f 38 fc 4d e0",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 91,
+      "asm": "aand DWORD PTR [rip+0x1234], ecx",
+      "hex": "66 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 92,
+      "asm": "aand DWORD PTR [rax+rcx*2+0x40], ecx",
+      "hex": "66 0f 38 fc 4c 48 40",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 93,
+      "asm": "aand DWORD PTR [r8+rdx*8-0x60], ecx",
+      "hex": "66 41 0f 38 fc 4c d0 a0",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 94,
+      "asm": "aand DWORD PTR [rax+0x12345678], ecx",
+      "hex": "66 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 95,
+      "asm": "aand DWORD PTR [eax], ecx",
+      "hex": "67 66 0f 38 fc 08",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 96,
+      "asm": "aand DWORD PTR [ecx+edx*4+0x20], ecx",
+      "hex": "67 66 0f 38 fc 4c 91 20",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 97,
+      "asm": "aand DWORD PTR [r8d+r9d*2+0x30], ecx",
+      "hex": "67 66 43 0f 38 fc 4c 48 30",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 98,
+      "asm": "aand QWORD PTR [rax], r9",
+      "hex": "66 4c 0f 38 fc 08",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 99,
+      "asm": "aand QWORD PTR [rbx+0x20], r9",
+      "hex": "66 4c 0f 38 fc 4b 20",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 100,
+      "asm": "aand QWORD PTR [r12+r9*4+0x30], r9",
+      "hex": "66 4f 0f 38 fc 4c 8c 30",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 101,
+      "asm": "aand QWORD PTR [r13-0x20], r9",
+      "hex": "66 4d 0f 38 fc 4d e0",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 102,
+      "asm": "aand QWORD PTR [rip+0x1234], r9",
+      "hex": "66 4c 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 103,
+      "asm": "aand QWORD PTR [rax+rcx*2+0x40], r9",
+      "hex": "66 4c 0f 38 fc 4c 48 40",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 104,
+      "asm": "aand QWORD PTR [r8+rdx*8-0x60], r9",
+      "hex": "66 4d 0f 38 fc 4c d0 a0",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 105,
+      "asm": "aand QWORD PTR [rax+0x12345678], r9",
+      "hex": "66 4c 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 106,
+      "asm": "aand QWORD PTR [eax], r9",
+      "hex": "67 66 4c 0f 38 fc 08",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 107,
+      "asm": "aand QWORD PTR [ecx+edx*4+0x20], r9",
+      "hex": "67 66 4c 0f 38 fc 4c 91 20",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 108,
+      "asm": "aand QWORD PTR [r8d+r9d*2+0x30], r9",
+      "hex": "67 66 4f 0f 38 fc 4c 48 30",
+      "mnemonic": "aand",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 109,
+      "asm": "aor DWORD PTR [rax], ecx",
+      "hex": "f2 0f 38 fc 08",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 110,
+      "asm": "aor DWORD PTR [rbx+0x20], ecx",
+      "hex": "f2 0f 38 fc 4b 20",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 111,
+      "asm": "aor DWORD PTR [r12+r9*4+0x30], ecx",
+      "hex": "f2 43 0f 38 fc 4c 8c 30",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 112,
+      "asm": "aor DWORD PTR [r13-0x20], ecx",
+      "hex": "f2 41 0f 38 fc 4d e0",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 113,
+      "asm": "aor DWORD PTR [rip+0x1234], ecx",
+      "hex": "f2 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 114,
+      "asm": "aor DWORD PTR [rax+rcx*2+0x40], ecx",
+      "hex": "f2 0f 38 fc 4c 48 40",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 115,
+      "asm": "aor DWORD PTR [r8+rdx*8-0x60], ecx",
+      "hex": "f2 41 0f 38 fc 4c d0 a0",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 116,
+      "asm": "aor DWORD PTR [rax+0x12345678], ecx",
+      "hex": "f2 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 117,
+      "asm": "aor DWORD PTR [eax], ecx",
+      "hex": "67 f2 0f 38 fc 08",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 118,
+      "asm": "aor DWORD PTR [ecx+edx*4+0x20], ecx",
+      "hex": "67 f2 0f 38 fc 4c 91 20",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 119,
+      "asm": "aor DWORD PTR [r8d+r9d*2+0x30], ecx",
+      "hex": "67 f2 43 0f 38 fc 4c 48 30",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 120,
+      "asm": "aor QWORD PTR [rax], r9",
+      "hex": "f2 4c 0f 38 fc 08",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 121,
+      "asm": "aor QWORD PTR [rbx+0x20], r9",
+      "hex": "f2 4c 0f 38 fc 4b 20",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 122,
+      "asm": "aor QWORD PTR [r12+r9*4+0x30], r9",
+      "hex": "f2 4f 0f 38 fc 4c 8c 30",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 123,
+      "asm": "aor QWORD PTR [r13-0x20], r9",
+      "hex": "f2 4d 0f 38 fc 4d e0",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 124,
+      "asm": "aor QWORD PTR [rip+0x1234], r9",
+      "hex": "f2 4c 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 125,
+      "asm": "aor QWORD PTR [rax+rcx*2+0x40], r9",
+      "hex": "f2 4c 0f 38 fc 4c 48 40",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 126,
+      "asm": "aor QWORD PTR [r8+rdx*8-0x60], r9",
+      "hex": "f2 4d 0f 38 fc 4c d0 a0",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 127,
+      "asm": "aor QWORD PTR [rax+0x12345678], r9",
+      "hex": "f2 4c 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 128,
+      "asm": "aor QWORD PTR [eax], r9",
+      "hex": "67 f2 4c 0f 38 fc 08",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 129,
+      "asm": "aor QWORD PTR [ecx+edx*4+0x20], r9",
+      "hex": "67 f2 4c 0f 38 fc 4c 91 20",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 130,
+      "asm": "aor QWORD PTR [r8d+r9d*2+0x30], r9",
+      "hex": "67 f2 4f 0f 38 fc 4c 48 30",
+      "mnemonic": "aor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 131,
+      "asm": "axor DWORD PTR [rax], ecx",
+      "hex": "f3 0f 38 fc 08",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 132,
+      "asm": "axor DWORD PTR [rbx+0x20], ecx",
+      "hex": "f3 0f 38 fc 4b 20",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 133,
+      "asm": "axor DWORD PTR [r12+r9*4+0x30], ecx",
+      "hex": "f3 43 0f 38 fc 4c 8c 30",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 134,
+      "asm": "axor DWORD PTR [r13-0x20], ecx",
+      "hex": "f3 41 0f 38 fc 4d e0",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 135,
+      "asm": "axor DWORD PTR [rip+0x1234], ecx",
+      "hex": "f3 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 136,
+      "asm": "axor DWORD PTR [rax+rcx*2+0x40], ecx",
+      "hex": "f3 0f 38 fc 4c 48 40",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 137,
+      "asm": "axor DWORD PTR [r8+rdx*8-0x60], ecx",
+      "hex": "f3 41 0f 38 fc 4c d0 a0",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 138,
+      "asm": "axor DWORD PTR [rax+0x12345678], ecx",
+      "hex": "f3 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 139,
+      "asm": "axor DWORD PTR [eax], ecx",
+      "hex": "67 f3 0f 38 fc 08",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 140,
+      "asm": "axor DWORD PTR [ecx+edx*4+0x20], ecx",
+      "hex": "67 f3 0f 38 fc 4c 91 20",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 141,
+      "asm": "axor DWORD PTR [r8d+r9d*2+0x30], ecx",
+      "hex": "67 f3 43 0f 38 fc 4c 48 30",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 142,
+      "asm": "axor QWORD PTR [rax], r9",
+      "hex": "f3 4c 0f 38 fc 08",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 143,
+      "asm": "axor QWORD PTR [rbx+0x20], r9",
+      "hex": "f3 4c 0f 38 fc 4b 20",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 144,
+      "asm": "axor QWORD PTR [r12+r9*4+0x30], r9",
+      "hex": "f3 4f 0f 38 fc 4c 8c 30",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 145,
+      "asm": "axor QWORD PTR [r13-0x20], r9",
+      "hex": "f3 4d 0f 38 fc 4d e0",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 146,
+      "asm": "axor QWORD PTR [rip+0x1234], r9",
+      "hex": "f3 4c 0f 38 fc 0d 34 12 00 00",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 147,
+      "asm": "axor QWORD PTR [rax+rcx*2+0x40], r9",
+      "hex": "f3 4c 0f 38 fc 4c 48 40",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 148,
+      "asm": "axor QWORD PTR [r8+rdx*8-0x60], r9",
+      "hex": "f3 4d 0f 38 fc 4c d0 a0",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 149,
+      "asm": "axor QWORD PTR [rax+0x12345678], r9",
+      "hex": "f3 4c 0f 38 fc 88 78 56 34 12",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 150,
+      "asm": "axor QWORD PTR [eax], r9",
+      "hex": "67 f3 4c 0f 38 fc 08",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 151,
+      "asm": "axor QWORD PTR [ecx+edx*4+0x20], r9",
+      "hex": "67 f3 4c 0f 38 fc 4c 91 20",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 152,
+      "asm": "axor QWORD PTR [r8d+r9d*2+0x30], r9",
+      "hex": "67 f3 4f 0f 38 fc 4c 48 30",
+      "mnemonic": "axor",
+      "extension": "RAO-INT"
+    },
+    {
+      "id": 153,
+      "asm": "cmpoxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e0 08",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 154,
+      "asm": "cmpoxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e0 4b 20",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 155,
+      "asm": "cmpoxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e0 4c 8c 30",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 156,
+      "asm": "cmpoxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e0 4d e0",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 157,
+      "asm": "cmpoxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e0 0d 34 12 00 00",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 158,
+      "asm": "cmpoxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e0 4c 48 40",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 159,
+      "asm": "cmpoxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e0 4c d0 a0",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 160,
+      "asm": "cmpoxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e0 88 78 56 34 12",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 161,
+      "asm": "cmpoxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e0 08",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 162,
+      "asm": "cmpoxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e0 4c 91 20",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 163,
+      "asm": "cmpoxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e0 4c 48 30",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 164,
+      "asm": "cmpoxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e0 08",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 165,
+      "asm": "cmpoxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e0 4b 20",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 166,
+      "asm": "cmpoxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e0 4c 8c 30",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 167,
+      "asm": "cmpoxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e0 4d e0",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 168,
+      "asm": "cmpoxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e0 0d 34 12 00 00",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 169,
+      "asm": "cmpoxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e0 4c 48 40",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 170,
+      "asm": "cmpoxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e0 4c d0 a0",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 171,
+      "asm": "cmpoxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e0 88 78 56 34 12",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 172,
+      "asm": "cmpoxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e0 08",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 173,
+      "asm": "cmpoxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e0 4c 91 20",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 174,
+      "asm": "cmpoxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e0 4c 48 30",
+      "mnemonic": "cmpoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 175,
+      "asm": "cmpnoxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e1 08",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 176,
+      "asm": "cmpnoxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e1 4b 20",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 177,
+      "asm": "cmpnoxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e1 4c 8c 30",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 178,
+      "asm": "cmpnoxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e1 4d e0",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 179,
+      "asm": "cmpnoxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e1 0d 34 12 00 00",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 180,
+      "asm": "cmpnoxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e1 4c 48 40",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 181,
+      "asm": "cmpnoxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e1 4c d0 a0",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 182,
+      "asm": "cmpnoxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e1 88 78 56 34 12",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 183,
+      "asm": "cmpnoxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e1 08",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 184,
+      "asm": "cmpnoxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e1 4c 91 20",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 185,
+      "asm": "cmpnoxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e1 4c 48 30",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 186,
+      "asm": "cmpnoxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e1 08",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 187,
+      "asm": "cmpnoxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e1 4b 20",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 188,
+      "asm": "cmpnoxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e1 4c 8c 30",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 189,
+      "asm": "cmpnoxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e1 4d e0",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 190,
+      "asm": "cmpnoxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e1 0d 34 12 00 00",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 191,
+      "asm": "cmpnoxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e1 4c 48 40",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 192,
+      "asm": "cmpnoxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e1 4c d0 a0",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 193,
+      "asm": "cmpnoxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e1 88 78 56 34 12",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 194,
+      "asm": "cmpnoxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e1 08",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 195,
+      "asm": "cmpnoxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e1 4c 91 20",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 196,
+      "asm": "cmpnoxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e1 4c 48 30",
+      "mnemonic": "cmpnoxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 197,
+      "asm": "cmpbxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e2 08",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 198,
+      "asm": "cmpbxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e2 4b 20",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 199,
+      "asm": "cmpbxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e2 4c 8c 30",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 200,
+      "asm": "cmpbxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e2 4d e0",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 201,
+      "asm": "cmpbxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e2 0d 34 12 00 00",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 202,
+      "asm": "cmpbxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e2 4c 48 40",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 203,
+      "asm": "cmpbxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e2 4c d0 a0",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 204,
+      "asm": "cmpbxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e2 88 78 56 34 12",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 205,
+      "asm": "cmpbxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e2 08",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 206,
+      "asm": "cmpbxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e2 4c 91 20",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 207,
+      "asm": "cmpbxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e2 4c 48 30",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 208,
+      "asm": "cmpbxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e2 08",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 209,
+      "asm": "cmpbxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e2 4b 20",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 210,
+      "asm": "cmpbxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e2 4c 8c 30",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 211,
+      "asm": "cmpbxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e2 4d e0",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 212,
+      "asm": "cmpbxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e2 0d 34 12 00 00",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 213,
+      "asm": "cmpbxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e2 4c 48 40",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 214,
+      "asm": "cmpbxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e2 4c d0 a0",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 215,
+      "asm": "cmpbxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e2 88 78 56 34 12",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 216,
+      "asm": "cmpbxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e2 08",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 217,
+      "asm": "cmpbxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e2 4c 91 20",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 218,
+      "asm": "cmpbxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e2 4c 48 30",
+      "mnemonic": "cmpbxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 219,
+      "asm": "cmpaexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e3 08",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 220,
+      "asm": "cmpaexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e3 4b 20",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 221,
+      "asm": "cmpaexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e3 4c 8c 30",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 222,
+      "asm": "cmpaexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e3 4d e0",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 223,
+      "asm": "cmpaexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e3 0d 34 12 00 00",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 224,
+      "asm": "cmpaexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e3 4c 48 40",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 225,
+      "asm": "cmpaexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e3 4c d0 a0",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 226,
+      "asm": "cmpaexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e3 88 78 56 34 12",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 227,
+      "asm": "cmpaexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e3 08",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 228,
+      "asm": "cmpaexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e3 4c 91 20",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 229,
+      "asm": "cmpaexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e3 4c 48 30",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 230,
+      "asm": "cmpaexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e3 08",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 231,
+      "asm": "cmpaexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e3 4b 20",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 232,
+      "asm": "cmpaexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e3 4c 8c 30",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 233,
+      "asm": "cmpaexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e3 4d e0",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 234,
+      "asm": "cmpaexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e3 0d 34 12 00 00",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 235,
+      "asm": "cmpaexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e3 4c 48 40",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 236,
+      "asm": "cmpaexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e3 4c d0 a0",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 237,
+      "asm": "cmpaexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e3 88 78 56 34 12",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 238,
+      "asm": "cmpaexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e3 08",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 239,
+      "asm": "cmpaexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e3 4c 91 20",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 240,
+      "asm": "cmpaexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e3 4c 48 30",
+      "mnemonic": "cmpaexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 241,
+      "asm": "cmpexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e4 08",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 242,
+      "asm": "cmpexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e4 4b 20",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 243,
+      "asm": "cmpexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e4 4c 8c 30",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 244,
+      "asm": "cmpexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e4 4d e0",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 245,
+      "asm": "cmpexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e4 0d 34 12 00 00",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 246,
+      "asm": "cmpexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e4 4c 48 40",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 247,
+      "asm": "cmpexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e4 4c d0 a0",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 248,
+      "asm": "cmpexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e4 88 78 56 34 12",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 249,
+      "asm": "cmpexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e4 08",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 250,
+      "asm": "cmpexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e4 4c 91 20",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 251,
+      "asm": "cmpexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e4 4c 48 30",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 252,
+      "asm": "cmpexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e4 08",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 253,
+      "asm": "cmpexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e4 4b 20",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 254,
+      "asm": "cmpexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e4 4c 8c 30",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 255,
+      "asm": "cmpexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e4 4d e0",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 256,
+      "asm": "cmpexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e4 0d 34 12 00 00",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 257,
+      "asm": "cmpexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e4 4c 48 40",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 258,
+      "asm": "cmpexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e4 4c d0 a0",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 259,
+      "asm": "cmpexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e4 88 78 56 34 12",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 260,
+      "asm": "cmpexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e4 08",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 261,
+      "asm": "cmpexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e4 4c 91 20",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 262,
+      "asm": "cmpexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e4 4c 48 30",
+      "mnemonic": "cmpexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 263,
+      "asm": "cmpnexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e5 08",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 264,
+      "asm": "cmpnexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e5 4b 20",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 265,
+      "asm": "cmpnexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e5 4c 8c 30",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 266,
+      "asm": "cmpnexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e5 4d e0",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 267,
+      "asm": "cmpnexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e5 0d 34 12 00 00",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 268,
+      "asm": "cmpnexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e5 4c 48 40",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 269,
+      "asm": "cmpnexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e5 4c d0 a0",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 270,
+      "asm": "cmpnexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e5 88 78 56 34 12",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 271,
+      "asm": "cmpnexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e5 08",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 272,
+      "asm": "cmpnexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e5 4c 91 20",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 273,
+      "asm": "cmpnexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e5 4c 48 30",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 274,
+      "asm": "cmpnexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e5 08",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 275,
+      "asm": "cmpnexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e5 4b 20",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 276,
+      "asm": "cmpnexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e5 4c 8c 30",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 277,
+      "asm": "cmpnexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e5 4d e0",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 278,
+      "asm": "cmpnexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e5 0d 34 12 00 00",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 279,
+      "asm": "cmpnexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e5 4c 48 40",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 280,
+      "asm": "cmpnexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e5 4c d0 a0",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 281,
+      "asm": "cmpnexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e5 88 78 56 34 12",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 282,
+      "asm": "cmpnexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e5 08",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 283,
+      "asm": "cmpnexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e5 4c 91 20",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 284,
+      "asm": "cmpnexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e5 4c 48 30",
+      "mnemonic": "cmpnexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 285,
+      "asm": "cmpbexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e6 08",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 286,
+      "asm": "cmpbexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e6 4b 20",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 287,
+      "asm": "cmpbexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e6 4c 8c 30",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 288,
+      "asm": "cmpbexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e6 4d e0",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 289,
+      "asm": "cmpbexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e6 0d 34 12 00 00",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 290,
+      "asm": "cmpbexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e6 4c 48 40",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 291,
+      "asm": "cmpbexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e6 4c d0 a0",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 292,
+      "asm": "cmpbexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e6 88 78 56 34 12",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 293,
+      "asm": "cmpbexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e6 08",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 294,
+      "asm": "cmpbexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e6 4c 91 20",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 295,
+      "asm": "cmpbexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e6 4c 48 30",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 296,
+      "asm": "cmpbexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e6 08",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 297,
+      "asm": "cmpbexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e6 4b 20",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 298,
+      "asm": "cmpbexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e6 4c 8c 30",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 299,
+      "asm": "cmpbexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e6 4d e0",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 300,
+      "asm": "cmpbexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e6 0d 34 12 00 00",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 301,
+      "asm": "cmpbexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e6 4c 48 40",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 302,
+      "asm": "cmpbexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e6 4c d0 a0",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 303,
+      "asm": "cmpbexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e6 88 78 56 34 12",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 304,
+      "asm": "cmpbexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e6 08",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 305,
+      "asm": "cmpbexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e6 4c 91 20",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 306,
+      "asm": "cmpbexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e6 4c 48 30",
+      "mnemonic": "cmpbexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 307,
+      "asm": "cmpaxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e7 08",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 308,
+      "asm": "cmpaxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e7 4b 20",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 309,
+      "asm": "cmpaxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e7 4c 8c 30",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 310,
+      "asm": "cmpaxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e7 4d e0",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 311,
+      "asm": "cmpaxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e7 0d 34 12 00 00",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 312,
+      "asm": "cmpaxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e7 4c 48 40",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 313,
+      "asm": "cmpaxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e7 4c d0 a0",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 314,
+      "asm": "cmpaxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e7 88 78 56 34 12",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 315,
+      "asm": "cmpaxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e7 08",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 316,
+      "asm": "cmpaxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e7 4c 91 20",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 317,
+      "asm": "cmpaxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e7 4c 48 30",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 318,
+      "asm": "cmpaxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e7 08",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 319,
+      "asm": "cmpaxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e7 4b 20",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 320,
+      "asm": "cmpaxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e7 4c 8c 30",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 321,
+      "asm": "cmpaxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e7 4d e0",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 322,
+      "asm": "cmpaxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e7 0d 34 12 00 00",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 323,
+      "asm": "cmpaxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e7 4c 48 40",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 324,
+      "asm": "cmpaxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e7 4c d0 a0",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 325,
+      "asm": "cmpaxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e7 88 78 56 34 12",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 326,
+      "asm": "cmpaxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e7 08",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 327,
+      "asm": "cmpaxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e7 4c 91 20",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 328,
+      "asm": "cmpaxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e7 4c 48 30",
+      "mnemonic": "cmpaxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 329,
+      "asm": "cmpsxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e8 08",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 330,
+      "asm": "cmpsxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e8 4b 20",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 331,
+      "asm": "cmpsxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e8 4c 8c 30",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 332,
+      "asm": "cmpsxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e8 4d e0",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 333,
+      "asm": "cmpsxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e8 0d 34 12 00 00",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 334,
+      "asm": "cmpsxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e8 4c 48 40",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 335,
+      "asm": "cmpsxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e8 4c d0 a0",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 336,
+      "asm": "cmpsxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e8 88 78 56 34 12",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 337,
+      "asm": "cmpsxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e8 08",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 338,
+      "asm": "cmpsxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e8 4c 91 20",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 339,
+      "asm": "cmpsxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e8 4c 48 30",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 340,
+      "asm": "cmpsxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e8 08",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 341,
+      "asm": "cmpsxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e8 4b 20",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 342,
+      "asm": "cmpsxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e8 4c 8c 30",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 343,
+      "asm": "cmpsxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e8 4d e0",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 344,
+      "asm": "cmpsxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e8 0d 34 12 00 00",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 345,
+      "asm": "cmpsxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e8 4c 48 40",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 346,
+      "asm": "cmpsxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e8 4c d0 a0",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 347,
+      "asm": "cmpsxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e8 88 78 56 34 12",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 348,
+      "asm": "cmpsxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e8 08",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 349,
+      "asm": "cmpsxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e8 4c 91 20",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 350,
+      "asm": "cmpsxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e8 4c 48 30",
+      "mnemonic": "cmpsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 351,
+      "asm": "cmpnsxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 e9 08",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 352,
+      "asm": "cmpnsxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 e9 4b 20",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 353,
+      "asm": "cmpnsxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 e9 4c 8c 30",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 354,
+      "asm": "cmpnsxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 e9 4d e0",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 355,
+      "asm": "cmpnsxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 e9 0d 34 12 00 00",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 356,
+      "asm": "cmpnsxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 e9 4c 48 40",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 357,
+      "asm": "cmpnsxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 e9 4c d0 a0",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 358,
+      "asm": "cmpnsxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 e9 88 78 56 34 12",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 359,
+      "asm": "cmpnsxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 e9 08",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 360,
+      "asm": "cmpnsxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 e9 4c 91 20",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 361,
+      "asm": "cmpnsxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 e9 4c 48 30",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 362,
+      "asm": "cmpnsxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 e9 08",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 363,
+      "asm": "cmpnsxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 e9 4b 20",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 364,
+      "asm": "cmpnsxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 e9 4c 8c 30",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 365,
+      "asm": "cmpnsxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 e9 4d e0",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 366,
+      "asm": "cmpnsxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 e9 0d 34 12 00 00",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 367,
+      "asm": "cmpnsxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 e9 4c 48 40",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 368,
+      "asm": "cmpnsxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 e9 4c d0 a0",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 369,
+      "asm": "cmpnsxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 e9 88 78 56 34 12",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 370,
+      "asm": "cmpnsxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 e9 08",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 371,
+      "asm": "cmpnsxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 e9 4c 91 20",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 372,
+      "asm": "cmpnsxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 e9 4c 48 30",
+      "mnemonic": "cmpnsxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 373,
+      "asm": "cmppxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 ea 08",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 374,
+      "asm": "cmppxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 ea 4b 20",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 375,
+      "asm": "cmppxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 ea 4c 8c 30",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 376,
+      "asm": "cmppxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 ea 4d e0",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 377,
+      "asm": "cmppxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 ea 0d 34 12 00 00",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 378,
+      "asm": "cmppxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 ea 4c 48 40",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 379,
+      "asm": "cmppxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 ea 4c d0 a0",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 380,
+      "asm": "cmppxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 ea 88 78 56 34 12",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 381,
+      "asm": "cmppxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 ea 08",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 382,
+      "asm": "cmppxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 ea 4c 91 20",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 383,
+      "asm": "cmppxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 ea 4c 48 30",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 384,
+      "asm": "cmppxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 ea 08",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 385,
+      "asm": "cmppxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 ea 4b 20",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 386,
+      "asm": "cmppxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 ea 4c 8c 30",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 387,
+      "asm": "cmppxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 ea 4d e0",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 388,
+      "asm": "cmppxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 ea 0d 34 12 00 00",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 389,
+      "asm": "cmppxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 ea 4c 48 40",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 390,
+      "asm": "cmppxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 ea 4c d0 a0",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 391,
+      "asm": "cmppxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 ea 88 78 56 34 12",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 392,
+      "asm": "cmppxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 ea 08",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 393,
+      "asm": "cmppxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 ea 4c 91 20",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 394,
+      "asm": "cmppxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 ea 4c 48 30",
+      "mnemonic": "cmppxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 395,
+      "asm": "cmpnpxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 eb 08",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 396,
+      "asm": "cmpnpxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 eb 4b 20",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 397,
+      "asm": "cmpnpxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 eb 4c 8c 30",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 398,
+      "asm": "cmpnpxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 eb 4d e0",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 399,
+      "asm": "cmpnpxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 eb 0d 34 12 00 00",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 400,
+      "asm": "cmpnpxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 eb 4c 48 40",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 401,
+      "asm": "cmpnpxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 eb 4c d0 a0",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 402,
+      "asm": "cmpnpxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 eb 88 78 56 34 12",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 403,
+      "asm": "cmpnpxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 eb 08",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 404,
+      "asm": "cmpnpxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 eb 4c 91 20",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 405,
+      "asm": "cmpnpxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 eb 4c 48 30",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 406,
+      "asm": "cmpnpxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 eb 08",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 407,
+      "asm": "cmpnpxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 eb 4b 20",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 408,
+      "asm": "cmpnpxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 eb 4c 8c 30",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 409,
+      "asm": "cmpnpxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 eb 4d e0",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 410,
+      "asm": "cmpnpxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 eb 0d 34 12 00 00",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 411,
+      "asm": "cmpnpxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 eb 4c 48 40",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 412,
+      "asm": "cmpnpxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 eb 4c d0 a0",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 413,
+      "asm": "cmpnpxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 eb 88 78 56 34 12",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 414,
+      "asm": "cmpnpxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 eb 08",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 415,
+      "asm": "cmpnpxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 eb 4c 91 20",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 416,
+      "asm": "cmpnpxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 eb 4c 48 30",
+      "mnemonic": "cmpnpxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 417,
+      "asm": "cmplxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 ec 08",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 418,
+      "asm": "cmplxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 ec 4b 20",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 419,
+      "asm": "cmplxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 ec 4c 8c 30",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 420,
+      "asm": "cmplxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 ec 4d e0",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 421,
+      "asm": "cmplxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 ec 0d 34 12 00 00",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 422,
+      "asm": "cmplxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 ec 4c 48 40",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 423,
+      "asm": "cmplxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 ec 4c d0 a0",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 424,
+      "asm": "cmplxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 ec 88 78 56 34 12",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 425,
+      "asm": "cmplxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 ec 08",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 426,
+      "asm": "cmplxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 ec 4c 91 20",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 427,
+      "asm": "cmplxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 ec 4c 48 30",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 428,
+      "asm": "cmplxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 ec 08",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 429,
+      "asm": "cmplxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 ec 4b 20",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 430,
+      "asm": "cmplxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 ec 4c 8c 30",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 431,
+      "asm": "cmplxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 ec 4d e0",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 432,
+      "asm": "cmplxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 ec 0d 34 12 00 00",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 433,
+      "asm": "cmplxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 ec 4c 48 40",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 434,
+      "asm": "cmplxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 ec 4c d0 a0",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 435,
+      "asm": "cmplxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 ec 88 78 56 34 12",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 436,
+      "asm": "cmplxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 ec 08",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 437,
+      "asm": "cmplxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 ec 4c 91 20",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 438,
+      "asm": "cmplxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 ec 4c 48 30",
+      "mnemonic": "cmplxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 439,
+      "asm": "cmpgexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 ed 08",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 440,
+      "asm": "cmpgexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 ed 4b 20",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 441,
+      "asm": "cmpgexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 ed 4c 8c 30",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 442,
+      "asm": "cmpgexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 ed 4d e0",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 443,
+      "asm": "cmpgexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 ed 0d 34 12 00 00",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 444,
+      "asm": "cmpgexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 ed 4c 48 40",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 445,
+      "asm": "cmpgexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 ed 4c d0 a0",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 446,
+      "asm": "cmpgexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 ed 88 78 56 34 12",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 447,
+      "asm": "cmpgexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 ed 08",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 448,
+      "asm": "cmpgexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 ed 4c 91 20",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 449,
+      "asm": "cmpgexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 ed 4c 48 30",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 450,
+      "asm": "cmpgexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 ed 08",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 451,
+      "asm": "cmpgexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 ed 4b 20",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 452,
+      "asm": "cmpgexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 ed 4c 8c 30",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 453,
+      "asm": "cmpgexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 ed 4d e0",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 454,
+      "asm": "cmpgexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 ed 0d 34 12 00 00",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 455,
+      "asm": "cmpgexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 ed 4c 48 40",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 456,
+      "asm": "cmpgexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 ed 4c d0 a0",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 457,
+      "asm": "cmpgexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 ed 88 78 56 34 12",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 458,
+      "asm": "cmpgexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 ed 08",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 459,
+      "asm": "cmpgexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 ed 4c 91 20",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 460,
+      "asm": "cmpgexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 ed 4c 48 30",
+      "mnemonic": "cmpgexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 461,
+      "asm": "cmplexadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 ee 08",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 462,
+      "asm": "cmplexadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 ee 4b 20",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 463,
+      "asm": "cmplexadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 ee 4c 8c 30",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 464,
+      "asm": "cmplexadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 ee 4d e0",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 465,
+      "asm": "cmplexadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 ee 0d 34 12 00 00",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 466,
+      "asm": "cmplexadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 ee 4c 48 40",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 467,
+      "asm": "cmplexadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 ee 4c d0 a0",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 468,
+      "asm": "cmplexadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 ee 88 78 56 34 12",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 469,
+      "asm": "cmplexadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 ee 08",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 470,
+      "asm": "cmplexadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 ee 4c 91 20",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 471,
+      "asm": "cmplexadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 ee 4c 48 30",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 472,
+      "asm": "cmplexadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 ee 08",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 473,
+      "asm": "cmplexadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 ee 4b 20",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 474,
+      "asm": "cmplexadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 ee 4c 8c 30",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 475,
+      "asm": "cmplexadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 ee 4d e0",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 476,
+      "asm": "cmplexadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 ee 0d 34 12 00 00",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 477,
+      "asm": "cmplexadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 ee 4c 48 40",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 478,
+      "asm": "cmplexadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 ee 4c d0 a0",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 479,
+      "asm": "cmplexadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 ee 88 78 56 34 12",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 480,
+      "asm": "cmplexadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 ee 08",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 481,
+      "asm": "cmplexadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 ee 4c 91 20",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 482,
+      "asm": "cmplexadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 ee 4c 48 30",
+      "mnemonic": "cmplexadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 483,
+      "asm": "cmpgxadd DWORD PTR [rax], ecx, edx",
+      "hex": "c4 e2 69 ef 08",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 484,
+      "asm": "cmpgxadd DWORD PTR [rbx+0x20], ecx, edx",
+      "hex": "c4 e2 69 ef 4b 20",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 485,
+      "asm": "cmpgxadd DWORD PTR [r12+r9*4+0x30], ecx, edx",
+      "hex": "c4 82 69 ef 4c 8c 30",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 486,
+      "asm": "cmpgxadd DWORD PTR [r13-0x20], ecx, edx",
+      "hex": "c4 c2 69 ef 4d e0",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 487,
+      "asm": "cmpgxadd DWORD PTR [rip+0x1234], ecx, edx",
+      "hex": "c4 e2 69 ef 0d 34 12 00 00",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 488,
+      "asm": "cmpgxadd DWORD PTR [rax+rcx*2+0x40], ecx, edx",
+      "hex": "c4 e2 69 ef 4c 48 40",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 489,
+      "asm": "cmpgxadd DWORD PTR [r8+rdx*8-0x60], ecx, edx",
+      "hex": "c4 c2 69 ef 4c d0 a0",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 490,
+      "asm": "cmpgxadd DWORD PTR [rax+0x12345678], ecx, edx",
+      "hex": "c4 e2 69 ef 88 78 56 34 12",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 491,
+      "asm": "cmpgxadd DWORD PTR [eax], ecx, edx",
+      "hex": "67 c4 e2 69 ef 08",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 492,
+      "asm": "cmpgxadd DWORD PTR [ecx+edx*4+0x20], ecx, edx",
+      "hex": "67 c4 e2 69 ef 4c 91 20",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 493,
+      "asm": "cmpgxadd DWORD PTR [r8d+r9d*2+0x30], ecx, edx",
+      "hex": "67 c4 82 69 ef 4c 48 30",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 494,
+      "asm": "cmpgxadd QWORD PTR [rax], r9, r10",
+      "hex": "c4 62 a9 ef 08",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 495,
+      "asm": "cmpgxadd QWORD PTR [rbx+0x20], r9, r10",
+      "hex": "c4 62 a9 ef 4b 20",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 496,
+      "asm": "cmpgxadd QWORD PTR [r12+r9*4+0x30], r9, r10",
+      "hex": "c4 02 a9 ef 4c 8c 30",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 497,
+      "asm": "cmpgxadd QWORD PTR [r13-0x20], r9, r10",
+      "hex": "c4 42 a9 ef 4d e0",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 498,
+      "asm": "cmpgxadd QWORD PTR [rip+0x1234], r9, r10",
+      "hex": "c4 62 a9 ef 0d 34 12 00 00",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 499,
+      "asm": "cmpgxadd QWORD PTR [rax+rcx*2+0x40], r9, r10",
+      "hex": "c4 62 a9 ef 4c 48 40",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 500,
+      "asm": "cmpgxadd QWORD PTR [r8+rdx*8-0x60], r9, r10",
+      "hex": "c4 42 a9 ef 4c d0 a0",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 501,
+      "asm": "cmpgxadd QWORD PTR [rax+0x12345678], r9, r10",
+      "hex": "c4 62 a9 ef 88 78 56 34 12",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 502,
+      "asm": "cmpgxadd QWORD PTR [eax], r9, r10",
+      "hex": "67 c4 62 a9 ef 08",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 503,
+      "asm": "cmpgxadd QWORD PTR [ecx+edx*4+0x20], r9, r10",
+      "hex": "67 c4 62 a9 ef 4c 91 20",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    },
+    {
+      "id": 504,
+      "asm": "cmpgxadd QWORD PTR [r8d+r9d*2+0x30], r9, r10",
+      "hex": "67 c4 02 a9 ef 4c 48 30",
+      "mnemonic": "cmpgxadd",
+      "extension": "CMPCCXADD"
+    }
+  ]
+}

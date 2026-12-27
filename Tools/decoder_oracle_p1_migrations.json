@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base_sha256": "83cc4051f2b642099a7dabf70511807326b6106c96ca746f2b627df21b7e9082",
+  "migrated_sha256": "c652acdd86d23a2a102320955fe25368f009c1e1c6973ea8f7d3d5c6837fefae",
+  "case_count": 39753,
+  "migrations": [
+    {
+      "index": 16552,
+      "previous": "64|n|isa|0fc730|-|3|vmptrld|qword ptr [rax]",
+      "current": "64|p|isa|0fc730|vmptrld|3|vmptrld|qword ptr [rax]",
+      "mode": 64,
+      "bytes": "0fc730",
+      "mnemonic": "vmptrld"
+    },
+    {
+      "index": 16553,
+      "previous": "64|n|isa|0fc738|-|3|vmptrst|qword ptr [rax]",
+      "current": "64|p|isa|0fc738|vmptrst|3|vmptrst|qword ptr [rax]",
+      "mode": 64,
+      "bytes": "0fc738",
+      "mnemonic": "vmptrst"
+    },
+    {
+      "index": 39201,
+      "previous": "64|n|x87_cet|f30faee0|-|4|ptwrite|eax",
+      "current": "64|p|x87_cet|f30faee0|ptwrite|4|ptwrite|eax",
+      "mode": 64,
+      "bytes": "f30faee0",
+      "mnemonic": "ptwrite"
+    },
+    {
+      "index": 38568,
+      "previous": "32|n|x86_32_system|0fc730|-|3|vmptrld|qword ptr [eax]",
+      "current": "32|p|x86_32_system|0fc730|vmptrld|3|vmptrld|qword ptr [eax]",
+      "mode": 32,
+      "bytes": "0fc730",
+      "mnemonic": "vmptrld"
+    },
+    {
+      "index": 38569,
+      "previous": "32|n|x86_32_system|0fc738|-|3|vmptrst|qword ptr [eax]",
+      "current": "32|p|x86_32_system|0fc738|vmptrst|3|vmptrst|qword ptr [eax]",
+      "mode": 32,
+      "bytes": "0fc738",
+      "mnemonic": "vmptrst"
+    },
+    {
+      "index": 38571,
+      "previous": "32|n|x86_32_system|f30fae20|-|4|ptwrite|dword ptr [eax]",
+      "current": "32|p|x86_32_system|f30fae20|ptwrite|4|ptwrite|dword ptr [eax]",
+      "mode": 32,
+      "bytes": "f30fae20",
+      "mnemonic": "ptwrite"
+    }
+  ],
+  "references": {
+    "vmptrld": "Intel SDM 0F C7 /6, m64",
+    "vmptrst": "Intel SDM 0F C7 /7, m64",
+    "ptwrite": "Intel SDM F3 0F AE /4, r32/m32; REX.W r64/m64"
+  }
+}

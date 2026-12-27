@@ -1,0 +1,4813 @@
+{
+  "version": 1,
+  "positive": [
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r16, r17, r18",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ecfc1001d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r16, r17, r18",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62ecfc1401d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r24, r25, r26",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "624cbc1001d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r24, r25, r26",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "624cbc1401d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r30, r31, r20",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62cc8c1001e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r30, r31, r20",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62cc8c1401e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add rax, r17, rdx",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fcfc1801d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add rax, r17, rdx",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fcfc1c01d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r16d, r17d, r18d",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ec7c1001d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r16d, r17d, r18d",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62ec7c1401d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r24d, r25d, r26d",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "624c3c1001d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r24d, r25d, r26d",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "624c3c1401d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r16w, r17w, r18w",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ec7d1001d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r16w, r17w, r18w",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62ec7d1401d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "add r16b, r17b, r18b",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ec7c1000d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} add r16b, r17b, r18b",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62ec7c1400d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ecf810034c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62ecf810014c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} add r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62ecf814034c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "620c3810034c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "620c3810014c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} add r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "620c3814034c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "6462e4fc10030d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "add r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "6462e4fc10010d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} add r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "6462e4fc14030d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r20, r21, 1",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fcdc1083c501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r20, r21, 1",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fcdc1483c501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r24, r25, -1",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62dcbc1083c1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r24, r25, -1",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62dcbc1483c1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r16, r17, 100000",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fcfc1081c1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r16, r17, 100000",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fcfc1481c1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r20d, r21d, 127",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fc5c1083c57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r20d, r21d, 127",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fc5c1483c57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r24d, r25d, -17",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62dc3c1083c1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r24d, r25d, -17",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62dc3c1483c1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r20w, r21w, 127",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fc5d1083c57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r20w, r21w, 127",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fc5d1483c57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "add r20b, r21b, 7",
+      "mnemonic": "add",
+      "nf": false,
+      "hex": "62fc5c1080c507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} add r20b, r21b, 7",
+      "mnemonic": "add",
+      "nf": true,
+      "hex": "62fc5c1480c507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r16, r17, r18",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ecfc1009d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r16, r17, r18",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62ecfc1409d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r24, r25, r26",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "624cbc1009d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r24, r25, r26",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "624cbc1409d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r30, r31, r20",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62cc8c1009e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r30, r31, r20",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62cc8c1409e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or rax, r17, rdx",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fcfc1809d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or rax, r17, rdx",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fcfc1c09d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r16d, r17d, r18d",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ec7c1009d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r16d, r17d, r18d",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62ec7c1409d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r24d, r25d, r26d",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "624c3c1009d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r24d, r25d, r26d",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "624c3c1409d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r16w, r17w, r18w",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ec7d1009d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r16w, r17w, r18w",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62ec7d1409d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "or r16b, r17b, r18b",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ec7c1008d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} or r16b, r17b, r18b",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62ec7c1408d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ecf8100b4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62ecf810094c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} or r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62ecf8140b4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "620c38100b4c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "620c3810094c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} or r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "620c38140b4c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "6462e4fc100b0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "or r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "6462e4fc10090d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} or r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "6462e4fc140b0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r20, r21, 1",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fcdc1083cd01",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r20, r21, 1",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fcdc1483cd01",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r24, r25, -1",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62dcbc1083c9ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r24, r25, -1",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62dcbc1483c9ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r16, r17, 100000",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fcfc1081c9a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r16, r17, 100000",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fcfc1481c9a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r20d, r21d, 127",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fc5c1083cd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r20d, r21d, 127",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fc5c1483cd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r24d, r25d, -17",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62dc3c1083c9ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r24d, r25d, -17",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62dc3c1483c9ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r20w, r21w, 127",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fc5d1083cd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r20w, r21w, 127",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fc5d1483cd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "or r20b, r21b, 7",
+      "mnemonic": "or",
+      "nf": false,
+      "hex": "62fc5c1080cd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} or r20b, r21b, 7",
+      "mnemonic": "or",
+      "nf": true,
+      "hex": "62fc5c1480cd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r16, r17, r18",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ecfc1011d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r24, r25, r26",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "624cbc1011d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r30, r31, r20",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62cc8c1011e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc rax, r17, rdx",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fcfc1811d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r16d, r17d, r18d",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ec7c1011d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r24d, r25d, r26d",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "624c3c1011d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r16w, r17w, r18w",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ec7d1011d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "adc r16b, r17b, r18b",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ec7c1010d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ecf810134c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62ecf810114c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "620c3810134c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "620c3810114c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "6462e4fc10130d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "adc r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "6462e4fc10110d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r20, r21, 1",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fcdc1083d501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r24, r25, -1",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62dcbc1083d1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r16, r17, 100000",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fcfc1081d1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r20d, r21d, 127",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fc5c1083d57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r24d, r25d, -17",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62dc3c1083d1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r20w, r21w, 127",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fc5d1083d57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "adc r20b, r21b, 7",
+      "mnemonic": "adc",
+      "nf": false,
+      "hex": "62fc5c1080d507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r16, r17, r18",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ecfc1019d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r24, r25, r26",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "624cbc1019d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r30, r31, r20",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62cc8c1019e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb rax, r17, rdx",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fcfc1819d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r16d, r17d, r18d",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ec7c1019d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r24d, r25d, r26d",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "624c3c1019d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r16w, r17w, r18w",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ec7d1019d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sbb r16b, r17b, r18b",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ec7c1018d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ecf8101b4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62ecf810194c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "620c38101b4c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "620c3810194c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "6462e4fc101b0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sbb r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "6462e4fc10190d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r20, r21, 1",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fcdc1083dd01",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r24, r25, -1",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62dcbc1083d9ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r16, r17, 100000",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fcfc1081d9a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r20d, r21d, 127",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fc5c1083dd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r24d, r25d, -17",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62dc3c1083d9ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r20w, r21w, 127",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fc5d1083dd7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sbb r20b, r21b, 7",
+      "mnemonic": "sbb",
+      "nf": false,
+      "hex": "62fc5c1080dd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r16, r17, r18",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ecfc1021d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r16, r17, r18",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62ecfc1421d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r24, r25, r26",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "624cbc1021d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r24, r25, r26",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "624cbc1421d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r30, r31, r20",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62cc8c1021e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r30, r31, r20",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62cc8c1421e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and rax, r17, rdx",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fcfc1821d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and rax, r17, rdx",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fcfc1c21d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r16d, r17d, r18d",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ec7c1021d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r16d, r17d, r18d",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62ec7c1421d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r24d, r25d, r26d",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "624c3c1021d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r24d, r25d, r26d",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "624c3c1421d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r16w, r17w, r18w",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ec7d1021d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r16w, r17w, r18w",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62ec7d1421d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "and r16b, r17b, r18b",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ec7c1020d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} and r16b, r17b, r18b",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62ec7c1420d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ecf810234c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62ecf810214c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} and r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62ecf814234c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "620c3810234c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "620c3810214c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} and r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "620c3814234c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "6462e4fc10230d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "and r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "6462e4fc10210d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} and r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "6462e4fc14230d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r20, r21, 1",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fcdc1083e501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r20, r21, 1",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fcdc1483e501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r24, r25, -1",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62dcbc1083e1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r24, r25, -1",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62dcbc1483e1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r16, r17, 100000",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fcfc1081e1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r16, r17, 100000",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fcfc1481e1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r20d, r21d, 127",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fc5c1083e57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r20d, r21d, 127",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fc5c1483e57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r24d, r25d, -17",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62dc3c1083e1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r24d, r25d, -17",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62dc3c1483e1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r20w, r21w, 127",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fc5d1083e57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r20w, r21w, 127",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fc5d1483e57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "and r20b, r21b, 7",
+      "mnemonic": "and",
+      "nf": false,
+      "hex": "62fc5c1080e507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} and r20b, r21b, 7",
+      "mnemonic": "and",
+      "nf": true,
+      "hex": "62fc5c1480e507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r16, r17, r18",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ecfc1029d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r16, r17, r18",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62ecfc1429d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r24, r25, r26",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "624cbc1029d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r24, r25, r26",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "624cbc1429d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r30, r31, r20",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62cc8c1029e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r30, r31, r20",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62cc8c1429e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub rax, r17, rdx",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fcfc1829d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub rax, r17, rdx",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fcfc1c29d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r16d, r17d, r18d",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ec7c1029d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r16d, r17d, r18d",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62ec7c1429d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r24d, r25d, r26d",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "624c3c1029d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r24d, r25d, r26d",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "624c3c1429d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r16w, r17w, r18w",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ec7d1029d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r16w, r17w, r18w",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62ec7d1429d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "sub r16b, r17b, r18b",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ec7c1028d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} sub r16b, r17b, r18b",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62ec7c1428d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ecf8102b4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62ecf810294c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} sub r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62ecf8142b4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "620c38102b4c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "620c3810294c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} sub r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "620c38142b4c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "6462e4fc102b0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "sub r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "6462e4fc10290d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} sub r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "6462e4fc142b0d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r20, r21, 1",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fcdc1083ed01",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r20, r21, 1",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fcdc1483ed01",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r24, r25, -1",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62dcbc1083e9ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r24, r25, -1",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62dcbc1483e9ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r16, r17, 100000",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fcfc1081e9a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r16, r17, 100000",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fcfc1481e9a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r20d, r21d, 127",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fc5c1083ed7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r20d, r21d, 127",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fc5c1483ed7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r24d, r25d, -17",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62dc3c1083e9ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r24d, r25d, -17",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62dc3c1483e9ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r20w, r21w, 127",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fc5d1083ed7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r20w, r21w, 127",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fc5d1483ed7f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "sub r20b, r21b, 7",
+      "mnemonic": "sub",
+      "nf": false,
+      "hex": "62fc5c1080ed07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} sub r20b, r21b, 7",
+      "mnemonic": "sub",
+      "nf": true,
+      "hex": "62fc5c1480ed07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r16, r17, r18",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ecfc1031d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r16, r17, r18",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62ecfc1431d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r24, r25, r26",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "624cbc1031d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r24, r25, r26",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "624cbc1431d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r30, r31, r20",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62cc8c1031e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r30, r31, r20",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62cc8c1431e7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor rax, r17, rdx",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fcfc1831d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor rax, r17, rdx",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fcfc1c31d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r16d, r17d, r18d",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ec7c1031d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r16d, r17d, r18d",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62ec7c1431d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r24d, r25d, r26d",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "624c3c1031d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r24d, r25d, r26d",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "624c3c1431d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r16w, r17w, r18w",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ec7d1031d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r16w, r17w, r18w",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62ec7d1431d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "asm": "xor r16b, r17b, r18b",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ec7c1030d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "asm": "{nf} xor r16b, r17b, r18b",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62ec7c1430d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ecf810334c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r16, qword ptr [r18+r19*2+32], r17",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62ecf810314c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} xor r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62ecf814334c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "620c3810334c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r24d, dword ptr [r26+r27*4+64], r25d",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "620c3810314c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} xor r24d, r25d, dword ptr [r26+r27*4+64]",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "620c3814334c9a40",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "6462e4fc10330d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "xor r16, qword ptr fs:[rip+64], r17",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "6462e4fc10310d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "{nf} xor r16, r17, qword ptr fs:[rip+64]",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "6462e4fc14330d40000000",
+      "size": 11
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r20, r21, 1",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fcdc1083f501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r20, r21, 1",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fcdc1483f501",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r24, r25, -1",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62dcbc1083f1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r24, r25, -1",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62dcbc1483f1ff",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r16, r17, 100000",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fcfc1081f1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r16, r17, 100000",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fcfc1481f1a0860100",
+      "size": 10
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r20d, r21d, 127",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fc5c1083f57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r20d, r21d, 127",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fc5c1483f57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r24d, r25d, -17",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62dc3c1083f1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r24d, r25d, -17",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62dc3c1483f1ef",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r20w, r21w, 127",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fc5d1083f57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r20w, r21w, 127",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fc5d1483f57f",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "xor r20b, r21b, 7",
+      "mnemonic": "xor",
+      "nf": false,
+      "hex": "62fc5c1080f507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "asm": "{nf} xor r20b, r21b, 7",
+      "mnemonic": "xor",
+      "nf": true,
+      "hex": "62fc5c1480f507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "inc r16, r17",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62fcfc10ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} inc r16, r17",
+      "mnemonic": "inc",
+      "nf": true,
+      "hex": "62fcfc14ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "inc r24, r25",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62dcbc10ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} inc r24, r25",
+      "mnemonic": "inc",
+      "nf": true,
+      "hex": "62dcbc14ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "inc r30d, r31d",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62dc0c10ffc7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} inc r30d, r31d",
+      "mnemonic": "inc",
+      "nf": true,
+      "hex": "62dc0c14ffc7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "inc r16w, r17w",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62fc7d10ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} inc r16w, r17w",
+      "mnemonic": "inc",
+      "nf": true,
+      "hex": "62fc7d14ffc1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "inc r16b, r17b",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62fc7c10fec1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} inc r16b, r17b",
+      "mnemonic": "inc",
+      "nf": true,
+      "hex": "62fc7c14fec1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "inc r16, qword ptr [r18+r19*2+32]",
+      "mnemonic": "inc",
+      "nf": false,
+      "hex": "62fcf810ff445a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "dec r16, r17",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62fcfc10ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} dec r16, r17",
+      "mnemonic": "dec",
+      "nf": true,
+      "hex": "62fcfc14ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "dec r24, r25",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62dcbc10ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} dec r24, r25",
+      "mnemonic": "dec",
+      "nf": true,
+      "hex": "62dcbc14ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "dec r30d, r31d",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62dc0c10ffcf",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} dec r30d, r31d",
+      "mnemonic": "dec",
+      "nf": true,
+      "hex": "62dc0c14ffcf",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "dec r16w, r17w",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62fc7d10ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} dec r16w, r17w",
+      "mnemonic": "dec",
+      "nf": true,
+      "hex": "62fc7d14ffc9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "dec r16b, r17b",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62fc7c10fec9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} dec r16b, r17b",
+      "mnemonic": "dec",
+      "nf": true,
+      "hex": "62fc7c14fec9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "dec r16, qword ptr [r18+r19*2+32]",
+      "mnemonic": "dec",
+      "nf": false,
+      "hex": "62fcf810ff4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "neg r16, r17",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62fcfc10f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} neg r16, r17",
+      "mnemonic": "neg",
+      "nf": true,
+      "hex": "62fcfc14f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "neg r24, r25",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62dcbc10f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} neg r24, r25",
+      "mnemonic": "neg",
+      "nf": true,
+      "hex": "62dcbc14f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "neg r30d, r31d",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62dc0c10f7df",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} neg r30d, r31d",
+      "mnemonic": "neg",
+      "nf": true,
+      "hex": "62dc0c14f7df",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "neg r16w, r17w",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62fc7d10f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} neg r16w, r17w",
+      "mnemonic": "neg",
+      "nf": true,
+      "hex": "62fc7d14f7d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "neg r16b, r17b",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62fc7c10f6d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "{nf} neg r16b, r17b",
+      "mnemonic": "neg",
+      "nf": true,
+      "hex": "62fc7c14f6d9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "neg r16, qword ptr [r18+r19*2+32]",
+      "mnemonic": "neg",
+      "nf": false,
+      "hex": "62fcf810f75c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "not r16, r17",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62fcfc10f7d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "not r24, r25",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62dcbc10f7d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "not r30d, r31d",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62dc0c10f7d7",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "not r16w, r17w",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62fc7d10f7d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "asm": "not r16b, r17b",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62fc7c10f6d1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "asm": "not r16, qword ptr [r18+r19*2+32]",
+      "mnemonic": "not",
+      "nf": false,
+      "hex": "62fcf810f7545a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shl r16, r17, 1",
+      "mnemonic": "shl",
+      "nf": false,
+      "hex": "62fcfc10d1e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shl r16, r17, 1",
+      "mnemonic": "shl",
+      "nf": true,
+      "hex": "62fcfc14d1e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shl r24, r25, cl",
+      "mnemonic": "shl",
+      "nf": false,
+      "hex": "62dcbc10d3e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shl r24, r25, cl",
+      "mnemonic": "shl",
+      "nf": true,
+      "hex": "62dcbc14d3e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shl r20d, r21d, 7",
+      "mnemonic": "shl",
+      "nf": false,
+      "hex": "62fc5c10c1e507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shl r20d, r21d, 7",
+      "mnemonic": "shl",
+      "nf": true,
+      "hex": "62fc5c14c1e507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shl r16w, r17w, 3",
+      "mnemonic": "shl",
+      "nf": false,
+      "hex": "62fc7d10c1e103",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shl r16w, r17w, 3",
+      "mnemonic": "shl",
+      "nf": true,
+      "hex": "62fc7d14c1e103",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shl r16b, r17b, 1",
+      "mnemonic": "shl",
+      "nf": false,
+      "hex": "62fc7c10d0e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shl r16b, r17b, 1",
+      "mnemonic": "shl",
+      "nf": true,
+      "hex": "62fc7c14d0e1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shr r16, r17, 1",
+      "mnemonic": "shr",
+      "nf": false,
+      "hex": "62fcfc10d1e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shr r16, r17, 1",
+      "mnemonic": "shr",
+      "nf": true,
+      "hex": "62fcfc14d1e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shr r24, r25, cl",
+      "mnemonic": "shr",
+      "nf": false,
+      "hex": "62dcbc10d3e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shr r24, r25, cl",
+      "mnemonic": "shr",
+      "nf": true,
+      "hex": "62dcbc14d3e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shr r20d, r21d, 7",
+      "mnemonic": "shr",
+      "nf": false,
+      "hex": "62fc5c10c1ed07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shr r20d, r21d, 7",
+      "mnemonic": "shr",
+      "nf": true,
+      "hex": "62fc5c14c1ed07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shr r16w, r17w, 3",
+      "mnemonic": "shr",
+      "nf": false,
+      "hex": "62fc7d10c1e903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shr r16w, r17w, 3",
+      "mnemonic": "shr",
+      "nf": true,
+      "hex": "62fc7d14c1e903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "shr r16b, r17b, 1",
+      "mnemonic": "shr",
+      "nf": false,
+      "hex": "62fc7c10d0e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} shr r16b, r17b, 1",
+      "mnemonic": "shr",
+      "nf": true,
+      "hex": "62fc7c14d0e9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "sar r16, r17, 1",
+      "mnemonic": "sar",
+      "nf": false,
+      "hex": "62fcfc10d1f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} sar r16, r17, 1",
+      "mnemonic": "sar",
+      "nf": true,
+      "hex": "62fcfc14d1f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "sar r24, r25, cl",
+      "mnemonic": "sar",
+      "nf": false,
+      "hex": "62dcbc10d3f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} sar r24, r25, cl",
+      "mnemonic": "sar",
+      "nf": true,
+      "hex": "62dcbc14d3f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "sar r20d, r21d, 7",
+      "mnemonic": "sar",
+      "nf": false,
+      "hex": "62fc5c10c1fd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} sar r20d, r21d, 7",
+      "mnemonic": "sar",
+      "nf": true,
+      "hex": "62fc5c14c1fd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "sar r16w, r17w, 3",
+      "mnemonic": "sar",
+      "nf": false,
+      "hex": "62fc7d10c1f903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} sar r16w, r17w, 3",
+      "mnemonic": "sar",
+      "nf": true,
+      "hex": "62fc7d14c1f903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "sar r16b, r17b, 1",
+      "mnemonic": "sar",
+      "nf": false,
+      "hex": "62fc7c10d0f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} sar r16b, r17b, 1",
+      "mnemonic": "sar",
+      "nf": true,
+      "hex": "62fc7c14d0f9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "rol r16, r17, 1",
+      "mnemonic": "rol",
+      "nf": false,
+      "hex": "62fcfc10d1c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} rol r16, r17, 1",
+      "mnemonic": "rol",
+      "nf": true,
+      "hex": "62fcfc14d1c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "rol r24, r25, cl",
+      "mnemonic": "rol",
+      "nf": false,
+      "hex": "62dcbc10d3c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} rol r24, r25, cl",
+      "mnemonic": "rol",
+      "nf": true,
+      "hex": "62dcbc14d3c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "rol r20d, r21d, 7",
+      "mnemonic": "rol",
+      "nf": false,
+      "hex": "62fc5c10c1c507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} rol r20d, r21d, 7",
+      "mnemonic": "rol",
+      "nf": true,
+      "hex": "62fc5c14c1c507",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "rol r16w, r17w, 3",
+      "mnemonic": "rol",
+      "nf": false,
+      "hex": "62fc7d10c1c103",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} rol r16w, r17w, 3",
+      "mnemonic": "rol",
+      "nf": true,
+      "hex": "62fc7d14c1c103",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "rol r16b, r17b, 1",
+      "mnemonic": "rol",
+      "nf": false,
+      "hex": "62fc7c10d0c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} rol r16b, r17b, 1",
+      "mnemonic": "rol",
+      "nf": true,
+      "hex": "62fc7c14d0c1",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "ror r16, r17, 1",
+      "mnemonic": "ror",
+      "nf": false,
+      "hex": "62fcfc10d1c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} ror r16, r17, 1",
+      "mnemonic": "ror",
+      "nf": true,
+      "hex": "62fcfc14d1c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "ror r24, r25, cl",
+      "mnemonic": "ror",
+      "nf": false,
+      "hex": "62dcbc10d3c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} ror r24, r25, cl",
+      "mnemonic": "ror",
+      "nf": true,
+      "hex": "62dcbc14d3c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "ror r20d, r21d, 7",
+      "mnemonic": "ror",
+      "nf": false,
+      "hex": "62fc5c10c1cd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} ror r20d, r21d, 7",
+      "mnemonic": "ror",
+      "nf": true,
+      "hex": "62fc5c14c1cd07",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "ror r16w, r17w, 3",
+      "mnemonic": "ror",
+      "nf": false,
+      "hex": "62fc7d10c1c903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} ror r16w, r17w, 3",
+      "mnemonic": "ror",
+      "nf": true,
+      "hex": "62fc7d14c1c903",
+      "size": 7
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "ror r16b, r17b, 1",
+      "mnemonic": "ror",
+      "nf": false,
+      "hex": "62fc7c10d0c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "asm": "{nf} ror r16b, r17b, 1",
+      "mnemonic": "ror",
+      "nf": true,
+      "hex": "62fc7c14d0c9",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "imul r16, r17, r18",
+      "mnemonic": "imul",
+      "nf": false,
+      "hex": "62ecfc10afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "{nf} imul r16, r17, r18",
+      "mnemonic": "imul",
+      "nf": true,
+      "hex": "62ecfc14afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "imul r24, r25, r26",
+      "mnemonic": "imul",
+      "nf": false,
+      "hex": "624cbc10afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "{nf} imul r24, r25, r26",
+      "mnemonic": "imul",
+      "nf": true,
+      "hex": "624cbc14afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "imul r30d, r31d, r20d",
+      "mnemonic": "imul",
+      "nf": false,
+      "hex": "626c0c10affc",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "{nf} imul r30d, r31d, r20d",
+      "mnemonic": "imul",
+      "nf": true,
+      "hex": "626c0c14affc",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "imul r16w, r17w, r18w",
+      "mnemonic": "imul",
+      "nf": false,
+      "hex": "62ec7d10afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "{nf} imul r16w, r17w, r18w",
+      "mnemonic": "imul",
+      "nf": true,
+      "hex": "62ec7d14afca",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "imul r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "imul",
+      "nf": false,
+      "hex": "62ecf810af4c5a20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "asm": "{nf} imul r16, r17, qword ptr [r18+r19*2+32]",
+      "mnemonic": "imul",
+      "nf": true,
+      "hex": "62ecf814af4c5a20",
+      "size": 8
+    }
+  ],
+  "negative": [
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1001",
+      "parent": 0
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ecfc1401",
+      "parent": 1
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1001",
+      "parent": 2
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624cbc1401",
+      "parent": 3
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1001",
+      "parent": 4
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62cc8c1401",
+      "parent": 5
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1801",
+      "parent": 6
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62fcfc1c01",
+      "parent": 7
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1001",
+      "parent": 8
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1401",
+      "parent": 9
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1001",
+      "parent": 10
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624c3c1401",
+      "parent": 11
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1001",
+      "parent": 12
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7d1401",
+      "parent": 13
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1000",
+      "parent": 14
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1400",
+      "parent": 15
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810034c5a",
+      "parent": 16
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810014c5a",
+      "parent": 17
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf814034c5a",
+      "parent": 18
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810034c9a",
+      "parent": 19
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810014c9a",
+      "parent": 20
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3814034c9a",
+      "parent": 21
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10030d400000",
+      "parent": 22
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10010d400000",
+      "parent": 23
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc14030d400000",
+      "parent": 24
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083c5",
+      "parent": 25
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1483c5",
+      "parent": 26
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083c1",
+      "parent": 27
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1483c1",
+      "parent": 28
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081c1a08601",
+      "parent": 29
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1481c1a08601",
+      "parent": 30
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083c5",
+      "parent": 31
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1483c5",
+      "parent": 32
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083c1",
+      "parent": 33
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1483c1",
+      "parent": 34
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083c5",
+      "parent": 35
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1483c5",
+      "parent": 36
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080c5",
+      "parent": 37
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1480c5",
+      "parent": 38
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1009",
+      "parent": 39
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ecfc1409",
+      "parent": 40
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1009",
+      "parent": 41
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624cbc1409",
+      "parent": 42
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1009",
+      "parent": 43
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62cc8c1409",
+      "parent": 44
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1809",
+      "parent": 45
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62fcfc1c09",
+      "parent": 46
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1009",
+      "parent": 47
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1409",
+      "parent": 48
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1009",
+      "parent": 49
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624c3c1409",
+      "parent": 50
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1009",
+      "parent": 51
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7d1409",
+      "parent": 52
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1008",
+      "parent": 53
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1408",
+      "parent": 54
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf8100b4c5a",
+      "parent": 55
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810094c5a",
+      "parent": 56
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf8140b4c5a",
+      "parent": 57
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c38100b4c9a",
+      "parent": 58
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810094c9a",
+      "parent": 59
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c38140b4c9a",
+      "parent": 60
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc100b0d400000",
+      "parent": 61
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10090d400000",
+      "parent": 62
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc140b0d400000",
+      "parent": 63
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083cd",
+      "parent": 64
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1483cd",
+      "parent": 65
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083c9",
+      "parent": 66
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1483c9",
+      "parent": 67
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081c9a08601",
+      "parent": 68
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1481c9a08601",
+      "parent": 69
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083cd",
+      "parent": 70
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1483cd",
+      "parent": 71
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083c9",
+      "parent": 72
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1483c9",
+      "parent": 73
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083cd",
+      "parent": 74
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1483cd",
+      "parent": 75
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080cd",
+      "parent": 76
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1480cd",
+      "parent": 77
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1011",
+      "parent": 78
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1011",
+      "parent": 79
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1011",
+      "parent": 80
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1811",
+      "parent": 81
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1011",
+      "parent": 82
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1011",
+      "parent": 83
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1011",
+      "parent": 84
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1010",
+      "parent": 85
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810134c5a",
+      "parent": 86
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810114c5a",
+      "parent": 87
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810134c9a",
+      "parent": 88
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810114c9a",
+      "parent": 89
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10130d400000",
+      "parent": 90
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10110d400000",
+      "parent": 91
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083d5",
+      "parent": 92
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083d1",
+      "parent": 93
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081d1a08601",
+      "parent": 94
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083d5",
+      "parent": 95
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083d1",
+      "parent": 96
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083d5",
+      "parent": 97
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080d5",
+      "parent": 98
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1019",
+      "parent": 99
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1019",
+      "parent": 100
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1019",
+      "parent": 101
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1819",
+      "parent": 102
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1019",
+      "parent": 103
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1019",
+      "parent": 104
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1019",
+      "parent": 105
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1018",
+      "parent": 106
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf8101b4c5a",
+      "parent": 107
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810194c5a",
+      "parent": 108
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c38101b4c9a",
+      "parent": 109
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810194c9a",
+      "parent": 110
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc101b0d400000",
+      "parent": 111
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10190d400000",
+      "parent": 112
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083dd",
+      "parent": 113
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083d9",
+      "parent": 114
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081d9a08601",
+      "parent": 115
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083dd",
+      "parent": 116
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083d9",
+      "parent": 117
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083dd",
+      "parent": 118
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080dd",
+      "parent": 119
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1021",
+      "parent": 120
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ecfc1421",
+      "parent": 121
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1021",
+      "parent": 122
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624cbc1421",
+      "parent": 123
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1021",
+      "parent": 124
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62cc8c1421",
+      "parent": 125
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1821",
+      "parent": 126
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62fcfc1c21",
+      "parent": 127
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1021",
+      "parent": 128
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1421",
+      "parent": 129
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1021",
+      "parent": 130
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624c3c1421",
+      "parent": 131
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1021",
+      "parent": 132
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7d1421",
+      "parent": 133
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1020",
+      "parent": 134
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1420",
+      "parent": 135
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810234c5a",
+      "parent": 136
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810214c5a",
+      "parent": 137
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf814234c5a",
+      "parent": 138
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810234c9a",
+      "parent": 139
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810214c9a",
+      "parent": 140
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3814234c9a",
+      "parent": 141
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10230d400000",
+      "parent": 142
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10210d400000",
+      "parent": 143
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc14230d400000",
+      "parent": 144
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083e5",
+      "parent": 145
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1483e5",
+      "parent": 146
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083e1",
+      "parent": 147
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1483e1",
+      "parent": 148
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081e1a08601",
+      "parent": 149
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1481e1a08601",
+      "parent": 150
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083e5",
+      "parent": 151
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1483e5",
+      "parent": 152
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083e1",
+      "parent": 153
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1483e1",
+      "parent": 154
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083e5",
+      "parent": 155
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1483e5",
+      "parent": 156
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080e5",
+      "parent": 157
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1480e5",
+      "parent": 158
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1029",
+      "parent": 159
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ecfc1429",
+      "parent": 160
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1029",
+      "parent": 161
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624cbc1429",
+      "parent": 162
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1029",
+      "parent": 163
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62cc8c1429",
+      "parent": 164
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1829",
+      "parent": 165
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62fcfc1c29",
+      "parent": 166
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1029",
+      "parent": 167
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1429",
+      "parent": 168
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1029",
+      "parent": 169
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624c3c1429",
+      "parent": 170
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1029",
+      "parent": 171
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7d1429",
+      "parent": 172
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1028",
+      "parent": 173
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1428",
+      "parent": 174
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf8102b4c5a",
+      "parent": 175
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810294c5a",
+      "parent": 176
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf8142b4c5a",
+      "parent": 177
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c38102b4c9a",
+      "parent": 178
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810294c9a",
+      "parent": 179
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c38142b4c9a",
+      "parent": 180
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc102b0d400000",
+      "parent": 181
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10290d400000",
+      "parent": 182
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc142b0d400000",
+      "parent": 183
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083ed",
+      "parent": 184
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1483ed",
+      "parent": 185
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083e9",
+      "parent": 186
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1483e9",
+      "parent": 187
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081e9a08601",
+      "parent": 188
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1481e9a08601",
+      "parent": 189
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083ed",
+      "parent": 190
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1483ed",
+      "parent": 191
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083e9",
+      "parent": 192
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1483e9",
+      "parent": 193
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083ed",
+      "parent": 194
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1483ed",
+      "parent": 195
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080ed",
+      "parent": 196
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1480ed",
+      "parent": 197
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ecfc1031",
+      "parent": 198
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ecfc1431",
+      "parent": 199
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624cbc1031",
+      "parent": 200
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624cbc1431",
+      "parent": 201
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62cc8c1031",
+      "parent": 202
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62cc8c1431",
+      "parent": 203
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62fcfc1831",
+      "parent": 204
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62fcfc1c31",
+      "parent": 205
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1031",
+      "parent": 206
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1431",
+      "parent": 207
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "624c3c1031",
+      "parent": 208
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "624c3c1431",
+      "parent": 209
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7d1031",
+      "parent": 210
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7d1431",
+      "parent": 211
+    },
+    {
+      "mode": 64,
+      "family": "arithmetic",
+      "hex": "62ec7c1030",
+      "parent": 212
+    },
+    {
+      "mode": 64,
+      "family": "nf",
+      "hex": "62ec7c1430",
+      "parent": 213
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810334c5a",
+      "parent": 214
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf810314c5a",
+      "parent": 215
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62ecf814334c5a",
+      "parent": 216
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810334c9a",
+      "parent": 217
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3810314c9a",
+      "parent": 218
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "620c3814334c9a",
+      "parent": 219
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10330d400000",
+      "parent": 220
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc10310d400000",
+      "parent": 221
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "6462e4fc14330d400000",
+      "parent": 222
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1083f5",
+      "parent": 223
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcdc1483f5",
+      "parent": 224
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1083f1",
+      "parent": 225
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dcbc1483f1",
+      "parent": 226
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1081f1a08601",
+      "parent": 227
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fcfc1481f1a08601",
+      "parent": 228
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1083f5",
+      "parent": 229
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1483f5",
+      "parent": 230
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1083f1",
+      "parent": 231
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62dc3c1483f1",
+      "parent": 232
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1083f5",
+      "parent": 233
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5d1483f5",
+      "parent": 234
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1080f5",
+      "parent": 235
+    },
+    {
+      "mode": 64,
+      "family": "immediate",
+      "hex": "62fc5c1480f5",
+      "parent": 236
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fcfc10ff",
+      "parent": 237
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fcfc14ff",
+      "parent": 238
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dcbc10ff",
+      "parent": 239
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dcbc14ff",
+      "parent": 240
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dc0c10ff",
+      "parent": 241
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dc0c14ff",
+      "parent": 242
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7d10ff",
+      "parent": 243
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7d14ff",
+      "parent": 244
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7c10fe",
+      "parent": 245
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7c14fe",
+      "parent": 246
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62fcf810ff445a",
+      "parent": 247
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62fcf810ff4c5a",
+      "parent": 258
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fcfc10f7",
+      "parent": 259
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fcfc14f7",
+      "parent": 260
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dcbc10f7",
+      "parent": 261
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dcbc14f7",
+      "parent": 262
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dc0c10f7",
+      "parent": 263
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62dc0c14f7",
+      "parent": 264
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7d10f7",
+      "parent": 265
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7d14f7",
+      "parent": 266
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7c10f6",
+      "parent": 267
+    },
+    {
+      "mode": 64,
+      "family": "unary",
+      "hex": "62fc7c14f6",
+      "parent": 268
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62fcf810f75c5a",
+      "parent": 269
+    },
+    {
+      "mode": 64,
+      "family": "memory",
+      "hex": "62fcf810f7545a",
+      "parent": 275
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fcfc10d1",
+      "parent": 276
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fcfc14d1",
+      "parent": 277
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62dcbc10d3",
+      "parent": 278
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62dcbc14d3",
+      "parent": 279
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c10c1e5",
+      "parent": 280
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c14c1e5",
+      "parent": 281
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d10c1e1",
+      "parent": 282
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d14c1e1",
+      "parent": 283
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7c10d0",
+      "parent": 284
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7c14d0",
+      "parent": 285
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c10c1ed",
+      "parent": 290
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c14c1ed",
+      "parent": 291
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d10c1e9",
+      "parent": 292
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d14c1e9",
+      "parent": 293
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c10c1fd",
+      "parent": 300
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c14c1fd",
+      "parent": 301
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d10c1f9",
+      "parent": 302
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d14c1f9",
+      "parent": 303
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c10c1c5",
+      "parent": 310
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c14c1c5",
+      "parent": 311
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d10c1c1",
+      "parent": 312
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d14c1c1",
+      "parent": 313
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c10c1cd",
+      "parent": 320
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc5c14c1cd",
+      "parent": 321
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d10c1c9",
+      "parent": 322
+    },
+    {
+      "mode": 64,
+      "family": "shift",
+      "hex": "62fc7d14c1c9",
+      "parent": 323
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ecfc10af",
+      "parent": 326
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ecfc14af",
+      "parent": 327
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "624cbc10af",
+      "parent": 328
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "624cbc14af",
+      "parent": 329
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "626c0c10af",
+      "parent": 330
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "626c0c14af",
+      "parent": 331
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ec7d10af",
+      "parent": 332
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ec7d14af",
+      "parent": 333
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ecf810af4c5a",
+      "parent": 334
+    },
+    {
+      "mode": 64,
+      "family": "multiply",
+      "hex": "62ecf814af4c5a",
+      "parent": 335
+    }
+  ]
+}

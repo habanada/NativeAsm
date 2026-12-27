@@ -59,7 +59,7 @@
         <DCC_IntegerOverflowCheck>true</DCC_IntegerOverflowCheck>
         <DCC_DebugInformation>2</DCC_DebugInformation>
         <DCC_LocalDebugSymbols>true</DCC_LocalDebugSymbols>
-        <DCC_SymbolReferenceInfo>3</DCC_SymbolReferenceInfo>
+        <DCC_SymbolReferenceInfo>2</DCC_SymbolReferenceInfo>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2)'!=''">
         <DCC_Define>RELEASE;$(DCC_Define)</DCC_Define>
@@ -106,6 +106,13 @@
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Isa.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.LegacyModern.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.AmdLegacy.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Amd32Rtm64.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.CryptoVnni.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Modern64.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_System.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_Database.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.X86_32_A2.pas"/>
+        <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Structured.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.Neural.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16.pas"/>
         <DCCReference Include="DUnitX\NativeAsm.Tests.Disassembler.FP16Conversion.pas"/>

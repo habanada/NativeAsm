@@ -1,0 +1,2948 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": 0,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f ca 0c",
+      "asm": "pi2fw mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 1,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f f8 0c",
+      "asm": "pi2fw mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 2,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f 50 10 0c",
+      "asm": "pi2fw mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 3,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f 5c 8b 20 0c",
+      "asm": "pi2fw mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 4,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f 6d f0 0c",
+      "asm": "pi2fw mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 5,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "0f 0f 74 c2 24 0c",
+      "asm": "pi2fw mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 6,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "64 0f 0f 50 10 0c",
+      "asm": "pi2fw mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 7,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "67 0f 0f 40 20 0c",
+      "asm": "pi2fw mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 8,
+      "mode": 32,
+      "mnemonic": "pi2fw",
+      "hex": "67 0f 0f 43 f0 0c",
+      "asm": "pi2fw mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 9,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f ca 0d",
+      "asm": "pi2fd mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 10,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f f8 0d",
+      "asm": "pi2fd mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 11,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f 50 10 0d",
+      "asm": "pi2fd mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 12,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f 5c 8b 20 0d",
+      "asm": "pi2fd mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 13,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f 6d f0 0d",
+      "asm": "pi2fd mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 14,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "0f 0f 74 c2 24 0d",
+      "asm": "pi2fd mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 15,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "64 0f 0f 50 10 0d",
+      "asm": "pi2fd mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 16,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "67 0f 0f 40 20 0d",
+      "asm": "pi2fd mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 17,
+      "mode": 32,
+      "mnemonic": "pi2fd",
+      "hex": "67 0f 0f 43 f0 0d",
+      "asm": "pi2fd mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 18,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f ca 1c",
+      "asm": "pf2iw mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 19,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f f8 1c",
+      "asm": "pf2iw mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 20,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f 50 10 1c",
+      "asm": "pf2iw mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 21,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f 5c 8b 20 1c",
+      "asm": "pf2iw mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 22,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f 6d f0 1c",
+      "asm": "pf2iw mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 23,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "0f 0f 74 c2 24 1c",
+      "asm": "pf2iw mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 24,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "64 0f 0f 50 10 1c",
+      "asm": "pf2iw mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 25,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "67 0f 0f 40 20 1c",
+      "asm": "pf2iw mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 26,
+      "mode": 32,
+      "mnemonic": "pf2iw",
+      "hex": "67 0f 0f 43 f0 1c",
+      "asm": "pf2iw mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 27,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f ca 1d",
+      "asm": "pf2id mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 28,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f f8 1d",
+      "asm": "pf2id mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 29,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f 50 10 1d",
+      "asm": "pf2id mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 30,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f 5c 8b 20 1d",
+      "asm": "pf2id mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 31,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f 6d f0 1d",
+      "asm": "pf2id mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 32,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "0f 0f 74 c2 24 1d",
+      "asm": "pf2id mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 33,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "64 0f 0f 50 10 1d",
+      "asm": "pf2id mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 34,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "67 0f 0f 40 20 1d",
+      "asm": "pf2id mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 35,
+      "mode": 32,
+      "mnemonic": "pf2id",
+      "hex": "67 0f 0f 43 f0 1d",
+      "asm": "pf2id mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 36,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f ca 8a",
+      "asm": "pfnacc mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 37,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f f8 8a",
+      "asm": "pfnacc mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 38,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f 50 10 8a",
+      "asm": "pfnacc mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 39,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f 5c 8b 20 8a",
+      "asm": "pfnacc mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 40,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f 6d f0 8a",
+      "asm": "pfnacc mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 41,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "0f 0f 74 c2 24 8a",
+      "asm": "pfnacc mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 42,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "64 0f 0f 50 10 8a",
+      "asm": "pfnacc mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 43,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "67 0f 0f 40 20 8a",
+      "asm": "pfnacc mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 44,
+      "mode": 32,
+      "mnemonic": "pfnacc",
+      "hex": "67 0f 0f 43 f0 8a",
+      "asm": "pfnacc mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 45,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f ca 8e",
+      "asm": "pfpnacc mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 46,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f f8 8e",
+      "asm": "pfpnacc mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 47,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f 50 10 8e",
+      "asm": "pfpnacc mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 48,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f 5c 8b 20 8e",
+      "asm": "pfpnacc mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 49,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f 6d f0 8e",
+      "asm": "pfpnacc mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 50,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "0f 0f 74 c2 24 8e",
+      "asm": "pfpnacc mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 51,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "64 0f 0f 50 10 8e",
+      "asm": "pfpnacc mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 52,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "67 0f 0f 40 20 8e",
+      "asm": "pfpnacc mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 53,
+      "mode": 32,
+      "mnemonic": "pfpnacc",
+      "hex": "67 0f 0f 43 f0 8e",
+      "asm": "pfpnacc mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 54,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f ca 90",
+      "asm": "pfcmpge mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 55,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f f8 90",
+      "asm": "pfcmpge mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 56,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f 50 10 90",
+      "asm": "pfcmpge mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 57,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f 5c 8b 20 90",
+      "asm": "pfcmpge mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 58,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f 6d f0 90",
+      "asm": "pfcmpge mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 59,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "0f 0f 74 c2 24 90",
+      "asm": "pfcmpge mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 60,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "64 0f 0f 50 10 90",
+      "asm": "pfcmpge mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 61,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "67 0f 0f 40 20 90",
+      "asm": "pfcmpge mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 62,
+      "mode": 32,
+      "mnemonic": "pfcmpge",
+      "hex": "67 0f 0f 43 f0 90",
+      "asm": "pfcmpge mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 63,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f ca 94",
+      "asm": "pfmin mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 64,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f f8 94",
+      "asm": "pfmin mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 65,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f 50 10 94",
+      "asm": "pfmin mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 66,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f 5c 8b 20 94",
+      "asm": "pfmin mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 67,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f 6d f0 94",
+      "asm": "pfmin mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 68,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "0f 0f 74 c2 24 94",
+      "asm": "pfmin mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 69,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "64 0f 0f 50 10 94",
+      "asm": "pfmin mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 70,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "67 0f 0f 40 20 94",
+      "asm": "pfmin mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 71,
+      "mode": 32,
+      "mnemonic": "pfmin",
+      "hex": "67 0f 0f 43 f0 94",
+      "asm": "pfmin mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 72,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f ca 96",
+      "asm": "pfrcp mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 73,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f f8 96",
+      "asm": "pfrcp mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 74,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f 50 10 96",
+      "asm": "pfrcp mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 75,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f 5c 8b 20 96",
+      "asm": "pfrcp mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 76,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f 6d f0 96",
+      "asm": "pfrcp mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 77,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "0f 0f 74 c2 24 96",
+      "asm": "pfrcp mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 78,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "64 0f 0f 50 10 96",
+      "asm": "pfrcp mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 79,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "67 0f 0f 40 20 96",
+      "asm": "pfrcp mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 80,
+      "mode": 32,
+      "mnemonic": "pfrcp",
+      "hex": "67 0f 0f 43 f0 96",
+      "asm": "pfrcp mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 81,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f ca 97",
+      "asm": "pfrsqrt mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 82,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f f8 97",
+      "asm": "pfrsqrt mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 83,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f 50 10 97",
+      "asm": "pfrsqrt mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 84,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f 5c 8b 20 97",
+      "asm": "pfrsqrt mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 85,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f 6d f0 97",
+      "asm": "pfrsqrt mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 86,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "0f 0f 74 c2 24 97",
+      "asm": "pfrsqrt mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 87,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "64 0f 0f 50 10 97",
+      "asm": "pfrsqrt mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 88,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "67 0f 0f 40 20 97",
+      "asm": "pfrsqrt mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 89,
+      "mode": 32,
+      "mnemonic": "pfrsqrt",
+      "hex": "67 0f 0f 43 f0 97",
+      "asm": "pfrsqrt mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 90,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f ca 9a",
+      "asm": "pfsub mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 91,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f f8 9a",
+      "asm": "pfsub mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 92,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f 50 10 9a",
+      "asm": "pfsub mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 93,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f 5c 8b 20 9a",
+      "asm": "pfsub mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 94,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f 6d f0 9a",
+      "asm": "pfsub mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 95,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "0f 0f 74 c2 24 9a",
+      "asm": "pfsub mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 96,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "64 0f 0f 50 10 9a",
+      "asm": "pfsub mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 97,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "67 0f 0f 40 20 9a",
+      "asm": "pfsub mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 98,
+      "mode": 32,
+      "mnemonic": "pfsub",
+      "hex": "67 0f 0f 43 f0 9a",
+      "asm": "pfsub mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 99,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f ca 9e",
+      "asm": "pfadd mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 100,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f f8 9e",
+      "asm": "pfadd mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 101,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f 50 10 9e",
+      "asm": "pfadd mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 102,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f 5c 8b 20 9e",
+      "asm": "pfadd mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 103,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f 6d f0 9e",
+      "asm": "pfadd mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 104,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "0f 0f 74 c2 24 9e",
+      "asm": "pfadd mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 105,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "64 0f 0f 50 10 9e",
+      "asm": "pfadd mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 106,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "67 0f 0f 40 20 9e",
+      "asm": "pfadd mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 107,
+      "mode": 32,
+      "mnemonic": "pfadd",
+      "hex": "67 0f 0f 43 f0 9e",
+      "asm": "pfadd mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 108,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f ca a0",
+      "asm": "pfcmpgt mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 109,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f f8 a0",
+      "asm": "pfcmpgt mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 110,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f 50 10 a0",
+      "asm": "pfcmpgt mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 111,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f 5c 8b 20 a0",
+      "asm": "pfcmpgt mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 112,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f 6d f0 a0",
+      "asm": "pfcmpgt mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 113,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "0f 0f 74 c2 24 a0",
+      "asm": "pfcmpgt mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 114,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "64 0f 0f 50 10 a0",
+      "asm": "pfcmpgt mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 115,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "67 0f 0f 40 20 a0",
+      "asm": "pfcmpgt mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 116,
+      "mode": 32,
+      "mnemonic": "pfcmpgt",
+      "hex": "67 0f 0f 43 f0 a0",
+      "asm": "pfcmpgt mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 117,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f ca a4",
+      "asm": "pfmax mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 118,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f f8 a4",
+      "asm": "pfmax mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 119,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f 50 10 a4",
+      "asm": "pfmax mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 120,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f 5c 8b 20 a4",
+      "asm": "pfmax mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 121,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f 6d f0 a4",
+      "asm": "pfmax mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 122,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "0f 0f 74 c2 24 a4",
+      "asm": "pfmax mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 123,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "64 0f 0f 50 10 a4",
+      "asm": "pfmax mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 124,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "67 0f 0f 40 20 a4",
+      "asm": "pfmax mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 125,
+      "mode": 32,
+      "mnemonic": "pfmax",
+      "hex": "67 0f 0f 43 f0 a4",
+      "asm": "pfmax mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 126,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f ca a6",
+      "asm": "pfrcpit1 mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 127,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f f8 a6",
+      "asm": "pfrcpit1 mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 128,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f 50 10 a6",
+      "asm": "pfrcpit1 mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 129,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f 5c 8b 20 a6",
+      "asm": "pfrcpit1 mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 130,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f 6d f0 a6",
+      "asm": "pfrcpit1 mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 131,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "0f 0f 74 c2 24 a6",
+      "asm": "pfrcpit1 mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 132,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "64 0f 0f 50 10 a6",
+      "asm": "pfrcpit1 mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 133,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "67 0f 0f 40 20 a6",
+      "asm": "pfrcpit1 mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 134,
+      "mode": 32,
+      "mnemonic": "pfrcpit1",
+      "hex": "67 0f 0f 43 f0 a6",
+      "asm": "pfrcpit1 mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 135,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f ca a7",
+      "asm": "pfrsqit1 mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 136,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f f8 a7",
+      "asm": "pfrsqit1 mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 137,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f 50 10 a7",
+      "asm": "pfrsqit1 mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 138,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f 5c 8b 20 a7",
+      "asm": "pfrsqit1 mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 139,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f 6d f0 a7",
+      "asm": "pfrsqit1 mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 140,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "0f 0f 74 c2 24 a7",
+      "asm": "pfrsqit1 mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 141,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "64 0f 0f 50 10 a7",
+      "asm": "pfrsqit1 mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 142,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "67 0f 0f 40 20 a7",
+      "asm": "pfrsqit1 mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 143,
+      "mode": 32,
+      "mnemonic": "pfrsqit1",
+      "hex": "67 0f 0f 43 f0 a7",
+      "asm": "pfrsqit1 mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 144,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f ca aa",
+      "asm": "pfsubr mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 145,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f f8 aa",
+      "asm": "pfsubr mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 146,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f 50 10 aa",
+      "asm": "pfsubr mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 147,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f 5c 8b 20 aa",
+      "asm": "pfsubr mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 148,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f 6d f0 aa",
+      "asm": "pfsubr mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 149,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "0f 0f 74 c2 24 aa",
+      "asm": "pfsubr mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 150,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "64 0f 0f 50 10 aa",
+      "asm": "pfsubr mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 151,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "67 0f 0f 40 20 aa",
+      "asm": "pfsubr mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 152,
+      "mode": 32,
+      "mnemonic": "pfsubr",
+      "hex": "67 0f 0f 43 f0 aa",
+      "asm": "pfsubr mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 153,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f ca ae",
+      "asm": "pfacc mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 154,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f f8 ae",
+      "asm": "pfacc mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 155,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f 50 10 ae",
+      "asm": "pfacc mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 156,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f 5c 8b 20 ae",
+      "asm": "pfacc mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 157,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f 6d f0 ae",
+      "asm": "pfacc mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 158,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "0f 0f 74 c2 24 ae",
+      "asm": "pfacc mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 159,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "64 0f 0f 50 10 ae",
+      "asm": "pfacc mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 160,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "67 0f 0f 40 20 ae",
+      "asm": "pfacc mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 161,
+      "mode": 32,
+      "mnemonic": "pfacc",
+      "hex": "67 0f 0f 43 f0 ae",
+      "asm": "pfacc mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 162,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f ca b0",
+      "asm": "pfcmpeq mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 163,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f f8 b0",
+      "asm": "pfcmpeq mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 164,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f 50 10 b0",
+      "asm": "pfcmpeq mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 165,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f 5c 8b 20 b0",
+      "asm": "pfcmpeq mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 166,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f 6d f0 b0",
+      "asm": "pfcmpeq mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 167,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "0f 0f 74 c2 24 b0",
+      "asm": "pfcmpeq mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 168,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "64 0f 0f 50 10 b0",
+      "asm": "pfcmpeq mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 169,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "67 0f 0f 40 20 b0",
+      "asm": "pfcmpeq mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 170,
+      "mode": 32,
+      "mnemonic": "pfcmpeq",
+      "hex": "67 0f 0f 43 f0 b0",
+      "asm": "pfcmpeq mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 171,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f ca b4",
+      "asm": "pfmul mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 172,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f f8 b4",
+      "asm": "pfmul mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 173,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f 50 10 b4",
+      "asm": "pfmul mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 174,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f 5c 8b 20 b4",
+      "asm": "pfmul mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 175,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f 6d f0 b4",
+      "asm": "pfmul mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 176,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "0f 0f 74 c2 24 b4",
+      "asm": "pfmul mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 177,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "64 0f 0f 50 10 b4",
+      "asm": "pfmul mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 178,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "67 0f 0f 40 20 b4",
+      "asm": "pfmul mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 179,
+      "mode": 32,
+      "mnemonic": "pfmul",
+      "hex": "67 0f 0f 43 f0 b4",
+      "asm": "pfmul mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 180,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f ca b6",
+      "asm": "pfrcpit2 mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 181,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f f8 b6",
+      "asm": "pfrcpit2 mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 182,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f 50 10 b6",
+      "asm": "pfrcpit2 mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 183,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f 5c 8b 20 b6",
+      "asm": "pfrcpit2 mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 184,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f 6d f0 b6",
+      "asm": "pfrcpit2 mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 185,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "0f 0f 74 c2 24 b6",
+      "asm": "pfrcpit2 mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 186,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "64 0f 0f 50 10 b6",
+      "asm": "pfrcpit2 mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 187,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "67 0f 0f 40 20 b6",
+      "asm": "pfrcpit2 mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 188,
+      "mode": 32,
+      "mnemonic": "pfrcpit2",
+      "hex": "67 0f 0f 43 f0 b6",
+      "asm": "pfrcpit2 mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 189,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f ca b7",
+      "asm": "pmulhrw mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 190,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f f8 b7",
+      "asm": "pmulhrw mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 191,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f 50 10 b7",
+      "asm": "pmulhrw mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 192,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f 5c 8b 20 b7",
+      "asm": "pmulhrw mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 193,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f 6d f0 b7",
+      "asm": "pmulhrw mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 194,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "0f 0f 74 c2 24 b7",
+      "asm": "pmulhrw mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 195,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "64 0f 0f 50 10 b7",
+      "asm": "pmulhrw mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 196,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "67 0f 0f 40 20 b7",
+      "asm": "pmulhrw mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 197,
+      "mode": 32,
+      "mnemonic": "pmulhrw",
+      "hex": "67 0f 0f 43 f0 b7",
+      "asm": "pmulhrw mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 198,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f ca bb",
+      "asm": "pswapd mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 199,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f f8 bb",
+      "asm": "pswapd mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 200,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f 50 10 bb",
+      "asm": "pswapd mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 201,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f 5c 8b 20 bb",
+      "asm": "pswapd mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 202,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f 6d f0 bb",
+      "asm": "pswapd mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 203,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "0f 0f 74 c2 24 bb",
+      "asm": "pswapd mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 204,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "64 0f 0f 50 10 bb",
+      "asm": "pswapd mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 205,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "67 0f 0f 40 20 bb",
+      "asm": "pswapd mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 206,
+      "mode": 32,
+      "mnemonic": "pswapd",
+      "hex": "67 0f 0f 43 f0 bb",
+      "asm": "pswapd mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 207,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f ca bf",
+      "asm": "pavgusb mm1, mm2",
+      "operands": "mm1, mm2",
+      "extension": "3DNow"
+    },
+    {
+      "id": 208,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f f8 bf",
+      "asm": "pavgusb mm7, mm0",
+      "operands": "mm7, mm0",
+      "extension": "3DNow"
+    },
+    {
+      "id": 209,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f 50 10 bf",
+      "asm": "pavgusb mm2, QWORD PTR [eax+0x10]",
+      "operands": "mm2, qword ptr [eax+0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 210,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f 5c 8b 20 bf",
+      "asm": "pavgusb mm3, QWORD PTR [ebx+ecx*4+0x20]",
+      "operands": "mm3, qword ptr [ebx+ecx*4+0x20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 211,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f 6d f0 bf",
+      "asm": "pavgusb mm5, QWORD PTR [ebp-0x10]",
+      "operands": "mm5, qword ptr [ebp-0x10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 212,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "0f 0f 74 c2 24 bf",
+      "asm": "pavgusb mm6, QWORD PTR [edx+eax*8+0x24]",
+      "operands": "mm6, qword ptr [edx+eax*8+0x24]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 213,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "64 0f 0f 50 10 bf",
+      "asm": "pavgusb mm2, QWORD PTR fs:[eax+0x10]",
+      "operands": "mm2, qword ptr fs:[eax+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 214,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "67 0f 0f 40 20 bf",
+      "asm": "pavgusb mm0, QWORD PTR [bx+si+0x20]",
+      "operands": "mm0, qword ptr [bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 215,
+      "mode": 32,
+      "mnemonic": "pavgusb",
+      "hex": "67 0f 0f 43 f0 bf",
+      "asm": "pavgusb mm0, QWORD PTR [bp+di-0x10]",
+      "operands": "mm0, qword ptr [bp+di-$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 216,
+      "mode": 32,
+      "mnemonic": "prefetch",
+      "hex": "0f 0d 00",
+      "asm": "prefetch BYTE PTR [eax]",
+      "operands": "[eax]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 217,
+      "mode": 32,
+      "mnemonic": "prefetch",
+      "hex": "0f 0d 45 10",
+      "asm": "prefetch BYTE PTR [ebp+0x10]",
+      "operands": "[ebp+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 218,
+      "mode": 32,
+      "mnemonic": "prefetch",
+      "hex": "0f 0d 44 8b 20",
+      "asm": "prefetch BYTE PTR [ebx+ecx*4+0x20]",
+      "operands": "[ebx+ecx*4+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 219,
+      "mode": 32,
+      "mnemonic": "prefetch",
+      "hex": "67 0f 0d 40 20",
+      "asm": "prefetch BYTE PTR [bx+si+0x20]",
+      "operands": "[bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 220,
+      "mode": 32,
+      "mnemonic": "prefetchw",
+      "hex": "0f 0d 08",
+      "asm": "prefetchw BYTE PTR [eax]",
+      "operands": "[eax]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 221,
+      "mode": 32,
+      "mnemonic": "prefetchw",
+      "hex": "0f 0d 4d 10",
+      "asm": "prefetchw BYTE PTR [ebp+0x10]",
+      "operands": "[ebp+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 222,
+      "mode": 32,
+      "mnemonic": "prefetchw",
+      "hex": "0f 0d 4c 8b 20",
+      "asm": "prefetchw BYTE PTR [ebx+ecx*4+0x20]",
+      "operands": "[ebx+ecx*4+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 223,
+      "mode": 32,
+      "mnemonic": "prefetchw",
+      "hex": "67 0f 0d 48 20",
+      "asm": "prefetchw BYTE PTR [bx+si+0x20]",
+      "operands": "[bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 224,
+      "mode": 32,
+      "mnemonic": "prefetchwt1",
+      "hex": "0f 0d 10",
+      "asm": "prefetchwt1 BYTE PTR [eax]",
+      "operands": "[eax]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 225,
+      "mode": 32,
+      "mnemonic": "prefetchwt1",
+      "hex": "0f 0d 55 10",
+      "asm": "prefetchwt1 BYTE PTR [ebp+0x10]",
+      "operands": "[ebp+$10]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 226,
+      "mode": 32,
+      "mnemonic": "prefetchwt1",
+      "hex": "0f 0d 54 8b 20",
+      "asm": "prefetchwt1 BYTE PTR [ebx+ecx*4+0x20]",
+      "operands": "[ebx+ecx*4+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 227,
+      "mode": 32,
+      "mnemonic": "prefetchwt1",
+      "hex": "67 0f 0d 50 20",
+      "asm": "prefetchwt1 BYTE PTR [bx+si+0x20]",
+      "operands": "[bx+si+$20]",
+      "extension": "3DNow"
+    },
+    {
+      "id": 228,
+      "mode": 32,
+      "mnemonic": "femms",
+      "hex": "0f 0e",
+      "asm": "femms",
+      "operands": "",
+      "extension": "3DNow"
+    },
+    {
+      "id": 246,
+      "mode": 32,
+      "mnemonic": "vpmacssww",
+      "hex": "8f e8 68 85 cb 40",
+      "asm": "vpmacssww xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 247,
+      "mode": 32,
+      "mnemonic": "vpmacssww",
+      "hex": "8f e8 68 85 48 10 40",
+      "asm": "vpmacssww xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 248,
+      "mode": 32,
+      "mnemonic": "vpmacsswd",
+      "hex": "8f e8 68 86 cb 40",
+      "asm": "vpmacsswd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 249,
+      "mode": 32,
+      "mnemonic": "vpmacsswd",
+      "hex": "8f e8 68 86 48 10 40",
+      "asm": "vpmacsswd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 250,
+      "mode": 32,
+      "mnemonic": "vpmacssdql",
+      "hex": "8f e8 68 87 cb 40",
+      "asm": "vpmacssdql xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 251,
+      "mode": 32,
+      "mnemonic": "vpmacssdql",
+      "hex": "8f e8 68 87 48 10 40",
+      "asm": "vpmacssdql xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 252,
+      "mode": 32,
+      "mnemonic": "vpmacssdd",
+      "hex": "8f e8 68 8e cb 40",
+      "asm": "vpmacssdd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 253,
+      "mode": 32,
+      "mnemonic": "vpmacssdd",
+      "hex": "8f e8 68 8e 48 10 40",
+      "asm": "vpmacssdd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 254,
+      "mode": 32,
+      "mnemonic": "vpmacssdqh",
+      "hex": "8f e8 68 8f cb 40",
+      "asm": "vpmacssdqh xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 255,
+      "mode": 32,
+      "mnemonic": "vpmacssdqh",
+      "hex": "8f e8 68 8f 48 10 40",
+      "asm": "vpmacssdqh xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 256,
+      "mode": 32,
+      "mnemonic": "vpmacsww",
+      "hex": "8f e8 68 95 cb 40",
+      "asm": "vpmacsww xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 257,
+      "mode": 32,
+      "mnemonic": "vpmacsww",
+      "hex": "8f e8 68 95 48 10 40",
+      "asm": "vpmacsww xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 258,
+      "mode": 32,
+      "mnemonic": "vpmacswd",
+      "hex": "8f e8 68 96 cb 40",
+      "asm": "vpmacswd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 259,
+      "mode": 32,
+      "mnemonic": "vpmacswd",
+      "hex": "8f e8 68 96 48 10 40",
+      "asm": "vpmacswd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 260,
+      "mode": 32,
+      "mnemonic": "vpmacsdql",
+      "hex": "8f e8 68 97 cb 40",
+      "asm": "vpmacsdql xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 261,
+      "mode": 32,
+      "mnemonic": "vpmacsdql",
+      "hex": "8f e8 68 97 48 10 40",
+      "asm": "vpmacsdql xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 262,
+      "mode": 32,
+      "mnemonic": "vpmacsdd",
+      "hex": "8f e8 68 9e cb 40",
+      "asm": "vpmacsdd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 263,
+      "mode": 32,
+      "mnemonic": "vpmacsdd",
+      "hex": "8f e8 68 9e 48 10 40",
+      "asm": "vpmacsdd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 264,
+      "mode": 32,
+      "mnemonic": "vpmacsdqh",
+      "hex": "8f e8 68 9f cb 40",
+      "asm": "vpmacsdqh xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 265,
+      "mode": 32,
+      "mnemonic": "vpmacsdqh",
+      "hex": "8f e8 68 9f 48 10 40",
+      "asm": "vpmacsdqh xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 266,
+      "mode": 32,
+      "mnemonic": "vpcmov",
+      "hex": "8f e8 68 a2 cb 40",
+      "asm": "vpcmov xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 267,
+      "mode": 32,
+      "mnemonic": "vpcmov",
+      "hex": "8f e8 68 a2 48 10 40",
+      "asm": "vpcmov xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 268,
+      "mode": 32,
+      "mnemonic": "vpperm",
+      "hex": "8f e8 68 a3 cb 40",
+      "asm": "vpperm xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 269,
+      "mode": 32,
+      "mnemonic": "vpperm",
+      "hex": "8f e8 68 a3 48 10 40",
+      "asm": "vpperm xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 270,
+      "mode": 32,
+      "mnemonic": "vpmadcsswd",
+      "hex": "8f e8 68 a6 cb 40",
+      "asm": "vpmadcsswd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 271,
+      "mode": 32,
+      "mnemonic": "vpmadcsswd",
+      "hex": "8f e8 68 a6 48 10 40",
+      "asm": "vpmadcsswd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 272,
+      "mode": 32,
+      "mnemonic": "vpmadcswd",
+      "hex": "8f e8 68 b6 cb 40",
+      "asm": "vpmadcswd xmm1, xmm2, xmm3, xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 273,
+      "mode": 32,
+      "mnemonic": "vpmadcswd",
+      "hex": "8f e8 68 b6 48 10 40",
+      "asm": "vpmadcswd xmm1, xmm2, XMMWORD PTR [eax+0x10], xmm4",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 274,
+      "mode": 32,
+      "mnemonic": "vprotb",
+      "hex": "8f e8 78 c0 ca 07",
+      "asm": "vprotb xmm1, xmm2, 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 275,
+      "mode": 32,
+      "mnemonic": "vprotb",
+      "hex": "8f e8 78 c0 48 10 07",
+      "asm": "vprotb xmm1, XMMWORD PTR [eax+0x10], 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 276,
+      "mode": 32,
+      "mnemonic": "vprotw",
+      "hex": "8f e8 78 c1 ca 07",
+      "asm": "vprotw xmm1, xmm2, 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 277,
+      "mode": 32,
+      "mnemonic": "vprotw",
+      "hex": "8f e8 78 c1 48 10 07",
+      "asm": "vprotw xmm1, XMMWORD PTR [eax+0x10], 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 278,
+      "mode": 32,
+      "mnemonic": "vprotd",
+      "hex": "8f e8 78 c2 ca 07",
+      "asm": "vprotd xmm1, xmm2, 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 279,
+      "mode": 32,
+      "mnemonic": "vprotd",
+      "hex": "8f e8 78 c2 48 10 07",
+      "asm": "vprotd xmm1, XMMWORD PTR [eax+0x10], 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 280,
+      "mode": 32,
+      "mnemonic": "vprotq",
+      "hex": "8f e8 78 c3 ca 07",
+      "asm": "vprotq xmm1, xmm2, 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 281,
+      "mode": 32,
+      "mnemonic": "vprotq",
+      "hex": "8f e8 78 c3 48 10 07",
+      "asm": "vprotq xmm1, XMMWORD PTR [eax+0x10], 7",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 282,
+      "mode": 32,
+      "mnemonic": "vfrczps",
+      "hex": "8f e9 78 80 ca",
+      "asm": "vfrczps xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 283,
+      "mode": 32,
+      "mnemonic": "vfrczps",
+      "hex": "8f e9 78 80 48 10",
+      "asm": "vfrczps xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 284,
+      "mode": 32,
+      "mnemonic": "vfrczpd",
+      "hex": "8f e9 78 81 ca",
+      "asm": "vfrczpd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 285,
+      "mode": 32,
+      "mnemonic": "vfrczpd",
+      "hex": "8f e9 78 81 48 10",
+      "asm": "vfrczpd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 286,
+      "mode": 32,
+      "mnemonic": "vfrczss",
+      "hex": "8f e9 78 82 ca",
+      "asm": "vfrczss xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 287,
+      "mode": 32,
+      "mnemonic": "vfrczss",
+      "hex": "8f e9 78 82 48 10",
+      "asm": "vfrczss xmm1, DWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 288,
+      "mode": 32,
+      "mnemonic": "vfrczsd",
+      "hex": "8f e9 78 83 ca",
+      "asm": "vfrczsd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 289,
+      "mode": 32,
+      "mnemonic": "vfrczsd",
+      "hex": "8f e9 78 83 48 10",
+      "asm": "vfrczsd xmm1, QWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 290,
+      "mode": 32,
+      "mnemonic": "vprotb",
+      "hex": "8f e9 60 90 ca",
+      "asm": "vprotb xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 291,
+      "mode": 32,
+      "mnemonic": "vprotb",
+      "hex": "8f e9 60 90 48 10",
+      "asm": "vprotb xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 292,
+      "mode": 32,
+      "mnemonic": "vprotw",
+      "hex": "8f e9 60 91 ca",
+      "asm": "vprotw xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 293,
+      "mode": 32,
+      "mnemonic": "vprotw",
+      "hex": "8f e9 60 91 48 10",
+      "asm": "vprotw xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 294,
+      "mode": 32,
+      "mnemonic": "vprotd",
+      "hex": "8f e9 60 92 ca",
+      "asm": "vprotd xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 295,
+      "mode": 32,
+      "mnemonic": "vprotd",
+      "hex": "8f e9 60 92 48 10",
+      "asm": "vprotd xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 296,
+      "mode": 32,
+      "mnemonic": "vprotq",
+      "hex": "8f e9 60 93 ca",
+      "asm": "vprotq xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 297,
+      "mode": 32,
+      "mnemonic": "vprotq",
+      "hex": "8f e9 60 93 48 10",
+      "asm": "vprotq xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 298,
+      "mode": 32,
+      "mnemonic": "vpshlb",
+      "hex": "8f e9 60 94 ca",
+      "asm": "vpshlb xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 299,
+      "mode": 32,
+      "mnemonic": "vpshlb",
+      "hex": "8f e9 60 94 48 10",
+      "asm": "vpshlb xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 300,
+      "mode": 32,
+      "mnemonic": "vpshlw",
+      "hex": "8f e9 60 95 ca",
+      "asm": "vpshlw xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 301,
+      "mode": 32,
+      "mnemonic": "vpshlw",
+      "hex": "8f e9 60 95 48 10",
+      "asm": "vpshlw xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 302,
+      "mode": 32,
+      "mnemonic": "vpshld",
+      "hex": "8f e9 60 96 ca",
+      "asm": "vpshld xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 303,
+      "mode": 32,
+      "mnemonic": "vpshld",
+      "hex": "8f e9 60 96 48 10",
+      "asm": "vpshld xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 304,
+      "mode": 32,
+      "mnemonic": "vpshlq",
+      "hex": "8f e9 60 97 ca",
+      "asm": "vpshlq xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 305,
+      "mode": 32,
+      "mnemonic": "vpshlq",
+      "hex": "8f e9 60 97 48 10",
+      "asm": "vpshlq xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 306,
+      "mode": 32,
+      "mnemonic": "vpshab",
+      "hex": "8f e9 60 98 ca",
+      "asm": "vpshab xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 307,
+      "mode": 32,
+      "mnemonic": "vpshab",
+      "hex": "8f e9 60 98 48 10",
+      "asm": "vpshab xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 308,
+      "mode": 32,
+      "mnemonic": "vpshaw",
+      "hex": "8f e9 60 99 ca",
+      "asm": "vpshaw xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 309,
+      "mode": 32,
+      "mnemonic": "vpshaw",
+      "hex": "8f e9 60 99 48 10",
+      "asm": "vpshaw xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 310,
+      "mode": 32,
+      "mnemonic": "vpshad",
+      "hex": "8f e9 60 9a ca",
+      "asm": "vpshad xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 311,
+      "mode": 32,
+      "mnemonic": "vpshad",
+      "hex": "8f e9 60 9a 48 10",
+      "asm": "vpshad xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 312,
+      "mode": 32,
+      "mnemonic": "vpshaq",
+      "hex": "8f e9 60 9b ca",
+      "asm": "vpshaq xmm1, xmm2, xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 313,
+      "mode": 32,
+      "mnemonic": "vpshaq",
+      "hex": "8f e9 60 9b 48 10",
+      "asm": "vpshaq xmm1, XMMWORD PTR [eax+0x10], xmm3",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 314,
+      "mode": 32,
+      "mnemonic": "vphaddbw",
+      "hex": "8f e9 78 c1 ca",
+      "asm": "vphaddbw xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 315,
+      "mode": 32,
+      "mnemonic": "vphaddbw",
+      "hex": "8f e9 78 c1 48 10",
+      "asm": "vphaddbw xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 316,
+      "mode": 32,
+      "mnemonic": "vphaddbd",
+      "hex": "8f e9 78 c2 ca",
+      "asm": "vphaddbd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 317,
+      "mode": 32,
+      "mnemonic": "vphaddbd",
+      "hex": "8f e9 78 c2 48 10",
+      "asm": "vphaddbd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 318,
+      "mode": 32,
+      "mnemonic": "vphaddbq",
+      "hex": "8f e9 78 c3 ca",
+      "asm": "vphaddbq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 319,
+      "mode": 32,
+      "mnemonic": "vphaddbq",
+      "hex": "8f e9 78 c3 48 10",
+      "asm": "vphaddbq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 320,
+      "mode": 32,
+      "mnemonic": "vphaddwd",
+      "hex": "8f e9 78 c6 ca",
+      "asm": "vphaddwd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 321,
+      "mode": 32,
+      "mnemonic": "vphaddwd",
+      "hex": "8f e9 78 c6 48 10",
+      "asm": "vphaddwd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 322,
+      "mode": 32,
+      "mnemonic": "vphaddwq",
+      "hex": "8f e9 78 c7 ca",
+      "asm": "vphaddwq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 323,
+      "mode": 32,
+      "mnemonic": "vphaddwq",
+      "hex": "8f e9 78 c7 48 10",
+      "asm": "vphaddwq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 324,
+      "mode": 32,
+      "mnemonic": "vphadddq",
+      "hex": "8f e9 78 cb ca",
+      "asm": "vphadddq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 325,
+      "mode": 32,
+      "mnemonic": "vphadddq",
+      "hex": "8f e9 78 cb 48 10",
+      "asm": "vphadddq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 326,
+      "mode": 32,
+      "mnemonic": "vphaddubw",
+      "hex": "8f e9 78 d1 ca",
+      "asm": "vphaddubw xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 327,
+      "mode": 32,
+      "mnemonic": "vphaddubw",
+      "hex": "8f e9 78 d1 48 10",
+      "asm": "vphaddubw xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 328,
+      "mode": 32,
+      "mnemonic": "vphaddubd",
+      "hex": "8f e9 78 d2 ca",
+      "asm": "vphaddubd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 329,
+      "mode": 32,
+      "mnemonic": "vphaddubd",
+      "hex": "8f e9 78 d2 48 10",
+      "asm": "vphaddubd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 330,
+      "mode": 32,
+      "mnemonic": "vphaddubq",
+      "hex": "8f e9 78 d3 ca",
+      "asm": "vphaddubq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 331,
+      "mode": 32,
+      "mnemonic": "vphaddubq",
+      "hex": "8f e9 78 d3 48 10",
+      "asm": "vphaddubq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 332,
+      "mode": 32,
+      "mnemonic": "vphadduwd",
+      "hex": "8f e9 78 d6 ca",
+      "asm": "vphadduwd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 333,
+      "mode": 32,
+      "mnemonic": "vphadduwd",
+      "hex": "8f e9 78 d6 48 10",
+      "asm": "vphadduwd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 334,
+      "mode": 32,
+      "mnemonic": "vphadduwq",
+      "hex": "8f e9 78 d7 ca",
+      "asm": "vphadduwq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 335,
+      "mode": 32,
+      "mnemonic": "vphadduwq",
+      "hex": "8f e9 78 d7 48 10",
+      "asm": "vphadduwq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 336,
+      "mode": 32,
+      "mnemonic": "vphaddudq",
+      "hex": "8f e9 78 db ca",
+      "asm": "vphaddudq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 337,
+      "mode": 32,
+      "mnemonic": "vphaddudq",
+      "hex": "8f e9 78 db 48 10",
+      "asm": "vphaddudq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 338,
+      "mode": 32,
+      "mnemonic": "vphsubbw",
+      "hex": "8f e9 78 e1 ca",
+      "asm": "vphsubbw xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 339,
+      "mode": 32,
+      "mnemonic": "vphsubbw",
+      "hex": "8f e9 78 e1 48 10",
+      "asm": "vphsubbw xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 340,
+      "mode": 32,
+      "mnemonic": "vphsubwd",
+      "hex": "8f e9 78 e2 ca",
+      "asm": "vphsubwd xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 341,
+      "mode": 32,
+      "mnemonic": "vphsubwd",
+      "hex": "8f e9 78 e2 48 10",
+      "asm": "vphsubwd xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 342,
+      "mode": 32,
+      "mnemonic": "vphsubdq",
+      "hex": "8f e9 78 e3 ca",
+      "asm": "vphsubdq xmm1, xmm2",
+      "operands": "",
+      "extension": "XOP"
+    },
+    {
+      "id": 343,
+      "mode": 32,
+      "mnemonic": "vphsubdq",
+      "hex": "8f e9 78 e3 48 10",
+      "asm": "vphsubdq xmm1, XMMWORD PTR [eax+0x10]",
+      "operands": "",
+      "extension": "XOP"
+    }
+  ]
+}

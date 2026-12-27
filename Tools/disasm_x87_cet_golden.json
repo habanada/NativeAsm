@@ -3129,6 +3129,13 @@
       "asm": "saveprevssp",
       "hex": "f3 0f 01 ea",
       "group": "CET-SS"
+    },
+    {
+      "id": 447,
+      "name": "ptwrite",
+      "asm": "ptwrite eax",
+      "hex": "f3 0f ae e0",
+      "group": "PTWRITE"
     }
   ]
 }

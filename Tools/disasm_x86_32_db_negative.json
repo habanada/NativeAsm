@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "mode": "x86-32",
+  "family": "database32",
+  "cases": [
+    {
+      "id": 0,
+      "hex": "66 0f 38 dc",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 1,
+      "hex": "66 0f 3a 17 c8",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 2,
+      "hex": "67 66 0f 38 dc 48",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 3,
+      "hex": "c4 e2 7d 19",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 4,
+      "hex": "c4 e2 ed 96",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 5,
+      "hex": "c4 e3 6d 4c cb",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 6,
+      "hex": "c4 e3 fd 01 ca",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 7,
+      "hex": "c4 e2 6d 01",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 8,
+      "hex": "c5 e9 c4 c8",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 9,
+      "hex": "c4 e2 6d 3e",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 10,
+      "hex": "c4 e2 7d 23",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 11,
+      "hex": "c5 f5 73 da",
+      "reason": "truncated_operand"
+    },
+    {
+      "id": 12,
+      "hex": "c4 e2 65 90 0c",
+      "reason": "truncated_operand"
+    }
+  ]
+}

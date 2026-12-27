@@ -1680,6 +1680,20 @@
       "hex": "c4 03 79 df 7c 54 20 7f",
       "mnemonic": "vaeskeygenassist",
       "database": "DecodeOnly"
+    },
+    {
+      "name": "vmptrld",
+      "asm": "vmptrld qword ptr [rax]",
+      "hex": "0f c7 30",
+      "mnemonic": "vmptrld",
+      "database": "DecodeOnly"
+    },
+    {
+      "name": "vmptrst",
+      "asm": "vmptrst qword ptr [rax]",
+      "hex": "0f c7 38",
+      "mnemonic": "vmptrst",
+      "database": "DecodeOnly"
     }
   ]
 }

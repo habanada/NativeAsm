@@ -1,0 +1,2777 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": 0,
+      "asm": "loadiwkey xmm0, xmm1",
+      "hex": "f3 0f 38 dc c1",
+      "mnemonic": "loadiwkey",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 1,
+      "asm": "loadiwkey xmm7, xmm5",
+      "hex": "f3 0f 38 dc fd",
+      "mnemonic": "loadiwkey",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 2,
+      "asm": "loadiwkey xmm12, xmm14",
+      "hex": "f3 45 0f 38 dc e6",
+      "mnemonic": "loadiwkey",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 3,
+      "asm": "loadiwkey xmm15, xmm8",
+      "hex": "f3 45 0f 38 dc f8",
+      "mnemonic": "loadiwkey",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 4,
+      "asm": "encodekey128 eax, ecx",
+      "hex": "f3 0f 38 fa c1",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 5,
+      "asm": "encodekey128 ecx, r10d",
+      "hex": "f3 41 0f 38 fa ca",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 6,
+      "asm": "encodekey128 r8d, edi",
+      "hex": "f3 44 0f 38 fa c7",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 7,
+      "asm": "encodekey128 r9d, r8d",
+      "hex": "f3 45 0f 38 fa c8",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 8,
+      "asm": "encodekey128 r10d, r11d",
+      "hex": "f3 45 0f 38 fa d3",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 9,
+      "asm": "encodekey128 r11d, eax",
+      "hex": "f3 44 0f 38 fa d8",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 10,
+      "asm": "encodekey128 ebx, r9d",
+      "hex": "f3 41 0f 38 fa d9",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 11,
+      "asm": "encodekey128 edi, ebx",
+      "hex": "f3 0f 38 fa fb",
+      "mnemonic": "encodekey128",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 12,
+      "asm": "encodekey256 eax, ecx",
+      "hex": "f3 0f 38 fb c1",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 13,
+      "asm": "encodekey256 ecx, r10d",
+      "hex": "f3 41 0f 38 fb ca",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 14,
+      "asm": "encodekey256 r8d, edi",
+      "hex": "f3 44 0f 38 fb c7",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 15,
+      "asm": "encodekey256 r9d, r8d",
+      "hex": "f3 45 0f 38 fb c8",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 16,
+      "asm": "encodekey256 r10d, r11d",
+      "hex": "f3 45 0f 38 fb d3",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 17,
+      "asm": "encodekey256 r11d, eax",
+      "hex": "f3 44 0f 38 fb d8",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 18,
+      "asm": "encodekey256 ebx, r9d",
+      "hex": "f3 41 0f 38 fb d9",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 19,
+      "asm": "encodekey256 edi, ebx",
+      "hex": "f3 0f 38 fb fb",
+      "mnemonic": "encodekey256",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 20,
+      "asm": "aesenc128kl xmm1, [rax]",
+      "hex": "f3 0f 38 dc 08",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 21,
+      "asm": "aesenc128kl xmm4, [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 dc 64 8c 30",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 22,
+      "asm": "aesenc128kl xmm7, [r13-0x20]",
+      "hex": "f3 41 0f 38 dc 7d e0",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 23,
+      "asm": "aesenc128kl xmm10, [rip+0x1234]",
+      "hex": "f3 44 0f 38 dc 15 34 12 00 00",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 24,
+      "asm": "aesenc128kl xmm13, [r8+rdx*8-0x60]",
+      "hex": "f3 45 0f 38 dc 6c d0 a0",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 25,
+      "asm": "aesenc128kl xmm0, [eax]",
+      "hex": "67 f3 0f 38 dc 00",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 26,
+      "asm": "aesenc128kl xmm3, [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 dc 5c 91 20",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 27,
+      "asm": "aesenc128kl xmm6, fs:[rax]",
+      "hex": "64 f3 0f 38 dc 30",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 28,
+      "asm": "aesenc128kl xmm9, [r8d+r9d*2+0x30]",
+      "hex": "67 f3 47 0f 38 dc 4c 48 30",
+      "mnemonic": "aesenc128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 29,
+      "asm": "aesdec128kl xmm1, [rax]",
+      "hex": "f3 0f 38 dd 08",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 30,
+      "asm": "aesdec128kl xmm4, [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 dd 64 8c 30",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 31,
+      "asm": "aesdec128kl xmm7, [r13-0x20]",
+      "hex": "f3 41 0f 38 dd 7d e0",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 32,
+      "asm": "aesdec128kl xmm10, [rip+0x1234]",
+      "hex": "f3 44 0f 38 dd 15 34 12 00 00",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 33,
+      "asm": "aesdec128kl xmm13, [r8+rdx*8-0x60]",
+      "hex": "f3 45 0f 38 dd 6c d0 a0",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 34,
+      "asm": "aesdec128kl xmm0, [eax]",
+      "hex": "67 f3 0f 38 dd 00",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 35,
+      "asm": "aesdec128kl xmm3, [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 dd 5c 91 20",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 36,
+      "asm": "aesdec128kl xmm6, fs:[rax]",
+      "hex": "64 f3 0f 38 dd 30",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 37,
+      "asm": "aesdec128kl xmm9, [r8d+r9d*2+0x30]",
+      "hex": "67 f3 47 0f 38 dd 4c 48 30",
+      "mnemonic": "aesdec128kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 38,
+      "asm": "aesenc256kl xmm1, [rax]",
+      "hex": "f3 0f 38 de 08",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 39,
+      "asm": "aesenc256kl xmm4, [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 de 64 8c 30",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 40,
+      "asm": "aesenc256kl xmm7, [r13-0x20]",
+      "hex": "f3 41 0f 38 de 7d e0",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 41,
+      "asm": "aesenc256kl xmm10, [rip+0x1234]",
+      "hex": "f3 44 0f 38 de 15 34 12 00 00",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 42,
+      "asm": "aesenc256kl xmm13, [r8+rdx*8-0x60]",
+      "hex": "f3 45 0f 38 de 6c d0 a0",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 43,
+      "asm": "aesenc256kl xmm0, [eax]",
+      "hex": "67 f3 0f 38 de 00",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 44,
+      "asm": "aesenc256kl xmm3, [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 de 5c 91 20",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 45,
+      "asm": "aesenc256kl xmm6, fs:[rax]",
+      "hex": "64 f3 0f 38 de 30",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 46,
+      "asm": "aesenc256kl xmm9, [r8d+r9d*2+0x30]",
+      "hex": "67 f3 47 0f 38 de 4c 48 30",
+      "mnemonic": "aesenc256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 47,
+      "asm": "aesdec256kl xmm1, [rax]",
+      "hex": "f3 0f 38 df 08",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 48,
+      "asm": "aesdec256kl xmm4, [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 df 64 8c 30",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 49,
+      "asm": "aesdec256kl xmm7, [r13-0x20]",
+      "hex": "f3 41 0f 38 df 7d e0",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 50,
+      "asm": "aesdec256kl xmm10, [rip+0x1234]",
+      "hex": "f3 44 0f 38 df 15 34 12 00 00",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 51,
+      "asm": "aesdec256kl xmm13, [r8+rdx*8-0x60]",
+      "hex": "f3 45 0f 38 df 6c d0 a0",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 52,
+      "asm": "aesdec256kl xmm0, [eax]",
+      "hex": "67 f3 0f 38 df 00",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 53,
+      "asm": "aesdec256kl xmm3, [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 df 5c 91 20",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 54,
+      "asm": "aesdec256kl xmm6, fs:[rax]",
+      "hex": "64 f3 0f 38 df 30",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 55,
+      "asm": "aesdec256kl xmm9, [r8d+r9d*2+0x30]",
+      "hex": "67 f3 47 0f 38 df 4c 48 30",
+      "mnemonic": "aesdec256kl",
+      "extension": "KEYLOCKER"
+    },
+    {
+      "id": 56,
+      "asm": "aesencwide128kl [rax]",
+      "hex": "f3 0f 38 d8 00",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 57,
+      "asm": "aesencwide128kl [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 d8 44 8c 30",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 58,
+      "asm": "aesencwide128kl [r13-0x20]",
+      "hex": "f3 41 0f 38 d8 45 e0",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 59,
+      "asm": "aesencwide128kl [rip+0x1234]",
+      "hex": "f3 0f 38 d8 05 34 12 00 00",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 60,
+      "asm": "aesencwide128kl [r8+rdx*8-0x60]",
+      "hex": "f3 41 0f 38 d8 44 d0 a0",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 61,
+      "asm": "aesencwide128kl [eax]",
+      "hex": "67 f3 0f 38 d8 00",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 62,
+      "asm": "aesencwide128kl [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 d8 44 91 20",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 63,
+      "asm": "aesencwide128kl fs:[rax]",
+      "hex": "64 f3 0f 38 d8 00",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 64,
+      "asm": "aesencwide128kl [r8d+r9d*2+0x30]",
+      "hex": "67 f3 43 0f 38 d8 44 48 30",
+      "mnemonic": "aesencwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 65,
+      "asm": "aesdecwide128kl [rax]",
+      "hex": "f3 0f 38 d8 08",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 66,
+      "asm": "aesdecwide128kl [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 d8 4c 8c 30",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 67,
+      "asm": "aesdecwide128kl [r13-0x20]",
+      "hex": "f3 41 0f 38 d8 4d e0",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 68,
+      "asm": "aesdecwide128kl [rip+0x1234]",
+      "hex": "f3 0f 38 d8 0d 34 12 00 00",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 69,
+      "asm": "aesdecwide128kl [r8+rdx*8-0x60]",
+      "hex": "f3 41 0f 38 d8 4c d0 a0",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 70,
+      "asm": "aesdecwide128kl [eax]",
+      "hex": "67 f3 0f 38 d8 08",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 71,
+      "asm": "aesdecwide128kl [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 d8 4c 91 20",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 72,
+      "asm": "aesdecwide128kl fs:[rax]",
+      "hex": "64 f3 0f 38 d8 08",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 73,
+      "asm": "aesdecwide128kl [r8d+r9d*2+0x30]",
+      "hex": "67 f3 43 0f 38 d8 4c 48 30",
+      "mnemonic": "aesdecwide128kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 74,
+      "asm": "aesencwide256kl [rax]",
+      "hex": "f3 0f 38 d8 10",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 75,
+      "asm": "aesencwide256kl [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 d8 54 8c 30",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 76,
+      "asm": "aesencwide256kl [r13-0x20]",
+      "hex": "f3 41 0f 38 d8 55 e0",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 77,
+      "asm": "aesencwide256kl [rip+0x1234]",
+      "hex": "f3 0f 38 d8 15 34 12 00 00",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 78,
+      "asm": "aesencwide256kl [r8+rdx*8-0x60]",
+      "hex": "f3 41 0f 38 d8 54 d0 a0",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 79,
+      "asm": "aesencwide256kl [eax]",
+      "hex": "67 f3 0f 38 d8 10",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 80,
+      "asm": "aesencwide256kl [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 d8 54 91 20",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 81,
+      "asm": "aesencwide256kl fs:[rax]",
+      "hex": "64 f3 0f 38 d8 10",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 82,
+      "asm": "aesencwide256kl [r8d+r9d*2+0x30]",
+      "hex": "67 f3 43 0f 38 d8 54 48 30",
+      "mnemonic": "aesencwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 83,
+      "asm": "aesdecwide256kl [rax]",
+      "hex": "f3 0f 38 d8 18",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 84,
+      "asm": "aesdecwide256kl [r12+r9*4+0x30]",
+      "hex": "f3 43 0f 38 d8 5c 8c 30",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 85,
+      "asm": "aesdecwide256kl [r13-0x20]",
+      "hex": "f3 41 0f 38 d8 5d e0",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 86,
+      "asm": "aesdecwide256kl [rip+0x1234]",
+      "hex": "f3 0f 38 d8 1d 34 12 00 00",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 87,
+      "asm": "aesdecwide256kl [r8+rdx*8-0x60]",
+      "hex": "f3 41 0f 38 d8 5c d0 a0",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 88,
+      "asm": "aesdecwide256kl [eax]",
+      "hex": "67 f3 0f 38 d8 18",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 89,
+      "asm": "aesdecwide256kl [ecx+edx*4+0x20]",
+      "hex": "67 f3 0f 38 d8 5c 91 20",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 90,
+      "asm": "aesdecwide256kl fs:[rax]",
+      "hex": "64 f3 0f 38 d8 18",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 91,
+      "asm": "aesdecwide256kl [r8d+r9d*2+0x30]",
+      "hex": "67 f3 43 0f 38 d8 5c 48 30",
+      "mnemonic": "aesdecwide256kl",
+      "extension": "KEYLOCKER-WIDE"
+    },
+    {
+      "id": 92,
+      "asm": "vpdpbuud xmm0, xmm1, xmm2",
+      "hex": "c4 e2 70 50 c2",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 93,
+      "asm": "vpdpbuud xmm7, xmm11, xmm15",
+      "hex": "c4 c2 20 50 ff",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 94,
+      "asm": "vpdpbuud xmm14, xmm13, xmm12",
+      "hex": "c4 42 10 50 f4",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 95,
+      "asm": "vpdpbuud xmm1, xmm2, [rax]",
+      "hex": "c4 e2 68 50 08",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 96,
+      "asm": "vpdpbuud xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 40 50 64 8c 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 97,
+      "asm": "vpdpbuud xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 18 50 7d e0",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 98,
+      "asm": "vpdpbuud xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 70 50 15 34 12 00 00",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 99,
+      "asm": "vpdpbuud xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 48 50 6c d0 a0",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 100,
+      "asm": "vpdpbuud xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 20 50 00",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 101,
+      "asm": "vpdpbuud xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 78 50 5c 91 20",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 102,
+      "asm": "vpdpbuud xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 50 50 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 103,
+      "asm": "vpdpbuud xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 28 50 4c 48 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 104,
+      "asm": "vpdpbuud ymm0, ymm1, ymm2",
+      "hex": "c4 e2 74 50 c2",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 105,
+      "asm": "vpdpbuud ymm7, ymm11, ymm15",
+      "hex": "c4 c2 24 50 ff",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 106,
+      "asm": "vpdpbuud ymm14, ymm13, ymm12",
+      "hex": "c4 42 14 50 f4",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 107,
+      "asm": "vpdpbuud ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6c 50 08",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 108,
+      "asm": "vpdpbuud ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 44 50 64 8c 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 109,
+      "asm": "vpdpbuud ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1c 50 7d e0",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 110,
+      "asm": "vpdpbuud ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 74 50 15 34 12 00 00",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 111,
+      "asm": "vpdpbuud ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4c 50 6c d0 a0",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 112,
+      "asm": "vpdpbuud ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 24 50 00",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 113,
+      "asm": "vpdpbuud ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7c 50 5c 91 20",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 114,
+      "asm": "vpdpbuud ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 54 50 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 115,
+      "asm": "vpdpbuud ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2c 50 4c 48 30",
+      "mnemonic": "vpdpbuud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 116,
+      "asm": "vpdpbuuds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 70 51 c2",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 117,
+      "asm": "vpdpbuuds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 20 51 ff",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 118,
+      "asm": "vpdpbuuds xmm14, xmm13, xmm12",
+      "hex": "c4 42 10 51 f4",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 119,
+      "asm": "vpdpbuuds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 68 51 08",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 120,
+      "asm": "vpdpbuuds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 40 51 64 8c 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 121,
+      "asm": "vpdpbuuds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 18 51 7d e0",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 122,
+      "asm": "vpdpbuuds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 70 51 15 34 12 00 00",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 123,
+      "asm": "vpdpbuuds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 48 51 6c d0 a0",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 124,
+      "asm": "vpdpbuuds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 20 51 00",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 125,
+      "asm": "vpdpbuuds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 78 51 5c 91 20",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 126,
+      "asm": "vpdpbuuds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 50 51 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 127,
+      "asm": "vpdpbuuds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 28 51 4c 48 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 128,
+      "asm": "vpdpbuuds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 74 51 c2",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 129,
+      "asm": "vpdpbuuds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 24 51 ff",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 130,
+      "asm": "vpdpbuuds ymm14, ymm13, ymm12",
+      "hex": "c4 42 14 51 f4",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 131,
+      "asm": "vpdpbuuds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6c 51 08",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 132,
+      "asm": "vpdpbuuds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 44 51 64 8c 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 133,
+      "asm": "vpdpbuuds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1c 51 7d e0",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 134,
+      "asm": "vpdpbuuds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 74 51 15 34 12 00 00",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 135,
+      "asm": "vpdpbuuds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4c 51 6c d0 a0",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 136,
+      "asm": "vpdpbuuds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 24 51 00",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 137,
+      "asm": "vpdpbuuds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7c 51 5c 91 20",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 138,
+      "asm": "vpdpbuuds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 54 51 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 139,
+      "asm": "vpdpbuuds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2c 51 4c 48 30",
+      "mnemonic": "vpdpbuuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 140,
+      "asm": "vpdpbsud xmm0, xmm1, xmm2",
+      "hex": "c4 e2 72 50 c2",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 141,
+      "asm": "vpdpbsud xmm7, xmm11, xmm15",
+      "hex": "c4 c2 22 50 ff",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 142,
+      "asm": "vpdpbsud xmm14, xmm13, xmm12",
+      "hex": "c4 42 12 50 f4",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 143,
+      "asm": "vpdpbsud xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6a 50 08",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 144,
+      "asm": "vpdpbsud xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 42 50 64 8c 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 145,
+      "asm": "vpdpbsud xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1a 50 7d e0",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 146,
+      "asm": "vpdpbsud xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 72 50 15 34 12 00 00",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 147,
+      "asm": "vpdpbsud xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4a 50 6c d0 a0",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 148,
+      "asm": "vpdpbsud xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 22 50 00",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 149,
+      "asm": "vpdpbsud xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7a 50 5c 91 20",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 150,
+      "asm": "vpdpbsud xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 52 50 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 151,
+      "asm": "vpdpbsud xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2a 50 4c 48 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 152,
+      "asm": "vpdpbsud ymm0, ymm1, ymm2",
+      "hex": "c4 e2 76 50 c2",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 153,
+      "asm": "vpdpbsud ymm7, ymm11, ymm15",
+      "hex": "c4 c2 26 50 ff",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 154,
+      "asm": "vpdpbsud ymm14, ymm13, ymm12",
+      "hex": "c4 42 16 50 f4",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 155,
+      "asm": "vpdpbsud ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6e 50 08",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 156,
+      "asm": "vpdpbsud ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 46 50 64 8c 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 157,
+      "asm": "vpdpbsud ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1e 50 7d e0",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 158,
+      "asm": "vpdpbsud ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 76 50 15 34 12 00 00",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 159,
+      "asm": "vpdpbsud ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4e 50 6c d0 a0",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 160,
+      "asm": "vpdpbsud ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 26 50 00",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 161,
+      "asm": "vpdpbsud ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7e 50 5c 91 20",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 162,
+      "asm": "vpdpbsud ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 56 50 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 163,
+      "asm": "vpdpbsud ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2e 50 4c 48 30",
+      "mnemonic": "vpdpbsud",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 164,
+      "asm": "vpdpbsuds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 72 51 c2",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 165,
+      "asm": "vpdpbsuds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 22 51 ff",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 166,
+      "asm": "vpdpbsuds xmm14, xmm13, xmm12",
+      "hex": "c4 42 12 51 f4",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 167,
+      "asm": "vpdpbsuds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6a 51 08",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 168,
+      "asm": "vpdpbsuds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 42 51 64 8c 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 169,
+      "asm": "vpdpbsuds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1a 51 7d e0",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 170,
+      "asm": "vpdpbsuds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 72 51 15 34 12 00 00",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 171,
+      "asm": "vpdpbsuds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4a 51 6c d0 a0",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 172,
+      "asm": "vpdpbsuds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 22 51 00",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 173,
+      "asm": "vpdpbsuds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7a 51 5c 91 20",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 174,
+      "asm": "vpdpbsuds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 52 51 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 175,
+      "asm": "vpdpbsuds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2a 51 4c 48 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 176,
+      "asm": "vpdpbsuds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 76 51 c2",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 177,
+      "asm": "vpdpbsuds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 26 51 ff",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 178,
+      "asm": "vpdpbsuds ymm14, ymm13, ymm12",
+      "hex": "c4 42 16 51 f4",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 179,
+      "asm": "vpdpbsuds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6e 51 08",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 180,
+      "asm": "vpdpbsuds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 46 51 64 8c 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 181,
+      "asm": "vpdpbsuds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1e 51 7d e0",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 182,
+      "asm": "vpdpbsuds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 76 51 15 34 12 00 00",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 183,
+      "asm": "vpdpbsuds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4e 51 6c d0 a0",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 184,
+      "asm": "vpdpbsuds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 26 51 00",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 185,
+      "asm": "vpdpbsuds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7e 51 5c 91 20",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 186,
+      "asm": "vpdpbsuds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 56 51 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 187,
+      "asm": "vpdpbsuds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2e 51 4c 48 30",
+      "mnemonic": "vpdpbsuds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 188,
+      "asm": "vpdpbssd xmm0, xmm1, xmm2",
+      "hex": "c4 e2 73 50 c2",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 189,
+      "asm": "vpdpbssd xmm7, xmm11, xmm15",
+      "hex": "c4 c2 23 50 ff",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 190,
+      "asm": "vpdpbssd xmm14, xmm13, xmm12",
+      "hex": "c4 42 13 50 f4",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 191,
+      "asm": "vpdpbssd xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6b 50 08",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 192,
+      "asm": "vpdpbssd xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 43 50 64 8c 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 193,
+      "asm": "vpdpbssd xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1b 50 7d e0",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 194,
+      "asm": "vpdpbssd xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 73 50 15 34 12 00 00",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 195,
+      "asm": "vpdpbssd xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4b 50 6c d0 a0",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 196,
+      "asm": "vpdpbssd xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 23 50 00",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 197,
+      "asm": "vpdpbssd xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7b 50 5c 91 20",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 198,
+      "asm": "vpdpbssd xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 53 50 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 199,
+      "asm": "vpdpbssd xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2b 50 4c 48 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 200,
+      "asm": "vpdpbssd ymm0, ymm1, ymm2",
+      "hex": "c4 e2 77 50 c2",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 201,
+      "asm": "vpdpbssd ymm7, ymm11, ymm15",
+      "hex": "c4 c2 27 50 ff",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 202,
+      "asm": "vpdpbssd ymm14, ymm13, ymm12",
+      "hex": "c4 42 17 50 f4",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 203,
+      "asm": "vpdpbssd ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6f 50 08",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 204,
+      "asm": "vpdpbssd ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 47 50 64 8c 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 205,
+      "asm": "vpdpbssd ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1f 50 7d e0",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 206,
+      "asm": "vpdpbssd ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 77 50 15 34 12 00 00",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 207,
+      "asm": "vpdpbssd ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4f 50 6c d0 a0",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 208,
+      "asm": "vpdpbssd ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 27 50 00",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 209,
+      "asm": "vpdpbssd ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7f 50 5c 91 20",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 210,
+      "asm": "vpdpbssd ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 57 50 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 211,
+      "asm": "vpdpbssd ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2f 50 4c 48 30",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 212,
+      "asm": "vpdpbssds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 73 51 c2",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 213,
+      "asm": "vpdpbssds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 23 51 ff",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 214,
+      "asm": "vpdpbssds xmm14, xmm13, xmm12",
+      "hex": "c4 42 13 51 f4",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 215,
+      "asm": "vpdpbssds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6b 51 08",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 216,
+      "asm": "vpdpbssds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 43 51 64 8c 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 217,
+      "asm": "vpdpbssds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1b 51 7d e0",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 218,
+      "asm": "vpdpbssds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 73 51 15 34 12 00 00",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 219,
+      "asm": "vpdpbssds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4b 51 6c d0 a0",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 220,
+      "asm": "vpdpbssds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 23 51 00",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 221,
+      "asm": "vpdpbssds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7b 51 5c 91 20",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 222,
+      "asm": "vpdpbssds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 53 51 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 223,
+      "asm": "vpdpbssds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2b 51 4c 48 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 224,
+      "asm": "vpdpbssds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 77 51 c2",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 225,
+      "asm": "vpdpbssds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 27 51 ff",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 226,
+      "asm": "vpdpbssds ymm14, ymm13, ymm12",
+      "hex": "c4 42 17 51 f4",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 227,
+      "asm": "vpdpbssds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6f 51 08",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 228,
+      "asm": "vpdpbssds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 47 51 64 8c 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 229,
+      "asm": "vpdpbssds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1f 51 7d e0",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 230,
+      "asm": "vpdpbssds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 77 51 15 34 12 00 00",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 231,
+      "asm": "vpdpbssds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4f 51 6c d0 a0",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 232,
+      "asm": "vpdpbssds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 27 51 00",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 233,
+      "asm": "vpdpbssds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7f 51 5c 91 20",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 234,
+      "asm": "vpdpbssds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 57 51 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 235,
+      "asm": "vpdpbssds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2f 51 4c 48 30",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 236,
+      "asm": "vpdpwuud xmm0, xmm1, xmm2",
+      "hex": "c4 e2 70 d2 c2",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 237,
+      "asm": "vpdpwuud xmm7, xmm11, xmm15",
+      "hex": "c4 c2 20 d2 ff",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 238,
+      "asm": "vpdpwuud xmm14, xmm13, xmm12",
+      "hex": "c4 42 10 d2 f4",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 239,
+      "asm": "vpdpwuud xmm1, xmm2, [rax]",
+      "hex": "c4 e2 68 d2 08",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 240,
+      "asm": "vpdpwuud xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 40 d2 64 8c 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 241,
+      "asm": "vpdpwuud xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 18 d2 7d e0",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 242,
+      "asm": "vpdpwuud xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 70 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 243,
+      "asm": "vpdpwuud xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 48 d2 6c d0 a0",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 244,
+      "asm": "vpdpwuud xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 20 d2 00",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 245,
+      "asm": "vpdpwuud xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 78 d2 5c 91 20",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 246,
+      "asm": "vpdpwuud xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 50 d2 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 247,
+      "asm": "vpdpwuud xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 28 d2 4c 48 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 248,
+      "asm": "vpdpwuud ymm0, ymm1, ymm2",
+      "hex": "c4 e2 74 d2 c2",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 249,
+      "asm": "vpdpwuud ymm7, ymm11, ymm15",
+      "hex": "c4 c2 24 d2 ff",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 250,
+      "asm": "vpdpwuud ymm14, ymm13, ymm12",
+      "hex": "c4 42 14 d2 f4",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 251,
+      "asm": "vpdpwuud ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6c d2 08",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 252,
+      "asm": "vpdpwuud ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 44 d2 64 8c 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 253,
+      "asm": "vpdpwuud ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1c d2 7d e0",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 254,
+      "asm": "vpdpwuud ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 74 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 255,
+      "asm": "vpdpwuud ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4c d2 6c d0 a0",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 256,
+      "asm": "vpdpwuud ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 24 d2 00",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 257,
+      "asm": "vpdpwuud ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7c d2 5c 91 20",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 258,
+      "asm": "vpdpwuud ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 54 d2 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 259,
+      "asm": "vpdpwuud ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2c d2 4c 48 30",
+      "mnemonic": "vpdpwuud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 260,
+      "asm": "vpdpwuuds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 70 d3 c2",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 261,
+      "asm": "vpdpwuuds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 20 d3 ff",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 262,
+      "asm": "vpdpwuuds xmm14, xmm13, xmm12",
+      "hex": "c4 42 10 d3 f4",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 263,
+      "asm": "vpdpwuuds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 68 d3 08",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 264,
+      "asm": "vpdpwuuds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 40 d3 64 8c 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 265,
+      "asm": "vpdpwuuds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 18 d3 7d e0",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 266,
+      "asm": "vpdpwuuds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 70 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 267,
+      "asm": "vpdpwuuds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 48 d3 6c d0 a0",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 268,
+      "asm": "vpdpwuuds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 20 d3 00",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 269,
+      "asm": "vpdpwuuds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 78 d3 5c 91 20",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 270,
+      "asm": "vpdpwuuds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 50 d3 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 271,
+      "asm": "vpdpwuuds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 28 d3 4c 48 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 272,
+      "asm": "vpdpwuuds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 74 d3 c2",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 273,
+      "asm": "vpdpwuuds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 24 d3 ff",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 274,
+      "asm": "vpdpwuuds ymm14, ymm13, ymm12",
+      "hex": "c4 42 14 d3 f4",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 275,
+      "asm": "vpdpwuuds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6c d3 08",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 276,
+      "asm": "vpdpwuuds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 44 d3 64 8c 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 277,
+      "asm": "vpdpwuuds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1c d3 7d e0",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 278,
+      "asm": "vpdpwuuds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 74 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 279,
+      "asm": "vpdpwuuds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4c d3 6c d0 a0",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 280,
+      "asm": "vpdpwuuds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 24 d3 00",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 281,
+      "asm": "vpdpwuuds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7c d3 5c 91 20",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 282,
+      "asm": "vpdpwuuds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 54 d3 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 283,
+      "asm": "vpdpwuuds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2c d3 4c 48 30",
+      "mnemonic": "vpdpwuuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 284,
+      "asm": "vpdpwusd xmm0, xmm1, xmm2",
+      "hex": "c4 e2 71 d2 c2",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 285,
+      "asm": "vpdpwusd xmm7, xmm11, xmm15",
+      "hex": "c4 c2 21 d2 ff",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 286,
+      "asm": "vpdpwusd xmm14, xmm13, xmm12",
+      "hex": "c4 42 11 d2 f4",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 287,
+      "asm": "vpdpwusd xmm1, xmm2, [rax]",
+      "hex": "c4 e2 69 d2 08",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 288,
+      "asm": "vpdpwusd xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 41 d2 64 8c 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 289,
+      "asm": "vpdpwusd xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 19 d2 7d e0",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 290,
+      "asm": "vpdpwusd xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 71 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 291,
+      "asm": "vpdpwusd xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 49 d2 6c d0 a0",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 292,
+      "asm": "vpdpwusd xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 21 d2 00",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 293,
+      "asm": "vpdpwusd xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 79 d2 5c 91 20",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 294,
+      "asm": "vpdpwusd xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 51 d2 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 295,
+      "asm": "vpdpwusd xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 29 d2 4c 48 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 296,
+      "asm": "vpdpwusd ymm0, ymm1, ymm2",
+      "hex": "c4 e2 75 d2 c2",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 297,
+      "asm": "vpdpwusd ymm7, ymm11, ymm15",
+      "hex": "c4 c2 25 d2 ff",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 298,
+      "asm": "vpdpwusd ymm14, ymm13, ymm12",
+      "hex": "c4 42 15 d2 f4",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 299,
+      "asm": "vpdpwusd ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6d d2 08",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 300,
+      "asm": "vpdpwusd ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 45 d2 64 8c 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 301,
+      "asm": "vpdpwusd ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1d d2 7d e0",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 302,
+      "asm": "vpdpwusd ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 75 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 303,
+      "asm": "vpdpwusd ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4d d2 6c d0 a0",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 304,
+      "asm": "vpdpwusd ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 25 d2 00",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 305,
+      "asm": "vpdpwusd ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7d d2 5c 91 20",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 306,
+      "asm": "vpdpwusd ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 55 d2 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 307,
+      "asm": "vpdpwusd ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2d d2 4c 48 30",
+      "mnemonic": "vpdpwusd",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 308,
+      "asm": "vpdpwusds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 71 d3 c2",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 309,
+      "asm": "vpdpwusds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 21 d3 ff",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 310,
+      "asm": "vpdpwusds xmm14, xmm13, xmm12",
+      "hex": "c4 42 11 d3 f4",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 311,
+      "asm": "vpdpwusds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 69 d3 08",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 312,
+      "asm": "vpdpwusds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 41 d3 64 8c 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 313,
+      "asm": "vpdpwusds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 19 d3 7d e0",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 314,
+      "asm": "vpdpwusds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 71 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 315,
+      "asm": "vpdpwusds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 49 d3 6c d0 a0",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 316,
+      "asm": "vpdpwusds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 21 d3 00",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 317,
+      "asm": "vpdpwusds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 79 d3 5c 91 20",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 318,
+      "asm": "vpdpwusds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 51 d3 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 319,
+      "asm": "vpdpwusds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 29 d3 4c 48 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 320,
+      "asm": "vpdpwusds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 75 d3 c2",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 321,
+      "asm": "vpdpwusds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 25 d3 ff",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 322,
+      "asm": "vpdpwusds ymm14, ymm13, ymm12",
+      "hex": "c4 42 15 d3 f4",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 323,
+      "asm": "vpdpwusds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6d d3 08",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 324,
+      "asm": "vpdpwusds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 45 d3 64 8c 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 325,
+      "asm": "vpdpwusds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1d d3 7d e0",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 326,
+      "asm": "vpdpwusds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 75 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 327,
+      "asm": "vpdpwusds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4d d3 6c d0 a0",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 328,
+      "asm": "vpdpwusds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 25 d3 00",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 329,
+      "asm": "vpdpwusds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7d d3 5c 91 20",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 330,
+      "asm": "vpdpwusds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 55 d3 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 331,
+      "asm": "vpdpwusds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2d d3 4c 48 30",
+      "mnemonic": "vpdpwusds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 332,
+      "asm": "vpdpwsud xmm0, xmm1, xmm2",
+      "hex": "c4 e2 72 d2 c2",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 333,
+      "asm": "vpdpwsud xmm7, xmm11, xmm15",
+      "hex": "c4 c2 22 d2 ff",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 334,
+      "asm": "vpdpwsud xmm14, xmm13, xmm12",
+      "hex": "c4 42 12 d2 f4",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 335,
+      "asm": "vpdpwsud xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6a d2 08",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 336,
+      "asm": "vpdpwsud xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 42 d2 64 8c 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 337,
+      "asm": "vpdpwsud xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1a d2 7d e0",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 338,
+      "asm": "vpdpwsud xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 72 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 339,
+      "asm": "vpdpwsud xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4a d2 6c d0 a0",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 340,
+      "asm": "vpdpwsud xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 22 d2 00",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 341,
+      "asm": "vpdpwsud xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7a d2 5c 91 20",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 342,
+      "asm": "vpdpwsud xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 52 d2 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 343,
+      "asm": "vpdpwsud xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2a d2 4c 48 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 344,
+      "asm": "vpdpwsud ymm0, ymm1, ymm2",
+      "hex": "c4 e2 76 d2 c2",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 345,
+      "asm": "vpdpwsud ymm7, ymm11, ymm15",
+      "hex": "c4 c2 26 d2 ff",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 346,
+      "asm": "vpdpwsud ymm14, ymm13, ymm12",
+      "hex": "c4 42 16 d2 f4",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 347,
+      "asm": "vpdpwsud ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6e d2 08",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 348,
+      "asm": "vpdpwsud ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 46 d2 64 8c 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 349,
+      "asm": "vpdpwsud ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1e d2 7d e0",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 350,
+      "asm": "vpdpwsud ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 76 d2 15 34 12 00 00",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 351,
+      "asm": "vpdpwsud ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4e d2 6c d0 a0",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 352,
+      "asm": "vpdpwsud ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 26 d2 00",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 353,
+      "asm": "vpdpwsud ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7e d2 5c 91 20",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 354,
+      "asm": "vpdpwsud ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 56 d2 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 355,
+      "asm": "vpdpwsud ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2e d2 4c 48 30",
+      "mnemonic": "vpdpwsud",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 356,
+      "asm": "vpdpwsuds xmm0, xmm1, xmm2",
+      "hex": "c4 e2 72 d3 c2",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 357,
+      "asm": "vpdpwsuds xmm7, xmm11, xmm15",
+      "hex": "c4 c2 22 d3 ff",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 358,
+      "asm": "vpdpwsuds xmm14, xmm13, xmm12",
+      "hex": "c4 42 12 d3 f4",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 359,
+      "asm": "vpdpwsuds xmm1, xmm2, [rax]",
+      "hex": "c4 e2 6a d3 08",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 360,
+      "asm": "vpdpwsuds xmm4, xmm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 42 d3 64 8c 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 361,
+      "asm": "vpdpwsuds xmm7, xmm12, [r13-0x20]",
+      "hex": "c4 c2 1a d3 7d e0",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 362,
+      "asm": "vpdpwsuds xmm10, xmm1, [rip+0x1234]",
+      "hex": "c4 62 72 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 363,
+      "asm": "vpdpwsuds xmm13, xmm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4a d3 6c d0 a0",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 364,
+      "asm": "vpdpwsuds xmm0, xmm11, [eax]",
+      "hex": "67 c4 e2 22 d3 00",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 365,
+      "asm": "vpdpwsuds xmm3, xmm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7a d3 5c 91 20",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 366,
+      "asm": "vpdpwsuds xmm6, xmm5, fs:[rax]",
+      "hex": "64 c4 e2 52 d3 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 367,
+      "asm": "vpdpwsuds xmm9, xmm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2a d3 4c 48 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 368,
+      "asm": "vpdpwsuds ymm0, ymm1, ymm2",
+      "hex": "c4 e2 76 d3 c2",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 369,
+      "asm": "vpdpwsuds ymm7, ymm11, ymm15",
+      "hex": "c4 c2 26 d3 ff",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 370,
+      "asm": "vpdpwsuds ymm14, ymm13, ymm12",
+      "hex": "c4 42 16 d3 f4",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 371,
+      "asm": "vpdpwsuds ymm1, ymm2, [rax]",
+      "hex": "c4 e2 6e d3 08",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 372,
+      "asm": "vpdpwsuds ymm4, ymm7, [r12+r9*4+0x30]",
+      "hex": "c4 82 46 d3 64 8c 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 373,
+      "asm": "vpdpwsuds ymm7, ymm12, [r13-0x20]",
+      "hex": "c4 c2 1e d3 7d e0",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 374,
+      "asm": "vpdpwsuds ymm10, ymm1, [rip+0x1234]",
+      "hex": "c4 62 76 d3 15 34 12 00 00",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 375,
+      "asm": "vpdpwsuds ymm13, ymm6, [r8+rdx*8-0x60]",
+      "hex": "c4 42 4e d3 6c d0 a0",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 376,
+      "asm": "vpdpwsuds ymm0, ymm11, [eax]",
+      "hex": "67 c4 e2 26 d3 00",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 377,
+      "asm": "vpdpwsuds ymm3, ymm0, [ecx+edx*4+0x20]",
+      "hex": "67 c4 e2 7e d3 5c 91 20",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 378,
+      "asm": "vpdpwsuds ymm6, ymm5, fs:[rax]",
+      "hex": "64 c4 e2 56 d3 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 379,
+      "asm": "vpdpwsuds ymm9, ymm10, [r8d+r9d*2+0x30]",
+      "hex": "67 c4 02 2e d3 4c 48 30",
+      "mnemonic": "vpdpwsuds",
+      "extension": "AVX-VNNI-INT16"
+    },
+    {
+      "id": 380,
+      "asm": "vpdpbssd xmm1, xmm3, xmm4",
+      "hex": "c4 e2 63 50 cc",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 381,
+      "asm": "vpdpbssd xmm9, xmm10, xmm11",
+      "hex": "c4 42 2b 50 cb",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 382,
+      "asm": "vpdpbssd xmm1, xmm3, [rax+0x20]",
+      "hex": "c4 e2 63 50 48 20",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 383,
+      "asm": "vpdpbssd xmm1, xmm3, [eax+ecx*2+0x40]",
+      "hex": "67 c4 e2 63 50 4c 48 40",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 384,
+      "asm": "vpdpbssd ymm1, ymm3, ymm4",
+      "hex": "c4 e2 67 50 cc",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 385,
+      "asm": "vpdpbssd ymm9, ymm10, ymm11",
+      "hex": "c4 42 2f 50 cb",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 386,
+      "asm": "vpdpbssd ymm1, ymm3, [rax+0x20]",
+      "hex": "c4 e2 67 50 48 20",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 387,
+      "asm": "vpdpbssd ymm1, ymm3, [eax+ecx*2+0x40]",
+      "hex": "67 c4 e2 67 50 4c 48 40",
+      "mnemonic": "vpdpbssd",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 388,
+      "asm": "vpdpbssds xmm1, xmm3, xmm4",
+      "hex": "c4 e2 63 51 cc",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 389,
+      "asm": "vpdpbssds xmm9, xmm10, xmm11",
+      "hex": "c4 42 2b 51 cb",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 390,
+      "asm": "vpdpbssds xmm1, xmm3, [rax+0x20]",
+      "hex": "c4 e2 63 51 48 20",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 391,
+      "asm": "vpdpbssds xmm1, xmm3, [eax+ecx*2+0x40]",
+      "hex": "67 c4 e2 63 51 4c 48 40",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 392,
+      "asm": "vpdpbssds ymm1, ymm3, ymm4",
+      "hex": "c4 e2 67 51 cc",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 393,
+      "asm": "vpdpbssds ymm9, ymm10, ymm11",
+      "hex": "c4 42 2f 51 cb",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 394,
+      "asm": "vpdpbssds ymm1, ymm3, [rax+0x20]",
+      "hex": "c4 e2 67 51 48 20",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    },
+    {
+      "id": 395,
+      "asm": "vpdpbssds ymm1, ymm3, [eax+ecx*2+0x40]",
+      "hex": "67 c4 e2 67 51 4c 48 40",
+      "mnemonic": "vpdpbssds",
+      "extension": "AVX-VNNI-INT8"
+    }
+  ]
+}

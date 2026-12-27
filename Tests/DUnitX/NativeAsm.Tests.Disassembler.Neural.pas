@@ -2175,66 +2175,46 @@ begin
   CheckInvalid('67 62 f2 65 58 8f 4c 48 01');
   CheckInvalid('67 62 fa 65 48 8f 4c 48 01');
   CheckInvalid('67 62 f2 65 48 8f 4c 48');
-  CheckInvalid('c4 e2 63 50 cc');
+  CheckInvalid('c4 e3 61 50 cc');
 end;
 
 procedure TDisassemblerNeuralTests.NegativeGroup27;
 begin
-  CheckInvalid('c4 e3 61 50 cc');
   CheckInvalid('c4');
   CheckInvalid('c4 e2');
   CheckInvalid('c4 e2 61');
   CheckInvalid('c4 e2 61 50');
-  CheckInvalid('c4 42 2b 50 cb');
   CheckInvalid('c4 43 29 50 cb');
   CheckInvalid('c4 42');
   CheckInvalid('c4 42 29');
   CheckInvalid('c4 42 29 50');
-  CheckInvalid('c4 e2 63 50 48 20');
   CheckInvalid('c4 e3 61 50 48 20');
   CheckInvalid('c4 e2 61 50 48');
-  CheckInvalid('67 c4 e2 63 50 4c 48 40');
   CheckInvalid('67 c4 e3 61 50 4c 48 40');
   CheckInvalid('67 c4');
   CheckInvalid('67 c4 e2');
   CheckInvalid('67 c4 e2 61');
   CheckInvalid('67 c4 e2 61 50');
   CheckInvalid('67 c4 e2 61 50 4c 48');
-  CheckInvalid('c4 e2 67 50 cc');
   CheckInvalid('c4 e3 65 50 cc');
   CheckInvalid('c4 e2 65');
   CheckInvalid('c4 e2 65 50');
-  CheckInvalid('c4 42 2f 50 cb');
   CheckInvalid('c4 43 2d 50 cb');
   CheckInvalid('c4 42 2d');
   CheckInvalid('c4 42 2d 50');
-  CheckInvalid('c4 e2 67 50 48 20');
   CheckInvalid('c4 e3 65 50 48 20');
   CheckInvalid('c4 e2 65 50 48');
-  CheckInvalid('67 c4 e2 67 50 4c 48 40');
   CheckInvalid('67 c4 e3 65 50 4c 48 40');
   CheckInvalid('67 c4 e2 65');
   CheckInvalid('67 c4 e2 65 50');
   CheckInvalid('67 c4 e2 65 50 4c 48');
-  CheckInvalid('c4 e2 63 51 cc');
   CheckInvalid('c4 e3 61 51 cc');
-  CheckInvalid('c4 42 2b 51 cb');
   CheckInvalid('c4 43 29 51 cb');
-  CheckInvalid('c4 e2 63 51 48 20');
   CheckInvalid('c4 e3 61 51 48 20');
-  CheckInvalid('67 c4 e2 63 51 4c 48 40');
   CheckInvalid('67 c4 e3 61 51 4c 48 40');
-  CheckInvalid('c4 e2 67 51 cc');
   CheckInvalid('c4 e3 65 51 cc');
-  CheckInvalid('c4 42 2f 51 cb');
   CheckInvalid('c4 43 2d 51 cb');
-  CheckInvalid('c4 e2 67 51 48 20');
   CheckInvalid('c4 e3 65 51 48 20');
-end;
-
-procedure TDisassemblerNeuralTests.NegativeGroup28;
-begin
-  CheckInvalid('67 c4 e2 67 51 4c 48 40');
   CheckInvalid('67 c4 e3 65 51 4c 48 40');
   CheckInvalid('c4 e2 63 52 cc');
   CheckInvalid('c4 e3 61 52 cc');
@@ -2250,6 +2230,10 @@ begin
   CheckInvalid('c4 43 2d 52 cb');
   CheckInvalid('c4 e2 67 52 48 20');
   CheckInvalid('c4 e3 65 52 48 20');
+end;
+
+procedure TDisassemblerNeuralTests.NegativeGroup28;
+begin
   CheckInvalid('67 c4 e2 67 52 4c 48 40');
   CheckInvalid('67 c4 e3 65 52 4c 48 40');
   CheckInvalid('c4 e2 63 53 cc');

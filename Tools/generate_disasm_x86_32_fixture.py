@@ -3,9 +3,10 @@ import json,math
 ROOT=Path(__file__).resolve().parent.parent
 valid=json.loads((ROOT/'Tools/disasm_x86_32_golden.json').read_text())['cases']
 invalid=[]
+new_valid={c['hex'] for c in json.loads((ROOT/'Tools/disasm_x86_32_system_golden.json').read_text(encoding='utf-8'))['cases']}
 def neg(h,reason):
     h=' '.join(h.lower().split())
-    if h and h not in {v['hex'] for v in valid} and h not in {v['hex'] for v in invalid}:
+    if h and h not in new_valid and h not in {v['hex'] for v in valid} and h not in {v['hex'] for v in invalid}:
         invalid.append(dict(id=len(invalid),hex=h,reason=reason))
 for modrm in ['c0','c8','d0','d8','e0','e8','f0','f8']:
     if modrm!='c0': neg(f'8f {modrm}','pop_group_reserved')
@@ -59,8 +60,17 @@ for i,group in enumerate(invalid_groups,1):
     emit('end;');emit('')
 emit('procedure TDisassemblerX8632Tests.ModeContrast;');emit('var Code: TBytes; A, B: TNativeAsmDisasmInstruction;');emit('begin');emit("  Code := ParseHex('40');");emit('  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(Code, 0, 0, A, dm32));');emit("  Assert.AreEqual('inc', A.Mnemonic);");emit('  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(Code, 0, 0, B, dm64));');emit("  Assert.AreEqual('db', B.Mnemonic);");emit("  Code := ParseHex('8b 05 78 56 34 12');");emit('  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(Code, 0, 0, A, dm32));');emit('  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(Code, 0, 0, B, dm64));');emit("  Assert.IsTrue(Pos('[rip', B.OperandText) > 0);");emit("  Assert.IsTrue(Pos('[$12345678]', A.OperandText) > 0);");emit('end;');emit('')
 emit('procedure TDisassemblerX8632Tests.Addressing;');emit('begin')
-for h,t in [('40','eax'),('66 40','ax'),('8b 05 78 56 34 12','eax, dword ptr [$12345678]'),('67 8b 40 10','eax, dword ptr [bx+si+$10]'),('67 8b 06 34 12','eax, dword ptr [$1234]'),('8b 44 8d 10','eax, dword ptr [ebp+ecx*4+$10]'),('64 8b 43 10','eax, dword ptr fs:[ebx+$10]'),('66 8b 00','ax, word ptr [eax]'),('f0 01 08','dword ptr [eax], ecx'),('0f b6 c4','eax, ah'),('89 c8','eax, ecx')]:
+for h,t in [('40','eax'),('66 40','ax'),('8b 05 78 56 34 12','eax, dword ptr [$12345678]'),('67 8b 40 10','eax, dword ptr [bx+si+$10]'),('67 8b 06 34 12','eax, dword ptr [$1234]'),('8b 44 8d 10','eax, dword ptr [ebp+ecx*4+$10]'),('64 8b 43 10','eax, dword ptr fs:[ebx+$10]'),('66 8b 00','ax, word ptr [eax]'),('f0 01 08','dword ptr [eax], ecx'),('0f b6 c4','eax, ah'),('89 c8','eax, ecx'),('6a ff','-1'),('66 6a 80','-128'),('6a 7f','$7F'),('6b c0 ff','eax, eax, -1'),('66 6b c0 80','ax, ax, -128'),('6b c0 7f','eax, eax, $7F'),('83 c0 ff','eax, -1'),('66 83 c0 80','ax, -128'),('83 28 80','dword ptr [eax], -128'),('83 c0 7f','eax, $7F')]:
     emit(f"  CheckOperands('{h}', '{t}');")
+for width in (32,16):
+    prefix='66 ' if width==16 else ''
+    reg='ax' if width==16 else 'eax'
+    for imm in (0,1,127,128,254,255):
+        value=str(imm-256) if imm>=128 else '$'+format(imm,'X')
+        emit(f"  CheckOperands('{prefix}6a {imm:02x}', '{value}');")
+        emit(f"  CheckOperands('{prefix}6b c0 {imm:02x}', '{reg}, {reg}, {value}');")
+        for group in range(8):
+            emit(f"  CheckOperands('{prefix}83 {0xc0+group*8:02x} {imm:02x}', '{reg}, {value}');")
 emit('end;');emit('')
 emit('procedure TDisassemblerX8632Tests.PrefixAndMetadata;');emit('var A: TNativeAsmDisasmInstruction;');emit('begin');emit("  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ParseHex('f0 01 08'), 0, 0, A, dm32));");emit("  Assert.AreEqual('add', A.Mnemonic);");emit("  Assert.IsTrue(Pos('lock add', A.Text) = 1);");emit("  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ParseHex('f3 a5'), 0, 0, A, dm32));");emit("  Assert.AreEqual('movsd', A.Mnemonic);");emit("  Assert.IsTrue(Pos('rep movsd', A.Text) = 1);");emit('end;');emit('')
 emit('procedure TDisassemblerX8632Tests.MixedStream;');emit('var Items: TArray<TNativeAsmDisasmInstruction>;');emit('begin');emit("  Items := TNativeAsmDisassembler.DecodeAll(ParseHex('40 66 41 8b 05 78 56 34 12 0f ff c3'), $10000000, dm32);");emit('  Assert.AreEqual(5, Integer(Length(Items)));');emit("  Assert.AreEqual('inc', Items[0].Mnemonic);");emit("  Assert.AreEqual('inc', Items[1].Mnemonic);");emit("  Assert.AreEqual('mov', Items[2].Mnemonic);");emit("  Assert.AreEqual('db', Items[3].Mnemonic);");emit("  Assert.AreEqual('inc', Items[4].Mnemonic);");emit('end;');emit('')

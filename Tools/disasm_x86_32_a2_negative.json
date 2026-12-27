@@ -1,0 +1,1155 @@
+{
+  "version": 1,
+  "mode": "x86-32",
+  "family": "a2",
+  "cases": [
+    {
+      "hex": "0f e0",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgb mm1, mm2",
+      "database": "SIMD",
+      "id": 0
+    },
+    {
+      "hex": "66 0f e0",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgb xmm1, xmm2",
+      "database": "SIMD",
+      "id": 1
+    },
+    {
+      "hex": "0f e3",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgw mm1, mm2",
+      "database": "SIMD",
+      "id": 2
+    },
+    {
+      "hex": "66 0f e3",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgw xmm1, xmm2",
+      "database": "SIMD",
+      "id": 3
+    },
+    {
+      "hex": "0f f5",
+      "reason": "truncated_instruction",
+      "source_asm": "pmaddwd mm1, mm2",
+      "database": "SIMD",
+      "id": 4
+    },
+    {
+      "hex": "66 0f f5",
+      "reason": "truncated_instruction",
+      "source_asm": "pmaddwd xmm1, xmm2",
+      "database": "SIMD",
+      "id": 5
+    },
+    {
+      "hex": "0f e5",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhw mm1, mm2",
+      "database": "SIMD",
+      "id": 6
+    },
+    {
+      "hex": "66 0f e5",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhw xmm1, xmm2",
+      "database": "SIMD",
+      "id": 7
+    },
+    {
+      "hex": "0f e4",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhuw mm1, mm2",
+      "database": "SIMD",
+      "id": 8
+    },
+    {
+      "hex": "66 0f e4",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhuw xmm1, xmm2",
+      "database": "SIMD",
+      "id": 9
+    },
+    {
+      "hex": "0f f6",
+      "reason": "truncated_instruction",
+      "source_asm": "psadbw mm1, mm2",
+      "database": "SIMD",
+      "id": 10
+    },
+    {
+      "hex": "66 0f f6",
+      "reason": "truncated_instruction",
+      "source_asm": "psadbw xmm1, xmm2",
+      "database": "SIMD",
+      "id": 11
+    },
+    {
+      "hex": "0f c4 c8",
+      "reason": "truncated_instruction",
+      "source_asm": "pinsrw mm1, eax, 3",
+      "database": "SIMD",
+      "id": 12
+    },
+    {
+      "hex": "66 0f c4 c8",
+      "reason": "truncated_instruction",
+      "source_asm": "pinsrw xmm1, eax, 3",
+      "database": "SIMD",
+      "id": 13
+    },
+    {
+      "hex": "0f d7",
+      "reason": "truncated_instruction",
+      "source_asm": "pmovmskb eax, mm2",
+      "database": "SIMD",
+      "id": 14
+    },
+    {
+      "hex": "66 0f d7",
+      "reason": "truncated_instruction",
+      "source_asm": "pmovmskb eax, xmm2",
+      "database": "SIMD",
+      "id": 15
+    },
+    {
+      "hex": "66 0f f7",
+      "reason": "truncated_instruction",
+      "source_asm": "maskmovdqu xmm1, xmm2",
+      "database": "SIMD",
+      "id": 16
+    },
+    {
+      "hex": "f2 0f 2d",
+      "reason": "truncated_instruction",
+      "source_asm": "cvtsd2si eax, xmm1",
+      "database": "SIMD",
+      "id": 17
+    },
+    {
+      "hex": "f3 0f 2d",
+      "reason": "truncated_instruction",
+      "source_asm": "cvtss2si eax, xmm1",
+      "database": "SIMD",
+      "id": 18
+    },
+    {
+      "hex": "f2 0f 2c",
+      "reason": "truncated_instruction",
+      "source_asm": "cvttsd2si eax, xmm1",
+      "database": "SIMD",
+      "id": 19
+    },
+    {
+      "hex": "f3 0f 2c",
+      "reason": "truncated_instruction",
+      "source_asm": "cvttss2si eax, xmm1",
+      "database": "SIMD",
+      "id": 20
+    },
+    {
+      "hex": "f2 0f 2a",
+      "reason": "truncated_instruction",
+      "source_asm": "cvtsi2sd xmm1, eax",
+      "database": "SIMD",
+      "id": 21
+    },
+    {
+      "hex": "f3 0f 2a",
+      "reason": "truncated_instruction",
+      "source_asm": "cvtsi2ss xmm1, eax",
+      "database": "SIMD",
+      "id": 22
+    },
+    {
+      "hex": "66 0f 78 c1 05",
+      "reason": "truncated_instruction",
+      "source_asm": "extrq xmm1, 5, 7",
+      "database": "SIMD",
+      "id": 23
+    },
+    {
+      "hex": "f2 0f 78 ca 01",
+      "reason": "truncated_instruction",
+      "source_asm": "insertq xmm1, xmm2, 1, 2",
+      "database": "SIMD",
+      "id": 24
+    },
+    {
+      "hex": "c4 e2 79 17",
+      "reason": "truncated_instruction",
+      "source_asm": "vptest xmm1, xmm2",
+      "database": "AVX",
+      "id": 25
+    },
+    {
+      "hex": "c4 e2 7d 17",
+      "reason": "truncated_instruction",
+      "source_asm": "vptest ymm1, ymm2",
+      "database": "AVX",
+      "id": 26
+    },
+    {
+      "hex": "c4 e2 79 0e",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestps xmm1, xmm2",
+      "database": "AVX",
+      "id": 27
+    },
+    {
+      "hex": "c4 e2 7d 0e",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestps ymm1, ymm2",
+      "database": "AVX",
+      "id": 28
+    },
+    {
+      "hex": "c4 e2 79 0f",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestpd xmm1, xmm2",
+      "database": "AVX",
+      "id": 29
+    },
+    {
+      "hex": "c4 e2 7d 0f",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestpd ymm1, ymm2",
+      "database": "AVX",
+      "id": 30
+    },
+    {
+      "hex": "c5 f8 ae",
+      "reason": "truncated_instruction",
+      "source_asm": "vldmxcsr dword ptr [eax]",
+      "database": "AVX",
+      "id": 31
+    },
+    {
+      "hex": "c4 e2 e9 47",
+      "reason": "truncated_instruction",
+      "source_asm": "vpsllvq xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 32
+    },
+    {
+      "hex": "c4 e2 ed 47",
+      "reason": "truncated_instruction",
+      "source_asm": "vpsllvq ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 33
+    },
+    {
+      "hex": "c5 e9 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhpd xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 34
+    },
+    {
+      "hex": "c5 ed 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhpd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 35
+    },
+    {
+      "hex": "c5 e8 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhps xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 36
+    },
+    {
+      "hex": "c5 ec 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 37
+    },
+    {
+      "hex": "c5 e9 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklpd xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 38
+    },
+    {
+      "hex": "c5 ed 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklpd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 39
+    },
+    {
+      "hex": "c5 e8 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklps xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 40
+    },
+    {
+      "hex": "c5 ec 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 41
+    },
+    {
+      "hex": "c5 f9 2e",
+      "reason": "truncated_instruction",
+      "source_asm": "vucomisd xmm1, xmm2",
+      "database": "AVX",
+      "id": 42
+    },
+    {
+      "hex": "c5 f8 2e",
+      "reason": "truncated_instruction",
+      "source_asm": "vucomiss xmm1, xmm2",
+      "database": "AVX",
+      "id": 43
+    },
+    {
+      "hex": "c5 fa 16",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovshdup xmm1, xmm2",
+      "database": "AVX",
+      "id": 44
+    },
+    {
+      "hex": "c5 fe 16",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovshdup ymm1, ymm2",
+      "database": "AVX",
+      "id": 45
+    },
+    {
+      "hex": "c5 fa 12",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovsldup xmm1, xmm2",
+      "database": "AVX",
+      "id": 46
+    },
+    {
+      "hex": "c5 fe 12",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovsldup ymm1, ymm2",
+      "database": "AVX",
+      "id": 47
+    },
+    {
+      "hex": "c4 e3 69 42 cb",
+      "reason": "truncated_instruction",
+      "source_asm": "vmpsadbw xmm1, xmm2, xmm3, 1",
+      "database": "AVX",
+      "id": 48
+    },
+    {
+      "hex": "c4 e3 6d 42 cb",
+      "reason": "truncated_instruction",
+      "source_asm": "vmpsadbw ymm1, ymm2, ymm3, 1",
+      "database": "AVX",
+      "id": 49
+    },
+    {
+      "hex": "c4 e2 79 1c",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsb xmm1, xmm2",
+      "database": "AVX",
+      "id": 50
+    },
+    {
+      "hex": "c4 e2 7d 1c",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsb ymm1, ymm2",
+      "database": "AVX",
+      "id": 51
+    },
+    {
+      "hex": "c4 e2 79 1d",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsw xmm1, xmm2",
+      "database": "AVX",
+      "id": 52
+    },
+    {
+      "hex": "c4 e2 7d 1d",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsw ymm1, ymm2",
+      "database": "AVX",
+      "id": 53
+    },
+    {
+      "hex": "c4 e2 79 1e",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsd xmm1, xmm2",
+      "database": "AVX",
+      "id": 54
+    },
+    {
+      "hex": "c4 e2 7d 1e",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsd ymm1, ymm2",
+      "database": "AVX",
+      "id": 55
+    },
+    {
+      "hex": "c4 e3 79 61 ca",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestri xmm1, xmm2, 1",
+      "database": "AVX",
+      "id": 56
+    },
+    {
+      "hex": "c4 e3 79 60 ca",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestrm xmm1, xmm2, 1",
+      "database": "AVX",
+      "id": 57
+    },
+    {
+      "hex": "c4 e3 79 63 ca",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistri xmm1, xmm2, 1",
+      "database": "AVX",
+      "id": 58
+    },
+    {
+      "hex": "c4 e3 79 62 ca",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistrm xmm1, xmm2, 1",
+      "database": "AVX",
+      "id": 59
+    },
+    {
+      "hex": "c4 e2 79 20",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxbw xmm1, xmm2",
+      "database": "AVX",
+      "id": 60
+    },
+    {
+      "hex": "c4 e2 79 22",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxbq xmm1, xmm2",
+      "database": "AVX",
+      "id": 61
+    },
+    {
+      "hex": "c4 e2 79 21",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxbd xmm1, xmm2",
+      "database": "AVX",
+      "id": 62
+    },
+    {
+      "hex": "c4 e2 79 23",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxwd xmm1, xmm2",
+      "database": "AVX",
+      "id": 63
+    },
+    {
+      "hex": "c4 e2 79 24",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxwq xmm1, xmm2",
+      "database": "AVX",
+      "id": 64
+    },
+    {
+      "hex": "c4 e2 79 25",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovsxdq xmm1, xmm2",
+      "database": "AVX",
+      "id": 65
+    },
+    {
+      "hex": "c4 e2 79 30",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxbw xmm1, xmm2",
+      "database": "AVX",
+      "id": 66
+    },
+    {
+      "hex": "c4 e2 79 32",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxbq xmm1, xmm2",
+      "database": "AVX",
+      "id": 67
+    },
+    {
+      "hex": "c4 e2 79 31",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxbd xmm1, xmm2",
+      "database": "AVX",
+      "id": 68
+    },
+    {
+      "hex": "c4 e2 79 33",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxwd xmm1, xmm2",
+      "database": "AVX",
+      "id": 69
+    },
+    {
+      "hex": "c4 e2 79 34",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxwq xmm1, xmm2",
+      "database": "AVX",
+      "id": 70
+    },
+    {
+      "hex": "c4 e2 79 35",
+      "reason": "truncated_instruction",
+      "source_asm": "vpmovzxdq xmm1, xmm2",
+      "database": "AVX",
+      "id": 71
+    },
+    {
+      "hex": "c4 e2 69 96",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub132ps xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 72
+    },
+    {
+      "hex": "c4 e2 6d a6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub213ps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 73
+    },
+    {
+      "hex": "c4 e2 6d b6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub231ps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 74
+    },
+    {
+      "hex": "c4 e2 ed a6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub213pd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 75
+    },
+    {
+      "hex": "c4 e2 ed b6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub231pd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 76
+    },
+    {
+      "hex": "c4 e2 e9 97",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd132pd xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 77
+    },
+    {
+      "hex": "c4 e2 ed a7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd213pd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 78
+    },
+    {
+      "hex": "c4 e2 ed b7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd231pd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 79
+    },
+    {
+      "hex": "c4 e2 6d a7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd213ps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 80
+    },
+    {
+      "hex": "c4 e2 6d b7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd231ps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 81
+    },
+    {
+      "hex": "c5 eb 5a",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvtsd2ss xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 82
+    },
+    {
+      "hex": "c5 ea 5a",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvtss2sd xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 83
+    },
+    {
+      "hex": "c5 fd e6",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvttpd2dq xmm1, ymm2",
+      "database": "AVX",
+      "id": 84
+    },
+    {
+      "hex": "c5 fe 5b",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvttps2dq xmm1, ymm2",
+      "database": "AVX",
+      "id": 85
+    },
+    {
+      "hex": "c5 eb 7c",
+      "reason": "truncated_instruction",
+      "source_asm": "vhaddps xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 86
+    },
+    {
+      "hex": "c5 ef 7c",
+      "reason": "truncated_instruction",
+      "source_asm": "vhaddps ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 87
+    },
+    {
+      "hex": "c5 e9 7d",
+      "reason": "truncated_instruction",
+      "source_asm": "vhsubpd xmm1, xmm2, xmm3",
+      "database": "AVX",
+      "id": 88
+    },
+    {
+      "hex": "c5 ed 7d",
+      "reason": "truncated_instruction",
+      "source_asm": "vhsubpd ymm1, ymm2, ymm3",
+      "database": "AVX",
+      "id": 89
+    },
+    {
+      "hex": "c5 e8 16",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovhps xmm1, xmm2, qword ptr [eax]",
+      "database": "AVX",
+      "id": 90
+    },
+    {
+      "hex": "64 c5 f8 ae 54 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vldmxcsr dword ptr fs:[eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 91
+    },
+    {
+      "hex": "67 c5 f8 ae 58",
+      "reason": "truncated_instruction",
+      "source_asm": "vstmxcsr dword ptr [bx+si+16]",
+      "database": "AVX",
+      "id": 92
+    },
+    {
+      "hex": "c4 e2 e1 91 0c",
+      "reason": "truncated_instruction",
+      "source_asm": "vpgatherqq xmm1, qword ptr [eax+xmm2*8], xmm3",
+      "database": "AVX",
+      "id": 93
+    },
+    {
+      "hex": "c4 e2 e1 93 0c",
+      "reason": "truncated_instruction",
+      "source_asm": "vgatherqpd xmm1, qword ptr [eax+xmm2*8], xmm3",
+      "database": "AVX",
+      "id": 94
+    },
+    {
+      "hex": "66 0f ae",
+      "reason": "truncated_instruction",
+      "source_asm": "clflushopt byte ptr [eax]",
+      "database": "Core",
+      "id": 95
+    },
+    {
+      "hex": "0f 44",
+      "reason": "truncated_instruction",
+      "source_asm": "cmovz eax, ebx",
+      "database": "Core",
+      "id": 96
+    },
+    {
+      "hex": "0f 45",
+      "reason": "truncated_instruction",
+      "source_asm": "cmovnz eax, ebx",
+      "database": "Core",
+      "id": 97
+    },
+    {
+      "hex": "0f 96",
+      "reason": "truncated_instruction",
+      "source_asm": "setbe al",
+      "database": "Core",
+      "id": 98
+    },
+    {
+      "hex": "0f 90",
+      "reason": "truncated_instruction",
+      "source_asm": "seto al",
+      "database": "Core",
+      "id": 99
+    },
+    {
+      "hex": "66 0f e0 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgb xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 100
+    },
+    {
+      "hex": "66 0f e3 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "pavgw xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 101
+    },
+    {
+      "hex": "66 0f f5 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "pmaddwd xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 102
+    },
+    {
+      "hex": "66 0f e5 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhw xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 103
+    },
+    {
+      "hex": "66 0f e4 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "pmulhuw xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 104
+    },
+    {
+      "hex": "66 0f f6 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "psadbw xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "SIMD",
+      "id": 105
+    },
+    {
+      "hex": "c4 e2 79 17 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vptest xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 106
+    },
+    {
+      "hex": "c4 e2 7d 17 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vptest ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 107
+    },
+    {
+      "hex": "c4 e2 79 0e 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestps xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 108
+    },
+    {
+      "hex": "c4 e2 7d 0e 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestps ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 109
+    },
+    {
+      "hex": "c4 e2 79 0f 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestpd xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 110
+    },
+    {
+      "hex": "c4 e2 7d 0f 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vtestpd ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 111
+    },
+    {
+      "hex": "c5 fa 16 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovshdup xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 112
+    },
+    {
+      "hex": "c5 fe 16 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovshdup ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 113
+    },
+    {
+      "hex": "c5 fa 12 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovsldup xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 114
+    },
+    {
+      "hex": "c5 fe 12 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovsldup ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 115
+    },
+    {
+      "hex": "c4 e2 79 1c 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsb xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 116
+    },
+    {
+      "hex": "c4 e2 7d 1c 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsb ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 117
+    },
+    {
+      "hex": "c4 e2 79 1d 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsw xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 118
+    },
+    {
+      "hex": "c4 e2 7d 1d 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsw ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 119
+    },
+    {
+      "hex": "c4 e2 79 1e 4c 88",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsd xmm1, xmmword ptr [eax+ecx*4+32]",
+      "database": "AVX",
+      "id": 120
+    },
+    {
+      "hex": "c4 e2 7d 1e 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vpabsd ymm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 121
+    },
+    {
+      "hex": "c4 e3 79 61 4c 88 20",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestri xmm1, xmmword ptr [eax+ecx*4+32], 1",
+      "database": "AVX",
+      "id": 122
+    },
+    {
+      "hex": "c4 e3 79 60 4c 88 20",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestrm xmm1, xmmword ptr [eax+ecx*4+32], 1",
+      "database": "AVX",
+      "id": 123
+    },
+    {
+      "hex": "c4 e3 79 63 4c 88 20",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistri xmm1, xmmword ptr [eax+ecx*4+32], 1",
+      "database": "AVX",
+      "id": 124
+    },
+    {
+      "hex": "c4 e3 79 62 4c 88 20",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistrm xmm1, xmmword ptr [eax+ecx*4+32], 1",
+      "database": "AVX",
+      "id": 125
+    },
+    {
+      "hex": "c5 fd e6 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvttpd2dq xmm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 126
+    },
+    {
+      "hex": "c5 fe 5b 4c 53",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvttps2dq xmm1, ymmword ptr [ebx+edx*2+16]",
+      "database": "AVX",
+      "id": 127
+    },
+    {
+      "hex": "f2 0f 78 c3 01",
+      "reason": "truncated_instruction",
+      "source_asm": "insertq xmm0, xmm3, 1, 2",
+      "database": "SIMD",
+      "id": 128
+    },
+    {
+      "hex": "c4 e2 e1 47",
+      "reason": "truncated_instruction",
+      "source_asm": "vpsllvq xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 129
+    },
+    {
+      "hex": "c4 e2 e5 47",
+      "reason": "truncated_instruction",
+      "source_asm": "vpsllvq ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 130
+    },
+    {
+      "hex": "c5 e1 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhpd xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 131
+    },
+    {
+      "hex": "c5 e5 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhpd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 132
+    },
+    {
+      "hex": "c5 e0 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhps xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 133
+    },
+    {
+      "hex": "c5 e4 15",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpckhps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 134
+    },
+    {
+      "hex": "c5 e1 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklpd xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 135
+    },
+    {
+      "hex": "c5 e5 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklpd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 136
+    },
+    {
+      "hex": "c5 e0 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklps xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 137
+    },
+    {
+      "hex": "c5 e4 14",
+      "reason": "truncated_instruction",
+      "source_asm": "vunpcklps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 138
+    },
+    {
+      "hex": "c4 e3 61 42 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vmpsadbw xmm0, xmm3, xmm3, 1",
+      "database": "AVX",
+      "id": 139
+    },
+    {
+      "hex": "c4 e3 65 42 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vmpsadbw ymm0, ymm3, ymm3, 1",
+      "database": "AVX",
+      "id": 140
+    },
+    {
+      "hex": "c4 e3 79 61 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestri xmm0, xmm3, 1",
+      "database": "AVX",
+      "id": 141
+    },
+    {
+      "hex": "c4 e3 79 60 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpestrm xmm0, xmm3, 1",
+      "database": "AVX",
+      "id": 142
+    },
+    {
+      "hex": "c4 e3 79 63 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistri xmm0, xmm3, 1",
+      "database": "AVX",
+      "id": 143
+    },
+    {
+      "hex": "c4 e3 79 62 c3",
+      "reason": "truncated_instruction",
+      "source_asm": "vpcmpistrm xmm0, xmm3, 1",
+      "database": "AVX",
+      "id": 144
+    },
+    {
+      "hex": "c4 e2 61 96",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub132ps xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 145
+    },
+    {
+      "hex": "c4 e2 65 a6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub213ps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 146
+    },
+    {
+      "hex": "c4 e2 65 b6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub231ps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 147
+    },
+    {
+      "hex": "c4 e2 e5 a6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub213pd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 148
+    },
+    {
+      "hex": "c4 e2 e5 b6",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmaddsub231pd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 149
+    },
+    {
+      "hex": "c4 e2 e1 97",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd132pd xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 150
+    },
+    {
+      "hex": "c4 e2 e5 a7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd213pd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 151
+    },
+    {
+      "hex": "c4 e2 e5 b7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd231pd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 152
+    },
+    {
+      "hex": "c4 e2 65 a7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd213ps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 153
+    },
+    {
+      "hex": "c4 e2 65 b7",
+      "reason": "truncated_instruction",
+      "source_asm": "vfmsubadd231ps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 154
+    },
+    {
+      "hex": "c5 e3 5a",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvtsd2ss xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 155
+    },
+    {
+      "hex": "c5 e2 5a",
+      "reason": "truncated_instruction",
+      "source_asm": "vcvtss2sd xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 156
+    },
+    {
+      "hex": "c5 e3 7c",
+      "reason": "truncated_instruction",
+      "source_asm": "vhaddps xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 157
+    },
+    {
+      "hex": "c5 e7 7c",
+      "reason": "truncated_instruction",
+      "source_asm": "vhaddps ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 158
+    },
+    {
+      "hex": "c5 e1 7d",
+      "reason": "truncated_instruction",
+      "source_asm": "vhsubpd xmm0, xmm3, xmm3",
+      "database": "AVX",
+      "id": 159
+    },
+    {
+      "hex": "c5 e5 7d",
+      "reason": "truncated_instruction",
+      "source_asm": "vhsubpd ymm0, ymm3, ymm3",
+      "database": "AVX",
+      "id": 160
+    },
+    {
+      "hex": "c5 e0 16",
+      "reason": "truncated_instruction",
+      "source_asm": "vmovhps xmm0, xmm3, qword ptr [eax]",
+      "database": "AVX",
+      "id": 161
+    },
+    {
+      "hex": "c4 e2 e1 91 04",
+      "reason": "truncated_instruction",
+      "source_asm": "vpgatherqq xmm0, qword ptr [eax+xmm3*8], xmm3",
+      "database": "AVX",
+      "id": 162
+    },
+    {
+      "hex": "c4 e2 e1 93 04",
+      "reason": "truncated_instruction",
+      "source_asm": "vgatherqpd xmm0, qword ptr [eax+xmm3*8], xmm3",
+      "database": "AVX",
+      "id": 163
+    }
+  ]
+}

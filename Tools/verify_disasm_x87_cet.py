@@ -15,23 +15,26 @@ UNIT = ROOT / 'Tests/DUnitX/NativeAsm.Tests.Disassembler.LegacyModern.pas'
 def check_static():
     golden = json.loads(GOLDEN.read_text(encoding='utf-8'))['cases']
     negative = json.loads(NEGATIVE.read_text(encoding='utf-8'))['cases']
-    assert len(golden) == 447 and len(negative) == 152
+    assert len(golden) == 448 and len(negative) == 151
     assert sum(c['group'] == 'x87' for c in golden) == 389
-    assert sum(c['group'] == 'CET-SS' for c in golden) == 58
-    assert [c['id'] for c in golden] == list(range(447))
-    assert [c['id'] for c in negative] == list(range(152))
-    assert len({c['asm'] for c in golden}) == 447
-    assert len({c['hex'] for c in negative}) == 152
+    assert sum(c['group'] == 'CET-SS' for c in golden) == 58 and sum(c['group'] == 'PTWRITE' for c in golden) == 1
+    assert [c['id'] for c in golden] == list(range(448))
+    assert [c['id'] for c in negative] == list(range(151))
+    assert len({c['asm'] for c in golden}) == 448
+    assert len({c['hex'] for c in negative}) == 151
     unit = UNIT.read_text(encoding='utf-8-sig')
-    positives = re.findall(r"Check\('([0-9a-f ]+)', '([a-z0-9]+)', '(x87|CET-SS)'\);", unit)
+    positives = re.findall(r"Check\('([0-9a-f ]+)', '([a-z0-9]+)', '(x87|CET-SS|PTWRITE)'\);", unit)
     negatives = re.findall(r"CheckInvalid\('([0-9a-f ]+)'\);", unit)
-    assert len(positives) == 447 and len(negatives) == 152
-    for ref, case in zip(positives, golden):
+    assert len(positives) == 448 + 24 and len(negatives) == 151 + 4
+    for ref, case in zip(positives[:448], golden):
         assert ref == (case['hex'], case['name'], case['group']), case['id']
         assert len(bytes.fromhex(case['hex'])) <= 15
         assert case['asm'].split()[0].lower() == case['name']
-    assert negatives == [case['hex'] for case in negative]
+    assert negatives[:151] == [case['hex'] for case in negative]
     assert unit.count('[Test] procedure ') == 16
+    for mem_size in ('m14byte ptr ', 'm28byte ptr ', 'm94byte ptr ', 'm108byte ptr '):
+        assert unit.count(mem_size) >= 6
+    assert set(negatives[151:]) == {'66 d8 c1', '66 d9 e8', '66 dd d9', '66 db 28'}
     for name in ['Tests/NativeAsmDUnitXTests.dpr', 'Tests/NativeAsmDUnitXTests.dproj']:
         source = (ROOT / name).read_text(encoding='utf-8-sig')
         assert 'NativeAsm.Tests.Disassembler.Isa' in source

@@ -100,7 +100,6 @@ type
     [Test] procedure InvalidGroup21;
     [Test] procedure InvalidGroup22;
     [Test] procedure InvalidGroup23;
-    [Test] procedure InvalidGroup24;
     [Test] procedure OperandFormatting;
     [Test] procedure ModeIsolation;
     [Test] procedure InvalidBoundaries;
@@ -148,6 +147,7 @@ var Info: TNativeAsmDisasmInstruction;
 begin
   Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex(Hex), 0, 0, Info, dm32));
   Assert.IsFalse(Info.IsData);
+  Assert.AreEqual(Integer(Length(ReadHex(Hex))), Info.Size);
   Assert.AreEqual(OperandText, Info.OperandText);
 end;
 
@@ -1911,7 +1911,6 @@ begin
   CheckInvalid('0f 00 7e 07');
   CheckInvalid('0f 00 ff');
   CheckInvalid('0f 00 7f 07');
-  CheckInvalid('0f 01 e8');
   CheckInvalid('0f 01 68 07');
   CheckInvalid('0f 01 e9');
   CheckInvalid('0f 01 69 07');
@@ -1923,42 +1922,24 @@ begin
   CheckInvalid('0f 01 6c 07');
   CheckInvalid('0f 01 ed');
   CheckInvalid('0f 01 6d 07');
-  CheckInvalid('0f 01 ee');
   CheckInvalid('0f 01 6e 07');
-  CheckInvalid('0f 01 ef');
   CheckInvalid('0f 01 6f 07');
+  CheckInvalid('0f 01 c0');
+  CheckInvalid('0f 01 c5');
+  CheckInvalid('0f 01 c6');
 end;
 
 procedure TDisassemblerX8632ExtendedTests.InvalidGroup3;
 begin
-  CheckInvalid('0f 01 c0');
-  CheckInvalid('0f 01 c1');
-  CheckInvalid('0f 01 c2');
-  CheckInvalid('0f 01 c3');
-  CheckInvalid('0f 01 c4');
-  CheckInvalid('0f 01 c5');
-  CheckInvalid('0f 01 c6');
   CheckInvalid('0f 01 c7');
-  CheckInvalid('0f 01 c8');
-  CheckInvalid('0f 01 c9');
-  CheckInvalid('0f 01 ca');
-  CheckInvalid('0f 01 cb');
   CheckInvalid('0f 01 cc');
   CheckInvalid('0f 01 cd');
   CheckInvalid('0f 01 ce');
   CheckInvalid('0f 01 cf');
-  CheckInvalid('0f 01 d0');
-  CheckInvalid('0f 01 d1');
   CheckInvalid('0f 01 d2');
   CheckInvalid('0f 01 d3');
   CheckInvalid('0f 01 d4');
-  CheckInvalid('0f 01 d5');
-  CheckInvalid('0f 01 d6');
   CheckInvalid('0f 01 d7');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup4;
-begin
   CheckInvalid('0f 01 d8');
   CheckInvalid('0f 01 d9');
   CheckInvalid('0f 01 da');
@@ -1968,14 +1949,16 @@ begin
   CheckInvalid('0f 01 de');
   CheckInvalid('0f 01 df');
   CheckInvalid('0f 01 f8');
-  CheckInvalid('0f 01 f9');
   CheckInvalid('0f 01 fa');
   CheckInvalid('0f 01 fb');
-  CheckInvalid('0f 01 fc');
   CheckInvalid('0f 01 fd');
   CheckInvalid('0f 01 fe');
   CheckInvalid('0f 01 ff');
   CheckInvalid('0f 18 c8');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup4;
+begin
   CheckInvalid('0f 18 c9');
   CheckInvalid('0f 18 ca');
   CheckInvalid('0f 18 cb');
@@ -1983,10 +1966,6 @@ begin
   CheckInvalid('0f 18 cd');
   CheckInvalid('0f 18 ce');
   CheckInvalid('0f 18 cf');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup5;
-begin
   CheckInvalid('0f c7 c8');
   CheckInvalid('0f c7 c9');
   CheckInvalid('0f c7 ca');
@@ -2004,6 +1983,10 @@ begin
   CheckInvalid('0f 20 06');
   CheckInvalid('0f 20 07');
   CheckInvalid('0f 21 00');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup5;
+begin
   CheckInvalid('0f 21 01');
   CheckInvalid('0f 21 02');
   CheckInvalid('0f 21 03');
@@ -2011,10 +1994,6 @@ begin
   CheckInvalid('0f 21 05');
   CheckInvalid('0f 21 06');
   CheckInvalid('0f 21 07');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup6;
-begin
   CheckInvalid('0f 22 00');
   CheckInvalid('0f 22 01');
   CheckInvalid('0f 22 02');
@@ -2031,34 +2010,16 @@ begin
   CheckInvalid('0f 23 05');
   CheckInvalid('0f 23 06');
   CheckInvalid('0f 23 07');
-  CheckInvalid('0f ae 20');
-  CheckInvalid('0f ae 21');
-  CheckInvalid('0f ae 22');
-  CheckInvalid('0f ae 23');
   CheckInvalid('0f ae 24');
-  CheckInvalid('0f ae 25');
-  CheckInvalid('0f ae 26');
-  CheckInvalid('0f ae 27');
 end;
 
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup7;
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup6;
 begin
-  CheckInvalid('0f ae 28');
-  CheckInvalid('0f ae 29');
-  CheckInvalid('0f ae 2a');
-  CheckInvalid('0f ae 2b');
+  CheckInvalid('0f ae 25');
   CheckInvalid('0f ae 2c');
   CheckInvalid('0f ae 2d');
-  CheckInvalid('0f ae 2e');
-  CheckInvalid('0f ae 2f');
-  CheckInvalid('0f ae 30');
-  CheckInvalid('0f ae 31');
-  CheckInvalid('0f ae 32');
-  CheckInvalid('0f ae 33');
   CheckInvalid('0f ae 34');
   CheckInvalid('0f ae 35');
-  CheckInvalid('0f ae 36');
-  CheckInvalid('0f ae 37');
   CheckInvalid('0f ae c0');
   CheckInvalid('0f ae c1');
   CheckInvalid('0f ae c2');
@@ -2067,10 +2028,6 @@ begin
   CheckInvalid('0f ae c5');
   CheckInvalid('0f ae c6');
   CheckInvalid('0f ae c7');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup8;
-begin
   CheckInvalid('0f ae c8');
   CheckInvalid('0f ae c9');
   CheckInvalid('0f ae ca');
@@ -2082,6 +2039,10 @@ begin
   CheckInvalid('0f ae d0');
   CheckInvalid('0f ae d1');
   CheckInvalid('0f ae d2');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup7;
+begin
   CheckInvalid('0f ae d3');
   CheckInvalid('0f ae d4');
   CheckInvalid('0f ae d5');
@@ -2095,10 +2056,6 @@ begin
   CheckInvalid('0f ae dd');
   CheckInvalid('0f ae de');
   CheckInvalid('0f ae df');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup9;
-begin
   CheckInvalid('0f ae e0');
   CheckInvalid('0f ae e1');
   CheckInvalid('0f ae e2');
@@ -2110,6 +2067,10 @@ begin
   CheckInvalid('0f ae e9');
   CheckInvalid('0f ae ea');
   CheckInvalid('0f ae eb');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup8;
+begin
   CheckInvalid('0f ae ec');
   CheckInvalid('0f ae ed');
   CheckInvalid('0f ae ee');
@@ -2123,10 +2084,6 @@ begin
   CheckInvalid('d9 d7');
   CheckInvalid('d9 d8');
   CheckInvalid('d9 d9');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup10;
-begin
   CheckInvalid('d9 da');
   CheckInvalid('d9 db');
   CheckInvalid('d9 dc');
@@ -2138,6 +2095,10 @@ begin
   CheckInvalid('d9 e6');
   CheckInvalid('d9 e7');
   CheckInvalid('d9 ef');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup9;
+begin
   CheckInvalid('da e0');
   CheckInvalid('da e1');
   CheckInvalid('da e2');
@@ -2151,10 +2112,6 @@ begin
   CheckInvalid('da eb');
   CheckInvalid('da ec');
   CheckInvalid('da ed');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup11;
-begin
   CheckInvalid('da ee');
   CheckInvalid('da ef');
   CheckInvalid('da f0');
@@ -2166,6 +2123,10 @@ begin
   CheckInvalid('da f6');
   CheckInvalid('da f7');
   CheckInvalid('da f8');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup10;
+begin
   CheckInvalid('da f9');
   CheckInvalid('da fa');
   CheckInvalid('da fb');
@@ -2179,10 +2140,6 @@ begin
   CheckInvalid('db e5');
   CheckInvalid('db e6');
   CheckInvalid('db e7');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup12;
-begin
   CheckInvalid('dd c8');
   CheckInvalid('dd c9');
   CheckInvalid('dd ca');
@@ -2194,6 +2151,10 @@ begin
   CheckInvalid('de d0');
   CheckInvalid('de d1');
   CheckInvalid('de d2');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup11;
+begin
   CheckInvalid('de d3');
   CheckInvalid('de d4');
   CheckInvalid('de d5');
@@ -2207,10 +2168,6 @@ begin
   CheckInvalid('de de');
   CheckInvalid('de df');
   CheckInvalid('df c0');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup13;
-begin
   CheckInvalid('df c1');
   CheckInvalid('df c2');
   CheckInvalid('df c3');
@@ -2222,6 +2179,10 @@ begin
   CheckInvalid('df c9');
   CheckInvalid('df ca');
   CheckInvalid('df cb');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup12;
+begin
   CheckInvalid('df cc');
   CheckInvalid('df cd');
   CheckInvalid('df ce');
@@ -2235,10 +2196,6 @@ begin
   CheckInvalid('df d6');
   CheckInvalid('df d7');
   CheckInvalid('df d8');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup14;
-begin
   CheckInvalid('df d9');
   CheckInvalid('df da');
   CheckInvalid('df db');
@@ -2250,6 +2207,10 @@ begin
   CheckInvalid('df e2');
   CheckInvalid('df e3');
   CheckInvalid('df e4');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup13;
+begin
   CheckInvalid('df e5');
   CheckInvalid('df e6');
   CheckInvalid('df e7');
@@ -2263,10 +2224,6 @@ begin
   CheckInvalid('df ff');
   CheckInvalid('d8');
   CheckInvalid('dc');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup15;
-begin
   CheckInvalid('d8 55');
   CheckInvalid('dc 5d');
   CheckInvalid('d8 64 8b');
@@ -2278,6 +2235,10 @@ begin
   CheckInvalid('64 de 54 c2');
   CheckInvalid('64 da 5c c2');
   CheckInvalid('67 de 60');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup14;
+begin
   CheckInvalid('67 da 68');
   CheckInvalid('67 de 73');
   CheckInvalid('67 da 7b');
@@ -2291,10 +2252,6 @@ begin
   CheckInvalid('67 df 5b');
   CheckInvalid('df');
   CheckInvalid('d9 6d');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup16;
-begin
   CheckInvalid('dd 7c 8b');
   CheckInvalid('d9');
   CheckInvalid('dd');
@@ -2306,6 +2263,10 @@ begin
   CheckInvalid('0f 00 6c 8b');
   CheckInvalid('0f 01 25 78 56 34');
   CheckInvalid('0f 01 74 7e');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup15;
+begin
   CheckInvalid('64 0f 01 4c c2');
   CheckInvalid('67 0f 01 58');
   CheckInvalid('66 0f 02');
@@ -2319,10 +2280,6 @@ begin
   CheckInvalid('0f 23');
   CheckInvalid('0f a5');
   CheckInvalid('66 0f a5 64 7e');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup17;
-begin
   CheckInvalid('66 0f ad');
   CheckInvalid('0f ac 1d 78 56 34 12');
   CheckInvalid('0f ac cf');
@@ -2334,6 +2291,10 @@ begin
   CheckInvalid('66 0f bd');
   CheckInvalid('0f c7 4c 8b');
   CheckInvalid('0f ae 0d 78 56 34');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup16;
+begin
   CheckInvalid('0f ae 5c 7e');
   CheckInvalid('f0 d8 00');
   CheckInvalid('f0 dc 0d 78 56 34 12');
@@ -2347,10 +2308,6 @@ begin
   CheckInvalid('f0 67 da 63 f0');
   CheckInvalid('f0 de 35 78 56 34 12');
   CheckInvalid('f0 67 da 78 20');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup18;
-begin
   CheckInvalid('f0 db 6c 7e f0');
   CheckInvalid('f0 d9 1d 78 56 34 12');
   CheckInvalid('f0 df 44 8b 38');
@@ -2362,6 +2319,10 @@ begin
   CheckInvalid('f0 d9 cc');
   CheckInvalid('f0 dd db');
   CheckInvalid('f0 d8 d2');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup17;
+begin
   CheckInvalid('f0 d8 c5');
   CheckInvalid('f0 dc e9');
   CheckInvalid('f0 dc e5');
@@ -2375,10 +2336,6 @@ begin
   CheckInvalid('f0 d9 e9');
   CheckInvalid('f0 db e2');
   CheckInvalid('f0 0f 00 05 78 56 34 12');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup19;
-begin
   CheckInvalid('f0 0f 00 d2');
   CheckInvalid('f0 0f 00 5d 14');
   CheckInvalid('f0 0f 00 e8');
@@ -2390,6 +2347,10 @@ begin
   CheckInvalid('f0 0f 18 44 8b 38');
   CheckInvalid('f0 0f 18 5d 14');
   CheckInvalid('f0 0f 20 d0');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup18;
+begin
   CheckInvalid('f0 0f 22 db');
   CheckInvalid('f0 0f 20 e7');
   CheckInvalid('f0 0f 23 ca');
@@ -2403,10 +2364,6 @@ begin
   CheckInvalid('f0 0f ad c7');
   CheckInvalid('f0 0f b4 54 8b 38');
   CheckInvalid('f0 64 66 0f b5 6c c2 24');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup20;
-begin
   CheckInvalid('f0 0f bc 64 7e f0');
   CheckInvalid('f0 66 0f bd d5');
   CheckInvalid('f0 67 0f ae 4b f0');
@@ -2418,6 +2375,10 @@ begin
   CheckInvalid('f3 67 d8 78 20');
   CheckInvalid('f3 64 da 4c c2 24');
   CheckInvalid('f3 64 de 5c c2 24');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup19;
+begin
   CheckInvalid('f3 da 6c 7e f0');
   CheckInvalid('f3 de 7c 7e f0');
   CheckInvalid('f3 67 db 6b f0');
@@ -2431,10 +2392,6 @@ begin
   CheckInvalid('f3 d8 c4');
   CheckInvalid('f3 dc ec');
   CheckInvalid('f3 d8 f5');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup21;
-begin
   CheckInvalid('f3 de ca');
   CheckInvalid('f3 de f1');
   CheckInvalid('f3 da d8');
@@ -2446,6 +2403,10 @@ begin
   CheckInvalid('f3 0f 00 64 8b 38');
   CheckInvalid('f3 0f 01 65 14');
   CheckInvalid('f3 0f 01 08');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup20;
+begin
   CheckInvalid('f3 67 0f 01 7b f0');
   CheckInvalid('f3 0f 03 d5');
   CheckInvalid('f3 64 0f 18 4c c2 24');
@@ -2459,10 +2420,6 @@ begin
   CheckInvalid('f3 0f a5 c7');
   CheckInvalid('f3 64 0f ac 6c c2 24 41');
   CheckInvalid('f3 66 0f b4 4d 14');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup22;
-begin
   CheckInvalid('f3 0f bc');
   CheckInvalid('f3 66 0f bd c3');
   CheckInvalid('f3 0f c7 08');
@@ -2474,6 +2431,10 @@ begin
   CheckInvalid('66 67 de 58 20');
   CheckInvalid('66 64 da 74 c2 24');
   CheckInvalid('66 d9 54 8b 38');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup21;
+begin
   CheckInvalid('66 db 45 14');
   CheckInvalid('66 db 10');
   CheckInvalid('66 67 df 73 f0');
@@ -2487,10 +2448,6 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 00');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 dc 54 7e f0');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 6d 14');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup23;
-begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 64 dc 7c c2 24');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 de 54 8b 38');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 67 da 60 20');
@@ -2502,6 +2459,10 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d9 c3');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 dd e4');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 c7');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup22;
+begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 ed');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 de c5');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 de f6');
@@ -2515,10 +2476,6 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f 02 fb');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 67 0f 18 4b f0');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f 20 d4');
-end;
-
-procedure TDisassemblerX8632ExtendedTests.InvalidGroup24;
-begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f 23 c0');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f 21 d5');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f 23 e9');
@@ -2530,6 +2487,10 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 0f ae 45 14');
   CheckInvalid('0f a4 c1');
   CheckInvalid('0f ac c1');
+end;
+
+procedure TDisassemblerX8632ExtendedTests.InvalidGroup23;
+begin
   CheckInvalid('d8 44 8b');
   CheckInvalid('67 da 40');
   CheckInvalid('0f 01 45');
@@ -2555,6 +2516,30 @@ begin
   CheckOperands('0f ae e8', '');
   CheckOperands('0f 02 c3', 'eax, bx');
   CheckOperands('0f ae 10', 'dword ptr [eax]');
+  CheckOperands('d9 20', 'm28byte ptr [eax]');
+  CheckOperands('64 d9 20', 'm28byte ptr fs:[eax]');
+  CheckOperands('67 d9 60 20', 'm28byte ptr [bx+si+$20]');
+  CheckOperands('66 d9 20', 'm14byte ptr [eax]');
+  CheckOperands('64 66 d9 20', 'm14byte ptr fs:[eax]');
+  CheckOperands('67 66 d9 60 20', 'm14byte ptr [bx+si+$20]');
+  CheckOperands('d9 30', 'm28byte ptr [eax]');
+  CheckOperands('64 d9 30', 'm28byte ptr fs:[eax]');
+  CheckOperands('67 d9 70 20', 'm28byte ptr [bx+si+$20]');
+  CheckOperands('66 d9 30', 'm14byte ptr [eax]');
+  CheckOperands('64 66 d9 30', 'm14byte ptr fs:[eax]');
+  CheckOperands('67 66 d9 70 20', 'm14byte ptr [bx+si+$20]');
+  CheckOperands('dd 20', 'm108byte ptr [eax]');
+  CheckOperands('64 dd 20', 'm108byte ptr fs:[eax]');
+  CheckOperands('67 dd 60 20', 'm108byte ptr [bx+si+$20]');
+  CheckOperands('66 dd 20', 'm94byte ptr [eax]');
+  CheckOperands('64 66 dd 20', 'm94byte ptr fs:[eax]');
+  CheckOperands('67 66 dd 60 20', 'm94byte ptr [bx+si+$20]');
+  CheckOperands('dd 30', 'm108byte ptr [eax]');
+  CheckOperands('64 dd 30', 'm108byte ptr fs:[eax]');
+  CheckOperands('67 dd 70 20', 'm108byte ptr [bx+si+$20]');
+  CheckOperands('66 dd 30', 'm94byte ptr [eax]');
+  CheckOperands('64 66 dd 30', 'm94byte ptr fs:[eax]');
+  CheckOperands('67 66 dd 70 20', 'm94byte ptr [bx+si+$20]');
 end;
 
 procedure TDisassemblerX8632ExtendedTests.ModeIsolation;
@@ -2578,6 +2563,14 @@ begin
   Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('0f ae 44 8b'), 0, 0, A, dm32));
   Assert.IsTrue(A.IsData);
   Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 00'), 0, 0, A, dm32));
+  Assert.IsTrue(A.IsData);
+  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('66 d8 c1'), 0, 0, A, dm32));
+  Assert.IsTrue(A.IsData);
+  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('66 d9 e8'), 0, 0, A, dm32));
+  Assert.IsTrue(A.IsData);
+  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('66 dd d9'), 0, 0, A, dm32));
+  Assert.IsTrue(A.IsData);
+  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('66 db 28'), 0, 0, A, dm32));
   Assert.IsTrue(A.IsData);
 end;
 

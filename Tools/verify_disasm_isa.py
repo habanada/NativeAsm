@@ -15,11 +15,12 @@ UNIT = ROOT / 'Tests/DUnitX/NativeAsm.Tests.Disassembler.Isa.pas'
 def check_static():
     golden = json.loads(GOLDEN.read_text(encoding='utf-8'))['cases']
     negative = json.loads(NEGATIVE.read_text(encoding='utf-8'))['cases']
-    assert len(golden) == 240 and len(negative) == 45
+    assert len(golden) == 242 and len(negative) == 43
+    assert next(x["hex"] for x in negative if x["name"] == "rdrand_rep_lock_invalid") == "f0 f3 0f c7 f0"
     code = UNIT.read_text(encoding='utf-8-sig')
     p = re.findall(r"Check\('([0-9a-f ]+)', '([a-z0-9]+)', ddb(\w+), (\d+)\);", code)
     n = re.findall(r"CheckInvalid\('([0-9a-f ]+)'\);", code)
-    assert len(p) == 240 and len(n) == 45
+    assert len(p) == 242 and len(n) == 43
     for a, b in zip(p, golden):
         h, mnemonic, database, size = a
         assert h == b['hex'] and mnemonic == b['mnemonic'] and database == b['database']

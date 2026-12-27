@@ -8,12 +8,13 @@ NEGATIVE=ROOT/'Tools/disasm_x86_32_extended_negative.json'
 FIXTURE=ROOT/'Tests/DUnitX/NativeAsm.Tests.Disassembler.X86_32_Extended.pas'
 cases=json.loads(GOLDEN.read_text(encoding='utf-8'))['cases']
 known={c['hex'] for c in cases}
+new_valid={c['hex'] for c in json.loads((ROOT/'Tools/disasm_x86_32_system_golden.json').read_text(encoding='utf-8'))['cases']}
 invalid=[]
 seen=set()
 
 def neg(code, reason):
     code=' '.join(code.lower().split())
-    if code not in known and code not in seen:
+    if code not in known and code not in new_valid and code not in seen:
         seen.add(code)
         invalid.append({'id':len(invalid),'hex':code,'reason':reason})
 
@@ -88,6 +89,7 @@ emit('  Assert.IsTrue(Info.Database = ddbData);');emit('end;');emit()
 emit('procedure TDisassemblerX8632ExtendedTests.CheckOperands(const Hex, OperandText: string);');emit('var Info: TNativeAsmDisasmInstruction;');emit('begin')
 emit('  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex(Hex), 0, 0, Info, dm32));')
 emit('  Assert.IsFalse(Info.IsData);')
+emit('  Assert.AreEqual(Integer(Length(ReadHex(Hex))), Info.Size);')
 emit('  Assert.AreEqual(OperandText, Info.OperandText);');emit('end;');emit()
 for i,group in enumerate(valid_groups,1):
     emit(f'procedure TDisassemblerX8632ExtendedTests.ValidGroup{i};');emit('begin')
@@ -99,6 +101,16 @@ for i,group in enumerate(invalid_groups,1):
     emit('end;');emit()
 emit('procedure TDisassemblerX8632ExtendedTests.OperandFormatting;');emit('begin')
 manual=[('d8 00','dword ptr [eax]'),('67 dc 40 20','qword ptr [bx+si+$20]'),('64 d8 44 c2 24','dword ptr fs:[edx+eax*8+$24]'),('d9 e0',''),('d8 c1','st(0), st(1)'),('dd d9','st(1)'),('df e0','ax'),('0f 20 c0','eax, cr0'),('0f 22 c0','cr0, eax'),('0f 01 10','fword ptr [eax]'),('0f 01 38','[eax]'),('0f c7 08','qword ptr [eax]'),('0f ae e8',''),('0f 02 c3','eax, bx'),('0f ae 10','dword ptr [eax]')]
+for op, name, size32, size16 in (('d9 20','fldenv','m28byte ptr ','m14byte ptr '),('d9 30','fnstenv','m28byte ptr ','m14byte ptr '),('dd 20','frstor','m108byte ptr ','m94byte ptr '),('dd 30','fnsave','m108byte ptr ','m94byte ptr ')):
+    code=bytes.fromhex(op)
+    for prefixed, size in ((False,size32),(True,size16)):
+        prefix='66 ' if prefixed else ''
+        for extra, memory in (('', '[eax]'),('64 ', 'fs:[eax]'),('67 ', '[bx+si+$20]')):
+            if extra=='67 ':
+                body=f'{code[0]:02x} {code[1]+0x40:02x} 20'
+            else:body=op
+            text=extra+prefix+body
+            manual.append((text,size+memory))
 for h,t in manual:emit(f"  CheckOperands('{h}', '{t}');")
 emit('end;');emit()
 emit('procedure TDisassemblerX8632ExtendedTests.ModeIsolation;');emit('var A, B: TNativeAsmDisasmInstruction;');emit('begin')
@@ -111,6 +123,9 @@ emit("  Assert.AreEqual('inc', A.Mnemonic);")
 emit('end;');emit()
 emit('procedure TDisassemblerX8632ExtendedTests.InvalidBoundaries;');emit('var A: TNativeAsmDisasmInstruction;');emit('begin')
 for h in ('0f a4 c1','d8 44 8b','0f ae 44 8b','66 66 66 66 66 66 66 66 66 66 66 66 66 66 d8 00'):
+    emit(f"  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('{h}'), 0, 0, A, dm32));")
+    emit('  Assert.IsTrue(A.IsData);')
+for h in ('66 d8 c1','66 d9 e8','66 dd d9','66 db 28'):
     emit(f"  Assert.IsTrue(TNativeAsmDisassembler.DecodeOne(ReadHex('{h}'), 0, 0, A, dm32));")
     emit('  Assert.IsTrue(A.IsData);')
 emit('end;');emit()

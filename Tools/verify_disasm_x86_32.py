@@ -15,7 +15,7 @@ FIXTURE = ROOT / 'Tests/DUnitX/NativeAsm.Tests.Disassembler.X86_32.pas'
 def static_checks():
     positive = json.loads(GOLDEN.read_text(encoding='utf-8'))['cases']
     negative = json.loads(NEGATIVE.read_text(encoding='utf-8'))['cases']
-    assert len(positive) == 1202 and len(negative) == 449
+    assert len(positive) == 1202 and len(negative) == 447
     assert len(set(c['name'] for c in positive)) == 129
     assert [c['id'] for c in positive] == list(range(len(positive)))
     assert [c['id'] for c in negative] == list(range(len(negative)))
@@ -36,12 +36,12 @@ def static_checks():
     assert 'TNativeAsmDisasmMode = (dm32, dm64);' in source
     assert 'Mode: TNativeAsmDisasmMode = dm64' in source
     assert source.count('function TryDecodeOnly32(') == 1
-    assert source.count('function Parse32RM(') == 1
+    assert source.count('function Parse32RM(') == 2 and source.count('VsibIndex: Boolean = False): Boolean; forward;') == 1
     assert 'if Mode = dm32 then' in source
     shift_block = source.split('    $C0, $C1, $D0..$D3:', 1)[1].split('    $C2, $CA:', 1)[0]
     assert 'LockAllowed :=' not in shift_block
-    assert 'not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback' in source
-    assert source.index('TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)') < source.index('not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback')
+    assert 'not TryDecodeOnly32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32System(Code, BaseAddress, Offset, Info) and not TryDecodeDatabase32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32EvexMissing(Code, BaseAddress, Offset, Info) then SetDataFallback' in source
+    assert source.index('TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info)') < source.index('TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info)') < source.index('not TryDecodeOnly32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32System(Code, BaseAddress, Offset, Info) and not TryDecodeDatabase32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32EvexMissing(Code, BaseAddress, Offset, Info) then SetDataFallback')
     assert 'RM.RipRelative := True;' in source
     assert 'Result := TryDecodeOnlyAMXRow(' in source
     assert "Info.Extension := 'AVX512F'" in source

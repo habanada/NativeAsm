@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "original_negatives": {
+    "Tools/disasm_isa_negative.json": {
+      "0f c7 30": {
+        "name": "rdrand_memory",
+        "hex": "0f c7 30"
+      },
+      "0f c7 38": {
+        "name": "rdseed_memory",
+        "hex": "0f c7 38"
+      }
+    },
+    "Tools/disasm_x87_cet_negative.json": {
+      "f3 0f ae e0": {
+        "name": "cet_reserved_or_truncated_150",
+        "hex": "f3 0f ae e0",
+        "kind": "cet_reserved_or_truncated",
+        "id": 138
+      }
+    }
+  },
+  "files": {
+    "Tools/disasm_isa_golden.json": {
+      "old_sha256": "0bde77e6fa6b81556564d968b8e62342c64c9c2a8b3d6220d02fc1f0c5df19df",
+      "new_sha256": "1b977f26a584ee30be328ff2def2d1b3de6cf2d40a87a6f2eaeec074a2eafb3d"
+    },
+    "Tools/disasm_isa_negative.json": {
+      "old_sha256": "4457bc1f751b90d1e455e46fe0e34d52b26fd2c1c96a89664f5cd5031d249be6",
+      "new_sha256": "6d3e8a9bfd6ae043a4f5aefe095d32ab1c64b1b42c23d5dd2ec57a91902a4622"
+    },
+    "Tools/disasm_x87_cet_golden.json": {
+      "old_sha256": "b1258b640e5913bdf93c49a636fc120e1ff7b8660ffc332799f58936c60dec3e",
+      "new_sha256": "6052e5a80def8c5f874359358d066d68e42edeea2efec6e3b720e7ee0eb99e34"
+    },
+    "Tools/disasm_x87_cet_negative.json": {
+      "old_sha256": "d3420a30e95ae80af909d101bf73bfe5dc37c6115aea420ee3a812099d26a6ec",
+      "new_sha256": "6b108a2049489d6be3855b6584739f1f70f4d2b442c040cf20cb87b0c97427ef"
+    },
+    "Tests/DUnitX/NativeAsm.Tests.Disassembler.Isa.pas": {
+      "old_sha256": "6452fbbced088ef9dabb691e6e3f42c7456653b4ac3039ae3068c2fc15652467",
+      "new_sha256": "afd6e25d7d45c873f193103c1a4a5dc92552086133851962fdd77b237257ae89"
+    },
+    "Tests/DUnitX/NativeAsm.Tests.Disassembler.LegacyModern.pas": {
+      "old_sha256": "b81be5507b167f47aad32de4a3ce3b51329607121c99c5f629f2446ce1f2d77b",
+      "new_sha256": "0144f58a341bce945ce161e8916ea100833b3bb71668ef00f4f1b29e6e20d939"
+    }
+  }
+}

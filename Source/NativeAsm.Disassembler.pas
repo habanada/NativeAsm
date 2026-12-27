@@ -18,6 +18,68 @@ type
   TNativeAsmDisasmDatabase = (ddbCore, ddbSimd, ddbBmi, ddbAvx, ddbData, ddbEvex, ddbDecodeOnly, ddbOpmask);
   TNativeAsmDisasmMode = (dm32, dm64);
 
+  TNativeAsmDisasmRegisterKind = (drkNone, drkGp, drkMm, drkXmm, drkYmm, drkZmm, drkMask);
+  TNativeAsmDisasmOperandKind = (dokUnknown, dokRegister, dokMemory, dokImmediate, dokRelative);
+  TNativeAsmDisasmRounding = (drNone, drNearest, drDown, drUp, drZero);
+  TNativeAsmDisasmEncodingKind = (dekUnknown, dekLegacy, dekVex, dekEvex, dekRex2, dekApxEvex);
+
+  TNativeAsmDisasmRegister = record
+    Kind: TNativeAsmDisasmRegisterKind;
+    Index: Integer;
+    WidthBits: Integer;
+    High8: Boolean;
+  end;
+
+  TNativeAsmDisasmMemory = record
+    WidthBits: Integer;
+    AddressBits: Integer;
+    Segment: string;
+    HasBase: Boolean;
+    Base: TNativeAsmDisasmRegister;
+    HasIndex: Boolean;
+    Index: TNativeAsmDisasmRegister;
+    Scale: Integer;
+    Displacement: Int64;
+    RipRelative: Boolean;
+    Vsib: Boolean;
+    BroadcastCount: Integer;
+  end;
+
+  TNativeAsmDisasmOperand = record
+    Kind: TNativeAsmDisasmOperandKind;
+    RegisterValue: TNativeAsmDisasmRegister;
+    Memory: TNativeAsmDisasmMemory;
+    WidthBits: Integer;
+    Immediate: UInt64;
+    SignedImmediate: Int64;
+    ImmediateIsSigned: Boolean;
+    MaskID: Byte;
+    Zeroing: Boolean;
+    Rounding: TNativeAsmDisasmRounding;
+    SuppressExceptions: Boolean;
+  end;
+
+  TNativeAsmDisasmEncoding = record
+    Kind: TNativeAsmDisasmEncodingKind;
+    Has66: Boolean;
+    Has67: Boolean;
+    HasLock: Boolean;
+    HasF2: Boolean;
+    HasF3: Boolean;
+    Rex: Byte;
+    OpcodeMap: Byte;
+    W: Byte;
+    VectorBits: Integer;
+    MaskID: Byte;
+    Zeroing: Boolean;
+    BBit: Boolean;
+    HasModRM: Boolean;
+    ModRM: Byte;
+    Rex2: Byte;
+    NonDestructive: Boolean;
+    NoFlags: Boolean;
+  end;
+
   TNativeAsmDisasmInstruction = record
     Address: NativeUInt;
     Offset: Integer;
@@ -39,6 +101,9 @@ type
     Database: TNativeAsmDisasmDatabase;
     Extension: string;
     HasNativeMetadata: Boolean;
+    Encoding: TNativeAsmDisasmEncoding;
+    Operands: TArray<TNativeAsmDisasmOperand>;
+    OperandsComplete: Boolean;
   end;
 
   TNativeAsmDisassembler = class sealed
@@ -70,6 +135,7 @@ type
     Rex: Byte;
     LegacyCount: Byte;
     Legacy: array[0..7] of Byte;
+    Segment: string;
     Next: Integer;
   end;
 
@@ -122,6 +188,8 @@ type
     Disp: Int64;
     RipRelative: Boolean;
     Address32: Boolean;
+    Address16: Boolean;
+    Segment: string;
     EndPos: Integer;
   end;
 
@@ -194,6 +262,52 @@ begin
       $40..$4F: Result.Rex := B;
     else
       Exit;
+    end;
+    Inc(Result.Next);
+  end;
+end;
+
+function DecodePrefixes32(const Code: TBytes; Start: Integer): TDecodePrefix;
+var B: Byte;
+begin
+  Result := Default(TDecodePrefix);
+  Result.Next := Start;
+  while (Result.Next < Length(Code)) and (Result.Next - Start < 15) do
+  begin
+    B := Code[Result.Next];
+    case B of
+      $66, $67, $F0, $F2, $F3:
+        begin
+          if (B = $66) and Result.Has66 then Break;
+          if (B = $67) and Result.Has67 then Break;
+          if (B = $F0) and Result.HasF0 then Break;
+          if (B = $F2) and Result.HasF2 then Break;
+          if (B = $F3) and Result.HasF3 then Break;
+          if Result.LegacyCount >= Length(Result.Legacy) then Break;
+          Result.Legacy[Result.LegacyCount] := B;
+          Inc(Result.LegacyCount);
+          case B of
+            $66: Result.Has66 := True;
+            $67: Result.Has67 := True;
+            $F0: Result.HasF0 := True;
+            $F2: Result.HasF2 := True;
+            $F3: Result.HasF3 := True;
+          end;
+        end;
+      $26, $2E, $36, $3E, $64, $65:
+        begin
+          if Result.Segment <> '' then Break;
+          case B of
+            $26: Result.Segment := 'es:';
+            $2E: Result.Segment := 'cs:';
+            $36: Result.Segment := 'ss:';
+            $3E: Result.Segment := 'ds:';
+            $64: Result.Segment := 'fs:';
+            $65: Result.Segment := 'gs:';
+          end;
+        end;
+    else
+      Break;
     end;
     Inc(Result.Next);
   end;
@@ -374,6 +488,8 @@ begin
   Result := True;
 end;
 
+function Parse32RM(const Code: TBytes; Pos: Integer; Address16: Boolean; out RM: TDecodedRM; VsibIndex: Boolean = False): Boolean; forward;
+
 function ParseLegacyRM(const Code: TBytes; Pos: Integer; Rex: Byte; out RM: TDecodedRM): Boolean;
 begin
   Result := ParseRMEx(Code, Pos, (Rex and $04) <> 0, (Rex and $02) <> 0, (Rex and $01) <> 0, False, RM);
@@ -466,13 +582,29 @@ begin
   end;
 end;
 
-function TryDecodeCore(const Code: TBytes; FormIndex: Integer; const Prefix: TDecodePrefix; Map: TOpcodeMap; OpcodePos: Integer; out C: TDecodeCandidate): Boolean;
+function CoreForm32Allowed(FormIndex: Integer): Boolean;
+var D: PEncodingDescriptor; I: Integer; Spec: PDbOperandSpec;
+begin
+  D := TInstructionDb.Form(FormIndex);
+  Result := False;
+  if (D^.SourceArch <> saAny) or (D^.ExpandedWidth = 64) or (D^.RexWPolicy = rwForce) then Exit;
+  if (D^.OpcodeMap = om0F) and (D^.Opcode = $1E) and (TInstructionDb.MnemonicName(D^.MnemonicIndex) = 'endbr64') then Exit;
+  for I := 0 to D^.OperandCount - 1 do
+  begin
+    Spec := TInstructionDb.Operand(FormIndex, I);
+    if Spec^.RegClass in [rcGp64, rcVec256, rcVec512] then Exit;
+  end;
+  Result := True;
+end;
+
+function TryDecodeCore(const Code: TBytes; FormIndex: Integer; const Prefix: TDecodePrefix; Map: TOpcodeMap; OpcodePos: Integer; out C: TDecodeCandidate; Mode32: Boolean = False): Boolean;
 var D: PEncodingDescriptor; Op: Byte; Pos, FixBytes: Integer; ForceW: Boolean;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
   D := TInstructionDb.Form(FormIndex);
   if D^.OpcodeMap <> Map then Exit;
+  if Mode32 and not CoreForm32Allowed(FormIndex) then Exit;
   if Prefix.HasF0 and ((D^.AllowedOptionsMask and (DB_AO_LOCK or DB_AO_ILOCK)) = 0) then Exit;
   if Prefix.HasF2 then
   begin
@@ -489,7 +621,11 @@ begin
   begin
     if not ((D^.NativeCanonicalization = ncNativeMultiByteNop) and (D^.OpcodeMap = omPrimary) and (D^.Opcode = $90) and Prefix.Has66 and not D^.Raw66) then Exit;
   end;
-  if Prefix.Has67 <> FormNeeds67(D^) then Exit;
+  if Mode32 then
+  begin
+    if FormNeeds67(D^) and not Prefix.Has67 then Exit;
+  end
+  else if Prefix.Has67 <> FormNeeds67(D^) then Exit;
   ForceW := (D^.RexWPolicy = rwForce) or ((D^.RexWPolicy = rwByResolvedGpWidth) and (D^.ExpandedWidth = 64));
   if ((Prefix.Rex and $08) <> 0) <> ForceW then Exit;
   Op := Code[OpcodePos];
@@ -502,14 +638,21 @@ begin
     if (D^.ModRMKind = mkFixedRegField) and (((Code[Pos] shr 3) and 7) <> D^.FixedRegValue) then Exit;
     if (D^.ModRMKind = mkIgnoredRegCanonicalZero) and (((Code[Pos] shr 3) and 7) <> 0) then Exit;
     if (D^.ModRMKind = mkFixedByte) and (Code[Pos] <> D^.FixedModRMByte) then Exit;
-    if not ParseLegacyRM(Code, Pos, Prefix.Rex, C.RM) then Exit;
+    if Mode32 and (D^.NativeCanonicalization = ncNativeMultiByteNop) and (D^.ModRMKind = mkFromOperands) and (((Code[Pos] shr 3) and 7) <> 0) then Exit;
+    if Mode32 then
+    begin
+      if not Parse32RM(Code, Pos, Prefix.Has67, C.RM) then Exit;
+      C.RM.Segment := Prefix.Segment;
+      if (Prefix.Segment <> '') and C.RM.IsRegister then Exit;
+    end
+    else if not ParseLegacyRM(Code, Pos, Prefix.Rex, C.RM) then Exit;
     if Prefix.HasF0 and C.RM.IsRegister then Exit;
     if not CoreOperandShapeMatches(FormIndex, D^, C.RM, Prefix.Rex) then Exit;
     Pos := C.RM.EndPos;
   end
   else
   begin
-    if Prefix.HasF0 then Exit;
+    if Prefix.HasF0 or (Mode32 and (Prefix.Segment <> '')) then Exit;
     if not CoreOperandShapeMatches(FormIndex, D^, C.RM, Prefix.Rex) then Exit;
   end;
   C.ImmPos := Pos;
@@ -559,7 +702,7 @@ begin
   for I := 0 to Prefix.LegacyCount - 1 do if Prefix.Legacy[I] = B then Inc(Result);
 end;
 
-function SimdPrefixMatches(const D: TSimdEncodingDescriptor; const Prefix: TDecodePrefix): Boolean;
+function SimdPrefixMatches(const D: TSimdEncodingDescriptor; const Prefix: TDecodePrefix; Mode32: Boolean = False): Boolean;
 var E66, EF2, EF3, Count: Integer;
 begin
   E66 := 0;
@@ -576,7 +719,7 @@ begin
     Inc(Count);
     if D.Prefix2 = $66 then Inc(E66) else if D.Prefix2 = $F2 then Inc(EF2) else if D.Prefix2 = $F3 then Inc(EF3) else Exit(False);
   end;
-  Result := (Prefix.LegacyCount = Count) and not Prefix.HasF0 and not Prefix.Has67 and (PrefixByteCount(Prefix, $66) = E66) and (PrefixByteCount(Prefix, $F2) = EF2) and (PrefixByteCount(Prefix, $F3) = EF3);
+  Result := (Integer(Prefix.LegacyCount) - Ord(Mode32 and Prefix.Has67) = Count) and not Prefix.HasF0 and (Mode32 or not Prefix.Has67) and (PrefixByteCount(Prefix, $66) = E66) and (PrefixByteCount(Prefix, $F2) = EF2) and (PrefixByteCount(Prefix, $F3) = EF3);
 end;
 
 function SimdMapMatches(Map: TOpcodeMap; SimdMap: TSimdOpcodeMap): Boolean;
@@ -632,13 +775,16 @@ begin
   end;
 end;
 
-function TryDecodeSimd(const Code: TBytes; FormIndex: Integer; const Prefix: TDecodePrefix; Map: TOpcodeMap; OpcodePos: Integer; out C: TDecodeCandidate): Boolean;
+function TryDecodeSimd(const Code: TBytes; FormIndex: Integer; const Prefix: TDecodePrefix; Map: TOpcodeMap; OpcodePos: Integer; out C: TDecodeCandidate; Mode32: Boolean = False): Boolean;
 var D: PSimdEncodingDescriptor; Pos, Count0, Count1: Integer;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
   D := TSimdInstructionDb.Form(FormIndex);
-  if not SimdPrefixMatches(D^, Prefix) then Exit;
+  if not SimdPrefixMatches(D^, Prefix, Mode32) then Exit;
+  if Mode32 then
+    for Pos := 0 to D^.OperandCount - 1 do
+      if (TSimdInstructionDb.Operand(FormIndex, Pos)^.RegClass = srcGp64) or ((D^.Extension in [seBMI, seLZCNT]) and (TSimdInstructionDb.Operand(FormIndex, Pos)^.RegClass = srcGp16)) then Exit;
   if ((Prefix.Rex and $08) <> 0) <> D^.RexW then Exit;
   if not SimdMapMatches(Map, D^.OpcodeMap) then Exit;
   if Code[OpcodePos] <> D^.Opcode then Exit;
@@ -648,11 +794,21 @@ begin
     if Pos >= Length(Code) then Exit;
     if (D^.ModRMKind = smkFixedReg) and (((Code[Pos] shr 3) and 7) <> D^.FixedRegValue) then Exit;
     if (D^.ModRMKind = smkFixedByte) and (Code[Pos] <> D^.FixedModRMByte) then Exit;
-    if not ParseLegacyRM(Code, Pos, Prefix.Rex, C.RM) then Exit;
+    if Mode32 then
+    begin
+      if not Parse32RM(Code, Pos, Prefix.Has67, C.RM) then Exit;
+      C.RM.Segment := Prefix.Segment;
+      if (Prefix.Segment <> '') and C.RM.IsRegister then Exit;
+    end
+    else if not ParseLegacyRM(Code, Pos, Prefix.Rex, C.RM) then Exit;
     if not SimdOperandShapeMatches(FormIndex, D^, C.RM, Prefix.Rex) then Exit;
     Pos := C.RM.EndPos;
   end
-  else if not SimdOperandShapeMatches(FormIndex, D^, C.RM, Prefix.Rex) then Exit;
+  else
+  begin
+    if Mode32 and (Prefix.Segment <> '') then Exit;
+    if not SimdOperandShapeMatches(FormIndex, D^, C.RM, Prefix.Rex) then Exit;
+  end;
   Count0 := 0;
   Count1 := 0;
   C.ImmPos := Pos;
@@ -841,12 +997,19 @@ begin
   end;
 end;
 
-function TryDecodeAvx(const Code: TBytes; FormIndex: Integer; const Vex: TVexPrefix; out C: TDecodeCandidate): Boolean;
+function TryDecodeAvx(const Code: TBytes; FormIndex: Integer; const Vex: TVexPrefix; out C: TDecodeCandidate; Mode32: Boolean = False; Address16: Boolean = False; const Segment: string = ''): Boolean;
 var D: PAvxEncodingDescriptor; Pos, Count: Integer; Spec: PAvxDbOperandSpec; Vsib: Boolean;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
   D := TAvxInstructionDb.Form(FormIndex);
+  if Mode32 then
+  begin
+    if Vex.R or Vex.X or Vex.B then Exit;
+    if (D^.VvvvOperandIdx >= 0) and (Vex.Vvvv > 7) then Exit;
+    for Pos := 0 to D^.OperandCount - 1 do
+      if TAvxInstructionDb.Operand(FormIndex, Pos)^.RegClass = arcGp64 then Exit;
+  end;
   if Vex.Map <> AvxMapBits(D^.OpcodeMap) then Exit;
   if Vex.PP <> D^.VexPP then Exit;
   if not AvxVexWMatches(D^.VexW, Vex.W) then Exit;
@@ -858,7 +1021,13 @@ begin
   begin
     Spec := TAvxInstructionDb.Operand(FormIndex, D^.ModRmOperandIdx);
     Vsib := AvxIsVsibClass(Spec^.MemClass);
-    if not ParseRMEx(Code, Pos, Vex.R, Vex.X, Vex.B, Vsib, C.RM) then Exit;
+    if Mode32 then
+    begin
+      if not Parse32RM(Code, Pos, Address16, C.RM, Vsib) then Exit;
+      C.RM.Segment := Segment;
+      if (Segment <> '') and C.RM.IsRegister then Exit;
+    end
+    else if not ParseRMEx(Code, Pos, Vex.R, Vex.X, Vex.B, Vsib, C.RM) then Exit;
     if (D^.ModRegFixed >= 0) and (C.RM.RegField <> D^.ModRegFixed) then Exit;
     Pos := C.RM.EndPos;
   end
@@ -928,12 +1097,18 @@ begin
   end;
 end;
 
-function TryDecodeBmi(const Code: TBytes; FormIndex: Integer; const Vex: TVexPrefix; out C: TDecodeCandidate): Boolean;
+function TryDecodeBmi(const Code: TBytes; FormIndex: Integer; const Vex: TVexPrefix; out C: TDecodeCandidate; Mode32: Boolean = False; Address16: Boolean = False; const Segment: string = ''): Boolean;
 var D: PBmiEncodingDescriptor; Pos, Count: Integer;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
   D := TBmiInstructionDb.Form(FormIndex);
+  if Mode32 then
+  begin
+    if Vex.R or Vex.X or Vex.B or (Vex.W <> 0) or ((D^.VvvvOperandIdx >= 0) and (Vex.Vvvv > 7)) then Exit;
+    for Pos := 0 to D^.OperandCount - 1 do
+      if TBmiInstructionDb.Operand(FormIndex, Pos)^.RegClass = brc64 then Exit;
+  end;
   if Vex.Size <> 3 then Exit;
   if Vex.Map <> BmiMapBits(D^.OpcodeMap) then Exit;
   if Vex.PP <> D^.VexPP then Exit;
@@ -944,7 +1119,13 @@ begin
   Pos := Vex.OpcodePos + 1;
   if D^.ModRmOperandIdx >= 0 then
   begin
-    if not ParseRMEx(Code, Pos, Vex.R, Vex.X, Vex.B, False, C.RM) then Exit;
+    if Mode32 then
+    begin
+      if not Parse32RM(Code, Pos, Address16, C.RM) then Exit;
+      C.RM.Segment := Segment;
+      if (Segment <> '') and C.RM.IsRegister then Exit;
+    end
+    else if not ParseRMEx(Code, Pos, Vex.R, Vex.X, Vex.B, False, C.RM) then Exit;
     if (D^.ModRegFixed >= 0) and (C.RM.RegField <> D^.ModRegFixed) then Exit;
     Pos := C.RM.EndPos;
   end
@@ -980,13 +1161,13 @@ begin
 end;
 
 function TryDecodeOpmask(const Code: TBytes; FormIndex: Integer; const Vex: TVexPrefix; out C: TDecodeCandidate): Boolean;
-var D: POpmaskDbForm; I, Pos, Field: Integer; K: TOpmaskOperandKind; Rm: TDecodedRM;
+var D: POpmaskDbForm; I, Pos: Integer; K: TOpmaskOperandKind; Rm: TDecodedRM;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
   D := TOpmaskInstructionDb.Form(FormIndex);
-  if (Vex.Map <> Ord(D^.OpcodeMap)) or (Vex.PP <> EvexPrefixBits(D^.MandatoryPrefix)) then Exit;
-  if (Vex.L <> Ord(D^.VexL)) or (Code[Vex.OpcodePos] <> D^.Opcode) then Exit;
+  if (Vex.Map <> Byte(Ord(D^.OpcodeMap))) or (Vex.PP <> EvexPrefixBits(D^.MandatoryPrefix)) then Exit;
+  if (Vex.L <> Byte(Ord(D^.VexL))) or (Code[Vex.OpcodePos] <> D^.Opcode) then Exit;
   case D^.W of
     dbw0: if Vex.W <> 0 then Exit;
     dbw1: if Vex.W <> 1 then Exit;
@@ -1029,13 +1210,13 @@ begin
   Result := True;
 end;
 
-function EvexMatches(const Code: TBytes; FormIndex: Integer; const Prefix: TEvexPrefix; Address32: Boolean; out C: TDecodeCandidate): Boolean;
-var D: PEvexDbForm; RmPos, Pos, RegIndex: Integer; HasVvvv, Mem: Boolean; Rm: TDecodedRM;
+function EvexMatches(const Code: TBytes; FormIndex: Integer; const Prefix: TEvexPrefix; Address32: Boolean; out C: TDecodeCandidate; Mode32: Boolean = False; Address16: Boolean = False; const Segment: string = ''; Extra: PEvexDbForm = nil): Boolean;
+var D: PEvexDbForm; RmPos, Pos: Integer; HasVvvv, Mem: Boolean; Rm: TDecodedRM;
 begin
   Result := False;
   C := Default(TDecodeCandidate);
-  D := TEvexInstructionDb.Form(FormIndex);
-  if (Ord(D^.OpcodeMap) <> Prefix.Map) or (EvexPrefixBits(D^.MandatoryPrefix) <> Prefix.PP) then Exit;
+  if Extra <> nil then D := Extra else D := TEvexInstructionDb.Form(FormIndex);
+  if (Byte(Ord(D^.OpcodeMap)) <> Prefix.Map) or (EvexPrefixBits(D^.MandatoryPrefix) <> Prefix.PP) then Exit;
   case D^.W of
     dbw0: if Prefix.W <> 0 then Exit;
     dbw1: if Prefix.W <> 1 then Exit;
@@ -1079,7 +1260,14 @@ begin
     end;
   end;
   if not HasVvvv and (D^.RmKind <> ermVsib) and Prefix.V4 then Exit;
-  if not ParseRMEx(Code, RmPos, Prefix.R, Prefix.X, Prefix.B, D^.RmKind = ermVsib, Rm) then Exit;
+  if Mode32 then
+  begin
+    if Prefix.R or Prefix.R4 or Prefix.X or Prefix.B or Prefix.V4 then Exit;
+    if Address16 and (D^.RmKind = ermVsib) then Exit;
+    if not Parse32RM(Code, RmPos, Address16, Rm, D^.RmKind = ermVsib) then Exit;
+    Rm.Segment := Segment;
+  end
+  else if not ParseRMEx(Code, RmPos, Prefix.R, Prefix.X, Prefix.B, D^.RmKind = ermVsib, Rm) then Exit;
   if not Mem then Rm.RmField := Rm.RmField or (Ord(Prefix.X) shl 4)
   else
   begin
@@ -1091,7 +1279,8 @@ begin
     if (Rm.ModValue = 1) then Rm.Disp := Rm.Disp * D^.TupleScale;
   end;
   Rm.Address32 := Address32;
-  if Address32 then Rm.RipRelative := False;
+  Rm.Address16 := Mode32 and Address16;
+  if Address32 or Mode32 then Rm.RipRelative := False;
   Rm.RegField := Rm.RegField or (Ord(Prefix.R4) shl 4);
   if (D^.Layout = eolVmi) then
   begin
@@ -1126,7 +1315,18 @@ const
   R8L: array[0..15] of string = ('al','cl','dl','bl','spl','bpl','sil','dil','r8b','r9b','r10b','r11b','r12b','r13b','r14b','r15b');
   R8H: array[0..7] of string = ('al','cl','dl','bl','ah','ch','dh','bh');
 begin
-  if (Index < 0) or (Index > 15) then Exit('?');
+  if (Index < 0) or (Index > 31) then Exit('?');
+  if Index >= 16 then
+  begin
+    case Bits of
+      8: Result := 'r' + IntToStr(Index) + 'b';
+      16: Result := 'r' + IntToStr(Index) + 'w';
+      32: Result := 'r' + IntToStr(Index) + 'd';
+      64: Result := 'r' + IntToStr(Index);
+    else Result := '?';
+    end;
+    Exit;
+  end;
   case Bits of
     8: if not RexPresent and (Index >= 4) and (Index <= 7) then Result := R8H[Index] else Result := R8L[Index];
     16: Result := R16[Index];
@@ -1247,11 +1447,17 @@ var S: string;
 begin
   S := '';
   if RM.RipRelative then S := 'rip'
-  else if RM.HasBase then S := GpRegName(RM.BaseReg, 64 - Ord(RM.Address32) * 32, True);
+  else if RM.HasBase then
+  begin
+    if RM.Address16 then S := GpRegName(RM.BaseReg, 16, False)
+    else S := GpRegName(RM.BaseReg, 64 - Ord(RM.Address32) * 32, True);
+  end;
   if RM.HasIndex then
   begin
     if S <> '' then S := S + '+';
-    if IndexPrefix <> '' then S := S + IndexPrefix + IntToStr(RM.IndexReg) else S := S + GpRegName(RM.IndexReg, 64 - Ord(RM.Address32) * 32, True);
+    if IndexPrefix <> '' then S := S + IndexPrefix + IntToStr(RM.IndexReg)
+    else if RM.Address16 then S := S + GpRegName(RM.IndexReg, 16, False)
+    else S := S + GpRegName(RM.IndexReg, 64 - Ord(RM.Address32) * 32, True);
     if RM.Scale <> 1 then S := S + '*' + IntToStr(RM.Scale);
   end;
   if RM.Disp <> 0 then
@@ -1263,7 +1469,7 @@ begin
     else S := S + SignedHex(RM.Disp);
   end;
   if S = '' then S := '0';
-  Result := SizeName + '[' + S + ']';
+  Result := SizeName + RM.Segment + '[' + S + ']';
 end;
 
 function ImmediateText(const Code: TBytes; Pos, Count: Integer; Kind: TImmKind): string;
@@ -1609,10 +1815,10 @@ begin
   Result := 8 shl (Ord(Size) - 1);
 end;
 
-function FormatEvexText(const Code: TBytes; const C: TDecodeCandidate; out OperandText: string): string;
+function FormatEvexText(const Code: TBytes; const C: TDecodeCandidate; out OperandText: string; Extra: PEvexDbForm = nil; const ExtraMnemonic: string = ''): string;
 var D: PEvexDbForm; A: array[0..3] of string; N, I, DestIdx, VecBits, ElemBits: Integer; Src: string; Mem: Boolean;
 begin
-  D := TEvexInstructionDb.Form(C.FormIndex);
+  if Extra <> nil then D := Extra else D := TEvexInstructionDb.Form(C.FormIndex);
   Mem := not C.RM.IsRegister;
   if C.RM.IsRegister then
   begin
@@ -1719,7 +1925,7 @@ begin
     if I <> 0 then OperandText := OperandText + ', ';
     OperandText := OperandText + A[I];
   end;
-  Result := TEvexInstructionDb.MnemonicName(D^.MnemonicIndex);
+  if Extra <> nil then Result := ExtraMnemonic else Result := TEvexInstructionDb.MnemonicName(D^.MnemonicIndex);
   if OperandText <> '' then Result := Result + ' ' + OperandText;
 end;
 
@@ -1759,6 +1965,103 @@ begin
   Move(Code[Offset], Info.Bytes[0], Info.Size);
 end;
 
+function TryDecodeOnlyModern64(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Prefix: TDecodePrefix;
+  Vex: TVexPrefix;
+  RM: TDecodedRM;
+  Pos, Group, Bits: Integer;
+  Name, Operands, Extension: string;
+begin
+  Result := False;
+  Prefix := DecodePrefixes(Code, Offset);
+  if (Prefix.Next - Offset > 5) or Prefix.HasF0 then Exit;
+  Pos := Prefix.Next;
+  if DecodeVex(Code, Pos, Vex) and (Integer(Prefix.LegacyCount) = Ord(Prefix.Has67)) and (Prefix.Rex = 0) and (not Prefix.Has66) and (not Prefix.HasF2) and (not Prefix.HasF3) and (Vex.Size = 3) and (Vex.Map = 2) and (Vex.PP = 1) and (Vex.L = 0) and (Code[Vex.OpcodePos] in [$E0..$EF]) then
+  begin
+    if not ParseRMEx(Code, Vex.OpcodePos + 1, Vex.R, Vex.X, Vex.B, False, RM) or RM.IsRegister then Exit;
+    RM.Address32 := Prefix.Has67;
+    if RM.Address32 then RM.RipRelative := False;
+    case Code[Vex.OpcodePos] of
+      $E0: Name := 'cmpoxadd';
+      $E1: Name := 'cmpnoxadd';
+      $E2: Name := 'cmpbxadd';
+      $E3: Name := 'cmpaexadd';
+      $E4: Name := 'cmpexadd';
+      $E5: Name := 'cmpnexadd';
+      $E6: Name := 'cmpbexadd';
+      $E7: Name := 'cmpaxadd';
+      $E8: Name := 'cmpsxadd';
+      $E9: Name := 'cmpnsxadd';
+      $EA: Name := 'cmppxadd';
+      $EB: Name := 'cmpnpxadd';
+      $EC: Name := 'cmplxadd';
+      $ED: Name := 'cmpgexadd';
+      $EE: Name := 'cmplexadd';
+    else
+      Name := 'cmpgxadd';
+    end;
+    if Vex.W = 1 then Bits := 64 else Bits := 32;
+    if Bits = 64 then Operands := FormatMemoryEx(RM, 'qword ptr ', '')
+    else Operands := FormatMemoryEx(RM, 'dword ptr ', '');
+    Operands := Operands + ', ' + GpRegName(RM.RegField, Bits, True) + ', ' + GpRegName(Vex.Vvvv, Bits, True);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'CMPCCXADD', Info));
+  end;
+  if Pos + 1 >= Length(Code) then Exit;
+  Name := '';
+  Extension := '';
+  Operands := '';
+  if (Code[Pos] = $0F) and (Code[Pos + 1] = $01) and (Pos + 2 < Length(Code)) and (Prefix.LegacyCount = 1) and (Prefix.Rex = 0) and (not Prefix.Has66) and (not Prefix.Has67) then
+  begin
+    if Prefix.HasF3 and not Prefix.HasF2 then
+      case Code[Pos + 2] of
+        $EC: Name := 'uiret';
+        $ED: Name := 'testui';
+        $EE: Name := 'clui';
+        $EF: Name := 'stui';
+        $C6: Name := 'wrmsrlist';
+      end
+    else if Prefix.HasF2 and not Prefix.HasF3 and (Code[Pos + 2] = $C6) then Name := 'rdmsrlist';
+    if Name <> '' then
+    begin
+      if (Name = 'rdmsrlist') or (Name = 'wrmsrlist') then Extension := 'MSRLIST' else Extension := 'UINTR';
+      Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 3, Name, '', Extension, Info));
+    end;
+  end;
+  if (Code[Pos] = $0F) and (Code[Pos + 1] = $3A) and (Pos + 4 < Length(Code)) and (Code[Pos + 2] = $F0) and (Code[Pos + 3] = $C0) and (Prefix.LegacyCount = 1) and Prefix.HasF3 and not (Prefix.Has66 or Prefix.HasF2 or Prefix.Has67) and (Prefix.Rex = 0) then
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 5, 'hreset', '$' + IntToHex(Code[Pos + 4], 2), 'HRESET', Info));
+  if (Code[Pos] = $0F) and (Code[Pos + 1] = $C7) and (Pos + 2 < Length(Code)) and (Prefix.LegacyCount = 1) and Prefix.HasF3 and not (Prefix.Has66 or Prefix.HasF2 or Prefix.Has67) then
+  begin
+    Group := (Code[Pos + 2] shr 3) and 7;
+    if (Group = 6) and ParseLegacyRM(Code, Pos + 2, Prefix.Rex, RM) and RM.IsRegister then
+      Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, 'senduipi', GpRegName(RM.RmField, 64, True), 'UINTR', Info));
+  end;
+  if (Code[Pos] = $0F) and (Code[Pos + 1] = $00) and (Pos + 2 < Length(Code)) and Prefix.HasF2 and not (Prefix.Has66 or Prefix.HasF3) and (Prefix.LegacyCount - Ord(Prefix.Has67) = 1) and ((Code[Pos + 2] shr 3) and 7 = 6) then
+  begin
+    if not ParseLegacyRM(Code, Pos + 2, Prefix.Rex, RM) then Exit;
+    RM.Address32 := Prefix.Has67;
+    if RM.Address32 then RM.RipRelative := False;
+    if RM.IsRegister then Operands := GpRegName(RM.RmField, 32, True)
+    else Operands := FormatMemoryEx(RM, 'word ptr ', '');
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, 'lkgs', Operands, 'LKGS', Info));
+  end;
+  if (Code[Pos] = $0F) and (Code[Pos + 1] = $38) and (Pos + 3 < Length(Code)) and (Code[Pos + 2] = $FC) and not ((Prefix.Has66 and Prefix.HasF2) or (Prefix.Has66 and Prefix.HasF3) or (Prefix.HasF2 and Prefix.HasF3)) and (Prefix.LegacyCount - Ord(Prefix.Has67) = Ord(Prefix.Has66) + Ord(Prefix.HasF2) + Ord(Prefix.HasF3)) then
+  begin
+    if not ParseLegacyRM(Code, Pos + 3, Prefix.Rex, RM) or RM.IsRegister then Exit;
+    RM.Address32 := Prefix.Has67;
+    if RM.Address32 then RM.RipRelative := False;
+    if Prefix.Has66 then Name := 'aand'
+    else if Prefix.HasF2 then Name := 'aor'
+    else if Prefix.HasF3 then Name := 'axor'
+    else Name := 'aadd';
+    if (Prefix.Rex and $08) <> 0 then Bits := 64 else Bits := 32;
+    if Bits = 64 then Operands := FormatMemoryEx(RM, 'qword ptr ', '')
+    else Operands := FormatMemoryEx(RM, 'dword ptr ', '');
+    Operands := Operands + ', ' + GpRegName(RM.RegField, Bits, True);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'RAO-INT', Info));
+  end;
+end;
+
 function TryDecodeOnlyExtended(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var
   Prefix: TDecodePrefix;
@@ -1782,7 +2085,6 @@ begin
   HasImm := False;
   Reversed := False;
   ImmBytes := 0;
-  Width := 32;
   if not MapOpcodeAt(Code, Prefix.Next, Map, OpPos) then Exit;
   Op := Code[OpPos];
   Pos := OpPos + 1;
@@ -2014,7 +2316,7 @@ end;
 
 
 function TryDecodeOnlyVex(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
-var Prefix: TDecodePrefix; Vex: TVexPrefix; RM: TDecodedRM; Pos, ImmBytes: Integer; Op: Byte; Name, Ext, Dest, Src, OperandText, VecName, MemName: string; Amx, NeedRM, NeedMem, NeedReg, HasImm, Nds: Boolean;
+var Prefix: TDecodePrefix; Vex: TVexPrefix; RM: TDecodedRM; Pos, ImmBytes: Integer; Op: Byte; Name, Ext, Dest, Src, OperandText, VecName, MemName: string; Amx, HasImm, Nds: Boolean;
 begin
   Result := False;
   Prefix := DecodePrefixes(Code, Offset);
@@ -2025,9 +2327,6 @@ begin
   Inc(Pos);
   Name := '';
   Ext := '';
-  NeedRM := True;
-  NeedMem := False;
-  NeedReg := False;
   HasImm := False;
   Nds := True;
   Amx := False;
@@ -2192,13 +2491,14 @@ var
 begin
   Result := False;
   Prefix := DecodePrefixes(Code, Offset);
-  if Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or Prefix.Has66 or (Prefix.LegacyCount > 1) or (Prefix.Next - Offset > 4) then Exit;
+  if Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.LegacyCount > 1 + Ord(Prefix.Has66)) or (Prefix.Next - Offset > 4) then Exit;
   Pos := Prefix.Next;
   if (Pos + 1 >= Length(Code)) or (Code[Pos] < $D8) or (Code[Pos] > $DF) then Exit;
   Op := Code[Pos];
   B := Code[Pos + 1];
   Group := (B shr 3) and 7;
   if not ParseLegacyRM(Code, Pos + 1, Prefix.Rex, RM) then Exit;
+  if Prefix.Has66 and (RM.IsRegister or not (((Op = $D9) and (Group in [4, 6])) or ((Op = $DD) and (Group in [4, 6])))) then Exit;
   RM.Address32 := Prefix.Has67;
   if RM.Address32 then RM.RipRelative := False;
   Name := '';
@@ -2215,9 +2515,9 @@ begin
             0: begin Name := 'fld'; MemSize := 'dword ptr '; end;
             2: begin Name := 'fst'; MemSize := 'dword ptr '; end;
             3: begin Name := 'fstp'; MemSize := 'dword ptr '; end;
-            4: begin Name := 'fldenv'; MemSize := 'byte ptr '; end;
+            4: begin Name := 'fldenv'; if Prefix.Has66 then MemSize := 'm14byte ptr ' else MemSize := 'm28byte ptr '; end;
             5: begin Name := 'fldcw'; MemSize := 'word ptr '; end;
-            6: begin Name := 'fnstenv'; MemSize := 'byte ptr '; end;
+            6: begin Name := 'fnstenv'; if Prefix.Has66 then MemSize := 'm14byte ptr ' else MemSize := 'm28byte ptr '; end;
             7: begin Name := 'fnstcw'; MemSize := 'word ptr '; end;
           end;
         end;
@@ -2241,8 +2541,8 @@ begin
             1: begin Name := 'fisttp'; MemSize := 'qword ptr '; end;
             2: begin Name := 'fst'; MemSize := 'qword ptr '; end;
             3: begin Name := 'fstp'; MemSize := 'qword ptr '; end;
-            4: begin Name := 'frstor'; MemSize := 'byte ptr '; end;
-            6: begin Name := 'fnsave'; MemSize := 'byte ptr '; end;
+            4: begin Name := 'frstor'; if Prefix.Has66 then MemSize := 'm94byte ptr ' else MemSize := 'm108byte ptr '; end;
+            6: begin Name := 'fnsave'; if Prefix.Has66 then MemSize := 'm94byte ptr ' else MemSize := 'm108byte ptr '; end;
             7: begin Name := 'fnstsw'; MemSize := 'word ptr '; end;
           end;
         end;
@@ -2447,6 +2747,76 @@ begin
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'CET-SS', Info);
 end;
 
+function ThreeDNowName(Selector: Byte): string;
+begin
+  case Selector of
+    $0C: Result := 'pi2fw';
+    $0D: Result := 'pi2fd';
+    $1C: Result := 'pf2iw';
+    $1D: Result := 'pf2id';
+    $8A: Result := 'pfnacc';
+    $8E: Result := 'pfpnacc';
+    $90: Result := 'pfcmpge';
+    $94: Result := 'pfmin';
+    $96: Result := 'pfrcp';
+    $97: Result := 'pfrsqrt';
+    $9A: Result := 'pfsub';
+    $9E: Result := 'pfadd';
+    $A0: Result := 'pfcmpgt';
+    $A4: Result := 'pfmax';
+    $A6: Result := 'pfrcpit1';
+    $A7: Result := 'pfrsqit1';
+    $AA: Result := 'pfsubr';
+    $AE: Result := 'pfacc';
+    $B0: Result := 'pfcmpeq';
+    $B4: Result := 'pfmul';
+    $B6: Result := 'pfrcpit2';
+    $B7: Result := 'pmulhrw';
+    $BB: Result := 'pswapd';
+    $BF: Result := 'pavgusb';
+  else
+    Result := '';
+  end;
+end;
+
+function TryDecodeOnlyRTM64(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Count: Integer;
+  Operand66: Boolean;
+  Delta: Int64;
+  Target: NativeUInt;
+  Name, OperandText: string;
+begin
+  Result := False;
+  Pos := Offset;
+  Operand66 := False;
+  if (Pos < Length(Code)) and (Code[Pos] = $66) then
+  begin
+    Operand66 := True;
+    Inc(Pos);
+  end;
+  if Pos + 1 >= Length(Code) then Exit;
+  if (Code[Pos] = $C6) and (Code[Pos + 1] = $F8) and not Operand66 then
+  begin
+    if Pos + 2 >= Length(Code) then Exit;
+    Name := 'xabort';
+    OperandText := '$' + IntToHex(Code[Pos + 2], 2);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 3, Name, OperandText, 'RTM', Info));
+  end;
+  if (Code[Pos] <> $C7) or (Code[Pos + 1] <> $F8) then Exit;
+  if Operand66 then Count := 2 else Count := 4;
+  if not ReadSigned(Code, Pos + 2, Count, Delta) then Exit;
+  Pos := Pos + 2 + Count;
+  Target := NativeUInt(Int64(BaseAddress) + Pos + Delta);
+  OperandText := '$' + IntToHex(UInt64(Target), 16);
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, 'xbegin', OperandText, 'RTM', Info);
+  if Result then
+  begin
+    Info.HasTarget := True;
+    Info.TargetAddress := Target;
+  end;
+end;
+
 function TryDecodeOnlyAMD(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 var
   Prefix: TDecodePrefix;
@@ -2472,9 +2842,9 @@ begin
       if not ParseLegacyRM(Code, Pos + 2, 0, RM) or RM.IsRegister then Exit;
       RM.Address32 := Prefix.Has67;
       if RM.Address32 then RM.RipRelative := False;
-      if (RM.RegField = 0) or (RM.RegField = 1) then
+      if RM.RegField in [0, 1, 2] then
       begin
-        if RM.RegField = 0 then Name := 'prefetch' else Name := 'prefetchw';
+        if RM.RegField = 0 then Name := 'prefetch' else if RM.RegField = 1 then Name := 'prefetchw' else Name := 'prefetchwt1';
         Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, FormatMemoryEx(RM, 'byte ptr ', ''), '3DNow', Info));
       end;
     end;
@@ -2486,33 +2856,8 @@ begin
     RM.Address32 := Prefix.Has67;
     if RM.Address32 then RM.RipRelative := False;
     if (RM.RegField > 7) or (RM.IsRegister and (RM.RmField > 7)) or (RM.EndPos >= Length(Code)) then Exit;
-    case Code[RM.EndPos] of
-        $0C: Name := 'pi2fw';
-        $0D: Name := 'pi2fd';
-        $1C: Name := 'pf2iw';
-        $1D: Name := 'pf2id';
-        $8A: Name := 'pfnacc';
-        $8E: Name := 'pfpnacc';
-        $90: Name := 'pfcmpge';
-        $94: Name := 'pfmin';
-        $96: Name := 'pfrcp';
-        $97: Name := 'pfrsqrt';
-        $9A: Name := 'pfsub';
-        $9E: Name := 'pfadd';
-        $A0: Name := 'pfcmpgt';
-        $A4: Name := 'pfmax';
-        $A6: Name := 'pfrcpit1';
-        $A7: Name := 'pfrsqit1';
-        $AA: Name := 'pfsubr';
-        $AE: Name := 'pfacc';
-        $B0: Name := 'pfcmpeq';
-        $B4: Name := 'pfmul';
-        $B6: Name := 'pfrcpit2';
-        $B7: Name := 'pmulhrw';
-        $BB: Name := 'pswapd';
-        $BF: Name := 'pavgusb';
-    else Exit;
-    end;
+    Name := ThreeDNowName(Code[RM.EndPos]);
+    if Name = '' then Exit;
     Dst := 'mm' + IntToStr(RM.RegField);
     if RM.IsRegister then Src := 'mm' + IntToStr(RM.RmField)
     else Src := FormatMemoryEx(RM, 'qword ptr ', '');
@@ -2951,7 +3296,7 @@ var
   Prefix: TDecodePrefix;
   Evex: TEvexPrefix;
   RM: TDecodedRM;
-  Name, Kind, Vec, Dst, Src, SourceName, OperandText, MemSize: string;
+  Name, Vec, Dst, Src, SourceName, OperandText, MemSize: string;
   Bits, Scale, ImmPos, RoundKind: Integer;
   Scalar, Unary, HasImm, Narrow, Wide: Boolean;
 begin
@@ -3353,6 +3698,8 @@ begin
   if Result then Exit;
   Result := TryDecodeOnlyNeural(Code, BaseAddress, Offset, Info);
   if Result then Exit;
+  Result := TryDecodeOnlyRTM64(Code, BaseAddress, Offset, Info);
+  if Result then Exit;
   Result := TryDecodeOnlyAMD(Code, BaseAddress, Offset, Info);
   if Result then Exit;
   Result := TryDecodeOnlyCET(Code, BaseAddress, Offset, Info);
@@ -3481,6 +3828,442 @@ begin
   Info.Bytes[0] := Code[Offset];
 end;
 
+function StructuredRegister(Kind: TNativeAsmDisasmRegisterKind; Index, WidthBits: Integer): TNativeAsmDisasmOperand;
+begin
+  Result := Default(TNativeAsmDisasmOperand);
+  Result.Kind := dokRegister;
+  Result.RegisterValue.Kind := Kind;
+  Result.RegisterValue.Index := Index;
+  Result.RegisterValue.WidthBits := WidthBits;
+  Result.WidthBits := WidthBits;
+end;
+
+function StructuredImmediate(const Code: TBytes; Pos, Count: Integer; Signed: Boolean): TNativeAsmDisasmOperand;
+var U: UInt64; V: Int64;
+begin
+  Result := Default(TNativeAsmDisasmOperand);
+  if (Count <= 0) or not ReadUnsigned(Code, Pos, Count, U) then Exit;
+  Result.Kind := dokImmediate;
+  Result.WidthBits := Count * 8;
+  Result.Immediate := U;
+  Result.ImmediateIsSigned := Signed;
+  if Signed and ReadSigned(Code, Pos, Count, V) then Result.SignedImmediate := V;
+end;
+
+function StructuredMemory(const RM: TDecodedRM; WidthBits: Integer; IndexKind: TNativeAsmDisasmRegisterKind = drkGp; IndexBits: Integer = 0): TNativeAsmDisasmOperand;
+var Bits: Integer;
+begin
+  Result := Default(TNativeAsmDisasmOperand);
+  Result.Kind := dokMemory;
+  Result.WidthBits := WidthBits;
+  Result.Memory.WidthBits := WidthBits;
+  if RM.Address16 then Bits := 16 else if RM.Address32 then Bits := 32 else Bits := 64;
+  Result.Memory.AddressBits := Bits;
+  Result.Memory.Segment := RM.Segment;
+  Result.Memory.RipRelative := RM.RipRelative;
+  Result.Memory.HasBase := RM.HasBase;
+  if RM.HasBase then
+  begin
+    Result.Memory.Base.Kind := drkGp;
+    Result.Memory.Base.Index := RM.BaseReg;
+    Result.Memory.Base.WidthBits := Bits;
+  end;
+  Result.Memory.HasIndex := RM.HasIndex;
+  if RM.HasIndex then
+  begin
+    Result.Memory.Index.Kind := IndexKind;
+    Result.Memory.Index.Index := RM.IndexReg;
+    if IndexBits = 0 then Result.Memory.Index.WidthBits := Bits else Result.Memory.Index.WidthBits := IndexBits;
+    Result.Memory.Vsib := IndexKind <> drkGp;
+  end;
+  Result.Memory.Scale := RM.Scale;
+  Result.Memory.Displacement := RM.Disp;
+end;
+
+function StructuredVectorKind(Bits: Integer): TNativeAsmDisasmRegisterKind;
+begin
+  case Bits of
+    128: Result := drkXmm;
+    256: Result := drkYmm;
+    512: Result := drkZmm;
+  else
+    Result := drkNone;
+  end;
+end;
+
+function StructuredEvexOperand(const Code: TBytes; const C: TDecodeCandidate; const D: TEvexDbForm): TArray<TNativeAsmDisasmOperand>;
+var Src, Dest, Vvvv: TNativeAsmDisasmOperand; Bits, MemBits, IndexBits: Integer; IndexKind: TNativeAsmDisasmRegisterKind;
+begin
+  SetLength(Result, 0);
+  Bits := EvexLengthBits(D.VectorLength);
+  MemBits := EvexMemoryBits(D.RmSize);
+  Dest := StructuredRegister(StructuredVectorKind(EvexLengthBits(D.RegisterLength)), C.RM.RegField, EvexLengthBits(D.RegisterLength));
+  Vvvv := StructuredRegister(StructuredVectorKind(Bits), C.Evex.Vvvv, Bits);
+  if C.RM.IsRegister then
+  begin
+    if D.Layout = eolM2v then Src := StructuredRegister(drkMask, C.RM.RmField, 64)
+    else Src := StructuredRegister(StructuredVectorKind(EvexLengthBits(D.RmRegisterLength)), C.RM.RmField, EvexLengthBits(D.RmRegisterLength));
+  end
+  else
+  begin
+    IndexKind := drkGp;
+    IndexBits := 0;
+    if D.RmKind = ermVsib then
+    begin
+      IndexBits := EvexLengthBits(D.VsibIndexLength);
+      IndexKind := StructuredVectorKind(IndexBits);
+    end;
+    Src := StructuredMemory(C.RM, MemBits, IndexKind, IndexBits);
+    if D.RmKind = ermBroadcast then
+      if (MemBits > 0) and (Bits >= MemBits) then Src.Memory.BroadcastCount := Bits div MemBits;
+  end;
+  case D.Layout of
+    eolRvm, eolRvmi: Result := TArray<TNativeAsmDisasmOperand>.Create(Dest, Vvvv, Src);
+    eolKvm, eolKvmi: Result := TArray<TNativeAsmDisasmOperand>.Create(StructuredRegister(drkMask, C.RM.RegField, 64), Vvvv, Src);
+    eolRmi, eolRm, eolGather: Result := TArray<TNativeAsmDisasmOperand>.Create(Dest, Src);
+    eolVmi: Result := TArray<TNativeAsmDisasmOperand>.Create(StructuredRegister(StructuredVectorKind(EvexLengthBits(D.RegisterLength)), C.Evex.Vvvv, EvexLengthBits(D.RegisterLength)), Src);
+    eolKrm: Result := TArray<TNativeAsmDisasmOperand>.Create(StructuredRegister(drkMask, C.RM.RegField, 64), Src);
+    eolM2v: Result := TArray<TNativeAsmDisasmOperand>.Create(Dest, Src);
+    eolMr, eolRr, eolMri, eolScatter: Result := TArray<TNativeAsmDisasmOperand>.Create(Src, Dest);
+  end;
+  if Length(Result) > 0 then
+  begin
+    Result[0].MaskID := C.Evex.MaskID;
+    Result[0].Zeroing := C.Evex.Zeroing;
+  end;
+  if C.Evex.BBit and C.RM.IsRegister and (Length(Result) > 0) then
+  begin
+    if D.SupportsEmbeddedRounding then
+    begin
+      Result[High(Result)].SuppressExceptions := True;
+      case C.Evex.LL of
+        0: Result[High(Result)].Rounding := drNearest;
+        1: Result[High(Result)].Rounding := drDown;
+        2: Result[High(Result)].Rounding := drUp;
+        3: Result[High(Result)].Rounding := drZero;
+      end;
+    end
+    else if D.SupportsSae then Result[High(Result)].SuppressExceptions := True;
+  end;
+  if D.Layout in [eolRmi, eolRvmi, eolVmi, eolKvmi, eolMri] then
+  begin
+    SetLength(Result, Length(Result) + 1);
+    Result[High(Result)] := StructuredImmediate(Code, C.ImmPos, 1, False);
+  end;
+end;
+
+procedure FillStructuredEncoding(const Code: TBytes; const C: TDecodeCandidate; out E: TNativeAsmDisasmEncoding);
+begin
+  E := Default(TNativeAsmDisasmEncoding);
+  E.Has66 := C.Prefix.Has66;
+  E.Has67 := C.Prefix.Has67;
+  E.HasLock := C.Prefix.HasF0;
+  E.HasF2 := C.Prefix.HasF2;
+  E.HasF3 := C.Prefix.HasF3;
+  E.Rex := C.Prefix.Rex;
+  case C.Database of
+    ddbEvex:
+      begin
+        E.Kind := dekEvex;
+        E.OpcodeMap := C.Evex.Map;
+        E.W := C.Evex.W;
+        E.VectorBits := 0;
+        E.MaskID := C.Evex.MaskID;
+        E.Zeroing := C.Evex.Zeroing;
+        E.BBit := C.Evex.BBit;
+      end;
+    ddbAvx, ddbBmi, ddbOpmask:
+      begin
+        E.Kind := dekVex;
+        E.OpcodeMap := C.Vex.Map;
+        E.W := C.Vex.W;
+        E.VectorBits := 128 shl C.Vex.L;
+      end;
+    ddbCore, ddbSimd: E.Kind := dekLegacy;
+  end;
+  E.HasModRM := C.RM.Present;
+  if E.HasModRM and (C.OpcodePos >= 0) and (C.OpcodePos < Length(Code)) then
+  begin
+    if C.Database = ddbEvex then
+    begin
+      if C.Evex.OpcodePos + 1 < Length(Code) then E.ModRM := Code[C.Evex.OpcodePos + 1];
+    end
+    else if C.Database in [ddbAvx, ddbBmi, ddbOpmask] then
+    begin
+      if C.Vex.OpcodePos + 1 < Length(Code) then E.ModRM := Code[C.Vex.OpcodePos + 1];
+    end
+    else if C.OpcodePos + 1 < Length(Code) then E.ModRM := Code[C.OpcodePos + 1];
+  end;
+end;
+
+function StructuredCoreRegister(Index: Integer; RegClass: TDbRegClass; Rex: Byte = 0): TNativeAsmDisasmOperand;
+begin
+  case RegClass of
+    rcGp8Any, rcGp8Lo, rcGp8Hi: Result := StructuredRegister(drkGp, Index, 8);
+    rcGp16: Result := StructuredRegister(drkGp, Index, 16);
+    rcGp32: Result := StructuredRegister(drkGp, Index, 32);
+    rcGp64: Result := StructuredRegister(drkGp, Index, 64);
+    rcVec128: Result := StructuredRegister(drkXmm, Index, 128);
+    rcVec256: Result := StructuredRegister(drkYmm, Index, 256);
+    rcVec512: Result := StructuredRegister(drkZmm, Index, 512);
+  else
+    Result := Default(TNativeAsmDisasmOperand);
+  end;
+  if Result.Kind = dokRegister then Result.RegisterValue.High8 := (RegClass = rcGp8Hi) or ((RegClass = rcGp8Any) and (Rex = 0) and (Index >= 4) and (Index <= 7));
+end;
+
+function StructuredCoreMemory(const RM: TDecodedRM; MemClass: TDbMemClass): TNativeAsmDisasmOperand;
+var Bits: Integer;
+begin
+  case MemClass of
+    mc8: Bits := 8;
+    mc16: Bits := 16;
+    mc32: Bits := 32;
+    mc64: Bits := 64;
+    mc128: Bits := 128;
+    mc256: Bits := 256;
+    mc512: Bits := 512;
+  else
+    Bits := 0;
+  end;
+  Result := StructuredMemory(RM, Bits);
+end;
+
+function StructuredSimdRegister(Index: Integer; RegClass: TSimdDbRegClass; Rex: Byte = 0): TNativeAsmDisasmOperand;
+begin
+  case RegClass of
+    srcXmm: Result := StructuredRegister(drkXmm, Index, 128);
+    srcMm: Result := StructuredRegister(drkMm, Index, 64);
+    srcGp8: Result := StructuredRegister(drkGp, Index, 8);
+    srcGp16: Result := StructuredRegister(drkGp, Index, 16);
+    srcGp32: Result := StructuredRegister(drkGp, Index, 32);
+    srcGp64: Result := StructuredRegister(drkGp, Index, 64);
+  else
+    Result := Default(TNativeAsmDisasmOperand);
+  end;
+  if Result.Kind = dokRegister then Result.RegisterValue.High8 := (RegClass = srcGp8) and (Rex = 0) and (Index >= 4) and (Index <= 7);
+end;
+
+function StructuredSimdMemory(const RM: TDecodedRM; MemClass: TSimdDbMemClass): TNativeAsmDisasmOperand;
+var Bits: Integer;
+begin
+  case MemClass of
+    smc8: Bits := 8;
+    smc16: Bits := 16;
+    smc32: Bits := 32;
+    smc64: Bits := 64;
+    smc128: Bits := 128;
+  else
+    Bits := 0;
+  end;
+  Result := StructuredMemory(RM, Bits);
+end;
+
+function StructuredAvxRegister(Index: Integer; RegClass: TAvxDbRegClass): TNativeAsmDisasmOperand;
+begin
+  case RegClass of
+    arcXmm: Result := StructuredRegister(drkXmm, Index, 128);
+    arcYmm: Result := StructuredRegister(drkYmm, Index, 256);
+    arcGp32: Result := StructuredRegister(drkGp, Index, 32);
+    arcGp64: Result := StructuredRegister(drkGp, Index, 64);
+  else
+    Result := Default(TNativeAsmDisasmOperand);
+  end;
+end;
+
+function StructuredAvxMemory(const RM: TDecodedRM; MemClass: TAvxDbMemClass): TNativeAsmDisasmOperand;
+var Bits, IndexBits: Integer; IndexKind: TNativeAsmDisasmRegisterKind;
+begin
+  IndexBits := 0;
+  IndexKind := drkGp;
+  case MemClass of
+    amc8: Bits := 8;
+    amc16: Bits := 16;
+    amc32: Bits := 32;
+    amc64: Bits := 64;
+    amc128: Bits := 128;
+    amc256: Bits := 256;
+    amcVm32x: begin Bits := 32; IndexBits := 128; IndexKind := drkXmm; end;
+    amcVm64x: begin Bits := 64; IndexBits := 128; IndexKind := drkXmm; end;
+    amcVm32y: begin Bits := 32; IndexBits := 256; IndexKind := drkYmm; end;
+    amcVm64y: begin Bits := 64; IndexBits := 256; IndexKind := drkYmm; end;
+  else
+    Bits := 0;
+  end;
+  Result := StructuredMemory(RM, Bits, IndexKind, IndexBits);
+end;
+
+function StructuredBmiRegister(Index: Integer; RegClass: TBmiDbRegClass): TNativeAsmDisasmOperand;
+begin
+  case RegClass of
+    brc32: Result := StructuredRegister(drkGp, Index, 32);
+    brc64: Result := StructuredRegister(drkGp, Index, 64);
+  else
+    Result := Default(TNativeAsmDisasmOperand);
+  end;
+end;
+
+function StructuredOpmaskRegister(Index: Integer; Kind: TOpmaskOperandKind): TNativeAsmDisasmOperand;
+begin
+  case Kind of
+    ookMask: Result := StructuredRegister(drkMask, Index, 64);
+    ookGp32: Result := StructuredRegister(drkGp, Index, 32);
+    ookGp64: Result := StructuredRegister(drkGp, Index, 64);
+  else
+    Result := Default(TNativeAsmDisasmOperand);
+  end;
+end;
+
+procedure AddStructuredOperand(var Info: TNativeAsmDisasmInstruction; const Operand: TNativeAsmDisasmOperand);
+var N: Integer;
+begin
+  if Operand.Kind = dokUnknown then Info.OperandsComplete := False;
+  N := Length(Info.Operands);
+  SetLength(Info.Operands, N + 1);
+  Info.Operands[N] := Operand;
+end;
+
+procedure FillOtherStructuredOperands(const Code: TBytes; BaseAddress: NativeUInt; const C: TDecodeCandidate; var Info: TNativeAsmDisasmInstruction);
+var DCore: PEncodingDescriptor; DSimd: PSimdEncodingDescriptor; DAvx: PAvxEncodingDescriptor; DBmi: PBmiEncodingDescriptor; DOpmask: POpmaskDbForm;
+    SCore: PDbOperandSpec; SSimd: PSimdDbOperandSpec; SAvx: PAvxDbOperandSpec; SBmi: PBmiDbOperandSpec; O: TNativeAsmDisasmOperand;
+    I, N, RegIndex: Integer; Rel: Int64; Kind: TOpmaskOperandKind;
+begin
+  Info.OperandsComplete := True;
+  case C.Database of
+    ddbCore:
+      begin
+        DCore := TInstructionDb.Form(C.FormIndex);
+        for I := 0 to DCore^.OperandCount - 1 do
+        begin
+          SCore := TInstructionDb.Operand(C.FormIndex, I);
+          if (SCore^.FixedFlags and DB_FO_IS_IMPLICIT) <> 0 then Continue;
+          O := Default(TNativeAsmDisasmOperand);
+          if (SCore^.FixedFlags and DB_FO_HAS_REG) <> 0 then
+          begin
+            O := Default(TNativeAsmDisasmOperand);
+          end
+          else if I = DCore^.ModRegOperandIdx then O := StructuredCoreRegister(C.RM.RegField, SCore^.RegClass, C.Prefix.Rex)
+          else if I = DCore^.ModRmOperandIdx then
+          begin
+            if C.RM.IsRegister then O := StructuredCoreRegister(C.RM.RmField, SCore^.RegClass, C.Prefix.Rex)
+            else O := StructuredCoreMemory(C.RM, SCore^.MemClass);
+          end
+          else if I = DCore^.OpcodeRegOperandIdx then
+          begin
+            RegIndex := (C.OpcodeByte and 7) or ((C.Prefix.Rex and 1) shl 3);
+            O := StructuredCoreRegister(RegIndex, SCore^.RegClass, C.Prefix.Rex);
+          end
+          else if I = DCore^.ImmediateOperandIdx then O := StructuredImmediate(Code, C.ImmPos, DCore^.ImmediateBytes, DCore^.ImmKind in [ikSigned8, ikSigned32])
+          else if I = DCore^.ImmediateOperandIdx2 then O := StructuredImmediate(Code, C.ImmPos2, DCore^.ImmediateBytes2, DCore^.ImmKind2 in [ikSigned8, ikSigned32])
+          else if I = DCore^.FixupOperandIdx then
+          begin
+            if DCore^.FixupKind = dfkRelative8 then N := 1 else if DCore^.FixupKind = dfkRelative32 then N := 4 else N := 0;
+            O := StructuredImmediate(Code, C.ImmPos, N, True);
+            if (O.Kind = dokImmediate) and ReadSigned(Code, C.ImmPos, N, Rel) then
+            begin
+              O.Kind := dokRelative;
+              O.Immediate := UInt64(RelativeAddress(BaseAddress, C.EndPos, Rel));
+            end;
+          end
+          else if (SCore^.FixedFlags and DB_FO_HAS_IMMEDIATE) <> 0 then
+          begin
+            O.Kind := dokImmediate;
+            O.Immediate := UInt64(SCore^.FixedImm);
+            O.SignedImmediate := SCore^.FixedImm;
+            O.ImmediateIsSigned := SCore^.FixedImm < 0;
+          end;
+          AddStructuredOperand(Info, O);
+        end;
+      end;
+    ddbSimd:
+      begin
+        DSimd := TSimdInstructionDb.Form(C.FormIndex);
+        for I := 0 to DSimd^.OperandCount - 1 do
+        begin
+          SSimd := TSimdInstructionDb.Operand(C.FormIndex, I);
+          if SSimd^.Implicit then Continue;
+          O := Default(TNativeAsmDisasmOperand);
+          if SSimd^.FixedKind = sfkXmm then O := StructuredRegister(drkXmm, SSimd^.FixedID, 128)
+          else if SSimd^.FixedKind = sfkGp then O := StructuredSimdRegister(SSimd^.FixedID, SSimd^.RegClass, C.Prefix.Rex)
+          else if I = DSimd^.ModRegOperandIdx then O := StructuredSimdRegister(C.RM.RegField, SSimd^.RegClass, C.Prefix.Rex)
+          else if I = DSimd^.ModRmOperandIdx then
+          begin
+            if C.RM.IsRegister then O := StructuredSimdRegister(C.RM.RmField, SSimd^.RegClass, C.Prefix.Rex)
+            else O := StructuredSimdMemory(C.RM, SSimd^.MemClass);
+          end
+          else if I = DSimd^.Immediate0OperandIdx then O := StructuredImmediate(Code, C.ImmPos, SSimd^.ImmBytes, False)
+          else if I = DSimd^.Immediate1OperandIdx then O := StructuredImmediate(Code, C.ImmPos2, SSimd^.ImmBytes, False);
+          AddStructuredOperand(Info, O);
+        end;
+      end;
+    ddbAvx:
+      begin
+        DAvx := TAvxInstructionDb.Form(C.FormIndex);
+        for I := 0 to DAvx^.OperandCount - 1 do
+        begin
+          SAvx := TAvxInstructionDb.Operand(C.FormIndex, I);
+          O := Default(TNativeAsmDisasmOperand);
+          if I = DAvx^.ModRegOperandIdx then O := StructuredAvxRegister(C.RM.RegField, SAvx^.RegClass)
+          else if I = DAvx^.ModRmOperandIdx then
+          begin
+            if C.RM.IsRegister then O := StructuredAvxRegister(C.RM.RmField, SAvx^.RegClass)
+            else O := StructuredAvxMemory(C.RM, SAvx^.MemClass);
+          end
+          else if I = DAvx^.VvvvOperandIdx then O := StructuredAvxRegister(C.Vex.Vvvv, SAvx^.RegClass)
+          else if I = DAvx^.ImmediateOperandIdx then
+          begin
+            if (DAvx^.FormTag = aefRVMS) and (C.ImmPos >= 0) and (C.ImmPos < Length(Code)) then O := StructuredAvxRegister(Code[C.ImmPos] shr 4, SAvx^.RegClass)
+            else O := StructuredImmediate(Code, C.ImmPos, SAvx^.ImmBytes, False);
+          end;
+          AddStructuredOperand(Info, O);
+        end;
+      end;
+    ddbBmi:
+      begin
+        DBmi := TBmiInstructionDb.Form(C.FormIndex);
+        for I := 0 to DBmi^.OperandCount - 1 do
+        begin
+          SBmi := TBmiInstructionDb.Operand(C.FormIndex, I);
+          O := Default(TNativeAsmDisasmOperand);
+          if I = DBmi^.ModRegOperandIdx then O := StructuredBmiRegister(C.RM.RegField, SBmi^.RegClass)
+          else if I = DBmi^.ModRmOperandIdx then
+          begin
+            if C.RM.IsRegister then O := StructuredBmiRegister(C.RM.RmField, SBmi^.RegClass)
+            else if SBmi^.MemClass = bmc32 then O := StructuredMemory(C.RM, 32)
+            else if SBmi^.MemClass = bmc64 then O := StructuredMemory(C.RM, 64);
+          end
+          else if I = DBmi^.VvvvOperandIdx then O := StructuredBmiRegister(C.Vex.Vvvv, SBmi^.RegClass)
+          else if I = DBmi^.ImmediateOperandIdx then O := StructuredImmediate(Code, C.ImmPos, SBmi^.ImmBytes, False);
+          AddStructuredOperand(Info, O);
+        end;
+      end;
+    ddbOpmask:
+      begin
+        DOpmask := TOpmaskInstructionDb.Form(C.FormIndex);
+        for I := 0 to DOpmask^.OperandCount - 1 do
+        begin
+          Kind := DOpmask^.Operands[I];
+          O := Default(TNativeAsmDisasmOperand);
+          if I = DOpmask^.RegOperand then O := StructuredOpmaskRegister(C.RM.RegField, Kind)
+          else if I = DOpmask^.VvvvOperand then O := StructuredOpmaskRegister(C.Vex.Vvvv, Kind)
+          else if I = DOpmask^.RmOperand then
+          begin
+            if C.RM.IsRegister then O := StructuredOpmaskRegister(C.RM.RmField, Kind)
+            else
+              case Kind of
+                ookMemory8: O := StructuredMemory(C.RM, 8);
+                ookMemory16: O := StructuredMemory(C.RM, 16);
+                ookMemory32: O := StructuredMemory(C.RM, 32);
+                ookMemory64: O := StructuredMemory(C.RM, 64);
+              end;
+          end
+          else if Kind = ookImm8 then O := StructuredImmediate(Code, C.ImmPos, 1, False);
+          AddStructuredOperand(Info, O);
+        end;
+      end;
+  end;
+end;
+
 procedure FillDecodedInfo(const Code: TBytes; BaseAddress, Address: NativeUInt; Offset, Candidates: Integer; const Best: TDecodeCandidate; out Info: TNativeAsmDisasmInstruction);
 var DCore: PEncodingDescriptor; DSimd: PSimdEncodingDescriptor; DAvx: PAvxEncodingDescriptor; DBmi: PBmiEncodingDescriptor; DEvex: PEvexDbForm; DOpmask: POpmaskDbForm; N, RelBytes: Integer; Rel: Int64;
 begin
@@ -3569,13 +4352,22 @@ begin
         Info.Extension := BmiExtensionName(DBmi^.Extension);
       end;
   end;
+  FillStructuredEncoding(Code, Best, Info.Encoding);
+  if Best.Database = ddbEvex then
+  begin
+    DEvex := TEvexInstructionDb.Form(Best.FormIndex);
+    Info.Operands := StructuredEvexOperand(Code, Best, DEvex^);
+    Info.OperandsComplete := True;
+    Info.Encoding.VectorBits := EvexLengthBits(DEvex^.VectorLength);
+  end
+  else FillOtherStructuredOperands(Code, BaseAddress, Best, Info);
   N := Info.Size;
   SetLength(Info.Bytes, N);
   if N > 0 then Move(Code[Offset], Info.Bytes[0], N);
 end;
 
 
-function Parse32RM(const Code: TBytes; Pos: Integer; Address16: Boolean; out RM: TDecodedRM): Boolean;
+function Parse32RM(const Code: TBytes; Pos: Integer; Address16: Boolean; out RM: TDecodedRM; VsibIndex: Boolean): Boolean;
 const
   B16: array[0..7] of Integer = (3, 3, 5, 5, -1, -1, 5, 3);
   I16: array[0..7] of Integer = (6, 7, 6, 7, 6, 7, -1, -1);
@@ -3586,6 +4378,7 @@ var
 begin
   Result := False;
   RM := Default(TDecodedRM);
+  RM.Scale := 1;
   if Pos >= Length(Code) then Exit;
   M := Code[Pos];
   Inc(Pos);
@@ -3595,6 +4388,7 @@ begin
   R := M and 7;
   RM.RmField := R;
   RM.Address32 := not Address16;
+  RM.Address16 := Address16;
   if RM.ModValue = 3 then
   begin
     RM.IsRegister := True;
@@ -3624,7 +4418,7 @@ begin
       RM.HasSib := True;
       RM.Scale := 1 shl (S shr 6);
       B := S and 7;
-      RM.HasIndex := ((S shr 3) and 7) <> 4;
+      RM.HasIndex := (((S shr 3) and 7) <> 4) or VsibIndex;
       if RM.HasIndex then RM.IndexReg := (S shr 3) and 7;
       RM.HasBase := (RM.ModValue <> 0) or (B <> 5);
       if RM.HasBase then RM.BaseReg := B else DispSize := 4;
@@ -3648,6 +4442,7 @@ begin
     else RM.Disp := D;
     Inc(Pos, DispSize);
   end;
+  if VsibIndex and not RM.HasSib then Exit;
   RM.EndPos := Pos;
   Result := True;
 end;
@@ -3670,6 +4465,872 @@ begin
   end;
   if S = '' then S := '0';
   Result := SizeName + Segment + '[' + S + ']';
+end;
+
+function TryDecodeOnlyVmxPtwrite(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; Mode: TNativeAsmDisasmMode; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Prefix: TDecodePrefix;
+  RM: TDecodedRM;
+  Pos, Group, Width: Integer;
+  Rex: Byte;
+  Name, OperandText, Extension: string;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  if Prefix.HasF0 or Prefix.Has66 or Prefix.HasF2 then Exit;
+  Pos := Prefix.Next;
+  Rex := 0;
+  if (Mode = dm64) and (Pos < Length(Code)) and (Code[Pos] in [$40..$4F]) then
+  begin
+    Rex := Code[Pos];
+    Inc(Pos);
+  end;
+  if (Pos + 2 >= Length(Code)) or (Code[Pos] <> $0F) or ((Rex and $04) <> 0) then Exit;
+  if (Code[Pos + 1] <> $C7) and (Code[Pos + 1] <> $AE) then Exit;
+  Group := (Code[Pos + 2] shr 3) and 7;
+  if (Code[Pos + 1] = $C7) and not Prefix.HasF3 and (Group in [6, 7]) then
+  begin
+    if Group = 6 then Name := 'vmptrld' else Name := 'vmptrst';
+    Extension := 'VMX';
+    Width := 64;
+  end
+  else if (Code[Pos + 1] = $AE) and Prefix.HasF3 and (Group = 4) then
+  begin
+    Name := 'ptwrite';
+    Extension := 'PTWRITE';
+    Width := 32;
+    if (Mode = dm64) and ((Rex and $08) <> 0) then Width := 64;
+  end
+  else Exit;
+  if Mode = dm32 then
+  begin
+    if not Parse32RM(Code, Pos + 2, Prefix.Has67, RM) then Exit;
+  end
+  else
+  begin
+    if not ParseLegacyRM(Code, Pos + 2, Rex, RM) then Exit;
+    RM.Address32 := Prefix.Has67;
+    if RM.Address32 then RM.RipRelative := False;
+  end;
+  if (Extension = 'VMX') and RM.IsRegister then Exit;
+  RM.Segment := Prefix.Segment;
+  if RM.IsRegister then OperandText := GpRegName(RM.RmField, Width, Mode = dm64)
+  else if Mode = dm32 then
+  begin
+    if Prefix.Has67 then
+    begin
+      if Width = 64 then OperandText := Format32Memory(RM, True, 'qword ptr ', Prefix.Segment)
+      else OperandText := Format32Memory(RM, True, 'dword ptr ', Prefix.Segment);
+    end
+    else if Width = 64 then OperandText := FormatMemoryEx(RM, 'qword ptr ', '')
+    else OperandText := FormatMemoryEx(RM, 'dword ptr ', '');
+  end
+  else if Width = 64 then OperandText := FormatMemoryEx(RM, 'qword ptr ', '')
+  else OperandText := FormatMemoryEx(RM, 'dword ptr ', '');
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, OperandText, Extension, Info);
+  if not Result then Exit;
+  Info.Encoding.Kind := dekLegacy;
+  Info.Encoding.Has67 := Prefix.Has67;
+  Info.Encoding.HasF3 := Prefix.HasF3;
+  Info.Encoding.Rex := Rex;
+  Info.Encoding.W := Ord((Rex and $08) <> 0);
+  Info.Encoding.HasModRM := True;
+  Info.Encoding.ModRM := Code[Pos + 2];
+  SetLength(Info.Operands, 1);
+  if RM.IsRegister then Info.Operands[0] := StructuredRegister(drkGp, RM.RmField, Width)
+  else Info.Operands[0] := StructuredMemory(RM, Width);
+  Info.OperandsComplete := True;
+end;
+
+function TryDecodeOnlyKeyLocker(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; Mode: TNativeAsmDisasmMode; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Op, Group, B: Integer;
+  P67, PF3: Boolean;
+  Rex: Byte;
+  Segment, Name, Operands, Extension: string;
+  RM: TDecodedRM;
+begin
+  Result := False;
+  Pos := Offset;
+  P67 := False;
+  PF3 := False;
+  Rex := 0;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 10) do
+  begin
+    B := Code[Pos];
+    case B of
+      $F3: begin if PF3 or (Rex <> 0) then Exit; PF3 := True; end;
+      $67: begin if P67 or (Rex <> 0) then Exit; P67 := True; end;
+      $26: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'es:'; end;
+      $2E: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'cs:'; end;
+      $36: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'ss:'; end;
+      $3E: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'ds:'; end;
+      $64: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'fs:'; end;
+      $65: begin if (Segment <> '') or (Rex <> 0) then Exit; Segment := 'gs:'; end;
+      $40..$4F: if Mode = dm64 then begin if Rex <> 0 then Exit; Rex := B; end else Break;
+    else Break;
+    end;
+    Inc(Pos);
+  end;
+  if not PF3 or ((Rex and $08) <> 0) or (Pos + 3 >= Length(Code)) then Exit;
+  if (Code[Pos] <> $0F) or (Code[Pos+1] <> $38) then Exit;
+  Op := Code[Pos+2];
+  if not (Op in [$D8, $DC, $DD, $DE, $DF, $FA, $FB]) then Exit;
+  if Mode = dm32 then
+  begin
+    if not Parse32RM(Code, Pos+3, P67, RM) then Exit;
+  end
+  else
+  begin
+    if not ParseLegacyRM(Code, Pos+3, Rex, RM) then Exit;
+    RM.Address32 := P67;
+    if P67 then RM.RipRelative := False;
+  end;
+  Group := (Code[Pos+3] shr 3) and 7;
+  Name := '';
+  Operands := '';
+  Extension := 'KEYLOCKER';
+  case Op of
+    $D8:
+      begin
+        if RM.IsRegister or (Group > 3) then Exit;
+        case Group of
+          0: Name := 'aesencwide128kl';
+          1: Name := 'aesdecwide128kl';
+          2: Name := 'aesencwide256kl';
+          3: Name := 'aesdecwide256kl';
+        end;
+        Extension := 'KEYLOCKER-WIDE';
+      end;
+    $DC:
+      if RM.IsRegister then Name := 'loadiwkey' else Name := 'aesenc128kl';
+    $DD: Name := 'aesdec128kl';
+    $DE: Name := 'aesenc256kl';
+    $DF: Name := 'aesdec256kl';
+    $FA: Name := 'encodekey128';
+    $FB: Name := 'encodekey256';
+  end;
+  if (Op in [$DD, $DE, $DF]) and RM.IsRegister then Exit;
+  if (Op in [$FA, $FB]) and not RM.IsRegister then Exit;
+  if Op in [$FA, $FB] then
+    Operands := GpRegName(RM.RegField, 32, Mode = dm64) + ', ' + GpRegName(RM.RmField, 32, Mode = dm64)
+  else if (Op = $DC) and RM.IsRegister then
+    Operands := 'xmm' + IntToStr(RM.RegField) + ', xmm' + IntToStr(RM.RmField)
+  else
+  begin
+    if Mode = dm32 then Operands := Format32Memory(RM, P67, 'm384byte ptr ', Segment)
+    else Operands := 'm384byte ptr ' + Segment + FormatMemoryEx(RM, '', '');
+    if Op <> $D8 then Operands := 'xmm' + IntToStr(RM.RegField) + ', ' + Operands;
+  end;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, Extension, Info);
+end;
+
+function TryDecodeOnlyVnniInteger(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; Mode: TNativeAsmDisasmMode; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, B, Op: Integer;
+  P67: Boolean;
+  Segment, Name, Operands, Vec, SizeName, Extension, Source: string;
+  Vex: TVexPrefix;
+  RM: TDecodedRM;
+begin
+  Result := False;
+  Pos := Offset;
+  P67 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 8) do
+  begin
+    B := Code[Pos];
+    case B of
+      $67: begin if P67 then Exit; P67 := True; end;
+      $26: begin if Segment <> '' then Exit; Segment := 'es:'; end;
+      $2E: begin if Segment <> '' then Exit; Segment := 'cs:'; end;
+      $36: begin if Segment <> '' then Exit; Segment := 'ss:'; end;
+      $3E: begin if Segment <> '' then Exit; Segment := 'ds:'; end;
+      $64: begin if Segment <> '' then Exit; Segment := 'fs:'; end;
+      $65: begin if Segment <> '' then Exit; Segment := 'gs:'; end;
+    else Break;
+    end;
+    Inc(Pos);
+  end;
+  if (Pos + 4 >= Length(Code)) or (Code[Pos] <> $C4) then Exit;
+  if not DecodeVex(Code, Pos, Vex) or (Vex.Map <> 2) or (Vex.W <> 0) then Exit;
+  if Mode = dm32 then
+  begin
+    if Vex.R or Vex.X or Vex.B or ((Code[Pos+1] and $C0) <> $C0) then Exit;
+  end;
+  Op := Code[Vex.OpcodePos];
+  Name := '';
+  if Op in [$50, $51] then
+  begin
+    if Vex.PP = 0 then Name := 'vpdpbuud'
+    else if Vex.PP = 2 then Name := 'vpdpbsud'
+    else if Vex.PP = 3 then Name := 'vpdpbssd';
+    Extension := 'AVX-VNNI-INT8';
+  end
+  else if Op in [$D2, $D3] then
+  begin
+    if Vex.PP = 0 then Name := 'vpdpwuud'
+    else if Vex.PP = 1 then Name := 'vpdpwusd'
+    else if Vex.PP = 2 then Name := 'vpdpwsud';
+    Extension := 'AVX-VNNI-INT16';
+  end
+  else Exit;
+  if Name = '' then Exit;
+  if (Op = $51) or (Op = $D3) then Name := Name + 's';
+  if Mode = dm32 then
+  begin
+    if not Parse32RM(Code, Vex.OpcodePos+1, P67, RM) then Exit;
+  end
+  else
+  begin
+    if not ParseRMEx(Code, Vex.OpcodePos+1, Vex.R, Vex.X, Vex.B, False, RM) then Exit;
+    RM.Address32 := P67;
+    if P67 then RM.RipRelative := False;
+  end;
+  if Vex.L = 0 then begin Vec := 'xmm'; SizeName := 'xmmword ptr '; end
+  else begin Vec := 'ymm'; SizeName := 'ymmword ptr '; end;
+  if RM.IsRegister then Source := Vec + IntToStr(RM.RmField)
+  else if Mode = dm32 then Source := Format32Memory(RM, P67, SizeName, Segment)
+  else Source := SizeName + Segment + FormatMemoryEx(RM, '', '');
+  Operands := Vec + IntToStr(RM.RegField) + ', ' + Vec + IntToStr(Vex.Vvvv) + ', ' + Source;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, Extension, Info);
+end;
+
+function TryDecodeOnlyModernVector(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; Mode: TNativeAsmDisasmMode; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Prefix: TDecodePrefix;
+  Vex: TVexPrefix;
+  Evex: TEvexPrefix;
+  RM: TDecodedRM;
+  D: TEvexDbForm;
+  C: TDecodeCandidate;
+  Op, Bits, DestBits, SourceBits, ImmBytes, EndPos: Integer;
+  Name, Extension, Dest, Source, Operands, SizeName: string;
+  Unary, RegOnly, MemoryOnly: Boolean;
+  U: UInt64;
+  DstOperand, VvvvOperand, SrcOperand: TNativeAsmDisasmOperand;
+  function VectorName(Index, Width: Integer): string;
+  begin
+    if Width = 128 then Result := 'xmm' + IntToStr(Index)
+    else if Width = 256 then Result := 'ymm' + IntToStr(Index)
+    else Result := 'zmm' + IntToStr(Index);
+  end;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  if Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) or (Prefix.Next - Offset > 6) then Exit;
+  if DecodeVex(Code, Prefix.Next, Vex) and (Vex.Size = 3) and (Vex.Map in [2, 3]) then
+  begin
+    if (Mode = dm32) and (Vex.R or Vex.X or Vex.B or ((Code[Prefix.Next + 1] and $C0) <> $C0)) then Exit;
+    Op := Code[Vex.OpcodePos];
+    Name := '';
+    Extension := '';
+    Unary := False;
+    RegOnly := False;
+    MemoryOnly := False;
+    ImmBytes := 0;
+    Bits := 128 shl Vex.L;
+    DestBits := Bits;
+    SourceBits := Bits;
+    if (Vex.Map = 2) and (Vex.PP = 1) and (Vex.W = 1) then
+      case Op of
+        $B4: begin Name := 'vpmadd52luq'; Extension := 'AVX-IFMA'; end;
+        $B5: begin Name := 'vpmadd52huq'; Extension := 'AVX-IFMA'; end;
+      end;
+    if (Vex.Map = 2) and (Vex.W = 0) then
+    begin
+      if Op = $B0 then
+      begin
+        case Vex.PP of
+          0: Name := 'vcvtneoph2ps';
+          1: Name := 'vcvtneeph2ps';
+          2: Name := 'vcvtneebf162ps';
+          3: Name := 'vcvtneobf162ps';
+        end;
+        Unary := True;
+        MemoryOnly := True;
+        Extension := 'AVX-NE-CONVERT';
+      end
+      else if Op = $B1 then
+      begin
+        case Vex.PP of
+          1: Name := 'vbcstnesh2ps';
+          2: Name := 'vbcstnebf162ps';
+        end;
+        if Name <> '' then
+        begin
+          Unary := True;
+          MemoryOnly := True;
+          SourceBits := 16;
+          Extension := 'AVX-NE-CONVERT';
+        end;
+      end
+      else if (Op = $72) and (Vex.PP = 2) then
+      begin
+        Name := 'vcvtneps2bf16';
+        Unary := True;
+        DestBits := 128;
+        Extension := 'AVX-NE-CONVERT';
+      end
+      else if (Vex.PP = 3) and (Vex.L = 1) then
+        case Op of
+          $CC: begin Name := 'vsha512msg1'; Unary := True; RegOnly := True; SourceBits := 128; Extension := 'AVX-SHA512'; end;
+          $CD: begin Name := 'vsha512msg2'; Unary := True; RegOnly := True; Extension := 'AVX-SHA512'; end;
+          $CB: begin Name := 'vsha512rnds2'; RegOnly := True; SourceBits := 128; Extension := 'AVX-SHA512'; end;
+        end;
+      if (Op = $DA) and (Vex.L = 0) then
+        case Vex.PP of
+          0: begin Name := 'vsm3msg1'; Extension := 'AVX-SM3'; end;
+          1: begin Name := 'vsm3msg2'; Extension := 'AVX-SM3'; end;
+        end;
+      if Op = $DA then
+        case Vex.PP of
+          2: begin Name := 'vsm4key4'; Extension := 'AVX-SM4'; end;
+          3: begin Name := 'vsm4rnds4'; Extension := 'AVX-SM4'; end;
+        end;
+    end;
+    if (Vex.Map = 3) and (Vex.W = 0) and (Vex.L = 0) and (Vex.PP = 1) and (Op = $DE) then
+    begin
+      Name := 'vsm3rnds2';
+      Extension := 'AVX-SM3';
+      ImmBytes := 1;
+    end;
+    if Name = '' then Exit;
+    if Unary then
+    begin
+      if Vex.EncodedVvvv <> 15 then Exit;
+    end
+    else if (Mode = dm32) and (Vex.Vvvv > 7) then Exit;
+    if Mode = dm32 then
+    begin
+      if not Parse32RM(Code, Vex.OpcodePos + 1, Prefix.Has67, RM) then Exit;
+      RM.Segment := Prefix.Segment;
+    end
+    else
+    begin
+      if not ParseRMEx(Code, Vex.OpcodePos + 1, Vex.R, Vex.X, Vex.B, False, RM) then Exit;
+      RM.Address32 := Prefix.Has67;
+      RM.Segment := Prefix.Segment;
+      if Prefix.Has67 then RM.RipRelative := False;
+    end;
+    if (RegOnly and not RM.IsRegister) or (MemoryOnly and RM.IsRegister) then Exit;
+    if (Prefix.Segment <> '') and RM.IsRegister then Exit;
+    EndPos := RM.EndPos + ImmBytes;
+    if (EndPos > Length(Code)) or (EndPos - Offset > 15) then Exit;
+    U := 0;
+    if (ImmBytes <> 0) and not ReadUnsigned(Code, RM.EndPos, ImmBytes, U) then Exit;
+    Dest := VectorName(RM.RegField, DestBits);
+    DstOperand := StructuredRegister(StructuredVectorKind(DestBits), RM.RegField, DestBits);
+    VvvvOperand := StructuredRegister(StructuredVectorKind(Bits), Vex.Vvvv, Bits);
+    if RM.IsRegister then
+    begin
+      Source := VectorName(RM.RmField, SourceBits);
+      SrcOperand := StructuredRegister(StructuredVectorKind(SourceBits), RM.RmField, SourceBits);
+    end
+    else
+    begin
+      case SourceBits of
+        16: SizeName := 'word ptr ';
+        128: SizeName := 'xmmword ptr ';
+        256: SizeName := 'ymmword ptr ';
+      else Exit;
+      end;
+      if Mode = dm32 then Source := Format32Memory(RM, Prefix.Has67, SizeName, Prefix.Segment)
+      else Source := FormatMemoryEx(RM, SizeName, '');
+      SrcOperand := StructuredMemory(RM, SourceBits);
+    end;
+    if Unary then Operands := Dest + ', ' + Source
+    else Operands := Dest + ', ' + VectorName(Vex.Vvvv, Bits) + ', ' + Source;
+    if ImmBytes <> 0 then Operands := Operands + ', $' + IntToHex(U, 2);
+    Result := FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, Operands, Extension, Info);
+    if Result then
+    begin
+      if Unary then Info.Operands := TArray<TNativeAsmDisasmOperand>.Create(DstOperand, SrcOperand)
+      else Info.Operands := TArray<TNativeAsmDisasmOperand>.Create(DstOperand, VvvvOperand, SrcOperand);
+      if ImmBytes <> 0 then
+      begin
+        SetLength(Info.Operands, Length(Info.Operands) + 1);
+        Info.Operands[High(Info.Operands)] := StructuredImmediate(Code, RM.EndPos, ImmBytes, False);
+      end;
+      Info.OperandsComplete := True;
+      Info.Encoding.Kind := dekVex;
+      Info.Encoding.OpcodeMap := Vex.Map;
+      Info.Encoding.W := Vex.W;
+      Info.Encoding.VectorBits := Bits;
+      Info.Encoding.Has67 := Prefix.Has67;
+      Info.Encoding.HasModRM := True;
+      Info.Encoding.ModRM := Code[Vex.OpcodePos + 1];
+    end;
+    Exit;
+  end;
+  if not DecodeEvex(Code, Prefix.Next, Evex) or (Evex.Map <> 2) or not (Evex.PP in [2, 3]) or (Evex.W <> 0) or (Evex.LL > 2) or (Code[Evex.OpcodePos] <> $DA) then Exit;
+  if (Evex.MaskID <> 0) or Evex.Zeroing or Evex.BBit then Exit;
+  if (Mode = dm32) and (Evex.R or Evex.R4 or Evex.X or Evex.B or Evex.V4) then Exit;
+  if Evex.OpcodePos + 1 >= Length(Code) then Exit;
+  D := Default(TEvexDbForm);
+  D.OpcodeMap := TDbOpcodeMapEx(Evex.Map);
+  D.Opcode := $DA;
+  if Evex.PP = 2 then begin Name := 'vsm4key4'; D.MandatoryPrefix := mpF3; end
+  else begin Name := 'vsm4rnds4'; D.MandatoryPrefix := mpF2; end;
+  D.W := dbw0;
+  D.VectorLength := TDbVectorLength(Ord(dbvl128) + Evex.LL);
+  D.RegisterLength := D.VectorLength;
+  D.RmRegisterLength := D.VectorLength;
+  D.RmSize := TX86MemorySize(Ord(xms128) + Evex.LL);
+  D.TupleScale := 16 shl Evex.LL;
+  D.Layout := eolRvm;
+  if (Code[Evex.OpcodePos + 1] and $C0) = $C0 then D.RmKind := ermRegister else D.RmKind := ermMemory;
+  if not EvexMatches(Code, -1, Evex, ((Mode = dm32) and not Prefix.Has67) or ((Mode = dm64) and Prefix.Has67), C, Mode = dm32, (Mode = dm32) and Prefix.Has67, Prefix.Segment, @D) then Exit;
+  C.RM.Segment := Prefix.Segment;
+  C.Prefix := Prefix;
+  FormatEvexText(Code, C, Operands, @D, Name);
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, C.EndPos, Name, Operands, 'AVX10.2-SM4', Info);
+  if Result then
+  begin
+    FillStructuredEncoding(Code, C, Info.Encoding);
+    Info.Encoding.VectorBits := EvexLengthBits(D.VectorLength);
+    Info.Operands := StructuredEvexOperand(Code, C, D);
+    Info.OperandsComplete := True;
+  end;
+end;
+
+function TryDecodeOnlyApxRex2(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+const
+  AluNames: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', 'cmp');
+  ConditionNames: array[0..15] of string = ('o', 'no', 'b', 'ae', 'e', 'ne', 'be', 'a', 's', 'ns', 'p', 'np', 'l', 'ge', 'le', 'g');
+var
+  Prefix: TDecodePrefix;
+  RM: TDecodedRM;
+  P, Op, Payload, Bits, SourceBits, ImmBytes, EndPos, RegIndex, Group, RegHigh: Integer;
+  Name, Operands, Source, Dest: string;
+  A, B: TNativeAsmDisasmOperand;
+  U: UInt64;
+  HasModRM, RegFirst, HasImm, IsByte: Boolean;
+  function WidthName(Width: Integer): string;
+  begin
+    case Width of
+      8: Result := 'byte ptr ';
+      16: Result := 'word ptr ';
+      32: Result := 'dword ptr ';
+      64: Result := 'qword ptr ';
+    else Result := '';
+    end;
+  end;
+  function RmText(Width: Integer): string;
+  begin
+    if RM.IsRegister then Result := GpRegName(RM.RmField, Width, True)
+    else Result := FormatMemoryEx(RM, WidthName(Width), '');
+  end;
+  function RmOperand(Width: Integer): TNativeAsmDisasmOperand;
+  begin
+    if RM.IsRegister then Result := StructuredRegister(drkGp, RM.RmField, Width)
+    else Result := StructuredMemory(RM, Width);
+  end;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  if Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Next - Offset > 6) then Exit;
+  if (Prefix.Next < Offset) or (Prefix.Next + 2 >= Length(Code)) or (Code[Prefix.Next] <> $D5) then Exit;
+  Payload := Code[Prefix.Next + 1];
+  P := Prefix.Next + 2;
+  Op := Code[P];
+  Bits := 32;
+  if Prefix.Has66 then Bits := 16 else if (Payload and $08) <> 0 then Bits := 64;
+  Name := '';
+  HasModRM := True;
+  RegFirst := False;
+  HasImm := False;
+  IsByte := False;
+  ImmBytes := 0;
+  SourceBits := Bits;
+  if (Payload and $80) <> 0 then
+  begin
+    if (Op >= $40) and (Op <= $4F) then
+    begin
+      Name := 'cmov' + ConditionNames[Op and 15];
+      RegFirst := True;
+      if Bits = 8 then Exit;
+    end
+    else if (Op >= $90) and (Op <= $9F) then
+    begin
+      Name := 'set' + ConditionNames[Op and 15];
+      SourceBits := 8;
+    end
+    else
+      case Op of
+        $AF: begin Name := 'imul'; RegFirst := True; end;
+        $B6, $B7: begin Name := 'movzx'; RegFirst := True; if Op = $B6 then SourceBits := 8 else SourceBits := 16; end;
+        $BE, $BF: begin Name := 'movsx'; RegFirst := True; if Op = $BE then SourceBits := 8 else SourceBits := 16; end;
+        $A3: begin Name := 'bt'; end;
+        $AB: begin Name := 'bts'; end;
+        $B3: begin Name := 'btr'; end;
+        $BB: begin Name := 'btc'; end;
+        $B1: begin Name := 'cmpxchg'; end;
+        $C1: begin Name := 'xadd'; end;
+      end;
+    if (Name = 'movzx') or (Name = 'movsx') then
+      if Bits <= SourceBits then Exit;
+  end
+  else
+  begin
+    if (Op <= $3B) and ((Op and 7) <= 3) then
+    begin
+      Name := AluNames[Op shr 3];
+      RegFirst := (Op and 2) <> 0;
+      IsByte := (Op and 1) = 0;
+    end
+    else if (Op >= $50) and (Op <= $5F) then
+    begin
+      if ((Payload and $6E) <> 0) or ((Payload and $08) <> 0) then Exit;
+      HasModRM := False;
+      if Op < $58 then Name := 'push' else Name := 'pop';
+      if Prefix.Has66 then Bits := 16 else Bits := 64;
+    end
+    else if (Op >= $B8) and (Op <= $BF) then
+    begin
+      if (Payload and $66) <> 0 then Exit;
+      Name := 'mov';
+      HasModRM := False;
+      HasImm := True;
+      if Bits = 16 then ImmBytes := 2 else if Bits = 64 then ImmBytes := 8 else ImmBytes := 4;
+    end
+    else
+      case Op of
+        $88, $89, $8A, $8B: begin Name := 'mov'; RegFirst := (Op and 2) <> 0; IsByte := (Op and 1) = 0; end;
+        $8D: begin Name := 'lea'; RegFirst := True; end;
+        $84, $85: begin Name := 'test'; IsByte := Op = $84; end;
+        $86, $87: begin Name := 'xchg'; IsByte := Op = $86; end;
+        $63: begin if (Payload and $08) = 0 then Exit; Name := 'movsxd'; RegFirst := True; end;
+        $80, $81, $83: begin HasImm := True; if Op = $80 then IsByte := True; if Op = $81 then begin if Bits = 16 then ImmBytes := 2 else ImmBytes := 4; end else ImmBytes := 1; end;
+        $F6, $F7: begin if Op = $F6 then IsByte := True; end;
+        $FE, $FF: begin if Op = $FE then IsByte := True; end;
+      end;
+  end;
+  if not HasModRM then
+  begin
+    RegIndex := (Op and 7) or ((Payload and 1) shl 3) or (Payload and $10);
+    EndPos := P + 1 + ImmBytes;
+    if (EndPos > Length(Code)) or (EndPos - Offset > 15) then Exit;
+    Operands := GpRegName(RegIndex, Bits, True);
+    A := StructuredRegister(drkGp, RegIndex, Bits);
+    if HasImm then
+    begin
+      if not ReadUnsigned(Code, P + 1, ImmBytes, U) then Exit;
+      Operands := Operands + ', $' + IntToHex(U, 1);
+    end;
+    if not FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, Operands, 'APX-REX2', Info) then Exit;
+    SetLength(Info.Operands, 1 + Ord(HasImm));
+    Info.Operands[0] := A;
+    if HasImm then Info.Operands[1] := StructuredImmediate(Code, P + 1, ImmBytes, False);
+  end
+  else
+  begin
+    if not ParseRMEx(Code, P + 1, (Payload and $04) <> 0, (Payload and $02) <> 0, (Payload and 1) <> 0, False, RM) then Exit;
+    RegHigh := (Payload and $40) shr 2;
+    Inc(RM.RegField, RegHigh);
+    if RM.IsRegister then Inc(RM.RmField, Payload and $10)
+    else
+    begin
+      if RM.HasBase then Inc(RM.BaseReg, Payload and $10);
+      if RM.HasIndex then Inc(RM.IndexReg, (Payload and $20) shr 1)
+      else if RM.HasSib and ((Code[P + 2] and $38) = $20) and ((Payload and $20) <> 0) then
+      begin
+        RM.HasIndex := True;
+        RM.IndexReg := 20;
+      end;
+    end;
+    RM.Address32 := Prefix.Has67;
+    RM.Segment := Prefix.Segment;
+    if Prefix.Has67 then RM.RipRelative := False;
+    if (Prefix.Segment <> '') and RM.IsRegister then Exit;
+    if IsByte then Bits := 8;
+    if Name = 'movsxd' then SourceBits := 32 else if SourceBits = 32 then SourceBits := Bits;
+    if (Payload and $80) <> 0 then
+    begin
+      if (Op >= $90) and (Op <= $9F) then
+      begin
+        if RM.RegField <> 0 then Exit;
+        Operands := RmText(8);
+        A := RmOperand(8);
+        B := Default(TNativeAsmDisasmOperand);
+      end
+      else
+      begin
+        if (Name = '') or (Bits < SourceBits) then Exit;
+        Dest := GpRegName(RM.RegField, Bits, True);
+        Source := RmText(SourceBits);
+        A := StructuredRegister(drkGp, RM.RegField, Bits);
+        B := RmOperand(SourceBits);
+        if RegFirst then Operands := Dest + ', ' + Source else Operands := Source + ', ' + Dest;
+      end;
+    end
+    else
+    begin
+      Group := (Code[P + 1] shr 3) and 7;
+      if Op in [$80, $81, $83, $F6, $F7, $FE, $FF] then
+      begin
+        if (Payload and $44) <> 0 then Exit;
+        if Op in [$80, $81, $83] then Name := AluNames[Group]
+        else if Op in [$F6, $F7] then
+        begin
+          case Group of
+            0: begin Name := 'test'; HasImm := True; if IsByte then ImmBytes := 1 else if Bits = 16 then ImmBytes := 2 else ImmBytes := 4; end;
+            2: Name := 'not';
+            3: Name := 'neg';
+          end;
+        end
+        else if (Op = $FE) and (Group <= 1) then
+        begin
+          if Group = 0 then Name := 'inc' else Name := 'dec';
+        end
+        else if Op = $FF then
+          case Group of
+            0: Name := 'inc';
+            1: Name := 'dec';
+            2: begin Name := 'call'; Bits := 64; end;
+            4: begin Name := 'jmp'; Bits := 64; end;
+            6: begin Name := 'push'; Bits := 64; if Prefix.Has66 then Bits := 16; end;
+          end;
+        if Name = '' then Exit;
+        Operands := RmText(Bits);
+        A := RmOperand(Bits);
+        B := Default(TNativeAsmDisasmOperand);
+      end
+      else
+      begin
+        if Name = '' then Exit;
+        if Name = 'lea' then
+        begin
+          if RM.IsRegister then Exit;
+          Source := FormatMemoryEx(RM, '', '');
+          B := StructuredMemory(RM, 0);
+        end
+        else begin Source := RmText(SourceBits); B := RmOperand(SourceBits); end;
+        Dest := GpRegName(RM.RegField, Bits, True);
+        A := StructuredRegister(drkGp, RM.RegField, Bits);
+        if RegFirst then Operands := Dest + ', ' + Source else Operands := Source + ', ' + Dest;
+        if not RegFirst then begin A := B; B := StructuredRegister(drkGp, RM.RegField, Bits); end;
+      end;
+    end;
+    EndPos := RM.EndPos + ImmBytes;
+    if (EndPos > Length(Code)) or (EndPos - Offset > 15) then Exit;
+    if HasImm then
+    begin
+      if not ReadUnsigned(Code, RM.EndPos, ImmBytes, U) then Exit;
+      Operands := Operands + ', $' + IntToHex(U, 1);
+    end;
+    if not FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, Operands, 'APX-REX2', Info) then Exit;
+    if (Op in [$80, $81, $83, $F6, $F7, $FE, $FF]) or (((Payload and $80) <> 0) and (Op >= $90) and (Op <= $9F)) then
+    begin
+      SetLength(Info.Operands, 1 + Ord(HasImm));
+      Info.Operands[0] := A;
+      if HasImm then Info.Operands[1] := StructuredImmediate(Code, RM.EndPos, ImmBytes, Op = $83);
+    end
+    else
+    begin
+      SetLength(Info.Operands, 2);
+      Info.Operands[0] := A;
+      Info.Operands[1] := B;
+    end;
+  end;
+  Info.OperandsComplete := True;
+  Info.Encoding.Kind := dekRex2;
+  Info.Encoding.Rex2 := Payload;
+  Info.Encoding.W := Ord((Payload and $08) <> 0);
+  Info.Encoding.Has66 := Prefix.Has66;
+  Info.Encoding.Has67 := Prefix.Has67;
+  Info.Encoding.OpcodeMap := Ord((Payload and $80) <> 0);
+  Info.Encoding.HasModRM := HasModRM;
+  if HasModRM then Info.Encoding.ModRM := Code[P + 1];
+  Result := True;
+end;
+
+function TryDecodeOnlyApxEvex(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+const
+  AluNames: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', '');
+  ShiftNames: array[0..7] of string = ('rol', 'ror', '', '', 'shl', 'shr', '', 'sar');
+var
+  Prefix: TDecodePrefix;
+  RM: TDecodedRM;
+  P, P0, P1, P2, Op, Bits, ImmBytes, EndPos, DestIndex, Group, BaseOpcode, RegHigh, RMHigh, IndexHigh: Integer;
+  Name, Operands, Source1, Source2, SizeText: string;
+  A, B, C: TNativeAsmDisasmOperand;
+  HasImmediate, HasSecondSource, IsShift, NoFlags, RegFirst, HasCl: Boolean;
+  function WidthName(Width: Integer): string;
+  begin
+    case Width of
+      8: Result := 'byte ptr ';
+      16: Result := 'word ptr ';
+      32: Result := 'dword ptr ';
+      64: Result := 'qword ptr ';
+    else Result := '';
+    end;
+  end;
+  function RMText: string;
+  begin
+    if RM.IsRegister then Result := GpRegName(RM.RmField, Bits, True)
+    else Result := FormatMemoryEx(RM, WidthName(Bits), '');
+  end;
+  function RMOperand: TNativeAsmDisasmOperand;
+  begin
+    if RM.IsRegister then Result := StructuredRegister(drkGp, RM.RmField, Bits)
+    else Result := StructuredMemory(RM, Bits);
+  end;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  if Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Rex <> 0) or (Prefix.Next - Offset > 6) then Exit;
+  P := Prefix.Next;
+  if (P < Offset) or (P + 5 >= Length(Code)) or (Code[P] <> $62) then Exit;
+  P0 := Code[P + 1];
+  P1 := Code[P + 2];
+  P2 := Code[P + 3];
+  if ((P0 and 7) <> 4) or ((P1 and 3) > 1) or ((P2 and $E3) <> 0) or ((P2 and $10) = 0) then Exit;
+  if ((P1 and 1) <> 0) and ((P1 and $80) <> 0) then Exit;
+  NoFlags := (P2 and 4) <> 0;
+  DestIndex := ((not (P1 shr 3)) and 15) or (Ord((P2 and 8) = 0) shl 4);
+  Op := Code[P + 4];
+  Bits := 32;
+  if (P1 and 1) <> 0 then Bits := 16 else if (P1 and $80) <> 0 then Bits := 64;
+  Name := '';
+  HasImmediate := False;
+  HasSecondSource := False;
+  IsShift := False;
+  HasCl := False;
+  ImmBytes := 0;
+  RegFirst := False;
+  BaseOpcode := Op and $F8;
+  if (BaseOpcode <= $30) and ((Op and 7) <= 3) then
+  begin
+    Name := AluNames[Op shr 3];
+    RegFirst := (Op and 2) <> 0;
+    HasSecondSource := True;
+    if (Op and 1) = 0 then Bits := 8;
+  end
+  else if Op in [$80, $81, $83] then
+  begin
+    HasImmediate := True;
+    if Op = $80 then Bits := 8;
+    if Op = $81 then begin if Bits = 16 then ImmBytes := 2 else ImmBytes := 4; end else ImmBytes := 1;
+  end
+  else if Op in [$F6, $F7, $FE, $FF] then
+  begin
+    if Op in [$F6, $FE] then Bits := 8;
+  end
+  else if Op in [$C0, $C1, $D0, $D1, $D2, $D3] then
+  begin
+    IsShift := True;
+    if Op in [$C0, $D0, $D2] then Bits := 8;
+    HasImmediate := Op in [$C0, $C1, $D0, $D1];
+    HasCl := Op in [$D2, $D3];
+    if Op in [$C0, $C1] then ImmBytes := 1;
+  end
+  else if Op = $AF then
+  begin
+    Name := 'imul';
+    RegFirst := True;
+    HasSecondSource := True;
+  end;
+  if (Name = '') and not (Op in [$80, $81, $83, $F6, $F7, $FE, $FF, $C0, $C1, $D0, $D1, $D2, $D3]) then Exit;
+  if not ParseRMEx(Code, P + 5, (P0 and $80) = 0, (P0 and $40) = 0, (P0 and $20) = 0, False, RM) then Exit;
+  RegHigh := Ord((P0 and $10) = 0) shl 4;
+  RMHigh := Ord((P0 and 8) <> 0) shl 4;
+  IndexHigh := Ord((P1 and 4) = 0) shl 4;
+  Inc(RM.RegField, RegHigh);
+  if RM.IsRegister then Inc(RM.RmField, RMHigh)
+  else
+  begin
+    if RM.HasBase then Inc(RM.BaseReg, RMHigh);
+    if RM.HasIndex then Inc(RM.IndexReg, IndexHigh)
+    else if RM.HasSib and (IndexHigh <> 0) and ((Code[P + 6] and $38) = $20) then
+    begin
+      RM.HasIndex := True;
+      RM.IndexReg := 20;
+    end;
+  end;
+  RM.Address32 := Prefix.Has67;
+  RM.Segment := Prefix.Segment;
+  if Prefix.Has67 then RM.RipRelative := False;
+  if (Prefix.Segment <> '') and RM.IsRegister then Exit;
+  if Op in [$80, $81, $83, $F6, $F7, $FE, $FF, $C0, $C1, $D0, $D1, $D2, $D3] then
+  begin
+    if (RM.RegField <> ((Code[P + 5] shr 3) and 7)) then Exit;
+    Group := (Code[P + 5] shr 3) and 7;
+    if Op in [$80, $81, $83] then Name := AluNames[Group]
+    else if Op in [$F6, $F7] then
+    begin
+      if Group = 2 then Name := 'not' else if Group = 3 then Name := 'neg';
+    end
+    else if Op in [$FE, $FF] then
+    begin
+      if Group = 0 then Name := 'inc' else if Group = 1 then Name := 'dec';
+    end
+    else if IsShift then Name := ShiftNames[Group];
+    if Name = '' then Exit;
+  end;
+  if NoFlags and ((Name = 'adc') or (Name = 'sbb') or (Name = 'not')) then Exit;
+  if (Bits = 8) and ((P1 and $81) <> 0) then Exit;
+  EndPos := RM.EndPos + ImmBytes;
+  if (EndPos > Length(Code)) or (EndPos - Offset > 15) then Exit;
+  SizeText := GpRegName(DestIndex, Bits, True);
+  A := StructuredRegister(drkGp, DestIndex, Bits);
+  B := RMOperand;
+  Source1 := RMText;
+  Source2 := '';
+  C := Default(TNativeAsmDisasmOperand);
+  if HasSecondSource then
+  begin
+    Source2 := GpRegName(RM.RegField, Bits, True);
+    C := StructuredRegister(drkGp, RM.RegField, Bits);
+    if RegFirst then
+    begin
+      Source2 := Source1;
+      C := B;
+      Source1 := GpRegName(RM.RegField, Bits, True);
+      B := StructuredRegister(drkGp, RM.RegField, Bits);
+    end;
+  end;
+  if HasImmediate then
+  begin
+    if Op in [$D0, $D1] then
+    begin
+      Source2 := '1';
+      C := Default(TNativeAsmDisasmOperand);
+      C.Kind := dokImmediate;
+      C.WidthBits := 8;
+      C.Immediate := 1;
+    end
+    else
+    begin
+      Source2 := ImmediateTextRaw(Code, RM.EndPos, ImmBytes);
+      C := StructuredImmediate(Code, RM.EndPos, ImmBytes, Op = $83);
+    end;
+  end;
+  if HasCl then
+  begin
+    Source2 := 'cl';
+    C := StructuredRegister(drkGp, 1, 8);
+  end;
+  Operands := SizeText + ', ' + Source1;
+  if HasSecondSource or HasImmediate or HasCl then Operands := Operands + ', ' + Source2;
+  if not FinishDecodeOnly(Code, BaseAddress, Offset, EndPos, Name, Operands, 'APX-EVEX-NDD', Info) then Exit;
+  SetLength(Info.Operands, 2 + Ord(HasSecondSource or HasImmediate or HasCl));
+  Info.Operands[0] := A;
+  Info.Operands[1] := B;
+  if Length(Info.Operands) = 3 then Info.Operands[2] := C;
+  Info.OperandsComplete := True;
+  Info.Encoding.Kind := dekApxEvex;
+  Info.Encoding.NonDestructive := True;
+  Info.Encoding.NoFlags := NoFlags;
+  Info.Encoding.OpcodeMap := 4;
+  Info.Encoding.W := Byte((P1 shr 7) and 1);
+  Info.Encoding.Has66 := (P1 and 1) <> 0;
+  Info.Encoding.Has67 := Prefix.Has67;
+  Info.Encoding.HasModRM := True;
+  Info.Encoding.ModRM := Code[P + 5];
+  if NoFlags then Info.Text := '{nf} ' + Info.Text;
+  Result := True;
 end;
 
 function TryDecodeOnly32Extended(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
@@ -3701,6 +5362,8 @@ var
       112: SizeName := 'm14byte ptr ';
       224: SizeName := 'm28byte ptr ';
       512: SizeName := 'm512byte ptr ';
+      752: SizeName := 'm94byte ptr ';
+      864: SizeName := 'm108byte ptr ';
     else
       SizeName := '';
     end;
@@ -3750,9 +5413,10 @@ begin
   Operands := '';
   if Op in [$D8..$DF] then
   begin
-    if Prefix66 or not TakeRM then Exit;
+    if not TakeRM then Exit;
     Group := RM.RegField;
     Reg := RM.RmField;
+    if Prefix66 and (RM.IsRegister or not (((Op = $D9) and (Group in [4, 6])) or ((Op = $DD) and (Group in [4, 6])))) then Exit;
     if not RM.IsRegister then
     begin
       case Op of
@@ -3762,7 +5426,9 @@ begin
           0: Name := 'fld';
           2: Name := 'fst';
           3: Name := 'fstp';
+          4: Name := 'fldenv';
           5: Name := 'fldcw';
+          6: Name := 'fnstenv';
           7: Name := 'fnstcw';
         end;
         $DB: case Group of
@@ -3778,6 +5444,8 @@ begin
           1: Name := 'fisttp';
           2: Name := 'fst';
           3: Name := 'fstp';
+          4: Name := 'frstor';
+          6: Name := 'fnsave';
           7: Name := 'fnstsw';
         end;
         $DF: case Group of
@@ -3797,9 +5465,11 @@ begin
         $DC: Width := 64;
         $DA: Width := 32;
         $DE: Width := 16;
-        $D9: if Group in [5, 7] then Width := 16 else Width := 32;
+        $D9: if Group in [4, 6] then begin if Prefix66 then Width := 112 else Width := 224; end
+             else if Group in [5, 7] then Width := 16 else Width := 32;
         $DB: if Group in [5, 7] then Width := 80 else Width := 32;
-        $DD: if Group = 7 then Width := 16 else Width := 64;
+        $DD: if Group in [4, 6] then begin if Prefix66 then Width := 752 else Width := 864; end
+             else if Group = 7 then Width := 16 else Width := 64;
         $DF: if Group in [4, 6] then Width := 80 else if Group in [5, 7] then Width := 64 else Width := 16;
       else
         Exit;
@@ -3820,7 +5490,7 @@ begin
             else if Group = 1 then begin Name := 'fxch'; Operands := StName(Reg); end
             else if (RM.RegField = 2) and (Reg = 0) then Name := 'fnop'
             else if Group = 2 then Exit;
-            if (Code[Pos - 1] >= $E0) and (Code[Pos - 1] <= $FF) then Name := X87Singles[Code[Pos - 1] - $E0];
+            if Code[Pos - 1] >= $E0 then Name := X87Singles[Code[Pos - 1] - $E0];
           end;
         $DA:
           begin
@@ -4008,10 +5678,11 @@ begin
               1: Name := 'fxrstor';
               2: Name := 'ldmxcsr';
               3: Name := 'stmxcsr';
-              7: Name := 'clflush';
+              7: if Prefix66 then Name := 'clflushopt' else Name := 'clflush';
             end;
             if Group in [0, 1] then Operands := MemName(512)
             else if Group in [2, 3] then Operands := MemName(32)
+            else if Name = 'clflushopt' then Operands := Format32Memory(RM, Prefix67, 'byte ptr ', Segment)
             else Operands := Format32Memory(RM, Prefix67, '', Segment);
           end;
         end;
@@ -4227,7 +5898,7 @@ begin
           $6D: Name := 'punpckhqdq';
         end;
         if (PP = 0) and (Op in [$6C, $6D]) then Exit;
-        if PP = 0 then begin RegKind := 'mm'; SourceWidth := 64; end;
+        if PP = 0 then begin RegKind := 'mm'; SourceWidth := 64; if Op in [$60..$62] then SourceWidth := 32; end;
       end;
     $70:
       begin
@@ -4238,6 +5909,35 @@ begin
           3: Name := 'pshuflw';
         end;
         Immediate := True;
+      end;
+    $C4:
+      begin
+        if PP <> 0 then Exit;
+        Name := 'pinsrw';
+        RegKind := 'mm';
+        SourceWidth := 16;
+        GprSource := True;
+        Immediate := True;
+      end;
+    $D7:
+      begin
+        if PP <> 0 then Exit;
+        Name := 'pmovmskb';
+        RegKind := 'mm';
+      end;
+    $E0, $E3..$E5, $F5, $F6:
+      begin
+        if PP <> 0 then Exit;
+        case Op of
+          $E0: Name := 'pavgb';
+          $E3: Name := 'pavgw';
+          $E4: Name := 'pmulhuw';
+          $E5: Name := 'pmulhw';
+          $F5: Name := 'pmaddwd';
+          $F6: Name := 'psadbw';
+        end;
+        RegKind := 'mm';
+        SourceWidth := 64;
       end;
     $74..$76:
       begin
@@ -4317,7 +6017,9 @@ begin
   if not Parse32RM(Code, Pos, Address16, RM) then Exit;
   Pos := RM.EndPos;
   if (Op = $2B) and RM.IsRegister then Exit;
-  if (Op = $50) or (Op in [$71..$73]) then
+  if (Op = $D7) and not RM.IsRegister then Exit;
+  if Op = $D7 then Operands := GpRegName(RM.RegField, 32, False) + ', ' + RegisterName(RM.RmField)
+  else if (Op = $50) or (Op in [$71..$73]) then
   begin
     if not RM.IsRegister then Exit;
     if Op = $50 then
@@ -4371,7 +6073,7 @@ function TryDecodeOnly32ModernVex(const Code: TBytes; BaseAddress: NativeUInt; O
 var
   Pos, B, Op, Map, PP, Bits, SourceBits, ImmBytes, Form: Integer;
   Address16, Scalar: Boolean;
-  Segment, Name, Operands, Left, Right, Extra, SizeName, Extension: string;
+  Segment, Name, Operands, Left, Right, SizeName, Extension: string;
   Vex: TVexPrefix;
   RM: TDecodedRM;
   U: UInt64;
@@ -5049,6 +6751,348 @@ begin
   Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, Operands, Extension, Info);
 end;
 
+function TryDecodeOnly32XOP(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Map, Op, EncV, Vvvv, W, L, PP, ImmPos, LastReg: Integer;
+  P2, P3: Byte;
+  Prefix67, Four, VariableShift, ImmediateRotate, Frcz: Boolean;
+  Segment, Name, Operands, Src, Dst, SizeName: string;
+  RM: TDecodedRM;
+begin
+  Result := False;
+  Pos := Offset;
+  Prefix67 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    case Code[Pos] of
+      $67: Prefix67 := True;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else
+      Break;
+    end;
+    Inc(Pos);
+  end;
+  if (Pos + 4 >= Length(Code)) or (Code[Pos] <> $8F) then Exit;
+  P2 := Code[Pos + 1];
+  P3 := Code[Pos + 2];
+  if (P2 and $E0) <> $E0 then Exit;
+  Map := P2 and $1F;
+  if not (Map in [8, 9]) then Exit;
+  EncV := (P3 shr 3) and $0F;
+  Vvvv := (not EncV) and $0F;
+  W := (P3 shr 7) and 1;
+  L := (P3 shr 2) and 1;
+  PP := P3 and 3;
+  if (PP <> 0) or (W <> 0) or (L <> 0) then Exit;
+  Op := Code[Pos + 3];
+  Name := '';
+  Four := False;
+  VariableShift := False;
+  ImmediateRotate := False;
+  Frcz := False;
+  if Map = 8 then
+  begin
+    case Op of
+        $85: Name := 'vpmacssww';
+        $86: Name := 'vpmacsswd';
+        $87: Name := 'vpmacssdql';
+        $8E: Name := 'vpmacssdd';
+        $8F: Name := 'vpmacssdqh';
+        $95: Name := 'vpmacsww';
+        $96: Name := 'vpmacswd';
+        $97: Name := 'vpmacsdql';
+        $9E: Name := 'vpmacsdd';
+        $9F: Name := 'vpmacsdqh';
+        $A2: Name := 'vpcmov';
+        $A3: Name := 'vpperm';
+        $A6: Name := 'vpmadcsswd';
+        $B6: Name := 'vpmadcswd';
+      $C0: Name := 'vprotb';
+      $C1: Name := 'vprotw';
+      $C2: Name := 'vprotd';
+      $C3: Name := 'vprotq';
+    end;
+    Four := (Op in [$85..$87, $8E, $8F, $95..$97, $9E, $9F, $A2, $A3, $A6, $B6]);
+    ImmediateRotate := Op in [$C0..$C3];
+  end
+  else if Map = 9 then
+  begin
+    case Op of
+        $80: Name := 'vfrczps';
+        $81: Name := 'vfrczpd';
+        $82: Name := 'vfrczss';
+        $83: Name := 'vfrczsd';
+        $90: Name := 'vprotb';
+        $91: Name := 'vprotw';
+        $92: Name := 'vprotd';
+        $93: Name := 'vprotq';
+        $94: Name := 'vpshlb';
+        $95: Name := 'vpshlw';
+        $96: Name := 'vpshld';
+        $97: Name := 'vpshlq';
+        $98: Name := 'vpshab';
+        $99: Name := 'vpshaw';
+        $9A: Name := 'vpshad';
+        $9B: Name := 'vpshaq';
+    end;
+    if Name = '' then
+      case Op of
+        $C1: Name := 'vphaddbw';
+        $C2: Name := 'vphaddbd';
+        $C3: Name := 'vphaddbq';
+        $C6: Name := 'vphaddwd';
+        $C7: Name := 'vphaddwq';
+        $CB: Name := 'vphadddq';
+        $D1: Name := 'vphaddubw';
+        $D2: Name := 'vphaddubd';
+        $D3: Name := 'vphaddubq';
+        $D6: Name := 'vphadduwd';
+        $D7: Name := 'vphadduwq';
+        $DB: Name := 'vphaddudq';
+        $E1: Name := 'vphsubbw';
+        $E2: Name := 'vphsubwd';
+        $E3: Name := 'vphsubdq';
+      end;
+    Frcz := Op in [$80..$83];
+    VariableShift := Op in [$90..$9B];
+  end;
+  if Name = '' then Exit;
+  if not (Four or VariableShift) and (EncV <> 15) then Exit;
+  if (Four or VariableShift) and (Vvvv > 7) then Exit;
+  if not Parse32RM(Code, Pos + 4, Prefix67, RM) then Exit;
+  Dst := 'xmm' + IntToStr(RM.RegField);
+  SizeName := 'xmmword ptr ';
+  if Frcz then
+  begin
+    if Op = $82 then SizeName := 'dword ptr '
+    else if Op = $83 then SizeName := 'qword ptr ';
+  end;
+  if RM.IsRegister then Src := 'xmm' + IntToStr(RM.RmField)
+  else Src := Format32Memory(RM, Prefix67, SizeName, Segment);
+  Operands := Dst + ', ';
+  if Four then
+  begin
+    ImmPos := RM.EndPos;
+    if ImmPos >= Length(Code) then Exit;
+    if (Code[ImmPos] and $0F) <> 0 then Exit;
+    LastReg := Code[ImmPos] shr 4;
+    if LastReg > 7 then Exit;
+    Operands := Operands + 'xmm' + IntToStr(Vvvv) + ', ' + Src + ', xmm' + IntToStr(LastReg);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, ImmPos + 1, Name, Operands, 'XOP', Info));
+  end;
+  if VariableShift then Operands := Operands + Src + ', xmm' + IntToStr(Vvvv)
+  else Operands := Operands + Src;
+  if ImmediateRotate then
+  begin
+    ImmPos := RM.EndPos;
+    if ImmPos >= Length(Code) then Exit;
+    Operands := Operands + ', $' + IntToHex(Code[ImmPos], 2);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, ImmPos + 1, Name, Operands, 'XOP', Info));
+  end;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'XOP', Info);
+end;
+
+function TryDecodeOnly32AMD(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, B, Group: Integer;
+  Address16: Boolean;
+  Segment, Name, Operands, Source: string;
+  RM: TDecodedRM;
+begin
+  Result := False;
+  Pos := Offset;
+  Address16 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    case B of
+      $67: Address16 := True;
+      $26: Segment := 'es:';
+      $2E: Segment := 'cs:';
+      $36: Segment := 'ss:';
+      $3E: Segment := 'ds:';
+      $64: Segment := 'fs:';
+      $65: Segment := 'gs:';
+    else
+      Break;
+    end;
+    Inc(Pos);
+  end;
+  if (Pos + 1 >= Length(Code)) or (Code[Pos] <> $0F) then Exit;
+  if Code[Pos + 1] = $0E then
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 2, 'femms', '', '3DNow', Info));
+  if not (Code[Pos + 1] in [$0D, $0F]) then Exit;
+  if not Parse32RM(Code, Pos + 2, Address16, RM) then Exit;
+  Group := RM.RegField;
+  if Code[Pos + 1] = $0D then
+  begin
+    if RM.IsRegister or not (Group in [0, 1, 2]) then Exit;
+    if Group = 0 then Name := 'prefetch' else if Group = 1 then Name := 'prefetchw' else Name := 'prefetchwt1';
+    Operands := Format32Memory(RM, Address16, 'byte ptr ', Segment);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, '3DNow', Info));
+  end;
+  if RM.EndPos >= Length(Code) then Exit;
+  Name := ThreeDNowName(Code[RM.EndPos]);
+  if Name = '' then Exit;
+  if RM.IsRegister then Source := 'mm' + IntToStr(RM.RmField)
+  else Source := Format32Memory(RM, Address16, 'qword ptr ', Segment);
+  Operands := 'mm' + IntToStr(Group) + ', ' + Source;
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos + 1, Name, Operands, '3DNow', Info);
+end;
+
+function TryDecodeOnly32System(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var
+  Pos, Op, Group, Count: Integer;
+  P66, P67, PF3: Boolean;
+  Segment, Name, Operands, Extension: string;
+  RM: TDecodedRM;
+  Delta: Int64;
+  Target: NativeUInt;
+  B: Byte;
+begin
+  Result := False;
+  Pos := Offset;
+  P66 := False;
+  P67 := False;
+  PF3 := False;
+  Segment := '';
+  while (Pos < Length(Code)) and (Pos - Offset < 15) do
+  begin
+    B := Code[Pos];
+    case B of
+      $66: begin if P66 then Exit; P66 := True; end;
+      $67: begin if P67 then Exit; P67 := True; end;
+      $F3: begin if PF3 then Exit; PF3 := True; end;
+      $26: begin if Segment <> '' then Exit; Segment := 'es:'; end;
+      $2E: begin if Segment <> '' then Exit; Segment := 'cs:'; end;
+      $36: begin if Segment <> '' then Exit; Segment := 'ss:'; end;
+      $3E: begin if Segment <> '' then Exit; Segment := 'ds:'; end;
+      $64: begin if Segment <> '' then Exit; Segment := 'fs:'; end;
+      $65: begin if Segment <> '' then Exit; Segment := 'gs:'; end;
+    else Break;
+    end;
+    Inc(Pos);
+  end;
+  if Pos + 1 >= Length(Code) then Exit;
+  Name := '';
+  Operands := '';
+  Extension := 'SYSTEM';
+  if not (P66 or P67 or PF3) and (Segment = '') and (Code[Pos] = $C6) and (Code[Pos + 1] = $F8) then
+  begin
+    if Pos + 2 >= Length(Code) then Exit;
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 3, 'xabort', '$' + IntToHex(Code[Pos + 2], 2), 'RTM', Info));
+  end;
+  if not (P67 or PF3) and (Segment = '') and (Code[Pos] = $C7) and (Code[Pos + 1] = $F8) then
+  begin
+    if P66 then Count := 2 else Count := 4;
+    if not ReadSigned(Code, Pos + 2, Count, Delta) then Exit;
+    Pos := Pos + 2 + Count;
+    Target := NativeUInt(UInt64(Int64(BaseAddress) + Pos + Delta) and $FFFFFFFF);
+    Result := FinishDecodeOnly(Code, BaseAddress, Offset, Pos, 'xbegin', '$' + IntToHex(UInt64(Target), 8), 'RTM', Info);
+    if Result then begin Info.HasTarget := True; Info.TargetAddress := Target; end;
+    Exit;
+  end;
+  if Code[Pos] <> $0F then Exit;
+  Op := Code[Pos + 1];
+  Inc(Pos, 2);
+  if (Op = $1F) and not PF3 then
+  begin
+    if not Parse32RM(Code, Pos, P67, RM) or (RM.RegField <> 0) then Exit;
+    if P66 then Count := 16 else Count := 32;
+    if RM.IsRegister then Operands := GpRegName(RM.RmField, Count, False)
+    else if P66 then Operands := Format32Memory(RM, P67, 'word ptr ', Segment)
+    else Operands := Format32Memory(RM, P67, 'dword ptr ', Segment);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, 'nop', Operands, 'NOP', Info));
+  end;
+  if not (P66 or P67) and (Segment = '') and PF3 and (Op = $1E) and (Pos < Length(Code)) and (Code[Pos] = $FB) then
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 1, 'endbr32', '', 'CET', Info));
+  if not (P66 or P67) and (Segment = '') and (Op = $09) and PF3 then
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos, 'wbnoinvd', '', 'WBNOINVD', Info));
+  if not (P66 or P67 or PF3) and (Segment = '') then
+  begin
+    if (Op = $01) and (Pos < Length(Code)) then
+    begin
+      case Code[Pos] of
+        $C1: begin Name := 'vmcall'; Extension := 'VMX'; end;
+        $C2: begin Name := 'vmlaunch'; Extension := 'VMX'; end;
+        $C3: begin Name := 'vmresume'; Extension := 'VMX'; end;
+        $C4: begin Name := 'vmxoff'; Extension := 'VMX'; end;
+        $C8: Name := 'monitor';
+        $C9: Name := 'mwait';
+        $CA: begin Name := 'clac'; Extension := 'SMAP'; end;
+        $CB: begin Name := 'stac'; Extension := 'SMAP'; end;
+        $D0: begin Name := 'xgetbv'; Extension := 'XSAVE'; end;
+        $D1: begin Name := 'xsetbv'; Extension := 'XSAVE'; end;
+        $D5: begin Name := 'xend'; Extension := 'RTM'; end;
+        $D6: begin Name := 'xtest'; Extension := 'RTM'; end;
+        $E8: Name := 'serialize';
+        $EE: begin Name := 'rdpkru'; Extension := 'PKU'; end;
+        $EF: begin Name := 'wrpkru'; Extension := 'PKU'; end;
+        $F9: Name := 'rdtscp';
+        $FC: Name := 'clzero';
+      end;
+      if Name <> '' then Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos + 1, Name, '', Extension, Info));
+    end;
+    case Op of
+      $05: Name := 'syscall';
+      $06: Name := 'clts';
+      $07: Name := 'sysret';
+      $08: Name := 'invd';
+      $09: Name := 'wbinvd';
+      $30: Name := 'wrmsr';
+      $31: Name := 'rdtsc';
+      $32: Name := 'rdmsr';
+      $33: Name := 'rdpmc';
+      $34: Name := 'sysenter';
+      $35: Name := 'sysexit';
+      $37: Name := 'getsec';
+      $A2: Name := 'cpuid';
+      $AA: Name := 'rsm';
+    end;
+    if Name <> '' then Exit(FinishDecodeOnly(Code, BaseAddress, Offset, Pos, Name, '', Extension, Info));
+  end;
+  if (Op = $C7) and (Segment = '') and not P67 and not (P66 and PF3) and
+     (Pos < Length(Code)) and ((Code[Pos] and $C0) = $C0) then
+  begin
+    if not Parse32RM(Code, Pos, False, RM) then Exit;
+    Group := RM.RegField;
+    if PF3 then begin if Group <> 7 then Exit; Name := 'rdpid'; Extension := 'RDPID'; end
+    else if Group = 6 then begin Name := 'rdrand'; Extension := 'RDRAND'; end
+    else if Group = 7 then begin Name := 'rdseed'; Extension := 'RDSEED'; end
+    else Exit;
+    if P66 then Count := 16 else Count := 32;
+    Operands := GpRegName(RM.RmField, Count, False);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, Extension, Info));
+  end;
+  if not (P66 or PF3) and (Op in [$AE, $C7]) then
+  begin
+    if not Parse32RM(Code, Pos, P67, RM) or RM.IsRegister then Exit;
+    Group := RM.RegField;
+    if Op = $AE then
+      case Group of
+        4: Name := 'xsave';
+        5: Name := 'xrstor';
+        6: Name := 'xsaveopt';
+      end
+    else
+      case Group of
+        3: Name := 'xrstors';
+        4: Name := 'xsavec';
+        5: Name := 'xsaves';
+      end;
+    if Name = '' then Exit;
+    Operands := Format32Memory(RM, P67, '', Segment);
+    Exit(FinishDecodeOnly(Code, BaseAddress, Offset, RM.EndPos, Name, Operands, 'XSAVE', Info));
+  end;
+end;
+
 function TryDecodeOnly32(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
 const
   Arithmetic: array[0..7] of string = ('add', 'or', 'adc', 'sbb', 'and', 'sub', 'xor', 'cmp');
@@ -5145,7 +7189,6 @@ begin
   Address16 := Prefix67;
   W := 32;
   if Prefix66 then W := 16;
-  Bits := W;
   R := Op and 7;
   ImmBytes := 0;
   RelativeBytes := 0;
@@ -5525,6 +7568,7 @@ begin
   if ImmBytes <> 0 then
   begin
     if not ConsumeImmediate(ImmBytes, Right) then Exit;
+    if (ImmBytes = 1) and (Op in [$6A, $6B, $83]) and (U >= $80) then Right := IntToStr(Integer(U) - $100);
     if Left <> '' then Operands := Left + ', ' + Right else Operands := Right;
   end;
   if RelativeBytes <> 0 then if not TakeRelative(RelativeBytes) then Exit;
@@ -5539,6 +7583,180 @@ begin
     Info.HasTarget := True;
     Info.TargetAddress := Target;
   end;
+end;
+
+function TryDecodeOnly32EvexMissing(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var Prefix: TDecodePrefix; Evex: TEvexPrefix; D: TEvexDbForm; C: TDecodeCandidate; Op: Byte; Name, Operands, Extension: string;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  if Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3 or (Prefix.Next - Offset > 6) then Exit;
+  if not DecodeEvex(Code, Prefix.Next, Evex) or not (Evex.Map in [1, 2]) or (Evex.LL > 2) then Exit;
+  if Evex.R or Evex.R4 or Evex.X or Evex.B or Evex.V4 then Exit;
+  D := Default(TEvexDbForm);
+  D.OpcodeMap := TDbOpcodeMapEx(Evex.Map);
+  case Evex.PP of
+    0: D.MandatoryPrefix := mpNone;
+    1: D.MandatoryPrefix := mp66;
+    2: D.MandatoryPrefix := mpF3;
+    3: D.MandatoryPrefix := mpF2;
+  end;
+  if Evex.W = 0 then D.W := dbw0 else D.W := dbw1;
+  D.VectorLength := TDbVectorLength(Ord(dbvl128) + Evex.LL);
+  D.RegisterLength := D.VectorLength;
+  D.RmRegisterLength := D.VectorLength;
+  D.RmSize := TX86MemorySize(Ord(xms128) + Evex.LL);
+  D.TupleScale := 16 shl Evex.LL;
+  D.RmKind := ermRegister;
+  D.Layout := eolRvm;
+  Extension := 'AVX512F';
+  Op := Code[Evex.OpcodePos];
+  Name := '';
+  if (Evex.Map = 1) and (Evex.LL = 0) then
+  begin
+    if (Evex.PP = 3) and (Evex.W = 1) then
+      case Op of
+        $5F: Name := 'vmaxsd';
+        $5D: Name := 'vminsd';
+      end;
+    if (Evex.PP = 2) and (Evex.W = 0) then
+      case Op of
+        $58: Name := 'vaddss';
+        $59: Name := 'vmulss';
+      end;
+  end;
+  if Evex.Map = 2 then
+  begin
+    if (Evex.PP = 1) and (Evex.W = 1) then
+      case Op of
+        $75: begin Name := 'vpermi2w'; Extension := 'AVX512BW'; end;
+        $7D: begin Name := 'vpermt2w'; Extension := 'AVX512BW'; end;
+        $83: begin Name := 'vpmultishiftqb'; Extension := 'AVX512VBMI'; end;
+        $8D: begin Name := 'vpermw'; Extension := 'AVX512BW'; end;
+      end;
+    if (Evex.PP = 1) and (Evex.W = 0) then
+      case Op of
+        $50: begin Name := 'vpdpbusd'; Extension := 'AVX512VNNI'; end;
+        $51: begin Name := 'vpdpbusds'; Extension := 'AVX512VNNI'; end;
+        $52: begin Name := 'vpdpwssd'; Extension := 'AVX512VNNI'; end;
+        $53: begin Name := 'vpdpwssds'; Extension := 'AVX512VNNI'; end;
+        $CF: begin Name := 'vgf2p8mulb'; Extension := 'GFNI'; end;
+        $88: begin Name := 'vexpandps'; D.Layout := eolRm; D.RmKind := ermMemory; D.TupleScale := 4; end;
+        $8A: begin Name := 'vcompressps'; D.Layout := eolMr; D.RmKind := ermMemory; D.TupleScale := 4; end;
+      end;
+    if (Evex.PP = 2) and (Op = $38) then
+    begin
+      if Evex.W = 0 then Name := 'vpmovm2d' else Name := 'vpmovm2q';
+      D.Layout := eolM2v;
+      Extension := 'AVX512DQ';
+    end;
+    if (Evex.PP = 2) and (Evex.W = 0) then
+      case Op of
+        $31: begin Name := 'vpmovdb'; D.RmSize := TX86MemorySize(Ord(xms32) + Evex.LL); D.TupleScale := 4 shl Evex.LL; end;
+        $33: begin Name := 'vpmovdw'; D.RmSize := TX86MemorySize(Ord(xms64) + Evex.LL); D.TupleScale := 8 shl Evex.LL; end;
+        $35: begin Name := 'vpmovqd'; D.RmSize := TX86MemorySize(Ord(xms64) + Evex.LL); D.TupleScale := 8 shl Evex.LL; end;
+        $11: begin Name := 'vpmovusdb'; D.RmSize := TX86MemorySize(Ord(xms32) + Evex.LL); D.TupleScale := 4 shl Evex.LL; end;
+        $10: begin Name := 'vpmovuswb'; D.RmSize := TX86MemorySize(Ord(xms64) + Evex.LL); D.TupleScale := 8 shl Evex.LL; end;
+        $20: begin Name := 'vpmovswb'; D.RmSize := TX86MemorySize(Ord(xms64) + Evex.LL); D.TupleScale := 8 shl Evex.LL; end;
+      end;
+    if (Evex.PP = 2) and (Evex.W = 0) and (Op in [$31, $33, $35, $11, $10, $20]) then
+    begin
+      D.Layout := eolMr;
+      D.RmKind := ermMemory;
+      Extension := 'AVX512BW';
+    end;
+  end;
+  if Name = '' then Exit;
+  D.Opcode := Op;
+  if not EvexMatches(Code, -1, Evex, not Prefix.Has67, C, True, Prefix.Has67, Prefix.Segment, @D) then Exit;
+  FormatEvexText(Code, C, Operands, @D, Name);
+  Result := FinishDecodeOnly(Code, BaseAddress, Offset, C.EndPos, Name, Operands, Extension, Info);
+  if Result then
+  begin
+    C.Prefix := Prefix;
+    FillStructuredEncoding(Code, C, Info.Encoding);
+    Info.Encoding.VectorBits := EvexLengthBits(D.VectorLength);
+    Info.Operands := StructuredEvexOperand(Code, C, D);
+    Info.OperandsComplete := True;
+  end;
+end;
+
+function TryDecodeDatabase32(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction): Boolean;
+var Prefix: TDecodePrefix; Vex: TVexPrefix; Evex: TEvexPrefix; Map: TOpcodeMap; OpcodePos, I, Candidates: Integer; C, Best: TDecodeCandidate; Bucket: TFormIndexArray;
+begin
+  Result := False;
+  Prefix := DecodePrefixes32(Code, Offset);
+  Best := Default(TDecodeCandidate);
+  Best.FormIndex := -1;
+  Best.Score := Low(Integer);
+  Candidates := 0;
+  if (Prefix.Next - Offset > 10) or Prefix.HasF0 and (Prefix.HasF2 or Prefix.HasF3) then Exit;
+  if DecodeEvex(Code, Prefix.Next, Evex) and not (Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3) and (Prefix.Next - Offset <= 6) and not (Evex.R or Evex.R4 or Evex.X or Evex.B or Evex.V4) then
+  begin
+    if Evex.Map in [1, 2, 3] then
+    begin
+      Bucket := GEvexDecodeIndex[Evex.Map, Evex.PP, Code[Evex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if EvexMatches(Code, Bucket[I], Evex, not Prefix.Has67, C, True, Prefix.Has67, Prefix.Segment) and (C.EndPos - Offset <= 15) then
+        begin
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+    end;
+  end
+  else if DecodeVex(Code, Prefix.Next, Vex) and not (Prefix.Has66 or Prefix.HasF0 or Prefix.HasF2 or Prefix.HasF3) and (Prefix.Next - Offset <= 6) then
+  begin
+    if Vex.Map in [1, 2, 3] then
+    begin
+      Bucket := GAvxDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if TryDecodeAvx(Code, Bucket[I], Vex, C, True, Prefix.Has67, Prefix.Segment) and (C.EndPos - Offset <= 15) then
+        begin
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+      Bucket := GBmiDecodeIndex[Vex.Map, Vex.PP, Code[Vex.OpcodePos]];
+      for I := 0 to High(Bucket) do
+        if TryDecodeBmi(Code, Bucket[I], Vex, C, True, Prefix.Has67, Prefix.Segment) and (C.EndPos - Offset <= 15) then
+        begin
+          Inc(Candidates);
+          if C.Score > Best.Score then Best := C;
+        end;
+    end;
+  end
+  else if MapOpcodeAt(Code, Prefix.Next, Map, OpcodePos) then
+  begin
+    Bucket := GCoreDecodeIndex[Map, Code[OpcodePos]];
+    for I := 0 to High(Bucket) do
+      if TryDecodeCore(Code, Bucket[I], Prefix, Map, OpcodePos, C, True) and (C.EndPos - Offset <= 15) then
+      begin
+        Inc(Candidates);
+        if C.Score > Best.Score then Best := C;
+      end;
+    Bucket := GSimdDecodeIndex[Map, Code[OpcodePos]];
+    for I := 0 to High(Bucket) do
+      if TryDecodeSimd(Code, Bucket[I], Prefix, Map, OpcodePos, C, True) and (C.EndPos - Offset <= 15) then
+      begin
+        Inc(Candidates);
+        if C.Score > Best.Score then Best := C;
+      end;
+  end;
+  if Best.FormIndex < 0 then Exit;
+  Best.Prefix := Prefix;
+  FillDecodedInfo(Code, BaseAddress, BaseAddress + NativeUInt(Offset), Offset, Candidates, Best, Info);
+  if (Best.Database = ddbEvex) and (Best.Evex.Map = 3) and (Best.Evex.PP = 1) and (Best.ImmPos >= 0) and (Best.ImmPos < Length(Code)) and (Code[Best.ImmPos] = 4) and
+    ((Info.Mnemonic = 'vpcmpd') or (Info.Mnemonic = 'vpcmpud') or (Info.Mnemonic = 'vpcmpq') or (Info.Mnemonic = 'vpcmpuq') or
+     (Info.Mnemonic = 'vpcmpb') or (Info.Mnemonic = 'vpcmpub') or (Info.Mnemonic = 'vpcmpw') or (Info.Mnemonic = 'vpcmpuw')) then
+  begin
+    if Copy(Info.OperandText, Length(Info.OperandText) - 3, 4) = ', $4' then
+    begin
+      SetLength(Info.OperandText, Length(Info.OperandText) - 4);
+      Info.Mnemonic := 'vpcmpneq' + Copy(Info.Mnemonic, 6, MaxInt);
+      Info.Text := Info.Mnemonic + ' ' + Info.OperandText;
+      if Length(Info.Operands) > 0 then SetLength(Info.Operands, Length(Info.Operands) - 1);
+    end;
+  end;
+  Result := True;
 end;
 
 class function TNativeAsmDisassembler.DecodeOne(const Code: TBytes; BaseAddress: NativeUInt; Offset: Integer; out Info: TNativeAsmDisasmInstruction; Mode: TNativeAsmDisasmMode): Boolean;
@@ -5557,9 +7775,22 @@ begin
   if (Offset < 0) or (Offset >= Length(Code)) then Exit;
   if Mode = dm32 then
   begin
-    if not TryDecodeOnly32ModernVex(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32ModernLegacy(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
+    if TryDecodeOnlyVmxPtwrite(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+  if TryDecodeOnlyKeyLocker(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+    if TryDecodeOnlyVnniInteger(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+    if TryDecodeOnlyModernVector(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+    if not TryDecodeOnly32XOP(Code, BaseAddress, Offset, Info) then
+      if not TryDecodeOnly32AMD(Code, BaseAddress, Offset, Info) then
+        if not TryDecodeOnly32ModernVex(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32ModernLegacy(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Avx(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Extended(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32Simd(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32System(Code, BaseAddress, Offset, Info) and not TryDecodeDatabase32(Code, BaseAddress, Offset, Info) and not TryDecodeOnly32EvexMissing(Code, BaseAddress, Offset, Info) then SetDataFallback(Code, BaseAddress, Offset, Info);
     Exit(True);
   end;
+  if TryDecodeOnlyVmxPtwrite(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+  if TryDecodeOnlyKeyLocker(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+  if TryDecodeOnlyVnniInteger(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+  if TryDecodeOnlyModernVector(Code, BaseAddress, Offset, Mode, Info) then Exit(True);
+  if TryDecodeOnlyApxEvex(Code, BaseAddress, Offset, Info) then Exit(True);
+  if TryDecodeOnlyApxRex2(Code, BaseAddress, Offset, Info) then Exit(True);
+  if TryDecodeOnlyModern64(Code, BaseAddress, Offset, Info) then Exit(True);
   Best := Default(TDecodeCandidate);
   Best.FormIndex := -1;
   Best.Score := Low(Integer);
@@ -5572,6 +7803,7 @@ begin
     for I := 0 to High(Bucket) do
       if EvexMatches(Code, Bucket[I], Evex, Prefix.Has67, C) and (C.EndPos - Offset <= 15) then
       begin
+        C.Prefix := Prefix;
         Inc(Candidates);
         if C.Score > Best.Score then Best := C;
       end;
@@ -5632,6 +7864,7 @@ begin
     SetDataFallback(Code, BaseAddress, Offset, Info);
     Exit(True);
   end;
+  Best.Prefix := Prefix;
   FillDecodedInfo(Code, BaseAddress, BaseAddress + NativeUInt(Offset), Offset, Candidates, Best, Info);
   Result := True;
 end;

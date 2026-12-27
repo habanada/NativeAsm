@@ -125,7 +125,7 @@ begin
     Assert.IsTrue(TOpmaskInstructionDb.RequiredExtensions(I) = [Feature]);
     Assert.AreEqual(Integer(Ord(dbom3)), Integer(Ord(F^.OpcodeMap)));
     Assert.AreEqual(Integer(Ord(mp66)), Integer(Ord(F^.MandatoryPrefix)));
-    if Name[8] in ['w','q'] then Assert.AreEqual(Integer(Ord(dbw1)), Integer(Ord(F^.W)))
+    if CharInSet(Name[8], ['w','q']) then Assert.AreEqual(Integer(Ord(dbw1)), Integer(Ord(F^.W)))
     else Assert.AreEqual(Integer(Ord(dbw0)), Integer(Ord(F^.W)));
     Assert.IsFalse(F^.VexL);
     Assert.AreEqual(Integer(3), Integer(F^.OperandCount));

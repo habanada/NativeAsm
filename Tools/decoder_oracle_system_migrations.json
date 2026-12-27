@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "previous_corpus_sha256": "5733edb34b78faf8ed8c258a8474761f6b37de35073e2ed91e167c394d4911b8",
+  "reason": "37 previous x86-32 negatives have independently supported instruction forms (including six XSAVE memory forms)",
+  "migrations": [
+    {
+      "original_index": 19398,
+      "line": "32|n|x86_32|c6f800|-|3|xabort|0"
+    },
+    {
+      "original_index": 19399,
+      "line": "32|n|x86_32|c7f800000000|-|6|xbegin|0x400006"
+    },
+    {
+      "original_index": 27591,
+      "line": "32|n|x86_32_extended|0f01e8|-|0|-|-"
+    },
+    {
+      "original_index": 27603,
+      "line": "32|n|x86_32_extended|0f01ee|-|3|rdpkru|-"
+    },
+    {
+      "original_index": 27605,
+      "line": "32|n|x86_32_extended|0f01ef|-|3|wrpkru|-"
+    },
+    {
+      "original_index": 27608,
+      "line": "32|n|x86_32_extended|0f01c1|-|3|vmcall|-"
+    },
+    {
+      "original_index": 27609,
+      "line": "32|n|x86_32_extended|0f01c2|-|3|vmlaunch|-"
+    },
+    {
+      "original_index": 27610,
+      "line": "32|n|x86_32_extended|0f01c3|-|3|vmresume|-"
+    },
+    {
+      "original_index": 27611,
+      "line": "32|n|x86_32_extended|0f01c4|-|3|vmxoff|-"
+    },
+    {
+      "original_index": 27615,
+      "line": "32|n|x86_32_extended|0f01c8|-|3|monitor|-"
+    },
+    {
+      "original_index": 27616,
+      "line": "32|n|x86_32_extended|0f01c9|-|3|mwait|-"
+    },
+    {
+      "original_index": 27617,
+      "line": "32|n|x86_32_extended|0f01ca|-|3|clac|-"
+    },
+    {
+      "original_index": 27618,
+      "line": "32|n|x86_32_extended|0f01cb|-|3|stac|-"
+    },
+    {
+      "original_index": 27623,
+      "line": "32|n|x86_32_extended|0f01d0|-|3|xgetbv|-"
+    },
+    {
+      "original_index": 27624,
+      "line": "32|n|x86_32_extended|0f01d1|-|3|xsetbv|-"
+    },
+    {
+      "original_index": 27628,
+      "line": "32|n|x86_32_extended|0f01d5|-|3|xend|-"
+    },
+    {
+      "original_index": 27629,
+      "line": "32|n|x86_32_extended|0f01d6|-|3|xtest|-"
+    },
+    {
+      "original_index": 27640,
+      "line": "32|n|x86_32_extended|0f01f9|-|3|rdtscp|-"
+    },
+    {
+      "original_index": 27643,
+      "line": "32|n|x86_32_extended|0f01fc|-|3|clzero|-"
+    },
+    {
+      "original_index": 27695,
+      "line": "32|n|x86_32_extended|0fae20|-|3|xsave|ptr [eax]"
+    },
+    {
+      "original_index": 27696,
+      "line": "32|n|x86_32_extended|0fae21|-|3|xsave|ptr [ecx]"
+    },
+    {
+      "original_index": 27697,
+      "line": "32|n|x86_32_extended|0fae22|-|3|xsave|ptr [edx]"
+    },
+    {
+      "original_index": 27698,
+      "line": "32|n|x86_32_extended|0fae23|-|3|xsave|ptr [ebx]"
+    },
+    {
+      "original_index": 27701,
+      "line": "32|n|x86_32_extended|0fae26|-|3|xsave|ptr [esi]"
+    },
+    {
+      "original_index": 27702,
+      "line": "32|n|x86_32_extended|0fae27|-|3|xsave|ptr [edi]"
+    },
+    {
+      "original_index": 27703,
+      "line": "32|n|x86_32_extended|0fae28|-|3|xrstor|ptr [eax]"
+    },
+    {
+      "original_index": 27704,
+      "line": "32|n|x86_32_extended|0fae29|-|3|xrstor|ptr [ecx]"
+    },
+    {
+      "original_index": 27705,
+      "line": "32|n|x86_32_extended|0fae2a|-|3|xrstor|ptr [edx]"
+    },
+    {
+      "original_index": 27706,
+      "line": "32|n|x86_32_extended|0fae2b|-|3|xrstor|ptr [ebx]"
+    },
+    {
+      "original_index": 27709,
+      "line": "32|n|x86_32_extended|0fae2e|-|3|xrstor|ptr [esi]"
+    },
+    {
+      "original_index": 27710,
+      "line": "32|n|x86_32_extended|0fae2f|-|3|xrstor|ptr [edi]"
+    },
+    {
+      "original_index": 27711,
+      "line": "32|n|x86_32_extended|0fae30|-|3|xsaveopt|ptr [eax]"
+    },
+    {
+      "original_index": 27712,
+      "line": "32|n|x86_32_extended|0fae31|-|3|xsaveopt|ptr [ecx]"
+    },
+    {
+      "original_index": 27713,
+      "line": "32|n|x86_32_extended|0fae32|-|3|xsaveopt|ptr [edx]"
+    },
+    {
+      "original_index": 27714,
+      "line": "32|n|x86_32_extended|0fae33|-|3|xsaveopt|ptr [ebx]"
+    },
+    {
+      "original_index": 27717,
+      "line": "32|n|x86_32_extended|0fae36|-|3|xsaveopt|ptr [esi]"
+    },
+    {
+      "original_index": 27718,
+      "line": "32|n|x86_32_extended|0fae37|-|3|xsaveopt|ptr [edi]"
+    }
+  ]
+}

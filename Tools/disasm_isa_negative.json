@@ -2,20 +2,12 @@
   "description": "Invalid or incomplete encodings requiring db fallback",
   "cases": [
     {
-      "name": "rdrand_memory",
-      "hex": "0f c7 30"
-    },
-    {
-      "name": "rdseed_memory",
-      "hex": "0f c7 38"
-    },
-    {
       "name": "rdpid_memory",
       "hex": "f3 0f c7 38"
     },
     {
-      "name": "rdrand_rep",
-      "hex": "f3 0f c7 f0"
+      "name": "rdrand_rep_lock_invalid",
+      "hex": "f0 f3 0f c7 f0"
     },
     {
       "name": "rdfsbase_memory",

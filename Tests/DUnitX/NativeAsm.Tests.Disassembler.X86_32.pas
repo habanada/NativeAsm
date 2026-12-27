@@ -1584,8 +1584,6 @@ begin
   CheckInvalid('c7 f0 00 00 00 00');
   CheckInvalid('fe f0');
   CheckInvalid('8f f8');
-  CheckInvalid('c6 f8 00');
-  CheckInvalid('c7 f8 00 00 00 00');
   CheckInvalid('fe f8');
   CheckInvalid('ff f8');
   CheckInvalid('62 c0');
@@ -1602,12 +1600,12 @@ begin
   CheckInvalid('c5 c3');
   CheckInvalid('62 c4');
   CheckInvalid('c4 c4');
+  CheckInvalid('c5 c4');
+  CheckInvalid('62 c5');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup3;
 begin
-  CheckInvalid('c5 c4');
-  CheckInvalid('62 c5');
   CheckInvalid('c4 c5');
   CheckInvalid('c5 c5');
   CheckInvalid('62 c6');
@@ -1630,12 +1628,12 @@ begin
   CheckInvalid('8e ca');
   CheckInvalid('62 cb');
   CheckInvalid('c4 cb');
+  CheckInvalid('c5 cb');
+  CheckInvalid('8e cb');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup4;
 begin
-  CheckInvalid('c5 cb');
-  CheckInvalid('8e cb');
   CheckInvalid('62 cc');
   CheckInvalid('c4 cc');
   CheckInvalid('c5 cc');
@@ -1658,12 +1656,12 @@ begin
   CheckInvalid('62 d1');
   CheckInvalid('c4 d1');
   CheckInvalid('c5 d1');
+  CheckInvalid('62 d2');
+  CheckInvalid('c4 d2');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup5;
 begin
-  CheckInvalid('62 d2');
-  CheckInvalid('c4 d2');
   CheckInvalid('c5 d2');
   CheckInvalid('62 d3');
   CheckInvalid('c4 d3');
@@ -1686,12 +1684,12 @@ begin
   CheckInvalid('62 d9');
   CheckInvalid('c4 d9');
   CheckInvalid('c5 d9');
+  CheckInvalid('62 da');
+  CheckInvalid('c4 da');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup6;
 begin
-  CheckInvalid('62 da');
-  CheckInvalid('c4 da');
   CheckInvalid('c5 da');
   CheckInvalid('62 db');
   CheckInvalid('c4 db');
@@ -1714,12 +1712,12 @@ begin
   CheckInvalid('62 e1');
   CheckInvalid('c4 e1');
   CheckInvalid('c5 e1');
+  CheckInvalid('62 e2');
+  CheckInvalid('c4 e2');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup7;
 begin
-  CheckInvalid('62 e2');
-  CheckInvalid('c4 e2');
   CheckInvalid('c5 e2');
   CheckInvalid('62 e3');
   CheckInvalid('c4 e3');
@@ -1742,12 +1740,12 @@ begin
   CheckInvalid('62 e9');
   CheckInvalid('c4 e9');
   CheckInvalid('c5 e9');
+  CheckInvalid('62 ea');
+  CheckInvalid('c4 ea');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup8;
 begin
-  CheckInvalid('62 ea');
-  CheckInvalid('c4 ea');
   CheckInvalid('c5 ea');
   CheckInvalid('62 eb');
   CheckInvalid('c4 eb');
@@ -1770,12 +1768,12 @@ begin
   CheckInvalid('62 f1');
   CheckInvalid('c4 f1');
   CheckInvalid('c5 f1');
+  CheckInvalid('62 f2');
+  CheckInvalid('c4 f2');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup9;
 begin
-  CheckInvalid('62 f2');
-  CheckInvalid('c4 f2');
   CheckInvalid('c5 f2');
   CheckInvalid('62 f3');
   CheckInvalid('c4 f3');
@@ -1798,12 +1796,12 @@ begin
   CheckInvalid('62 f9');
   CheckInvalid('c4 f9');
   CheckInvalid('c5 f9');
+  CheckInvalid('62 fa');
+  CheckInvalid('c4 fa');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup10;
 begin
-  CheckInvalid('62 fa');
-  CheckInvalid('c4 fa');
   CheckInvalid('c5 fa');
   CheckInvalid('62 fb');
   CheckInvalid('c4 fb');
@@ -1826,12 +1824,12 @@ begin
   CheckInvalid('f0 d1 38');
   CheckInvalid('f0 d0 20');
   CheckInvalid('f0 d0 28');
+  CheckInvalid('f0 c1 20 04');
+  CheckInvalid('f0 c1 28 04');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup11;
 begin
-  CheckInvalid('f0 c1 20 04');
-  CheckInvalid('f0 c1 28 04');
   CheckInvalid('f0 c0 20 04');
   CheckInvalid('f0 c0 28 04');
   CheckInvalid('f0 d3 20');
@@ -1854,12 +1852,12 @@ begin
   CheckInvalid('0f');
   CheckInvalid('0f 80');
   CheckInvalid('0f 84 00');
+  CheckInvalid('0f b6');
+  CheckInvalid('0f 1f');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup12;
 begin
-  CheckInvalid('0f b6');
-  CheckInvalid('0f 1f');
   CheckInvalid('8b');
   CheckInvalid('8d');
   CheckInvalid('8f');
@@ -1882,12 +1880,12 @@ begin
   CheckInvalid('6a');
   CheckInvalid('e8');
   CheckInvalid('e9');
+  CheckInvalid('eb');
+  CheckInvalid('c2');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup13;
 begin
-  CheckInvalid('eb');
-  CheckInvalid('c2');
   CheckInvalid('ca');
   CheckInvalid('c8');
   CheckInvalid('cd');
@@ -1910,12 +1908,12 @@ begin
   CheckInvalid('64');
   CheckInvalid('2e');
   CheckInvalid('f0');
+  CheckInvalid('66 67');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 00');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup14;
 begin
-  CheckInvalid('66 67');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 00');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 00');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 01');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 01');
@@ -1938,12 +1936,12 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0a');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0a');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0b');
+  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0b');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0c');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup15;
 begin
-  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0b');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0c');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0c');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 0d');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 0d');
@@ -1966,12 +1964,12 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 16');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 16');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 17');
+  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 17');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 18');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup16;
 begin
-  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 17');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 18');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 18');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 19');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 19');
@@ -1994,12 +1992,12 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 22');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 22');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 23');
+  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 23');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 24');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup17;
 begin
-  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 23');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 24');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 24');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 25');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 25');
@@ -2022,12 +2020,12 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2e');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2e');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 2f');
+  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2f');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 30');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup18;
 begin
-  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 2f');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 30');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 30');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 31');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 31');
@@ -2050,12 +2048,12 @@ begin
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3a');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3a');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3b');
+  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3b');
+  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3c');
 end;
 
 procedure TDisassemblerX8632Tests.NegativeGroup19;
 begin
-  CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3b');
-  CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3c');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3c');
   CheckInvalid('66 66 66 66 66 66 66 66 66 66 66 66 66 66 8b 3d');
   CheckInvalid('67 67 67 67 67 67 67 67 67 67 67 67 67 67 8b 3d');
@@ -2101,6 +2099,136 @@ begin
   CheckOperands('f0 01 08', 'dword ptr [eax], ecx');
   CheckOperands('0f b6 c4', 'eax, ah');
   CheckOperands('89 c8', 'eax, ecx');
+  CheckOperands('6a ff', '-1');
+  CheckOperands('66 6a 80', '-128');
+  CheckOperands('6a 7f', '$7F');
+  CheckOperands('6b c0 ff', 'eax, eax, -1');
+  CheckOperands('66 6b c0 80', 'ax, ax, -128');
+  CheckOperands('6b c0 7f', 'eax, eax, $7F');
+  CheckOperands('83 c0 ff', 'eax, -1');
+  CheckOperands('66 83 c0 80', 'ax, -128');
+  CheckOperands('83 28 80', 'dword ptr [eax], -128');
+  CheckOperands('83 c0 7f', 'eax, $7F');
+  CheckOperands('6a 00', '$0');
+  CheckOperands('6b c0 00', 'eax, eax, $0');
+  CheckOperands('83 c0 00', 'eax, $0');
+  CheckOperands('83 c8 00', 'eax, $0');
+  CheckOperands('83 d0 00', 'eax, $0');
+  CheckOperands('83 d8 00', 'eax, $0');
+  CheckOperands('83 e0 00', 'eax, $0');
+  CheckOperands('83 e8 00', 'eax, $0');
+  CheckOperands('83 f0 00', 'eax, $0');
+  CheckOperands('83 f8 00', 'eax, $0');
+  CheckOperands('6a 01', '$1');
+  CheckOperands('6b c0 01', 'eax, eax, $1');
+  CheckOperands('83 c0 01', 'eax, $1');
+  CheckOperands('83 c8 01', 'eax, $1');
+  CheckOperands('83 d0 01', 'eax, $1');
+  CheckOperands('83 d8 01', 'eax, $1');
+  CheckOperands('83 e0 01', 'eax, $1');
+  CheckOperands('83 e8 01', 'eax, $1');
+  CheckOperands('83 f0 01', 'eax, $1');
+  CheckOperands('83 f8 01', 'eax, $1');
+  CheckOperands('6a 7f', '$7F');
+  CheckOperands('6b c0 7f', 'eax, eax, $7F');
+  CheckOperands('83 c0 7f', 'eax, $7F');
+  CheckOperands('83 c8 7f', 'eax, $7F');
+  CheckOperands('83 d0 7f', 'eax, $7F');
+  CheckOperands('83 d8 7f', 'eax, $7F');
+  CheckOperands('83 e0 7f', 'eax, $7F');
+  CheckOperands('83 e8 7f', 'eax, $7F');
+  CheckOperands('83 f0 7f', 'eax, $7F');
+  CheckOperands('83 f8 7f', 'eax, $7F');
+  CheckOperands('6a 80', '-128');
+  CheckOperands('6b c0 80', 'eax, eax, -128');
+  CheckOperands('83 c0 80', 'eax, -128');
+  CheckOperands('83 c8 80', 'eax, -128');
+  CheckOperands('83 d0 80', 'eax, -128');
+  CheckOperands('83 d8 80', 'eax, -128');
+  CheckOperands('83 e0 80', 'eax, -128');
+  CheckOperands('83 e8 80', 'eax, -128');
+  CheckOperands('83 f0 80', 'eax, -128');
+  CheckOperands('83 f8 80', 'eax, -128');
+  CheckOperands('6a fe', '-2');
+  CheckOperands('6b c0 fe', 'eax, eax, -2');
+  CheckOperands('83 c0 fe', 'eax, -2');
+  CheckOperands('83 c8 fe', 'eax, -2');
+  CheckOperands('83 d0 fe', 'eax, -2');
+  CheckOperands('83 d8 fe', 'eax, -2');
+  CheckOperands('83 e0 fe', 'eax, -2');
+  CheckOperands('83 e8 fe', 'eax, -2');
+  CheckOperands('83 f0 fe', 'eax, -2');
+  CheckOperands('83 f8 fe', 'eax, -2');
+  CheckOperands('6a ff', '-1');
+  CheckOperands('6b c0 ff', 'eax, eax, -1');
+  CheckOperands('83 c0 ff', 'eax, -1');
+  CheckOperands('83 c8 ff', 'eax, -1');
+  CheckOperands('83 d0 ff', 'eax, -1');
+  CheckOperands('83 d8 ff', 'eax, -1');
+  CheckOperands('83 e0 ff', 'eax, -1');
+  CheckOperands('83 e8 ff', 'eax, -1');
+  CheckOperands('83 f0 ff', 'eax, -1');
+  CheckOperands('83 f8 ff', 'eax, -1');
+  CheckOperands('66 6a 00', '$0');
+  CheckOperands('66 6b c0 00', 'ax, ax, $0');
+  CheckOperands('66 83 c0 00', 'ax, $0');
+  CheckOperands('66 83 c8 00', 'ax, $0');
+  CheckOperands('66 83 d0 00', 'ax, $0');
+  CheckOperands('66 83 d8 00', 'ax, $0');
+  CheckOperands('66 83 e0 00', 'ax, $0');
+  CheckOperands('66 83 e8 00', 'ax, $0');
+  CheckOperands('66 83 f0 00', 'ax, $0');
+  CheckOperands('66 83 f8 00', 'ax, $0');
+  CheckOperands('66 6a 01', '$1');
+  CheckOperands('66 6b c0 01', 'ax, ax, $1');
+  CheckOperands('66 83 c0 01', 'ax, $1');
+  CheckOperands('66 83 c8 01', 'ax, $1');
+  CheckOperands('66 83 d0 01', 'ax, $1');
+  CheckOperands('66 83 d8 01', 'ax, $1');
+  CheckOperands('66 83 e0 01', 'ax, $1');
+  CheckOperands('66 83 e8 01', 'ax, $1');
+  CheckOperands('66 83 f0 01', 'ax, $1');
+  CheckOperands('66 83 f8 01', 'ax, $1');
+  CheckOperands('66 6a 7f', '$7F');
+  CheckOperands('66 6b c0 7f', 'ax, ax, $7F');
+  CheckOperands('66 83 c0 7f', 'ax, $7F');
+  CheckOperands('66 83 c8 7f', 'ax, $7F');
+  CheckOperands('66 83 d0 7f', 'ax, $7F');
+  CheckOperands('66 83 d8 7f', 'ax, $7F');
+  CheckOperands('66 83 e0 7f', 'ax, $7F');
+  CheckOperands('66 83 e8 7f', 'ax, $7F');
+  CheckOperands('66 83 f0 7f', 'ax, $7F');
+  CheckOperands('66 83 f8 7f', 'ax, $7F');
+  CheckOperands('66 6a 80', '-128');
+  CheckOperands('66 6b c0 80', 'ax, ax, -128');
+  CheckOperands('66 83 c0 80', 'ax, -128');
+  CheckOperands('66 83 c8 80', 'ax, -128');
+  CheckOperands('66 83 d0 80', 'ax, -128');
+  CheckOperands('66 83 d8 80', 'ax, -128');
+  CheckOperands('66 83 e0 80', 'ax, -128');
+  CheckOperands('66 83 e8 80', 'ax, -128');
+  CheckOperands('66 83 f0 80', 'ax, -128');
+  CheckOperands('66 83 f8 80', 'ax, -128');
+  CheckOperands('66 6a fe', '-2');
+  CheckOperands('66 6b c0 fe', 'ax, ax, -2');
+  CheckOperands('66 83 c0 fe', 'ax, -2');
+  CheckOperands('66 83 c8 fe', 'ax, -2');
+  CheckOperands('66 83 d0 fe', 'ax, -2');
+  CheckOperands('66 83 d8 fe', 'ax, -2');
+  CheckOperands('66 83 e0 fe', 'ax, -2');
+  CheckOperands('66 83 e8 fe', 'ax, -2');
+  CheckOperands('66 83 f0 fe', 'ax, -2');
+  CheckOperands('66 83 f8 fe', 'ax, -2');
+  CheckOperands('66 6a ff', '-1');
+  CheckOperands('66 6b c0 ff', 'ax, ax, -1');
+  CheckOperands('66 83 c0 ff', 'ax, -1');
+  CheckOperands('66 83 c8 ff', 'ax, -1');
+  CheckOperands('66 83 d0 ff', 'ax, -1');
+  CheckOperands('66 83 d8 ff', 'ax, -1');
+  CheckOperands('66 83 e0 ff', 'ax, -1');
+  CheckOperands('66 83 e8 ff', 'ax, -1');
+  CheckOperands('66 83 f0 ff', 'ax, -1');
+  CheckOperands('66 83 f8 ff', 'ax, -1');
 end;
 
 procedure TDisassemblerX8632Tests.PrefixAndMetadata;

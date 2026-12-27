@@ -1,0 +1,363 @@
+{
+  "version": 1,
+  "positive": [
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr [rax]",
+      "mnemonic": "vmptrld",
+      "hex": "0fc730",
+      "size": 3
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr [rax]",
+      "mnemonic": "vmptrst",
+      "hex": "0fc738",
+      "size": 3
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr [r8]",
+      "mnemonic": "vmptrld",
+      "hex": "410fc730",
+      "size": 4
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr [r12+r9*4+32]",
+      "mnemonic": "vmptrst",
+      "hex": "430fc77c8c20",
+      "size": 6
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr fs:[rip+64]",
+      "mnemonic": "vmptrld",
+      "hex": "640fc73540000000",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr gs:[rip+64]",
+      "mnemonic": "vmptrst",
+      "hex": "650fc73d40000000",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr [rax+rbx*4]",
+      "mnemonic": "vmptrld",
+      "hex": "0fc73498",
+      "size": 4
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr [rbp-8]",
+      "mnemonic": "vmptrst",
+      "hex": "0fc77df8",
+      "size": 4
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "asm": "addr32 vmptrld qword ptr [eax+12]",
+      "mnemonic": "vmptrld",
+      "hex": "670fc7700c",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite eax",
+      "mnemonic": "ptwrite",
+      "hex": "f30faee0",
+      "size": 4
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite rax",
+      "mnemonic": "ptwrite",
+      "hex": "f3480faee0",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite r9d",
+      "mnemonic": "ptwrite",
+      "hex": "f3410faee1",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite r10",
+      "mnemonic": "ptwrite",
+      "hex": "f3490faee2",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite dword ptr [rax]",
+      "mnemonic": "ptwrite",
+      "hex": "f30fae20",
+      "size": 4
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite qword ptr [rax]",
+      "mnemonic": "ptwrite",
+      "hex": "f3480fae20",
+      "size": 5
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite dword ptr fs:[rip+16]",
+      "mnemonic": "ptwrite",
+      "hex": "64f30fae2510000000",
+      "size": 9
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "ptwrite qword ptr gs:[r12+r9*2+32]",
+      "mnemonic": "ptwrite",
+      "hex": "65f34b0fae644c20",
+      "size": 8
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "asm": "addr32 ptwrite dword ptr [eax]",
+      "mnemonic": "ptwrite",
+      "hex": "67f30fae20",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr [eax]",
+      "mnemonic": "vmptrld",
+      "hex": "0fc730",
+      "size": 3
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr [eax]",
+      "mnemonic": "vmptrst",
+      "hex": "0fc738",
+      "size": 3
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "asm": "vmptrld qword ptr [eax+ecx*4+16]",
+      "mnemonic": "vmptrld",
+      "hex": "0fc7748810",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "asm": "vmptrst qword ptr fs:[ebx+20]",
+      "mnemonic": "vmptrst",
+      "hex": "640fc77b14",
+      "size": 5
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "asm": "addr16 vmptrld qword ptr [bx+si]",
+      "mnemonic": "vmptrld",
+      "hex": "670fc730",
+      "size": 4
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "asm": "ptwrite eax",
+      "mnemonic": "ptwrite",
+      "hex": "f30faee0",
+      "size": 4
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "asm": "ptwrite ecx",
+      "mnemonic": "ptwrite",
+      "hex": "f30faee1",
+      "size": 4
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "asm": "ptwrite dword ptr [ebx]",
+      "mnemonic": "ptwrite",
+      "hex": "f30fae23",
+      "size": 4
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "asm": "ptwrite dword ptr fs:[esi+32]",
+      "mnemonic": "ptwrite",
+      "hex": "64f30fae6620",
+      "size": 6
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "asm": "addr16 ptwrite dword ptr [bx+si]",
+      "mnemonic": "ptwrite",
+      "hex": "67f30fae20",
+      "size": 5
+    }
+  ],
+  "negative": [
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "0fc7",
+      "parent": 0
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "410fc7",
+      "parent": 2
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "430fc77c8c",
+      "parent": 3
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "640fc735400000",
+      "parent": 4
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "650fc73d400000",
+      "parent": 5
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "0fc734",
+      "parent": 6
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "0fc77d",
+      "parent": 7
+    },
+    {
+      "mode": 64,
+      "family": "vmx",
+      "hex": "670fc770",
+      "parent": 8
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "f30fae",
+      "parent": 9
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "f3480fae",
+      "parent": 10
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "f3410fae",
+      "parent": 11
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "f3490fae",
+      "parent": 12
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "64f30fae25100000",
+      "parent": 15
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "65f34b0fae644c",
+      "parent": 16
+    },
+    {
+      "mode": 64,
+      "family": "ptwrite",
+      "hex": "67f30fae",
+      "parent": 17
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "hex": "0fc7",
+      "parent": 18
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "hex": "0fc77488",
+      "parent": 20
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "hex": "640fc77b",
+      "parent": 21
+    },
+    {
+      "mode": 32,
+      "family": "vmx",
+      "hex": "670fc7",
+      "parent": 22
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "hex": "f30fae",
+      "parent": 23
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "hex": "64f30fae66",
+      "parent": 26
+    },
+    {
+      "mode": 32,
+      "family": "ptwrite",
+      "hex": "67f30fae",
+      "parent": 27
+    }
+  ]
+}

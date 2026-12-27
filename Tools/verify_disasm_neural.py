@@ -17,7 +17,7 @@ EXPECTED_EXTENSIONS = {'vpdpbusd':'AVX512VNNI','vpdpbusds':'AVX512VNNI','vpdpwss
 def static_checks():
     golden = json.loads(GOLDEN.read_text(encoding='utf-8'))['cases']
     negative = json.loads(NEGATIVE.read_text(encoding='utf-8'))['cases']
-    assert len(golden) == 583 and len(negative) == 1384
+    assert len(golden) == 583 and len(negative) == 1368
     assert [c['id'] for c in golden] == list(range(len(golden)))
     assert [c['id'] for c in negative] == list(range(len(negative)))
     assert len(set(c['asm'] for c in golden)) == len(golden)
@@ -33,6 +33,7 @@ def static_checks():
     assert positive == expected
     assert bad == [c['hex'] for c in negative]
     assert fixture.count('[Test] procedure ') == 49
+    subprocess.run(['python3',str(ROOT/'Tools/generate_disasm_neural_negative_fixture.py'),'--check'],check=True,capture_output=True,text=True)
     assert fixture.count('CheckOperands(') == 21
     assert fixture.count('TNativeAsmDisassembler.DecodeAll(') == 1
     for filename, count in [('Tests/NativeAsmDUnitXTests.dpr', 2), ('Tests/NativeAsmDUnitXTests.dproj', 1)]:
@@ -44,7 +45,7 @@ def static_checks():
         assert name in decoder
     for name in ('verify_disasm_isa.py','verify_disasm_x87_cet.py','verify_disasm_amd_legacy.py'):
         assert (ROOT / 'Tools' / name).exists()
-    print(f'static: 583 positive (4364 bytes), 1384 negative, 17 mnemonics, 49 test methods, existing verifiers preserved')
+    print(f'static: 583 positive (4364 bytes), 1368 negative, 17 mnemonics, 49 test methods, existing verifiers preserved')
     return golden
 
 
