@@ -9,20 +9,20 @@ $console = Join-Path $output 'p1_oracle_console.log'
 $csv = Join-Path $output 'p1_probe_results.csv'
 $report = Join-Path $output 'P1_RESULT.md'
 try {
-    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Release Oracle fehlt: $oracle" }
-    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "P1-Referenzen fehlen: $dataPath" }
+    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Release Oracle missing: $oracle" }
+    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "P1 references missing: $dataPath" }
     $data = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8 | ConvertFrom-Json
-    if ($data.version -ne 1 -or $data.positive.Count -ne 28 -or $data.negative.Count -ne 22) { throw 'Unerwarteter P1-Referenzstand' }
+    if ($data.version -ne 1 -or $data.positive.Count -ne 28 -or $data.negative.Count -ne 22) { throw 'Unexpected P1 reference version' }
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     $lines = New-Object 'System.Collections.Generic.List[string]'
     $lines.Add('# NativeASM P1 temporary VMX/PTWRITE positive and truncation probe')
     $lines.Add('# mode|p/n|family|hex|mnemonic|capstone_size|capstone_mnemonic|capstone_operands')
     foreach ($c in $data.positive) {
-        if ($c.size -ne ($c.hex.Length / 2) -or $c.mode -notin @(32,64)) { throw "Ungueltiger P1-Positivfall: $($c.asm)" }
+        if ($c.size -ne ($c.hex.Length / 2) -or $c.mode -notin @(32,64)) { throw "Invalid P1 positive case: $($c.asm)" }
         $lines.Add(('{0}|p|p1_{1}|{2}|{3}|0|-|-' -f $c.mode, $c.family, $c.hex, $c.mnemonic))
     }
     foreach ($c in $data.negative) {
-        if ($c.mode -notin @(32,64)) { throw "Ungueltiger P1-Negativfall: $($c.hex)" }
+        if ($c.mode -notin @(32,64)) { throw "Invalid P1 negative case: $($c.hex)" }
         $lines.Add(('{0}|n|p1_{1}|{2}|-|0|-|-' -f $c.mode, $c.family, $c.hex))
     }
     $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -38,7 +38,7 @@ try {
     $passed = 0
     $failed = 0
     foreach ($match in $matches) { $passed += [int]$match.Groups[1].Value; $failed += [int]$match.Groups[2].Value }
-    if ($matches.Count -ne 2 -or ($passed + $failed) -ne 50) { throw "Unvollstaendige Oracle-Ausgabe: $console" }
+    if ($matches.Count -ne 2 -or ($passed + $failed) -ne 50) { throw "Incomplete Oracle output: $console" }
     $failures = @{}
     if (Test-Path -LiteralPath $diagnostics) {
         foreach ($line in (Get-Content -LiteralPath $diagnostics -Encoding UTF8)) {
@@ -64,8 +64,8 @@ try {
     $reportLines = New-Object 'System.Collections.Generic.List[string]'
     $reportLines.Add('# NativeASM P1: VMX and PTWRITE on x86-32/x86-64')
     $reportLines.Add('')
-    $reportLines.Add('GNU-as/objdump-validierte Positivformen: 28; Truncation-Referenzen: 22; Gesamt: 50.')
-    $reportLines.Add('Davon sind 5 Positivformen bewusst bereits im migrierten kanonischen Oracle enthalten.')
+    $reportLines.Add('Positive forms validated with GNU as/objdump: 28; truncation references: 22; total: 50.')
+    $reportLines.Add('5 of the positive forms are also part of the canonical Oracle corpus.')
     $reportLines.Add("Run result: $passed/50 passed; $failed failed.")
     $reportLines.Add('')
     $reportLines.Add('| Mode | Family | Positive | Negative | Passed | Failed |')
@@ -80,7 +80,7 @@ try {
         }
     }
     $reportLines.Add('')
-    $reportLines.Add('## Abweichungen')
+    $reportLines.Add('## Differences')
     $reportLines.Add('')
     $reportLines.Add('| Mode | Family | Form | Bytes | Result | NativeASM |')
     $reportLines.Add('|---|---|---|---|---|---|')

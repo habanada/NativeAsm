@@ -9,8 +9,8 @@ $console = Join-Path $output 'a6_oracle_console.log'
 $csv = Join-Path $output 'a6_probe_results.csv'
 $report = Join-Path $output 'A6_RESULT.md'
 try {
-    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Release Oracle fehlt: $oracle" }
-    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A6-Referenzen fehlen: $dataPath" }
+    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Release Oracle missing: $oracle" }
+    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A6 references missing: $dataPath" }
     $data = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($data.version -ne 1 -or $data.positive.Count -ne 336 -or $data.negative.Count -ne 297) { throw 'Unexpected A6 reference version or count' }
     New-Item -ItemType Directory -Path $output -Force | Out-Null
@@ -18,11 +18,11 @@ try {
     $lines.Add('# NativeASM A6 temporary APX EVEX NDD/NF coverage probe')
     $lines.Add('# mode|p/n|family|hex|mnemonic|capstone_size|capstone_mnemonic|capstone_operands')
     foreach ($c in $data.positive) {
-        if ($c.size -ne ($c.hex.Length / 2) -or $c.mode -ne 64) { throw "Ungueltiger A6-Positivfall: $($c.asm)" }
+        if ($c.size -ne ($c.hex.Length / 2) -or $c.mode -ne 64) { throw "Invalid A6 positive case: $($c.asm)" }
         $lines.Add(('{0}|p|a6_{1}|{2}|{3}|0|-|-' -f $c.mode, $c.family, $c.hex, $c.mnemonic))
     }
     foreach ($c in $data.negative) {
-        if ($c.mode -ne 64) { throw "Ungueltiger A6-Negativfall: $($c.hex)" }
+        if ($c.mode -ne 64) { throw "Invalid A6 negative case: $($c.hex)" }
         $lines.Add(('{0}|n|a6_{1}|{2}|-|0|-|-' -f $c.mode, $c.family, $c.hex))
     }
     $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -38,7 +38,7 @@ try {
     $passed = 0
     $failed = 0
     foreach ($match in $matches) { $passed += [int]$match.Groups[1].Value; $failed += [int]$match.Groups[2].Value }
-    if ($matches.Count -ne 1 -or ($passed + $failed) -ne 633) { throw "Unvollstaendige Oracle-Ausgabe: $console" }
+    if ($matches.Count -ne 1 -or ($passed + $failed) -ne 633) { throw "Incomplete Oracle output: $console" }
     $failures = @{}
     if (Test-Path -LiteralPath $diagnostics) {
         foreach ($line in (Get-Content -LiteralPath $diagnostics -Encoding UTF8)) {
@@ -62,9 +62,9 @@ try {
     }
     $results | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8
     $reportLines = New-Object 'System.Collections.Generic.List[string]'
-    $reportLines.Add('# NativeASM A6: aktive Intel APX-EVEX NDD/NF-Befehlsabdeckung')
+    $reportLines.Add('# NativeASM A6: active Intel APX-EVEX NDD/NF instruction coverage')
     $reportLines.Add('')
-    $reportLines.Add("Neue Referenzen: 336 gueltige, 297 abgeschnittene Formen; 17 Mnemonics; 64-Bit-Modus.")
+    $reportLines.Add("New references: 336 valid and 297 truncated forms; 17 Mnemonics; 64-bit mode.")
     $reportLines.Add("Run result: $passed/633 passed; $failed failed.")
     $reportLines.Add('')
     $reportLines.Add('| Mode | Family | Positive | Negative | Passed | Failed |')
@@ -79,14 +79,14 @@ try {
         }
     }
     $reportLines.Add('')
-    $reportLines.Add('## Abweichungen')
+    $reportLines.Add('## Differences')
     $reportLines.Add('')
     $reportLines.Add('| Mode | Family | Form | Bytes | Result | NativeASM |')
     $reportLines.Add('|---|---|---|---|---|---|')
     foreach ($c in ($results | Where-Object { $_.status -ne 'pass' })) {
         $reportLines.Add(('| {0} | {1} | `{2}` | `{3}` | {4} | `{5}` |' -f @($c.mode, $c.family, $c.asm, $c.hex, $c.status, $c.native)))
     }
-    if ($failed -eq 0) { $reportLines.Add('| - | - | Alle Formen erkannt | - | pass | - |') }
+    if ($failed -eq 0) { $reportLines.Add('| - | - | All forms recognised | - | pass | - |') }
     $reportLines.Add('')
     $reportLines.Add('The reference bytes are checked with GNU as/objdump. Capstone Alpha11 is not a reference for APX-EVEX NDD/NF. The canonical Oracle corpus is not changed.')
     [System.IO.File]::WriteAllText($report, ([string]::Join("`n", $reportLines) + "`n"), $utf8)

@@ -10,8 +10,8 @@ $report = Join-Path $output 'A2_RESULT.md'
 $csv = Join-Path $output 'a2_probe_results.csv'
 
 try {
-    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Win64 Release Oracle fehlt: $oracle" }
-    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A2-Referenzen fehlen: $dataPath" }
+    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Win64 Release Oracle missing: $oracle" }
+    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A2 references missing: $dataPath" }
     $data = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($data.version -ne 1 -or $data.mode -ne 'x86-32' -or $data.positive.Count -ne 206 -or $data.negative.Count -ne 164) { throw 'Unexpected A2 reference version or count' }
     New-Item -ItemType Directory -Path $output -Force | Out-Null
@@ -30,7 +30,7 @@ try {
     if ($exit -ne 0 -and $exit -ne 2) { throw "Oracle call failed (Exit $exit): $console" }
     $log = Get-Content -LiteralPath $console -Raw -Encoding UTF8
     $counts = [regex]::Match($log, 'native_expectations:\s+pass=(\d+)\s+fail=(\d+)')
-    if (-not $counts.Success -or ([int]$counts.Groups[1].Value + [int]$counts.Groups[2].Value) -ne 370) { throw "Oracle-Ausgabe unvollstaendig: $console" }
+    if (-not $counts.Success -or ([int]$counts.Groups[1].Value + [int]$counts.Groups[2].Value) -ne 370) { throw "Incomplete Oracle output: $console" }
     $failures = @{}
     $unresolved = @{}
     if (Test-Path -LiteralPath $diagnostics) {
@@ -64,12 +64,12 @@ try {
     $results | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8
     $passed = @($results | Where-Object { $_.status -eq 'pass' }).Count
     $reportLines = New-Object 'System.Collections.Generic.List[string]'
-    $reportLines.Add('# NativeASM A2: aktive x86-32-Descriptorprobe')
+    $reportLines.Add('# NativeASM A2: active x86-32 descriptor probe')
     $reportLines.Add('')
-    $reportLines.Add("Positivfaelle: 206; Negativfaelle: 164; insgesamt 370.")
+    $reportLines.Add("Positive cases: 206; negative cases: 164; total 370.")
     $reportLines.Add("Passed: $passed; failed: $(370 - $passed); unresolved operand comparisons: $($unresolved.Count).")
     $reportLines.Add('')
-    $reportLines.Add('## Auswertung je Datenbank')
+    $reportLines.Add('## Results per database')
     $reportLines.Add('')
     $reportLines.Add('| DB | Passed | Failed |')
     $reportLines.Add('|---|---:|---:|')
@@ -79,7 +79,7 @@ try {
         $reportLines.Add("| $name | $ok | $($group.Count - $ok) |")
     }
     $reportLines.Add('')
-    $reportLines.Add('## Fehlgeschlagene Formen')
+    $reportLines.Add('## Failed forms')
     $reportLines.Add('')
     $reportLines.Add('| DB | Type | Assembly | Bytes | Result | NativeASM |')
     $reportLines.Add('|---|---|---|---|---|---|')

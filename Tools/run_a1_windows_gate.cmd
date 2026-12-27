@@ -15,7 +15,7 @@ if not exist "%TEST%" goto :missing_test
 if not exist "%ORACLE%" goto :missing_oracle
 if not exist "%CORPUS%" goto :missing_corpus
 set "GATE_FAILED=0"
-echo [1/3] Vorhandene Win64 Debug DUnitX-EXE starten
+echo [1/3] Run the existing Win64 Debug DUnitX EXE
 set "NATIVEASM_EVEX_RUNTIME=1"
 "%TEST%" >"%OUT%\dunitx_run.log" 2>&1
 set "TEST_RC=%ERRORLEVEL%"
@@ -23,12 +23,12 @@ set "NATIVEASM_EVEX_RUNTIME="
 if not "%TEST_RC%"=="0" goto :test_failed
 call :check_dunitx
 if errorlevel 1 set "GATE_FAILED=1"
-echo [2/3] Vorhandene Win64 Release Oracle-EXE: Operand-Selbsttest
+echo [2/3] Existing Win64 Release Oracle EXE: operand self-test
 "%ORACLE%" --selftest-operands >"%OUT%\oracle_selftest.log" 2>&1
 if errorlevel 1 goto :selftest_failed
 call :check_selftest
 if errorlevel 1 set "GATE_FAILED=1"
-echo [3/3] Vorhandene Win64 Release Oracle-EXE: kanonischen Korpus pruefen
+echo [3/3] Existing Win64 Release Oracle EXE: check the canonical corpus
 findstr /c:"|x86_32_a2|" "%CORPUS%" >nul
 if errorlevel 1 call :old_corpus
 if errorlevel 1 set "GATE_FAILED=1"
@@ -75,7 +75,7 @@ exit /b 0
 echo Oracle self-test target not met: expected 15+14+7+18. See "%OUT%\oracle_selftest.log"
 exit /b 1
 :old_corpus
-echo Der aktuelle Oracle-Korpus enthaelt keine x86_32_a2-Familie. Das A2-Kanonisierungs-Delta fehlt im Projektordner.
+echo The Oracle corpus contains no x86_32_a2 family. Tools\decoder_oracle_corpus.tsv is out of date.
 exit /b 1
 :check_oracle
 findstr /r /c:"^x86-32 cases=20028 " "%OUT%\oracle_run.log" >nul
@@ -99,22 +99,22 @@ echo Disassembler check incomplete. Outdated EXEs can pass without running the c
 echo Logs: "%OUT%"
 goto :failed
 :usage
-echo Verwendung: %~nx0 [--run-existing]
+echo Usage: %~nx0 [--run-existing]
 echo This script never builds. Build the Debug DUnitX project in the Delphi IDE.
 exit /b 1
 :missing_test
-echo DUnitX-EXE fehlt: "%TEST%"
+echo DUnitX EXE missing: "%TEST%"
 echo Tests/NativeAsmDUnitXTests.dproj must be built in the Delphi IDE as Win64 Debug.
 goto :failed
 :missing_oracle
-echo Oracle-EXE fehlt: "%ORACLE%"
+echo Oracle EXE missing: "%ORACLE%"
 echo Tools/NativeAsmDecoderOracle.dproj must be built in the Delphi IDE as Win64 Release.
 goto :failed
 :missing_corpus
-echo Kanonischer Oracle-Korpus fehlt: "%CORPUS%"
+echo Canonical Oracle corpus missing: "%CORPUS%"
 goto :failed
 :test_failed
-echo DUnitX failed, exit code %TEST_RC%. Siehe "%OUT%\dunitx_run.log"
+echo DUnitX failed, exit code %TEST_RC%. See "%OUT%\dunitx_run.log"
 goto :failed
 :selftest_failed
 echo Oracle self-test failed. See "%OUT%\oracle_selftest.log"

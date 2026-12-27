@@ -10,21 +10,21 @@ $report = Join-Path $output 'A3_RESULT.md'
 $csv = Join-Path $output 'a3_probe_results.csv'
 $groups = @('fp', 'int', 'bw', 'perm', 'fma', 'mask', 'modern', 'mem', 'imm', 'complex')
 try {
-    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Win64 Release Oracle fehlt: $oracle" }
-    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A3-Referenzen fehlen: $dataPath" }
+    if (-not (Test-Path -LiteralPath $oracle -PathType Leaf)) { throw "Win64 Release Oracle missing: $oracle" }
+    if (-not (Test-Path -LiteralPath $dataPath -PathType Leaf)) { throw "A3 references missing: $dataPath" }
     $data = Get-Content -LiteralPath $dataPath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($data.version -ne 1 -or $data.mode -ne 'x86-32' -or $data.family -ne 'a3_evex_probe' -or $data.positive.Count -ne 443 -or $data.negative.Count -ne 443) { throw 'Unexpected A3 reference version or count' }
-    if (@($data.positive | Select-Object -ExpandProperty mnemonic -Unique).Count -ne 153) { throw 'Unerwartete A3-Mnemonic-Anzahl' }
+    if (@($data.positive | Select-Object -ExpandProperty mnemonic -Unique).Count -ne 153) { throw 'Unexpected A3 mnemonic count' }
     New-Item -ItemType Directory -Path $output -Force | Out-Null
     $lines = New-Object 'System.Collections.Generic.List[string]'
     $lines.Add('# NativeASM A3 temporary x86-32 EVEX probe; not the canonical oracle corpus')
     $lines.Add('# mode|p/n|family|hex|mnemonic|capstone_size|capstone_mnemonic|capstone_operands')
     foreach ($c in $data.positive) {
-        if ($groups -notcontains $c.group -or $c.capstone_size -ne ($c.hex.Length / 2) -or $c.capstone_mnemonic -ne $c.mnemonic) { throw "Ungueltiger A3-Positivfall: $($c.id)" }
+        if ($groups -notcontains $c.group -or $c.capstone_size -ne ($c.hex.Length / 2) -or $c.capstone_mnemonic -ne $c.mnemonic) { throw "Invalid A3 positive case: $($c.id)" }
         $lines.Add(('32|p|a3_{0}|{1}|{2}|{3}|{4}|{5}' -f $c.group, $c.hex, $c.mnemonic, $c.capstone_size, $c.capstone_mnemonic, $c.capstone_operands))
     }
     foreach ($c in $data.negative) {
-        if ($groups -notcontains $c.group -or $c.reason -ne 'truncated_instruction') { throw "Ungueltiger A3-Negativfall: $($c.id)" }
+        if ($groups -notcontains $c.group -or $c.reason -ne 'truncated_instruction') { throw "Invalid A3 negative case: $($c.id)" }
         $lines.Add(('32|n|a3_{0}|{1}|-|0|-|-' -f $c.group, $c.hex))
     }
     $utf8 = New-Object System.Text.UTF8Encoding($false)
@@ -37,7 +37,7 @@ try {
     if ($exit -ne 0 -and $exit -ne 2) { throw "Oracle call failed (Exit $exit): $console" }
     $log = Get-Content -LiteralPath $console -Raw -Encoding UTF8
     $counts = [regex]::Match($log, 'native_expectations:\s+pass=(\d+)\s+fail=(\d+)')
-    if (-not $counts.Success -or ([int]$counts.Groups[1].Value + [int]$counts.Groups[2].Value) -ne 886) { throw "Oracle-Ausgabe unvollstaendig: $console" }
+    if (-not $counts.Success -or ([int]$counts.Groups[1].Value + [int]$counts.Groups[2].Value) -ne 886) { throw "Incomplete Oracle output: $console" }
     $failures = @{}
     $unresolved = @{}
     if (Test-Path -LiteralPath $diagnostics) {
@@ -70,12 +70,12 @@ try {
     $results | Export-Csv -LiteralPath $csv -NoTypeInformation -Encoding UTF8
     $passed = @($results | Where-Object { $_.status -eq 'pass' }).Count
     $reportLines = New-Object 'System.Collections.Generic.List[string]'
-    $reportLines.Add('# NativeASM A3: aktive x86-32 EVEX-/AVX-512-Probe')
+    $reportLines.Add('# NativeASM A3: active x86-32 EVEX/AVX-512 probe')
     $reportLines.Add('')
-    $reportLines.Add('Positivfaelle: 443; abgeschnittene Negativfaelle: 443; insgesamt: 886; 153 Mnemonics.')
+    $reportLines.Add('Positive cases: 443; truncated negative cases: 443; total: 886; 153 mnemonics.')
     $reportLines.Add("Passed: $passed; failed: $(886 - $passed); unresolved operand texts: $($unresolved.Count).")
     $reportLines.Add('')
-    $reportLines.Add('## Auswertung je Instruktionsgruppe')
+    $reportLines.Add('## Results per instruction group')
     $reportLines.Add('')
     $reportLines.Add('| Group | Positive | Negative | Passed | Failed |')
     $reportLines.Add('|---|---:|---:|---:|---:|')
@@ -87,7 +87,7 @@ try {
         $reportLines.Add("| $group | $pos | $neg | $ok | $($records.Count - $ok) |")
     }
     $reportLines.Add('')
-    $reportLines.Add('## Fehlgeschlagene Formen')
+    $reportLines.Add('## Failed forms')
     $reportLines.Add('')
     $reportLines.Add('| Group | Type | Assembly | Bytes | Result | NativeASM |')
     $reportLines.Add('|---|---|---|---|---|---|')
